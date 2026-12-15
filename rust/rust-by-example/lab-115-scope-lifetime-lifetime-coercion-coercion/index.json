@@ -1,5 +1,7 @@
 {
   "$schema": "https://cdn.jsdelivr.net/gh/labex-labs/schema/index.json",
+  "id": "99210",
+  "alias": "coercion-99210",
   "type": "lab",
   "title": "Rust Lifetime Coercion Exploration",
   "description": "In this lab, the concept of coercion in Rust is explored, where a longer lifetime can be coerced into a shorter one to enable functionality within a specific scope. This can occur through inferred coercion by the Rust compiler or by declaring a lifetime difference using syntax such as <'a: 'b, 'b>.",
@@ -27,7 +29,9 @@
             "showstderr": true
           }
         ],
-        "skills": []
+        "skills_v2": [
+          "rust/borrowing_references"
+        ]
       }
     ],
     "intro": {

@@ -1,5 +1,7 @@
 {
   "$schema": "https://cdn.jsdelivr.net/gh/labex-labs/schema/index.json",
+  "id": "100436",
+  "alias": "rust-rust-book-lab-ch15-06-reference-cycles-100436",
   "type": "lab",
   "title": "Reference Cycles Can Leak Memory",
   "description": "In this lab, we explore how Rust's memory safety guarantees make it difficult but not impossible to accidentally create memory leaks, specifically when using Rc<T> and RefCell<T> which can result in reference cycles that prevent values from being dropped and thus leaking memory.",
@@ -27,7 +29,7 @@
             "showstderr": true
           }
         ],
-        "skills": []
+        "skills_v2": []
       },
       {
         "title": "Creating a Reference Cycle",
@@ -41,7 +43,9 @@
             "showstderr": true
           }
         ],
-        "skills": []
+        "skills_v2": [
+          "rust/ownership_moves"
+        ]
       },
       {
         "title": "Preventing Reference Cycles Using Weak<T>",
@@ -55,7 +59,7 @@
             "showstderr": true
           }
         ],
-        "skills": []
+        "skills_v2": []
       },
       {
         "title": "Creating a Tree Data Structure: A Node with Child Nodes",
@@ -69,7 +73,7 @@
             "showstderr": true
           }
         ],
-        "skills": []
+        "skills_v2": []
       },
       {
         "title": "Adding a Reference from a Child to Its Parent",
@@ -83,7 +87,7 @@
             "showstderr": true
           }
         ],
-        "skills": []
+        "skills_v2": []
       },
       {
         "title": "Visualizing Changes to strong_count and weak_count",
@@ -97,7 +101,7 @@
             "showstderr": true
           }
         ],
-        "skills": []
+        "skills_v2": []
       }
     ],
     "intro": {

@@ -1,5 +1,7 @@
 {
   "$schema": "https://cdn.jsdelivr.net/gh/labex-labs/schema/index.json",
+  "id": "49235",
+  "alias": "sklearn-sklearn-official-examples-lab-plot-out-of-core-classification-49235",
   "type": "lab",
   "title": "Text Classification Using Out-of-Core Learning",
   "description": "This lab provides an example of how to use scikit-learn for text classification using out-of-core learning. The goal is to learn from data that does not fit into main memory. To achieve this, we make use of an online classifier that supports the partial_fit method, which will be fed with batches of examples. To ensure that the feature space remains the same over time, we leverage a HashingVectorizer that will project each example into the same feature space. This is especially useful in the case of text classification where new features (words) may appear in each batch.",
@@ -25,7 +27,7 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills": []
+        "skills_v2": []
       },
       {
         "title": "Define the stream of Reuters documents",
@@ -37,7 +39,7 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills": []
+        "skills_v2": []
       },
       {
         "title": "Set up the vectorizer and hold out a test set",
@@ -49,7 +51,7 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills": []
+        "skills_v2": []
       },
       {
         "title": "Define a function to get a minibatch of examples",
@@ -61,7 +63,7 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills": []
+        "skills_v2": []
       },
       {
         "title": "Define a generator function to iterate over minibatches",
@@ -73,7 +75,7 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills": []
+        "skills_v2": []
       },
       {
         "title": "Iterate over mini-batches of examples and update the classifiers",
@@ -85,7 +87,9 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills": []
+        "skills_v2": [
+          "python/attributes_methods"
+        ]
       },
       {
         "title": "Plot the results",
@@ -97,7 +101,7 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills": []
+        "skills_v2": []
       }
     ],
     "intro": {

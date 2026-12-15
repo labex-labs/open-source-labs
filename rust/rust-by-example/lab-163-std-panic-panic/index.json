@@ -1,5 +1,7 @@
 {
   "$schema": "https://cdn.jsdelivr.net/gh/labex-labs/schema/index.json",
+  "id": "488373",
+  "alias": "rust-rust-panic-handling-and-memory-safety-488373",
   "type": "lab",
   "title": "Rust Panic Handling and Memory Safety",
   "description": "In this lab, we learn about the panic! macro in Rust, which can be used to generate a panic and start unwinding its stack, causing the program to report the panic message and exit. The runtime takes care of freeing all the resources owned by the thread by calling the destructor of its objects. We also look at an example of using the panic! macro to handle division by zero and verify that it doesn't result in memory leaks using Valgrind.",
@@ -27,7 +29,9 @@
             "showstderr": true
           }
         ],
-        "skills": []
+        "skills_v2": [
+          "rust/ownership_moves"
+        ]
       }
     ],
     "intro": {

@@ -1,5 +1,7 @@
 {
   "$schema": "https://cdn.jsdelivr.net/gh/labex-labs/schema/index.json",
+  "id": "99195",
+  "alias": "rust-rust-by-example-lab-101-scope-move-ownership-and-moves-99195",
   "type": "lab",
   "title": "Ownership and Moves",
   "description": "In this lab, it is explained that in Rust, variables have ownership of resources and can only have one owner, which prevents resources from being freed multiple times. When variables are assigned or function arguments are passed by value, the ownership of resources is transferred, known as a move. After the move, the previous owner can no longer be used to avoid creating dangling pointers. The code example demonstrates these concepts by showing how the ownership of stack-allocated and heap-allocated variables is transferred and how accessing a variable after its ownership has been moved leads to errors.",
@@ -27,7 +29,9 @@
             "showstderr": true
           }
         ],
-        "skills": []
+        "skills_v2": [
+          "rust/ownership_moves"
+        ]
       }
     ],
     "intro": {

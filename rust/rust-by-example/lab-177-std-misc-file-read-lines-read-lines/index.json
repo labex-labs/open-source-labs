@@ -1,5 +1,7 @@
 {
   "$schema": "https://cdn.jsdelivr.net/gh/labex-labs/schema/index.json",
+  "id": "99272",
+  "alias": "read-lines-99272",
   "type": "lab",
   "title": "Efficient File Reading in Rust",
   "description": "In this lab, we are given a naive implementation and a more efficient implementation for reading lines from a file in Rust. The naive approach uses read_to_string to read the file into a single string and then splits it into lines, while the more efficient approach uses a BufReader to read the file line by line without loading the entire contents into memory.",
@@ -27,7 +29,9 @@
             "showstderr": true
           }
         ],
-        "skills": []
+        "skills_v2": [
+          "rust/file_io_paths"
+        ]
       }
     ],
     "intro": {
