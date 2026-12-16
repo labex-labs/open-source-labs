@@ -1,7 +1,7 @@
 # Введение
 
 <div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
+<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/ru/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
 </div>
 
 В Git ветви используются для разработки функций или изоляции внесенных изменений в проект. Иногда вам может потребоваться узнать, какие ветви содержат определенный коммит. Эта задача поможет проверить вашу способность использовать команды Git для поиска ветвей, содержащих коммит.

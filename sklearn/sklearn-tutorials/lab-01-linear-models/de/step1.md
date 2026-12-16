@@ -1,6 +1,6 @@
 # Ordinary Least Squares
 
-> Wenn Sie keine Vorkenntnisse in Machine Learning haben, starten Sie sich mit [Supervised Learning: Regression](https://labex.io/courses/supervised-learning-regression) ein.
+> Wenn Sie keine Vorkenntnisse in Machine Learning haben, starten Sie sich mit [Supervised Learning: Regression](https://labex.io/de/courses/supervised-learning-regression) ein.
 
 Ordinary Least Squares (OLS) ist eine lineare Regressionsmethode, die die Summe der quadrierten Differenzen zwischen den beobachteten Zielwerten und den vorhergesagten Zielwerten minimiert. Mathematisch löst es ein Problem der Form:
 $$\min_{w} || X w - y||_2^2$$

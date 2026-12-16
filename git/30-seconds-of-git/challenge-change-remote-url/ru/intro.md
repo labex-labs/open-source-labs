@@ -1,7 +1,7 @@
 # Введение
 
 <div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
+<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/ru/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
 </div>
 
 В Git удаленным репозиторием называется версия вашего репозитория, размещенная на сервере или на другой машине. Когда вы клонируете репозиторий, Git автоматически создает удаленный репозиторий под названием `origin`, который ссылается на исходный репозиторий. Однако иногда вам может потребоваться изменить URL-адрес удаленного репозитория. Эта задача поможет проверить вашу способность изменить URL-адрес удаленного репозитория с использованием команд Git.

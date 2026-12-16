@@ -1,6 +1,6 @@
 # 최소 제곱법
 
-> 머신 러닝에 대한 사전 경험이 없으시면 [지도 학습: 회귀](https://labex.io/courses/supervised-learning-regression)를 참고하세요.
+> 머신 러닝에 대한 사전 경험이 없으시면 [지도 학습: 회귀](https://labex.io/ko/courses/supervised-learning-regression)를 참고하세요.
 
 최소 제곱법 (OLS) 은 관측된 목표값과 예측된 목표값 간의 제곱 차이 합을 최소화하는 선형 회귀 방법입니다. 수학적으로 다음과 같은 형태의 문제를 해결합니다:
 $$\min_{w} || X w - y||_2^2$$

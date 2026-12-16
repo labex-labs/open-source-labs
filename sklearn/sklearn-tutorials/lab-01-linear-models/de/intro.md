@@ -11,7 +11,7 @@ Wir werden die folgenden Themen behandeln:
 - Stochastic Gradient Descent
 - Perceptron
 
-> Wenn Sie keine Vorkenntnisse in Machine Learning haben, starten Sie sich mit [Supervised Learning: Regression](https://labex.io/courses/supervised-learning-regression) ein.
+> Wenn Sie keine Vorkenntnisse in Machine Learning haben, starten Sie sich mit [Supervised Learning: Regression](https://labex.io/de/courses/supervised-learning-regression) ein.
 
 ## Tipps für die VM
 

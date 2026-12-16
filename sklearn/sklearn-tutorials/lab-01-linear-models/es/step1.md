@@ -1,6 +1,6 @@
 # Mínimos Cuadrados Ordinarios
 
-> Comience con [Aprendizaje Supervisado: Regresión](https://labex.io/courses/supervised-learning-regression), si no tiene experiencia previa en Aprendizaje Automático.
+> Comience con [Aprendizaje Supervisado: Regresión](https://labex.io/es/courses/supervised-learning-regression), si no tiene experiencia previa en Aprendizaje Automático.
 
 Los Mínimos Cuadrados Ordinarios (OLS) es un método de regresión lineal que minimiza la suma de las diferencias al cuadrado entre los objetivos observados y los objetivos predichos. Matemáticamente, resuelve un problema de la forma:
 $$\min_{w} || X w - y||_2^2$$

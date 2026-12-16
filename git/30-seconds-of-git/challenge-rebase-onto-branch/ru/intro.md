@@ -1,7 +1,7 @@
 # Введение
 
 <div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
+<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/ru/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
 </div>
 
 Git - это мощная система контроля версий, которая позволяет разработчикам эффективно сотрудничать над проектами. Одной из наиболее полезных функций Git является возможность пересмотреть ветку на другую ветку. Это позволяет разработчикам включать изменения из одной ветки в другую, сохраняя при этом чистую и линейную историю.

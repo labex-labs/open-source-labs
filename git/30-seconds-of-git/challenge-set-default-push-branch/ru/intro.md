@@ -1,7 +1,7 @@
 # Введение
 
 <div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
+<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/ru/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
 </div>
 
 При работе с Git обычно отправляют локальные изменения в удаленный репозиторий. По умолчанию Git отправляет изменения в ветку с тем же именем, что и локальная ветка. Однако иногда вы можете захотеть отправить изменения в другую ветку. В этом испытании вы узнаете, как установить имя ветки по умолчанию для отправки в имя текущей локальной ветки.

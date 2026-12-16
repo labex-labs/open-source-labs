@@ -1,7 +1,7 @@
 # Введение
 
 <div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
+<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/ru/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
 </div>
 
 При работе с Git часто возникает ситуация, когда локальная ветка не синхронизирована с удаленной. Это может произойти, если в удаленной ветке были сделаны изменения, которые не отразились в локальной ветке. В таких случаях необходимо сбросить локальную ветку, чтобы она соответствовала удаленной. В этом лабе мы проведем вас по шагам по сбросу локальной ветки `master` так, чтобы она соответствовала удаленной.

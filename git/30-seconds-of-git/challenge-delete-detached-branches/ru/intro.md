@@ -1,7 +1,7 @@
 # Введение
 
 <div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
+<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/ru/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
 </div>
 
 При работе с Git часто создаются и переключаются на отсоединённые ветви. Эти ветви не связаны с какой-либо конкретной веткой и обычно используются для тестирования или экспериментов. Однако с течением времени эти ветви могут накапливаться и засорять ваш репозиторий. В этом испытании вы научитесь удалять все отсоединённые ветви в вашем репозитории Git.

@@ -1,7 +1,7 @@
 # Введение
 
 <div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
+<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/ru/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
 </div>
 
 В Git ветка - это легковесный перемещаемый указатель на коммит. Ветки используются для разработки функций, изоляции изменений и экспериментирования без влияния на другие части репозитория. Дистанционные ветки - это ссылки на состояние веток в удаленных репозиториях. Они используются для отслеживания прогресса работы других разработчиков и для совместной работы над проектами.

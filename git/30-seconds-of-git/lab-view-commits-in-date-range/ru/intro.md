@@ -1,7 +1,7 @@
 # Введение
 
 <div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Новенький в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/courses/quick-start-with-git" target="_blank">Quick Start with Git</a></b>.</p>
+<p>🧑‍💻 Новенький в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/ru/courses/quick-start-with-git" target="_blank">Quick Start with Git</a></b>.</p>
 </div>
 
 Git - это мощная система контроля версий, которая позволяет разработчикам отслеживать изменения, внесенные в их кодовую базу. Одной из наиболее полезных функций Git является возможность просматривать коммиты (коммиты - это записи о внесенных изменениях в репозиторий) в определенном диапазоне дат. Это может быть полезно при попытке найти ошибку или понять историю проекта.

@@ -11,7 +11,7 @@ Nous aborderons les sujets suivants :
 - Descente de gradient stochastique
 - Perceptron
 
-> Commencez avec [Supervised Learning: Regression](https://labex.io/courses/supervised-learning-regression), si vous n'avez pas d'expérience antérieure en apprentissage automatique.
+> Commencez avec [Supervised Learning: Regression](https://labex.io/fr/courses/supervised-learning-regression), si vous n'avez pas d'expérience antérieure en apprentissage automatique.
 
 ## Conseils sur la VM
 

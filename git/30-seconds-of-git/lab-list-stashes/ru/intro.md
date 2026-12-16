@@ -1,7 +1,7 @@
 # Введение
 
 <div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
+<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/ru/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
 </div>
 
 В Git сохранение изменений (stashing) - это способ временно сохранить изменения, которые еще не готовы быть закоммичены. Сохранение изменений позволяет вам переключаться между ветками или работать над другой задачей, не теряя текущий прогресс. Когда вы будете готовы продолжить работу над изменениями, вы можете применить сохранение и продолжить с того места, где остановились. В этом практическом занятии вы научитесь перечислять все сохраненные изменения в репозитории Git.

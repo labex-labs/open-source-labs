@@ -1,7 +1,7 @@
 # Введение
 
 <div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
+<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/ru/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
 </div>
 
 При работе над проектом важно иметь последовательные и информативные сообщения о коммитах для каждого изменения в кодовой базе. Это помогает другим разработчикам понять цель изменения и делает легче отследить ошибки или отменить изменения, если необходимо. В этом практическом занятии вы научитесь настраивать шаблон сообщений о коммитах для репозитория Git.

@@ -1,6 +1,6 @@
 # Moindres carrés ordinaires
 
-> Commencez avec [Supervised Learning: Regression](https://labex.io/courses/supervised-learning-regression), si vous n'avez pas d'expérience antérieure en apprentissage automatique.
+> Commencez avec [Supervised Learning: Regression](https://labex.io/fr/courses/supervised-learning-regression), si vous n'avez pas d'expérience antérieure en apprentissage automatique.
 
 Les moindres carrés ordinaires (OLS) est une méthode de régression linéaire qui minimise la somme des carrés des différences entre les cibles observées et les cibles prédites. Mathématiquement, il résout un problème de la forme :
 $$\min_{w} || X w - y||_2^2$$

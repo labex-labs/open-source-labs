@@ -1,6 +1,6 @@
 # Mínimos Quadrados Ordinários
 
-> Comece com [Aprendizado Supervisionado: Regressão](https://labex.io/courses/supervised-learning-regression), se não tiver experiência prévia com Aprendizado de Máquina.
+> Comece com [Aprendizado Supervisionado: Regressão](https://labex.io/pt/courses/supervised-learning-regression), se não tiver experiência prévia com Aprendizado de Máquina.
 
 Mínimos Quadrados Ordinários (MQO) é um método de regressão linear que minimiza a soma dos quadrados das diferenças entre os alvos observados e os alvos previstos. Matematicamente, resolve um problema da forma:
 $$\min_{w} || X w - y||_2^2$$

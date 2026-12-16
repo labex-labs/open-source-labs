@@ -1,7 +1,7 @@
 # Введение
 
 <div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
+<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/ru/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
 </div>
 
 При работе с репозиториями Git подмодули можно использовать для включения других репозиториев в качестве зависимостей. Однако, когда эти зависимости обновляются в их соответствующих удаленных репозиториях, изменения не автоматически отражаются в основном репозитории. Чтобы обновить подмодули, необходимо извлечь их из соответствующих удаленных репозиториев.

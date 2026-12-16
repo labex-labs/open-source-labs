@@ -11,7 +11,7 @@ Abordaremos os seguintes tópicos:
 - Gradiente Descendente Estocástico
 - Perceptron
 
-> Comece com [Aprendizado Supervisionado: Regressão](https://labex.io/courses/supervised-learning-regression), se não tiver experiência prévia com Aprendizado de Máquina.
+> Comece com [Aprendizado Supervisionado: Regressão](https://labex.io/pt/courses/supervised-learning-regression), se não tiver experiência prévia com Aprendizado de Máquina.
 
 ## Dicas da Máquina Virtual
 

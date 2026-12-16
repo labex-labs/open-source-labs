@@ -11,7 +11,7 @@
 - 확률적 경사 하강법
 - 퍼셉트론
 
-머신 러닝에 대한 사전 경험이 없으시면 [지도 학습: 회귀](https://labex.io/courses/supervised-learning-regression)를 참고하세요.
+머신 러닝에 대한 사전 경험이 없으시면 [지도 학습: 회귀](https://labex.io/ko/courses/supervised-learning-regression)를 참고하세요.
 
 ## VM 팁
 

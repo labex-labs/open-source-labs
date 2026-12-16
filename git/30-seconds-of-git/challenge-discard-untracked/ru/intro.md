@@ -1,7 +1,7 @@
 # Введение
 
 <div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
+<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/ru/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
 </div>
 
 При работе с Git в рабочей директории часто бывают изменения, которые не отслеживаются. Эти изменения — это файлы, которые Git не отслеживает в настоящее время. Иногда вы можете захотеть отбросить эти изменения и начать заново. В этом испытании вы узнаете, как отбросить все изменения, не отслеживаемые в текущей ветке.

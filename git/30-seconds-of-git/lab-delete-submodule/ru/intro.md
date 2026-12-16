@@ -1,7 +1,7 @@
 # Введение
 
 <div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
+<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/ru/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
 </div>
 
 В Git подмодуль - это репозиторий, который включается в другой репозиторий в виде подкаталога. Подмодули позволяют хранить отдельный репозиторий для определенного проекта внутри более крупного проекта. Однако могут возникнуть ситуации, когда вам потребуется удалить подмодуль из своего репозитория. В этом лабе вы узнаете, как удалить подмодуль из Git-репозитория.

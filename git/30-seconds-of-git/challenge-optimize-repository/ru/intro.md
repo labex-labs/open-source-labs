@@ -1,7 +1,7 @@
 # Введение
 
 <div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
+<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/ru/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
 </div>
 
 В Git репозиторий - это коллекция файлов и папок, отслеживаемых Git. Когда вы вносите изменения в свои файлы, Git создает новую версию файла и сохраняет ее в репозитории. Со временем ваш репозиторий может засоряться старыми версиями файлов и другой ненужной данными. Это может замедлить Git и сделать труднее работать с вашим репозиторием. В этом испытании вы научитесь оптимизировать свой локальный репозиторий, чтобы повысить его производительность.

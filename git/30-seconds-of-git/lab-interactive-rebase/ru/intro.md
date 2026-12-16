@@ -1,7 +1,7 @@
 # Введение
 
 <div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Новенький в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
+<p>🧑‍💻 Новенький в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/ru/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
 </div>
 
 Git - это мощная система контроля версий, которая позволяет разработчикам эффективно управлять их кодовой базой. Одной из самых полезных функций Git является интерактивная перебазовая интеграция (interactive rebase), которая позволяет разработчикам изменять историю коммитов ветки. В этом испытании вы научитесь выполнять интерактивную перебазовую интеграцию с использованием Git.

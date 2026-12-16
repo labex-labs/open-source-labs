@@ -1,7 +1,7 @@
 # Введение
 
 <div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
+<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/ru/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
 </div>
 
 В Git фиксационный коммит - это особый тип коммита, который используется для исправления предыдущего коммита. Он обычно используется, когда вы хотите внести небольшое изменение в уже созданный коммит, не создавая при этом новый коммит. Фиксационные коммиты особенно полезны, когда вы работаете над большим проектом с множеством участников, так как они позволяют внести небольшие изменения без вмешательства в работу других.

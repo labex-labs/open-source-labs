@@ -1,6 +1,6 @@
 # 普通最小二乘法
 
-> 如果你没有机器学习的任何先验经验，请从 [监督学习：回归](https://labex.io/courses/supervised-learning-regression) 开始。
+> 如果你没有机器学习的任何先验经验，请从 [监督学习：回归](https://labex.io/zh/courses/supervised-learning-regression) 开始。
 
 普通最小二乘法（OLS）是一种线性回归方法，它使观测目标与预测目标之间的平方差之和最小化。在数学上，它解决的是如下形式的问题：
 $$\min_{w} || X w - y||_2^2$$

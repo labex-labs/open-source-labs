@@ -1,7 +1,7 @@
 # Введение
 
 <div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
+<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/ru/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
 </div>
 
 Git - это мощная система контроля версий, которая позволяет разработчикам эффективно сотрудничать над проектами. Одной из функций Git является быстрая смерж (fast forward merging), которая позволяет Git автоматически объединять ветки, у которых нет расходящихся коммитов. Однако эта функция иногда может вызывать проблемы, особенно при работе над большими проектами с множеством участников. В этом испытании вы научитесь отключать быструю смерж по умолчанию.

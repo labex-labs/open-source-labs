@@ -1,7 +1,7 @@
 # Введение
 
 <div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
+<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/ru/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
 </div>
 
 В Git подмодули - это репозитории внутри репозиториев. Они позволяют включать другие репозитории в качестве зависимостей в вашем проекте. Когда вы клонируете Git-репозиторий, содержащий подмодули, подмодули не автоматически клонируются. Это может привести к проблемам при попытке собрать или запустить проект. В этом испытании вы научитесь клонировать отсутствующие подмодули и переключаться на коммиты.

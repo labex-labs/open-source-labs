@@ -11,7 +11,7 @@
 - 随机梯度下降
 - 感知机
 
-> 如果你没有机器学习的任何先验经验，请从 [监督学习：回归](https://labex.io/courses/supervised-learning-regression) 开始。
+> 如果你没有机器学习的任何先验经验，请从 [监督学习：回归](https://labex.io/zh/courses/supervised-learning-regression) 开始。
 
 ## 虚拟机提示
 

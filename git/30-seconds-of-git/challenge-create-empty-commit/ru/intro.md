@@ -1,7 +1,7 @@
 # Введение
 
 <div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
+<p>🧑‍💻 Новый в Git или LabEx? Мы рекомендуем начать с курса <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/ru/courses/quick-start-with-git" target="_blank">Быстрый старт с Git</a></b>.</p>
 </div>
 
 В Git коммит представляет собой снимок изменений, внесенных в репозиторий. Каждый коммит имеет сообщение, которое описывает внесенные изменения. Иногда вам может потребоваться создать пустой коммит без изменений, чтобы использовать его в качестве占位符 (placeholder) или для запуска процесса сборки. В этом испытании вы узнаете, как создать пустой коммит в Git.

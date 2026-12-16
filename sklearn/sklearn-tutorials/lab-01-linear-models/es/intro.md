@@ -11,7 +11,7 @@ Abordaremos los siguientes temas:
 - Descenso de Gradiente Estocástico
 - Perceptrón
 
-> Comience con [Aprendizaje Supervisado: Regresión](https://labex.io/courses/supervised-learning-regression), si no tiene experiencia previa en Aprendizaje Automático.
+> Comience con [Aprendizaje Supervisado: Regresión](https://labex.io/es/courses/supervised-learning-regression), si no tiene experiencia previa en Aprendizaje Automático.
 
 ## Consejos sobre la VM
 

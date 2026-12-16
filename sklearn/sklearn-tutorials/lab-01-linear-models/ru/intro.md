@@ -11,7 +11,7 @@
 - Stochastic Gradient Descent
 - Perceptron
 
-> Начните с [Supervised Learning: Regression](https://labex.io/courses/supervised-learning-regression), если у вас нет опыта в машинном обучении.
+> Начните с [Supervised Learning: Regression](https://labex.io/ru/courses/supervised-learning-regression), если у вас нет опыта в машинном обучении.
 
 ## Советы по использованию ВМ
 

@@ -11,7 +11,7 @@
 - 確率的勾配降下法
 - パーセプトロン
 
-> 機械学習の経験がない場合は、[教師あり学習：回帰](https://labex.io/courses/supervised-learning-regression)から始めてください。
+> 機械学習の経験がない場合は、[教師あり学習：回帰](https://labex.io/ja/courses/supervised-learning-regression)から始めてください。
 
 ## VM のヒント
 
