@@ -238,9 +238,9 @@
             "text": "zh/step1.md",
             "verify": [
               {
-                "name": "验证 setup.py 中是否导入了 setuptools",
+                "name": "验证包元数据",
                 "file": "verify1-1.sh",
-                "hint": "请按照说明完成步骤。",
+                "hint": "将 `setup.py` 保存在 `porty` 文件夹旁边。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -251,9 +251,9 @@
             "text": "zh/step2.md",
             "verify": [
               {
-                "name": "验证 MANIFEST.in 文件是否存在",
+                "name": "验证 CSV 文件包含规则",
                 "file": "verify2-1.sh",
-                "hint": "请按照说明完成步骤。",
+                "hint": "将 `MANIFEST.in` 放在 `setup.py` 旁，并在其中包含 CSV 文件。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -264,9 +264,9 @@
             "text": "zh/step3.md",
             "verify": [
               {
-                "name": "验证'sdist' 命令的 Bash 历史记录",
+                "name": "检查源代码归档",
                 "file": "verify3-1.sh",
-                "hint": "请按照说明完成步骤。",
+                "hint": "重新构建归档，确保其中包含两个 CSV 文件和 `stock` 模块。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -277,9 +277,9 @@
             "text": "zh/step4.md",
             "verify": [
               {
-                "name": "验证压缩存档的 Bash 历史记录",
+                "name": "验证已安装的发行版",
                 "file": "verify4-1.sh",
-                "hint": "请按照说明完成步骤。",
+                "hint": "使用 `porty-env` 解释器安装本地归档。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -290,9 +290,9 @@
             "text": "zh/step5.md",
             "verify": [
               {
-                "name": "此步骤目前没有验证",
+                "name": "验证已安装模块的导入路径",
                 "file": "verify5-1.sh",
-                "hint": "此步骤目前没有验证",
+                "hint": "从源代码目录之外检查导入。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -303,9 +303,9 @@
             "text": "zh/step6.md",
             "verify": [
               {
-                "name": "验证 Porty 应用程序目录是否存在",
+                "name": "验证包目录结构",
                 "file": "verify6-1.sh",
-                "hint": "请按照说明完成步骤。",
+                "hint": "检查 `setup.py`、`MANIFEST.in` 和包目录。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -862,9 +862,9 @@
             "text": "ko/step1.md",
             "verify": [
               {
-                "name": "Check package metadata",
+                "name": "패키지 메타데이터 확인",
                 "file": "verify1-1.sh",
-                "hint": "Save setup.py beside the porty folder.",
+                "hint": "`setup.py`를 `porty` 디렉터리와 같은 상위 위치에 저장했는지 확인합니다.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -876,9 +876,9 @@
             "text": "ko/step2.md",
             "verify": [
               {
-                "name": "Check the CSV inclusion rule",
+                "name": "CSV 포함 규칙 확인",
                 "file": "verify2-1.sh",
-                "hint": "Place MANIFEST.in beside setup.py and include the CSV files.",
+                "hint": "`MANIFEST.in`을 `setup.py` 옆에 두고 CSV 파일을 포함하도록 지정합니다.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -890,9 +890,9 @@
             "text": "ko/step3.md",
             "verify": [
               {
-                "name": "Inspect the source archive",
+                "name": "소스 아카이브 검사",
                 "file": "verify3-1.sh",
-                "hint": "Rebuild the archive with both CSV files and the stock module.",
+                "hint": "두 CSV 파일과 `stock` 모듈을 포함해 아카이브를 다시 빌드합니다.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -904,9 +904,9 @@
             "text": "ko/step4.md",
             "verify": [
               {
-                "name": "Check the installed distribution",
+                "name": "설치된 배포본 확인",
                 "file": "verify4-1.sh",
-                "hint": "Install the local archive using the porty-env interpreter.",
+                "hint": "`porty-env` 인터프리터를 사용해 로컬 아카이브를 설치합니다.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -918,9 +918,9 @@
             "text": "ko/step5.md",
             "verify": [
               {
-                "name": "Check the installed module path",
+                "name": "설치된 모듈 경로 확인",
                 "file": "verify5-1.sh",
-                "hint": "Check the import from outside the source directory.",
+                "hint": "소스 디렉터리 바깥에서 가져오기를 확인합니다.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -932,9 +932,9 @@
             "text": "ko/step6.md",
             "verify": [
               {
-                "name": "Check the package layout",
+                "name": "패키지 레이아웃 확인",
                 "file": "verify6-1.sh",
-                "hint": "Check setup.py, MANIFEST.in and the package directory.",
+                "hint": "`setup.py`, `MANIFEST.in`, 패키지 디렉터리가 올바르게 배치되었는지 확인합니다.",
                 "timeout": 0,
                 "showstderr": true
               }

@@ -145,9 +145,9 @@
             "text": "zh/step1.md",
             "verify": [
               {
-                "name": "验证文件探索情况",
+                "name": "验证文件检查情况",
                 "file": "verify1-1.sh",
-                "hint": "确保你已经查看了 formatter.py 文件以了解其结构",
+                "hint": "确保已检查 `formatter.py` 文件，以了解其结构。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -158,9 +158,9 @@
             "text": "zh/step2.md",
             "verify": [
               {
-                "name": "验证 formatter.py 文件布局",
+                "name": "验证 `formatter.py` 布局",
                 "file": "verify2-1.sh",
-                "hint": "确保你已将 formatter.py 文件的更改恢复",
+                "hint": "确保已撤销对 `formatter.py` 的修改。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -171,9 +171,9 @@
             "text": "zh/step3.md",
             "verify": [
               {
-                "name": "验证 TableFormatter 类的更改",
+                "name": "验证 `TableFormatter` 类的修改",
                 "file": "verify3-1.sh",
-                "hint": "确保你已经添加了 _formats 字典和 __init_subclass__ 方法",
+                "hint": "确保已添加 `_formats` 字典和 `__init_subclass__` 方法。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -187,9 +187,9 @@
             "text": "zh/step4.md",
             "verify": [
               {
-                "name": "验证动态导入的实现",
+                "name": "验证动态导入实现",
                 "file": "verify4-1.sh",
-                "hint": "确保你已将 __import__ 语句添加到 create_formatter 函数中",
+                "hint": "移除静态 formatter 导入，并在 `create_formatter` 中加载每种所请求的格式。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -271,7 +271,7 @@
               {
                 "name": "Verificar la implementación de importaciones dinámicas",
                 "file": "verify4-1.sh",
-                "hint": "Asegúrate de haber agregado la declaración __import__ a la función create_formatter",
+                "hint": "Elimina las importaciones estáticas de los formateadores y carga cada formato solicitado dentro de create_formatter.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -565,7 +565,7 @@
               {
                 "name": "Проверьте расположение импортов в formatter.py.",
                 "file": "verify2-1.sh",
-                "hint": "Верните импорты форматтеров на место после определения базового класса.",
+                "hint": "Отмените изменения в `formatter.py`, восстановив исходное состояние файла.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -632,9 +632,9 @@
             "text": "ko/step1.md",
             "verify": [
               {
-                "name": "Verify file exploration",
+                "name": "파일 구조 살펴보기 확인",
                 "file": "verify1-1.sh",
-                "hint": "Make sure you've examined the formatter.py file to understand the structure",
+                "hint": "구조를 파악할 수 있도록 `formatter.py` 파일을 확인했는지 살펴봅니다.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -646,9 +646,9 @@
             "text": "ko/step2.md",
             "verify": [
               {
-                "name": "Verify formatter.py layout",
+                "name": "`formatter.py` 레이아웃 확인",
                 "file": "verify2-1.sh",
-                "hint": "Make sure you've reverted the changes to formatter.py",
+                "hint": "`formatter.py`에 적용한 변경 사항을 되돌렸는지 확인합니다.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -660,9 +660,9 @@
             "text": "ko/step3.md",
             "verify": [
               {
-                "name": "Verify the TableFormatter class changes",
+                "name": "`TableFormatter` 클래스 변경 사항 확인",
                 "file": "verify3-1.sh",
-                "hint": "Make sure you've added the _formats dictionary and __init_subclass__ method",
+                "hint": "`_formats` 딕셔너리와 `__init_subclass__` 메서드를 추가했는지 확인합니다.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -676,9 +676,9 @@
             "text": "ko/step4.md",
             "verify": [
               {
-                "name": "Verify dynamic imports implementation",
+                "name": "동적 가져오기 구현 확인",
                 "file": "verify4-1.sh",
-                "hint": "Remove the static formatter imports and load each requested format inside create_formatter.",
+                "hint": "정적 포매터 가져오기를 제거하고 `create_formatter` 내부에서 요청된 각 형식을 불러옵니다.",
                 "timeout": 0,
                 "showstderr": true
               }
