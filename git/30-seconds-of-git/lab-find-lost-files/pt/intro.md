@@ -1,11 +1,11 @@
 # Introdução
 
 <div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Novo no Git ou no LabEx? Recomendamos começar com o curso <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/pt/courses/quick-start-with-git" target="_blank">Quick Start with Git</a></b>.</p>
+<p>🧑‍💻 É sua primeira vez com o Git ou o LabEx? Recomendamos começar pelo curso <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/pt/courses/quick-start-with-git" target="_blank">Git para Iniciantes</a></b>.</p>
 </div>
 
-Git é um poderoso sistema de controle de versão que permite aos desenvolvedores rastrear as alterações em seu código-base. No entanto, às vezes, arquivos podem ser perdidos ou excluídos acidentalmente. Neste laboratório, você aprenderá como usar o Git para encontrar arquivos e commits perdidos.
+O Git é um poderoso sistema de controle de versão que permite acompanhar as mudanças no código de um projeto. Às vezes, arquivos se perdem ou são excluídos por engano. Neste laboratório, você vai aprender a encontrar arquivos e commits perdidos com o Git.
 
 <div class="text-xs text-gray-500 dark:text-gray-400 mt-4 border-t border-l-2 border-gray-300 dark:border-gray-600 pt-2 pl-4">
-Este é um Lab Guiado, que fornece instruções passo a passo para ajudá-lo a aprender e praticar. Siga as instruções cuidadosamente para completar cada etapa e ganhar experiência prática. Dados históricos mostram que este é um laboratório de nível <span class="text-green-600 dark:text-green-400">iniciante</span> com uma taxa de conclusão de <span class="text-green-600 dark:text-green-400">92%</span>. Recebeu uma taxa de avaliações positivas de <span class="text-primary-600 dark:text-primary-400">100%</span> dos estudantes.
+Este laboratório guiado traz instruções passo a passo para você aprender na prática. Siga as orientações com atenção para concluir cada etapa. Segundo os dados históricos, este laboratório é de nível <span class="text-green-600 dark:text-green-400">iniciante</span> e tem uma taxa de conclusão de <span class="text-green-600 dark:text-green-400">92%</span>. Das avaliações dos alunos, <span class="text-primary-600 dark:text-primary-400">100%</span> foram positivas.
 </div>

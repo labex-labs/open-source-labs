@@ -1,11 +1,11 @@
 # Einführung
 
 <div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Neuer zu Git oder LabEx? Wir empfehlen, mit dem Kurs <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/de/courses/quick-start-with-git" target="_blank">Quick Start with Git</a></b> zu beginnen.</p>
+<p>🧑‍💻 Nutzen Sie Git oder LabEx zum ersten Mal? Wir empfehlen den Einstieg mit dem Kurs <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/de/courses/quick-start-with-git" target="_blank">Git für Anfänger</a></b>.</p>
 </div>
 
-Git ist ein leistungsstarkes Versionsverwaltungssystem, das es Entwicklern ermöglicht, Änderungen an ihrer Codebasis zu verfolgen. Manchmal können jedoch Dateien verloren gehen oder versehentlich gelöscht werden. In dieser Herausforderung lernen Sie, wie Sie Git verwenden, um verlorene Dateien und Commits zu finden.
+Git ist ein leistungsfähiges Versionsverwaltungssystem, mit dem Sie Änderungen am Code eines Projekts nachverfolgen können. Manchmal gehen Dateien verloren oder werden versehentlich gelöscht. In dieser Aufgabe lernen Sie, wie Sie mit Git verlorene Dateien und Commits finden.
 
 <div class="text-xs text-gray-500 dark:text-gray-400 mt-4 border-t border-l-2 border-gray-300 dark:border-gray-600 pt-2 pl-4">
-Dies ist eine Challenge, die sich von einem Guided Lab dadurch unterscheidet, dass Sie die Aufgabe der Herausforderung selbstständig lösen müssen, anstatt die Schritte eines Labors zum Lernen zu befolgen. Challenges sind in der Regel etwas schwieriger. Wenn es Ihnen schwerfällt, können Sie mit Labby diskutieren oder die Lösung einsehen. Historische Daten zeigen, dass dies eine Challenge der Stufe <span class="text-green-600 dark:text-green-400">Anfänger</span> mit einer Erfolgsquote von <span class="text-green-600 dark:text-green-400">97%</span> ist. Es hat eine positive Bewertungsrate von <span class="text-primary-600 dark:text-primary-400">100%</span> von den Lernenden erhalten.
+Versuchen Sie bei dieser Challenge, die Aufgabe selbstständig zu lösen. Challenges sind meist etwas schwieriger als Übungen mit Schritt-für-Schritt-Anleitung. Wenn Sie nicht weiterkommen, können Sie mit Labby darüber sprechen oder die Lösung ansehen. Den bisherigen Daten zufolge ist diese Challenge für <span class="text-green-600 dark:text-green-400">Anfänger</span> geeignet. Die Erfolgsquote beträgt <span class="text-green-600 dark:text-green-400">97%</span>. Von den abgegebenen Bewertungen waren <span class="text-primary-600 dark:text-primary-400">100%</span> positiv.
 </div>

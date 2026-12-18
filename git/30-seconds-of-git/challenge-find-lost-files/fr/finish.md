@@ -1,3 +1,3 @@
 # Résumé
 
-Utiliser Git pour trouver des fichiers et des commits perdus peut être un sauvetage lorsqu'on travaille sur un projet. En exécutant la commande `git fsck --lost-found`, vous pouvez identifier tout objet orphelin et l'extraire dans le répertoire `.git/lost-found`. À partir de là, vous pouvez examiner les fichiers pour déterminer s'ils sont les fichiers manquants.
+Git peut vous être très utile si vous perdez des fichiers ou des commits au cours d’un projet. La commande `git fsck --lost-found` permet de repérer les objets orphelins et d’en conserver une trace dans le répertoire `.git/lost-found`. Examinez les fichiers de ce répertoire pour vérifier si vous avez retrouvé les éléments recherchés.

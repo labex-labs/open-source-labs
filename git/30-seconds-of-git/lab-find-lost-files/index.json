@@ -59,11 +59,11 @@
     {
       "lang": "zh",
       "title": "查找丢失的文件",
-      "description": "Git 是一个强大的版本控制系统，它允许开发者跟踪其代码库的更改。然而，有时文件可能会丢失或意外删除。在本实验中，你将学习如何使用 Git 来查找丢失的文件和提交记录。",
+      "description": "Git 是一个功能强大的版本控制系统，能帮助开发者跟踪代码变更。有时，文件可能会丢失或被误删。在本实验中，你将学习如何用 Git 找回丢失的文件和提交。",
       "meta": {
-        "title": "使用 Git 恢复丢失的文件和提交记录",
-        "description": "学习如何使用 Git 在项目仓库中查找并恢复丢失的文件和提交记录。",
-        "keywords": "丢失的文件，版本控制，文件恢复，Git 实验，Git, Git 游乐场，提交记录恢复"
+        "title": "使用 Git 恢复丢失的文件和提交",
+        "description": "学习如何使用 Git 查找并恢复项目仓库中丢失的文件和提交。",
+        "keywords": "丢失的文件, 版本控制, 文件恢复, Git 实验, Git, 提交历史, Git 练习环境, 恢复提交"
       },
       "details": {
         "steps": [
@@ -72,9 +72,11 @@
             "text": "zh/step1.md",
             "verify": [
               {
-                "name": "验证以查找丢失的文件",
+                "name": "检查是否找到了丢失的提交",
                 "file": "verify1-1.sh",
-                "hint": "请确保你已完成所需操作。"
+                "hint": "请确认你已完成所有操作，并检查仓库的 `.git/lost-found` 目录。",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           }
@@ -92,11 +94,11 @@
     {
       "lang": "es",
       "title": "Encontrar archivos perdidos",
-      "description": "Git es un sistema de control de versiones poderoso que permite a los desarrolladores rastrear los cambios en su repositorio de código. Sin embargo, a veces los archivos pueden perderse o eliminarse accidentalmente. En esta práctica, aprenderás a usar Git para encontrar archivos y commits perdidos.",
+      "description": "Git es un potente sistema de control de versiones que permite seguir los cambios en el código de un proyecto. A veces los archivos se pierden o se eliminan por accidente. En esta práctica aprenderás a usar Git para encontrar archivos y commits perdidos.",
       "meta": {
         "title": "Recuperar archivos y commits perdidos con Git",
-        "description": "Aprende a usar Git para encontrar y recuperar archivos y commits perdidos en tu repositorio de proyectos.",
-        "keywords": "archivos perdidos, control de versiones, recuperación de archivos, git labs, git, git playground, recuperación de commits"
+        "description": "Aprende a usar Git para encontrar y recuperar archivos y commits perdidos en el repositorio de tu proyecto.",
+        "keywords": "archivos perdidos, control de versiones, recuperación de archivos, prácticas de Git, Git, historial de commits, entorno de práctica de Git, recuperación de commits"
       },
       "details": {
         "steps": [
@@ -105,9 +107,11 @@
             "text": "es/step1.md",
             "verify": [
               {
-                "name": "Verificar para encontrar archivos perdidos",
+                "name": "Comprobar si se encontró el commit perdido",
                 "file": "verify1-1.sh",
-                "hint": "Asegúrese de haber completado las acciones requeridas."
+                "hint": "Asegúrate de haber completado las tareas y revisa el directorio `.git/lost-found` del repositorio.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           }
@@ -124,23 +128,25 @@
     },
     {
       "lang": "fr",
-      "title": "Trouver des fichiers perdus",
-      "description": "Git est un puissant système de contrôle de versions qui permet aux développeurs de suivre les modifications apportées à leur base de code. Cependant, parfois, des fichiers peuvent se perdre ou être accidentellement supprimés. Dans ce laboratoire, vous allez apprendre à utiliser Git pour trouver des fichiers perdus et des commits.",
+      "title": "Retrouver des fichiers perdus",
+      "description": "Git est un puissant système de gestion de versions qui permet de suivre les modifications du code d’un projet. Il arrive que des fichiers se perdent ou soient supprimés par erreur. Dans ce TP, vous apprendrez à retrouver des fichiers et des commits perdus avec Git.",
       "meta": {
-        "title": "Recouvrez des fichiers perdus et des commits avec Git",
-        "description": "Découvrez comment utiliser Git pour trouver et recouvrer des fichiers perdus et des commits dans votre référentiel de projet.",
-        "keywords": "fichiers perdus, contrôle de versions, récupération de fichiers, laboratoires Git, Git, terrain de jeu Git, récupération de commit"
+        "title": "Récupérer des fichiers et des commits perdus avec Git",
+        "description": "Apprenez à utiliser Git pour retrouver et récupérer des fichiers et des commits perdus dans le dépôt de votre projet.",
+        "keywords": "fichiers perdus, gestion de versions, récupération de fichiers, travaux pratiques Git, Git, historique des commits, environnement de pratique Git, récupération de commits"
       },
       "details": {
         "steps": [
           {
-            "title": "Trouver des fichiers perdus",
+            "title": "Retrouver des fichiers perdus",
             "text": "fr/step1.md",
             "verify": [
               {
-                "name": "Vérifier pour trouver des fichiers perdus",
+                "name": "Vérifier que le commit perdu a été retrouvé",
                 "file": "verify1-1.sh",
-                "hint": "Veuillez vous assurer d'avoir effectué les actions requises."
+                "hint": "Assurez-vous d’avoir effectué toutes les tâches et consultez le répertoire `.git/lost-found` du dépôt.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           }
@@ -158,11 +164,11 @@
     {
       "lang": "de",
       "title": "Verlorene Dateien finden",
-      "description": "Git ist ein leistungsstarkes Versionskontrollsystem, das Entwicklern ermöglicht, Änderungen an ihrer Codebasis zu verfolgen. Manchmal können jedoch Dateien verloren gehen oder versehentlich gelöscht werden. In diesem Lab werden Sie lernen, wie Sie Git verwenden, um verlorene Dateien und Commits zu finden.",
+      "description": "Git ist ein leistungsfähiges Versionsverwaltungssystem, mit dem Sie Änderungen am Code eines Projekts nachverfolgen können. Manchmal gehen Dateien verloren oder werden versehentlich gelöscht. In dieser Übung lernen Sie, wie Sie mit Git verlorene Dateien und Commits finden.",
       "meta": {
         "title": "Verlorene Dateien und Commits mit Git wiederherstellen",
-        "description": "Lernen Sie, wie Sie Git verwenden, um verlorene Dateien und Commits in Ihrem Projektrepository zu finden und wiederherzustellen.",
-        "keywords": "verlorene Dateien, Versionskontrolle, Dateiwiederherstellung, Git Labs, Git, Git Playground, Commit-Wiederherstellung"
+        "description": "Erfahren Sie, wie Sie mit Git verlorene Dateien und Commits im Repository Ihres Projekts finden und wiederherstellen.",
+        "keywords": "verlorene Dateien, Versionsverwaltung, Dateiwiederherstellung, Git-Übungen, Git, Commit-Verlauf, Git-Übungsumgebung, Commits wiederherstellen"
       },
       "details": {
         "steps": [
@@ -171,9 +177,11 @@
             "text": "de/step1.md",
             "verify": [
               {
-                "name": "Verifizieren, um verlorene Dateien zu finden",
+                "name": "Prüfen, ob der verlorene Commit gefunden wurde",
                 "file": "verify1-1.sh",
-                "hint": "Bitte stellen Sie sicher, dass Sie die erforderlichen Aktionen abgeschlossen haben."
+                "hint": "Prüfen Sie, ob Sie alle Aufgaben erledigt haben, und sehen Sie im Verzeichnis `.git/lost-found` des Repositorys nach.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           }
@@ -191,11 +199,11 @@
     {
       "lang": "ja",
       "title": "失われたファイルを見つける",
-      "description": "Git は、開発者がコードベースの変更を追跡できる強力なバージョン管理システムです。ただし、ファイルが失われたり、誤って削除されたりすることがあります。この実験では、Git を使って失われたファイルとコミットを見つける方法を学びます。",
+      "description": "Git はプロジェクトのコードの変更を追跡できる強力なバージョン管理システムです。作業中にファイルが見当たらなくなったり、誤って削除してしまったりすることがあります。この演習では、Git を使って失われたファイルやコミットを見つける方法を学びます。",
       "meta": {
         "title": "Git で失われたファイルとコミットを復元する",
-        "description": "プロジェクト リポジトリで失われたファイルとコミットを見つけて復元するための Git の使い方を学びます。",
-        "keywords": "失われたファイル，バージョン管理，ファイル復元，Git ラボ，Git, Git プレイグラウンド，コミット復元"
+        "description": "Git を使ってプロジェクトのリポジトリで失われたファイルやコミットを探し、復元する方法を学びます。",
+        "keywords": "失われたファイル, バージョン管理, ファイルの復元, Git 演習, Git, コミット履歴, Git 練習環境, コミットの復元"
       },
       "details": {
         "steps": [
@@ -204,9 +212,11 @@
             "text": "ja/step1.md",
             "verify": [
               {
-                "name": "失われたファイルを見つけることを確認する",
+                "name": "失われたコミットが見つかったか確認する",
                 "file": "verify1-1.sh",
-                "hint": "必要な操作を完了していることを確認してください。"
+                "hint": "必要な作業をすべて終えたことを確認し、リポジトリの `.git/lost-found` ディレクトリを調べてください。",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           }
@@ -224,11 +234,11 @@
     {
       "lang": "ru",
       "title": "Найти потерянные файлы",
-      "description": "Git - это мощная система контроля версий, которая позволяет разработчикам отслеживать изменения в их кодовой базе. Однако иногда файлы могут потеряться или быть случайно удалены. В этом лабе вы научитесь использовать Git для поиска потерянных файлов и коммитов.",
+      "description": "Git — мощная система контроля версий, которая помогает разработчикам отслеживать изменения в коде проекта. Иногда файлы теряются или их случайно удаляют. В этой лабораторной работе вы научитесь находить потерянные файлы и коммиты с помощью Git.",
       "meta": {
-        "title": "Восстановить потерянные файлы и коммиты с помощью Git",
-        "description": "Изучите, как использовать Git для поиска и восстановления потерянных файлов и коммитов в репозитории вашего проекта.",
-        "keywords": "потерянные файлы, контроль версий, восстановление файлов, git лабы, git, git playground, восстановление коммитов"
+        "title": "Восстановление потерянных файлов и коммитов с помощью Git",
+        "description": "Научитесь находить и восстанавливать потерянные файлы и коммиты в репозитории проекта с помощью Git.",
+        "keywords": "потерянные файлы, контроль версий, восстановление файлов, практикум по Git, Git, история коммитов, учебная среда Git, восстановление коммитов"
       },
       "details": {
         "steps": [
@@ -237,9 +247,11 @@
             "text": "ru/step1.md",
             "verify": [
               {
-                "name": "Проверить, чтобы найти потерянные файлы",
+                "name": "Проверить, найден ли потерянный коммит",
                 "file": "verify1-1.sh",
-                "hint": "Пожалуйста, убедитесь, что вы выполнили требуемые действия."
+                "hint": "Убедитесь, что вы выполнили все задания, и проверьте каталог `.git/lost-found` в репозитории.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           }
@@ -257,11 +269,11 @@
     {
       "lang": "ko",
       "title": "손실된 파일 찾기",
-      "description": "Git 은 개발자가 코드베이스의 변경 사항을 추적할 수 있도록 하는 강력한 버전 관리 시스템입니다. 하지만 때로는 파일이 손실되거나 실수로 삭제될 수 있습니다. 이 랩에서는 Git 을 사용하여 손실된 파일과 커밋을 찾는 방법을 배웁니다.",
+      "description": "Git은 개발자가 코드의 변경 이력을 추적할 수 있는 강력한 버전 관리 시스템입니다. 작업 중에 파일이 사라지거나 실수로 삭제될 수도 있습니다. 이번 실습에서는 Git으로 손실된 파일과 커밋을 찾는 방법을 배웁니다.",
       "meta": {
-        "title": "Git 으로 손실된 파일 및 커밋 복구하기 - Git 사용법",
-        "description": "프로젝트 저장소에서 Git 을 사용하여 손실된 파일과 커밋을 찾고 복구하는 방법을 알아보세요.",
-        "keywords": "손실된 파일, 버전 관리, 파일 복구, git 랩, git, git playground, 커밋 복구, git 명령어"
+        "title": "Git으로 손실된 파일과 커밋 복구하기",
+        "description": "Git으로 프로젝트 저장소에서 손실된 파일과 커밋을 찾고 복구하는 방법을 배웁니다.",
+        "keywords": "손실된 파일, 버전 관리, 파일 복구, Git 실습, Git, 커밋 기록, Git 실습 환경, 커밋 복구"
       },
       "details": {
         "steps": [
@@ -270,9 +282,11 @@
             "text": "ko/step1.md",
             "verify": [
               {
-                "name": "손실된 파일 찾기 확인",
+                "name": "손실된 커밋을 찾았는지 확인",
                 "file": "verify1-1.sh",
-                "hint": "필수 작업을 완료했는지 확인하십시오."
+                "hint": "필요한 작업을 모두 마쳤는지 확인하고 저장소의 `.git/lost-found` 디렉터리를 살펴보세요.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           }
@@ -289,23 +303,25 @@
     },
     {
       "lang": "pt",
-      "title": "Encontrar Arquivos Perdidos",
-      "description": "Git é um poderoso sistema de controle de versão que permite aos desenvolvedores rastrear as alterações em seu código. No entanto, às vezes, os arquivos podem ser perdidos ou excluídos acidentalmente. Neste laboratório, você aprenderá como usar o Git para encontrar arquivos e commits perdidos.",
+      "title": "Encontrar arquivos perdidos",
+      "description": "O Git é um poderoso sistema de controle de versão que permite acompanhar as mudanças no código de um projeto. Às vezes, arquivos se perdem ou são excluídos por engano. Neste laboratório, você vai aprender a encontrar arquivos e commits perdidos com o Git.",
       "meta": {
-        "title": "Recupere Arquivos e Commits Perdidos com Git",
-        "description": "Aprenda como usar o Git para encontrar e recuperar arquivos e commits perdidos em seu repositório de projeto.",
-        "keywords": "arquivos perdidos, controle de versão, recuperação de arquivos, laboratórios git, git, git playground, recuperação de commit"
+        "title": "Recuperar arquivos e commits perdidos com o Git",
+        "description": "Aprenda a usar o Git para encontrar e recuperar arquivos e commits perdidos no repositório do seu projeto.",
+        "keywords": "arquivos perdidos, controle de versão, recuperação de arquivos, laboratórios de Git, Git, histórico de commits, ambiente de prática de Git, recuperação de commits"
       },
       "details": {
         "steps": [
           {
-            "title": "Encontrar Arquivos Perdidos",
+            "title": "Encontrar arquivos perdidos",
             "text": "pt/step1.md",
             "verify": [
               {
-                "name": "Verificar para encontrar arquivos perdidos",
+                "name": "Verificar se o commit perdido foi encontrado",
                 "file": "verify1-1.sh",
-                "hint": "Certifique-se de ter concluído as ações necessárias."
+                "hint": "Confira se você concluiu as tarefas e examine o diretório `.git/lost-found` do repositório.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           }
