@@ -16,34 +16,34 @@ VM には既に `index.html` と `style.css` が用意されています。
   <div class="floating-stack">
     <dl>
       <dt>A</dt>
-      <dd>アルジェリア</dd>
-      <dd>アンゴラ</dd>
+      <dd>Algeria</dd>
+      <dd>Angola</dd>
 
       <dt>B</dt>
-      <dd>ベニン</dd>
-      <dd>ボツワナ</dd>
-      <dd>ブルキナファソ</dd>
-      <dd>ブルンジ</dd>
+      <dd>Benin</dd>
+      <dd>Botswana</dd>
+      <dd>Burkina Faso</dd>
+      <dd>Burundi</dd>
 
       <dt>C</dt>
-      <dd>カーボベルデ</dd>
-      <dd>カメルーン</dd>
-      <dd>中央アフリカ共和国</dd>
-      <dd>チャド</dd>
-      <dd>コモロ</dd>
-      <dd>民主主義人民共和国コンゴ</dd>
-      <dd>コンゴ共和国</dd>
-      <dd>象牙海岸</dd>
+      <dd>Cabo Verde</dd>
+      <dd>Cameroon</dd>
+      <dd>Central African Republic</dd>
+      <dd>Chad</dd>
+      <dd>Comoros</dd>
+      <dd>Congo, Democratic Republic of the</dd>
+      <dd>Congo, Republic of the</dd>
+      <dd>Cote d'Ivoire</dd>
 
       <dt>D</dt>
-      <dd>ジブチ</dd>
+      <dd>Djibouti</dd>
 
       <dt>E</dt>
-      <dd>エジプト</dd>
-      <dd>赤道ギニア</dd>
-      <dd>エリトリア</dd>
-      <dd>エスワティニ（旧スワジランド）</dd>
-      <dd>エチオピア</dd>
+      <dd>Egypt</dd>
+      <dd>Equatorial Guinea</dd>
+      <dd>Eritrea</dd>
+      <dd>Eswatini (formerly Swaziland)</dd>
+      <dd>Ethiopia</dd>
     </dl>
   </div>
 </div>

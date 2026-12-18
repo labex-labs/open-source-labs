@@ -1,10 +1,10 @@
-# Umrechnung von Celsius in Fahrenheit
+# Celsius in Fahrenheit
 
 Um Celsius in Fahrenheit umzurechnen, folgen Sie diesen Schritten:
 
 1. Öffnen Sie das Terminal/SSH.
 2. Geben Sie `node` ein.
-3. Verwenden Sie die Umrechnungsformel: `F = 1,8 * C + 32`.
+3. Verwenden Sie die Umrechnungsformel: `F = 1.8 * C + 32`.
 4. Implementieren Sie die Formel mit dem folgenden Code:
 
 ```js

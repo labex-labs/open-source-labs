@@ -7,7 +7,7 @@ Pour créer une liste avec des titres flottants pour chaque section, suivez ces 
 1. Appliquez `overflow-y: auto` au conteneur de liste pour autoriser le défilement vertical.
 2. Utilisez `display: grid` sur le conteneur interne (`<dl>`) pour créer une mise en page avec deux colonnes.
 3. Définissez les titres (`<dt>`) sur `grid-column: 1` et le contenu (`<dd>`) sur `grid-column: 2`.
-4. Enfin, appliquez `position: sticky` et `top: 0,5rem` aux titres pour créer un effet de flottement.
+4. Enfin, appliquez `position: sticky` et `top: 0.5rem` aux titres pour créer un effet de flottement.
 
 Voici le code HTML :
 
@@ -16,34 +16,34 @@ Voici le code HTML :
   <div class="floating-stack">
     <dl>
       <dt>A</dt>
-      <dd>Algérie</dd>
+      <dd>Algeria</dd>
       <dd>Angola</dd>
 
       <dt>B</dt>
-      <dd>Bénin</dd>
+      <dd>Benin</dd>
       <dd>Botswana</dd>
       <dd>Burkina Faso</dd>
       <dd>Burundi</dd>
 
       <dt>C</dt>
       <dd>Cabo Verde</dd>
-      <dd>Cameroun</dd>
-      <dd>République centrafricaine</dd>
-      <dd>Tchad</dd>
-      <dd>Comores</dd>
-      <dd>Congo, République démocratique du</dd>
-      <dd>Congo, République du</dd>
-      <dd>Côte d'Ivoire</dd>
+      <dd>Cameroon</dd>
+      <dd>Central African Republic</dd>
+      <dd>Chad</dd>
+      <dd>Comoros</dd>
+      <dd>Congo, Democratic Republic of the</dd>
+      <dd>Congo, Republic of the</dd>
+      <dd>Cote d'Ivoire</dd>
 
       <dt>D</dt>
       <dd>Djibouti</dd>
 
       <dt>E</dt>
-      <dd>Égypte</dd>
-      <dd>Guinée équatoriale</dd>
-      <dd>Érythrée</dd>
-      <dd>Eswatini (anciennement Swaziland)</dd>
-      <dd>Éthiopie</dd>
+      <dd>Egypt</dd>
+      <dd>Equatorial Guinea</dd>
+      <dd>Eritrea</dd>
+      <dd>Eswatini (formerly Swaziland)</dd>
+      <dd>Ethiopia</dd>
     </dl>
   </div>
 </div>
@@ -70,25 +70,21 @@ Et voici le code CSS :
 .floating-stack > dl {
   margin: 0 0 1rem;
   display: grid;
-  grid-template-columns:
-    2,
-    5rem 1fr;
+  grid-template-columns: 2.5rem 1fr;
   align-items: center;
 }
 
 .floating-stack dt {
   position: sticky;
-  top: 0, 5rem;
-  left: 0, 5rem;
+  top: 0.5rem;
+  left: 0.5rem;
   font-weight: bold;
   background: #263238;
   color: #cfd8dc;
   height: 2rem;
   width: 2rem;
   border-radius: 50%;
-  padding:
-    0,
-    25rem 1rem;
+  padding: 0.25rem 1rem;
   grid-column: 1;
   display: inline-flex;
   align-items: center;
@@ -99,11 +95,11 @@ Et voici le code CSS :
 .floating-stack dd {
   grid-column: 2;
   margin: 0;
-  padding: 0, 75rem;
+  padding: 0.75rem;
 }
 
 .floating-stack > dl:first-of-type > dd:first-of-type {
-  margin-top: 0, 25rem;
+  margin-top: 0.25rem;
 }
 ```
 

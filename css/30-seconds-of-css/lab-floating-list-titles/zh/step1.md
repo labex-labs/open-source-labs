@@ -16,34 +16,34 @@
   <div class="floating-stack">
     <dl>
       <dt>A</dt>
-      <dd>阿尔及利亚</dd>
-      <dd>安哥拉</dd>
+      <dd>Algeria</dd>
+      <dd>Angola</dd>
 
       <dt>B</dt>
-      <dd>贝宁</dd>
-      <dd>博茨瓦纳</dd>
-      <dd>布基纳法索</dd>
-      <dd>布隆迪</dd>
+      <dd>Benin</dd>
+      <dd>Botswana</dd>
+      <dd>Burkina Faso</dd>
+      <dd>Burundi</dd>
 
       <dt>C</dt>
-      <dd>佛得角</dd>
-      <dd>喀麦隆</dd>
-      <dd>中非共和国</dd>
-      <dd>乍得</dd>
-      <dd>科摩罗</dd>
-      <dd>刚果民主共和国</dd>
-      <dd>刚果共和国</dd>
-      <dd>科特迪瓦</dd>
+      <dd>Cabo Verde</dd>
+      <dd>Cameroon</dd>
+      <dd>Central African Republic</dd>
+      <dd>Chad</dd>
+      <dd>Comoros</dd>
+      <dd>Congo, Democratic Republic of the</dd>
+      <dd>Congo, Republic of the</dd>
+      <dd>Cote d'Ivoire</dd>
 
       <dt>D</dt>
-      <dd>吉布提</dd>
+      <dd>Djibouti</dd>
 
       <dt>E</dt>
-      <dd>埃及</dd>
-      <dd>赤道几内亚</dd>
-      <dd>厄立特里亚</dd>
-      <dd>斯威士兰（原称斯威士兰）</dd>
-      <dd>埃塞俄比亚</dd>
+      <dd>Egypt</dd>
+      <dd>Equatorial Guinea</dd>
+      <dd>Eritrea</dd>
+      <dd>Eswatini (formerly Swaziland)</dd>
+      <dd>Ethiopia</dd>
     </dl>
   </div>
 </div>

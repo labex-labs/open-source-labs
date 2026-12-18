@@ -16,34 +16,34 @@
   <div class="floating-stack">
     <dl>
       <dt>A</dt>
-      <dd>Алжир</dd>
-      <dd>Ангола</dd>
+      <dd>Algeria</dd>
+      <dd>Angola</dd>
 
       <dt>B</dt>
-      <dd>Бенин</dd>
-      <dd>Ботсвана</dd>
-      <dd>Буркина-Фасо</dd>
-      <dd>Бурунди</dd>
+      <dd>Benin</dd>
+      <dd>Botswana</dd>
+      <dd>Burkina Faso</dd>
+      <dd>Burundi</dd>
 
       <dt>C</dt>
-      <dd>Кабо-Верде</dd>
-      <dd>Камерун</dd>
-      <dd>Центральноафриканская Республика</dd>
-      <dd>Чад</dd>
-      <dd>Коморы</dd>
-      <dd>Конго, Демократическая Республика</dd>
-      <dd>Конго, Республика</dd>
-      <dd>Кот-д’Ивуар</dd>
+      <dd>Cabo Verde</dd>
+      <dd>Cameroon</dd>
+      <dd>Central African Republic</dd>
+      <dd>Chad</dd>
+      <dd>Comoros</dd>
+      <dd>Congo, Democratic Republic of the</dd>
+      <dd>Congo, Republic of the</dd>
+      <dd>Cote d'Ivoire</dd>
 
       <dt>D</dt>
-      <dd>Джибути</dd>
+      <dd>Djibouti</dd>
 
       <dt>E</dt>
-      <dd>Египет</dd>
-      <dd>Экваториальная Гвинея</dd>
-      <dd>Эритрея</dd>
-      <dd>Эсватини (ранее Свазиленд)</dd>
-      <dd>Эфиопия</dd>
+      <dd>Egypt</dd>
+      <dd>Equatorial Guinea</dd>
+      <dd>Eritrea</dd>
+      <dd>Eswatini (formerly Swaziland)</dd>
+      <dd>Ethiopia</dd>
     </dl>
   </div>
 </div>
@@ -103,4 +103,4 @@
 }
 ```
 
-Пожалуйста, нажмите кнопку "Go Live" в нижнем правом углу, чтобы запустить веб-сервис на порту 8080. Затем вы можете обновить вкладку **Web 8080**, чтобы просмотреть веб-страницу.
+Нажмите кнопку `Go Live` в правом нижнем углу, чтобы запустить веб-сервис на порту 8080. Затем обновите вкладку **Web 8080**, чтобы просмотреть веб-страницу.

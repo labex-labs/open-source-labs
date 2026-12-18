@@ -16,34 +16,34 @@ Aquí está el código HTML:
   <div class="floating-stack">
     <dl>
       <dt>A</dt>
-      <dd>Argelia</dd>
+      <dd>Algeria</dd>
       <dd>Angola</dd>
 
       <dt>B</dt>
-      <dd>Benín</dd>
+      <dd>Benin</dd>
       <dd>Botswana</dd>
       <dd>Burkina Faso</dd>
       <dd>Burundi</dd>
 
       <dt>C</dt>
       <dd>Cabo Verde</dd>
-      <dd>Camerún</dd>
-      <dd>República Centroafricana</dd>
-      <dd>Tchad</dd>
-      <dd>Comoras</dd>
-      <dd>Congo, República Democrática del</dd>
-      <dd>Congo, República del</dd>
-      <dd>Costa de Marfil</dd>
+      <dd>Cameroon</dd>
+      <dd>Central African Republic</dd>
+      <dd>Chad</dd>
+      <dd>Comoros</dd>
+      <dd>Congo, Democratic Republic of the</dd>
+      <dd>Congo, Republic of the</dd>
+      <dd>Cote d'Ivoire</dd>
 
       <dt>D</dt>
-      <dd>Yibuti</dd>
+      <dd>Djibouti</dd>
 
       <dt>E</dt>
-      <dd>Egipto</dd>
-      <dd>Guinea Ecuatorial</dd>
+      <dd>Egypt</dd>
+      <dd>Equatorial Guinea</dd>
       <dd>Eritrea</dd>
-      <dd>Eswatini (anteriormente Suazilandia)</dd>
-      <dd>Etiopía</dd>
+      <dd>Eswatini (formerly Swaziland)</dd>
+      <dd>Ethiopia</dd>
     </dl>
   </div>
 </div>
