@@ -1,219 +1,211 @@
 # 内联汇编
 
-Rust 通过 `asm!` 宏支持内联汇编。它可用于将手写的汇编代码嵌入到编译器生成的汇编输出中。通常情况下这并非必要，但在需要特定性能或定时要求而无法通过其他方式实现时，或者在访问底层硬件原语（例如内核代码中）时，可能会用到此功能。
+本步骤将通过小程序练习 `asm!` 宏。下文的汇编指令和调用约定适用于 x86-64 Linux。编译示例前，请确认 `rustc -vV` 报告的主机目标是 x86-64 Linux。其他目标平台可能使用不同的寄存器名称、指令或调用约定。
 
-> **注意**：这里的示例使用的是 x86/x86 - 64 汇编，但也支持其他架构。
-
-目前，以下架构支持内联汇编：
-
-- x86 和 x86 - 64
-- ARM
-- AArch64
-- RISC - V
+内联汇编可以将指令嵌入编译器生成的代码中。如果普通 Rust 能表达相同操作，应优先使用普通 Rust。使用汇编时，你必须准确描述所有输入、输出、寄存器改动和内存影响。
 
 ## 基本用法
 
-让我们从最简单的示例开始：
+先看最简单的示例：
 
 ```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
+fn main() {
+    use std::arch::asm;
 
-unsafe {
-    asm!("nop");
+    unsafe {
+        asm!("nop");
+    }
 }
-# }
 ```
 
-这会在编译器生成的汇编代码中插入一条 NOP（无操作）指令。请注意，所有 `asm!` 调用都必须在 `unsafe` 块内，因为它们可能会插入任意指令并破坏各种不变量。要插入的指令在 `asm!` 宏的第一个参数中作为字符串字面量列出。
+这会在编译器生成的汇编代码中插入一条 NOP（无操作）指令。请注意，所有 `asm!` 调用都必须放在 `unsafe` 块中，因为它们可以插入任意指令并破坏各种不变量。要插入的指令以字符串字面量形式列在 `asm!` 宏的第一个参数中。
 
 ## 输入和输出
 
-现在插入一条什么都不做的指令相当无趣。让我们做一些实际对数据进行操作的事情：
+只插入一条不执行任何操作的指令比较乏味。下面让指令实际处理数据：
 
 ```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
+fn main() {
+    use std::arch::asm;
 
-let x: u64;
-unsafe {
-    asm!("mov {}, 5", out(reg) x);
+    let x: u64;
+    unsafe {
+        asm!("mov {}, 5", out(reg) x);
+    }
+    assert_eq!(x, 5);
 }
-assert_eq!(x, 5);
-# }
 ```
 
-这会将值 `5` 写入 `u64` 变量 `x` 中。你可以看到，我们用于指定指令的字符串字面量实际上是一个模板字符串。它遵循与 Rust 格式字符串相同的规则。然而，插入到模板中的参数看起来与你熟悉的有些不同。首先，我们需要指定变量是内联汇编的输入还是输出。在这种情况下，它是一个输出。我们通过写 `out` 来声明这一点。我们还需要指定汇编期望变量存放在哪种寄存器中。在这种情况下，我们通过指定 `reg` 将其放入任意通用寄存器中。编译器会选择一个合适的寄存器插入到模板中，并在内联汇编执行完毕后从那里读取变量。
+这会将数值 `5` 写入 `u64` 变量 `x`。用于指定指令的字符串字面量实际上是模板字符串，其规则与 Rust 格式字符串相同。不过，插入模板的参数形式可能与你熟悉的格式字符串参数不同。首先要指定变量是内联汇编的输入还是输出；这里它是输出，因此用 `out` 声明。还要指定汇编使用哪类寄存器存放变量；这里用 `reg` 表示任意通用寄存器。编译器会选取合适的寄存器填入模板，并在内联汇编执行完后从该寄存器读取变量。
 
-让我们再看一个也使用输入的示例：
+下面再看一个同时使用输入的示例：
 
 ```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
+fn main() {
+    use std::arch::asm;
 
-let i: u64 = 3;
-let o: u64;
-unsafe {
-    asm!(
-        "mov {0}, {1}",
-        "add {0}, 5",
-        out(reg) o,
-        in(reg) i,
-    );
+    let i: u64 = 3;
+    let o: u64;
+    unsafe {
+        asm!(
+            "mov {0}, {1}",
+            "add {0}, 5",
+            out(reg) o,
+            in(reg) i,
+        );
+    }
+    assert_eq!(o, 8);
 }
-assert_eq!(o, 8);
-# }
 ```
 
-这会将变量 `i` 中的输入值加上 `5`，并将结果写入变量 `o` 中。这个汇编实现此操作的具体方式是先将 `i` 的值复制到输出，然后再加上 `5`。
+这会将变量 `i` 中的输入值加上 `5`，并把结果写入变量 `o`。具体而言，汇编先把 `i` 的值复制到输出位置，再加上 `5`。
 
 这个示例展示了几点：
 
-首先，我们可以看到 `asm!` 允许有多个模板字符串参数；每个参数都被视为单独的一行汇编代码，就好像它们之间都用换行符连接在一起一样。这使得格式化汇编代码变得容易。
+首先，`asm!` 可以接收多个模板字符串参数；每个参数都作为单独一行汇编代码处理，效果如同用换行符将它们连接起来。这使汇编代码更容易排版。
 
-其次，我们可以看到输入是通过写 `in` 而不是 `out` 来声明的。
+其次，输入使用 `in` 而不是 `out` 声明。
 
-第三，我们可以看到我们可以像在任何格式字符串中一样指定参数编号或名称。对于内联汇编模板来说，这特别有用，因为参数经常会被多次使用。对于更复杂的内联汇编，通常建议使用此功能，因为它提高了可读性，并允许在不改变参数顺序的情况下重新排列指令。
+第三，和其他格式字符串一样，可以通过编号或名称指定参数。内联汇编模板中的参数经常会重复使用，因此这种方式尤其有用。对于较复杂的内联汇编，通常建议采用这种方式，因为它能提升可读性，也便于在不调整参数顺序的情况下重新排列指令。
 
-我们可以进一步优化上述示例以避免 `mov` 指令：
+还可以进一步改进上面的示例，省去 `mov` 指令：
 
 ```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
+fn main() {
+    use std::arch::asm;
 
-let mut x: u64 = 3;
-unsafe {
-    asm!("add {0}, 5", inout(reg) x);
+    let mut x: u64 = 3;
+    unsafe {
+        asm!("add {0}, 5", inout(reg) x);
+    }
+    assert_eq!(x, 8);
 }
-assert_eq!(x, 8);
-# }
 ```
 
-我们可以看到 `inout` 用于指定既是输入又是输出的参数。这与分别指定输入和输出的不同之处在于，它保证将两者分配到同一个寄存器。
+`inout` 用于声明一个同时作为输入和输出的操作数。它与分别指定输入和输出的区别在于，`inout` 保证两者分配到同一个寄存器。
 
-也可以为 `inout` 操作数的输入和输出部分指定不同的变量：
+也可以为 `inout` 操作数的输入部分和输出部分指定不同的变量：
 
 ```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
+fn main() {
+    use std::arch::asm;
 
-let x: u64 = 3;
-let y: u64;
-unsafe {
-    asm!("add {0}, 5", inout(reg) x => y);
+    let x: u64 = 3;
+    let y: u64;
+    unsafe {
+        asm!("add {0}, 5", inout(reg) x => y);
+    }
+    assert_eq!(y, 8);
 }
-assert_eq!(y, 8);
-# }
 ```
 
 ## 延迟输出操作数
 
-Rust 编译器在操作数分配上较为保守。它假设 `out` 可以在任何时候写入，因此不能与任何其他参数共享其位置。然而，为了保证最佳性能，尽可能少地使用寄存器很重要，这样就不必在内联汇编块周围保存和重新加载它们。为了实现这一点，Rust 提供了 `lateout` 说明符。这可以用于任何仅在所有输入都被使用后才写入的输出。还有这个说明符的 `inlateout` 变体。
+Rust 编译器会较为保守地分配操作数。它假设 `out` 可能随时被写入，因此不能与其他参数共用位置。但为了获得良好性能，尽量减少寄存器使用很重要，这样就无需在内联汇编块前后保存和重新加载寄存器。Rust 提供了 `lateout` 说明符，用于那些只会在所有输入都已读取后才写入的输出；还提供了 `inlateout` 变体。下面的 `asm!` 会根据这些约束分配寄存器。
 
-这里有一个在 `release` 模式或其他优化情况下 `inlateout` **不能** 使用的示例：
-
-```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
-
-let mut a: u64 = 4;
-let b: u64 = 4;
-let c: u64 = 4;
-unsafe {
-    asm!(
-        "add {0}, {1}",
-        "add {0}, {2}",
-        inout(reg) a,
-        in(reg) b,
-        in(reg) c,
-    );
-}
-assert_eq!(a, 12);
-# }
-```
-
-上述示例在未优化的情况下（`Debug` 模式）可能运行良好，但如果你想要优化性能（`release` 模式或其他优化情况），它可能无法正常工作。
-
-这是因为在优化情况下，编译器可以自由地为输入 `b` 和 `c` 分配相同的寄存器，因为它知道它们具有相同的值。然而，它必须为 `a` 分配一个单独的寄存器，因为它使用的是 `inout` 而不是 `inlateout`。如果使用 `inlateout`，那么 `a` 和 `c` 可以分配到同一个寄存器，在这种情况下，第一条指令会覆盖 `c` 的值并导致汇编代码产生错误的结果。
-
-然而，下面的示例可以使用 `inlateout`，因为输出仅在所有输入寄存器都被读取后才被修改：
+下面的示例说明，在 `release` 模式或其他优化情形下不能使用 `inlateout`：
 
 ```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
+fn main() {
+    use std::arch::asm;
 
-let mut a: u64 = 4;
-let b: u64 = 4;
-unsafe {
-    asm!("add {0}, {1}", inlateout(reg) a, in(reg) b);
+    let mut a: u64 = 4;
+    let b: u64 = 4;
+    let c: u64 = 4;
+    unsafe {
+        asm!(
+            "add {0}, {1}",
+            "add {0}, {2}",
+            inout(reg) a,
+            in(reg) b,
+            in(reg) c,
+        );
+    }
+    assert_eq!(a, 12);
 }
-assert_eq!(a, 8);
-# }
 ```
 
-如你所见，如果 `a` 和 `b` 被分配到同一个寄存器，这个汇编片段仍然可以正确工作。
+该示例使用 `inout`，因此在调试和优化构建中都正确。编译器可能会让相等的输入 `b` 和 `c` 共用一个寄存器，但 `a` 需要使用不同的寄存器。第一次加法会改变 `a`，而第二次加法仍需要原始的 `c`。如果这里将 `a` 声明为 `inlateout`，编译器可能让它与 `c` 共用寄存器，从而产生错误结果。
+
+不过，下面的示例可以使用 `inlateout`，因为输出只会在所有输入寄存器都读取之后才被修改：
+
+```rust
+fn main() {
+    use std::arch::asm;
+
+    let mut a: u64 = 4;
+    let b: u64 = 4;
+    unsafe {
+        asm!("add {0}, {1}", inlateout(reg) a, in(reg) b);
+    }
+    assert_eq!(a, 8);
+}
+```
+
+如你所见，即使 `a` 和 `b` 被分配到同一寄存器，这段汇编仍能正确运行。
 
 ## 显式寄存器操作数
 
-有些指令要求操作数必须在特定的寄存器中。因此，Rust 内联汇编提供了一些更具体的约束说明符。虽然 `reg` 在任何架构上通常都可用，但显式寄存器是高度特定于架构的。例如，对于 x86，通用寄存器 `eax`、`ebx`、`ecx`、`edx`、`ebp`、`esi` 和 `edi` 等可以通过它们的名称来指定。
+有些指令要求操作数使用固定寄存器。也可以在说明约束时显式选择寄存器。这里，`bswap` 会反转存放在 `eax` 中的 32 位数值的字节顺序。
 
 ```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
+fn main() {
+    use std::arch::asm;
 
-let cmd = 0xd1;
-unsafe {
-    asm!("out 0x64, eax", in("eax") cmd);
-}
-# }
-```
-
-在这个示例中，我们调用 `out` 指令将 `cmd` 变量的内容输出到端口 `0x64`。由于 `out` 指令只接受 `eax`（及其子寄存器）作为操作数，我们必须使用 `eax` 约束说明符。
-
-> **注意**：与其他操作数类型不同，显式寄存器操作数不能在模板字符串中使用：你不能使用 `{}`，而应该直接写入寄存器名称。此外，它们必须出现在操作数列表的末尾，在所有其他操作数类型之后。
-
-考虑这个使用 x86 `mul` 指令的示例：
-
-```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
-
-fn mul(a: u64, b: u64) -> u128 {
-    let lo: u64;
-    let hi: u64;
-
+    let mut value: u32 = 0x12345678;
     unsafe {
-        asm!(
-            // x86 mul 指令将 rax 作为隐式输入，并将乘法的 128 位结果写入 rax:rdx。
-            "mul {}",
-            in(reg) a,
-            inlateout("rax") b => lo,
-            lateout("rdx") hi
-        );
+        asm!("bswap eax", inout("eax") value);
     }
-
-    ((hi as u128) << 64) + lo as u128
+    assert_eq!(value, 0x78563412);
 }
-# }
 ```
 
-这个示例使用 `mul` 指令将两个 64 位输入相乘，结果为 128 位。唯一的显式操作数是一个寄存器，我们从变量 `a` 填充它。第二个操作数是隐式的，必须是 `rax` 寄存器，我们从变量 `b` 填充它。结果的低 64 位存储在 `rax` 中，我们从这里填充变量 `lo`。高 64 位存储在 `rdx` 中，我们从这里填充变量 `hi`。
+对于显式寄存器操作数，应在模板中直接写寄存器名称，不使用 `{}` 占位符。位置操作数应放在命名操作数和显式寄存器操作数之前。可用寄存器取决于目标平台和编译器的约束。
+
+再看一个使用 x86 `mul` 指令的示例：
+
+```rust
+fn main() {
+    use std::arch::asm;
+
+    fn mul(a: u64, b: u64) -> u128 {
+        let lo: u64;
+        let hi: u64;
+
+        unsafe {
+            asm!(
+                // The x86 mul instruction takes rax as an implicit input and writes
+                // the 128-bit result of the multiplication to rdx:rax (high:low).
+                "mul {}",
+                in(reg) a,
+                inlateout("rax") b => lo,
+                lateout("rdx") hi
+            );
+        }
+
+        ((hi as u128) << 64) + lo as u128
+    }
+    assert_eq!(mul(u64::MAX, 2), u128::from(u64::MAX) * 2);
+}
+```
+
+这个示例用 `mul` 将两个 64 位输入相乘，得到 128 位结果。显式操作数只有一个寄存器，它由变量 `a` 提供。另一个操作数是隐式的，必须放在 `rax` 中，由变量 `b` 提供。结果的低 64 位存放在 `rax`，再赋给变量 `lo`；高 64 位存放在 `rdx`，再赋给变量 `hi`。因此寄存器顺序是 `rdx:rax`，即高位在前、低位在后。
 
 ## 被破坏的寄存器
 
-在许多情况下，内联汇编会修改一些不需要作为输出的状态。通常这是因为我们必须在汇编中使用一个临时寄存器，或者因为指令会修改我们不需要进一步检查的状态。这种状态通常被称为“被破坏”。我们需要告诉编译器这一点，因为它可能需要在内联汇编块周围保存和恢复这个状态。
+很多时候，内联汇编会修改并非输出所需的状态。这通常是因为汇编需要使用临时寄存器，或指令会修改后续不需要检查的状态。这类状态通常称为“被破坏”。必须告知编译器，因为编译器可能需要在内联汇编块前后保存和恢复这些状态。
 
 ```rust
 use std::arch::asm;
 
-# #[cfg(target_arch = "x86_64")]
 fn main() {
-    // 每个四个字节的三个条目
+    // three entries of four bytes each
     let mut name_buf = [0_u8; 12];
-    // 字符串以 ASCII 形式按顺序存储在 ebx、edx、ecx 中
-    // 因为 ebx 是保留寄存器，所以汇编需要保留它的值。
-    // 所以我们在主汇编前后对其进行压栈和出栈操作。
-    // 64 位处理器上的 64 位模式不允许对 32 位寄存器（如 ebx）进行压栈/出栈操作，所以我们必须使用扩展的 rbx 寄存器代替。
+    // String is stored as ascii in ebx, edx, ecx in order
+    // Because ebx is reserved, the asm needs to preserve the value of it.
+    // So we push and pop it around the main asm.
+    // 64 bit mode on 64 bit processors does not allow pushing/popping of
+    // 32 bit registers (like ebx), so we have to use the extended rbx register instead.
 
     unsafe {
         asm!(
@@ -223,13 +215,15 @@ fn main() {
             "mov [rdi + 4], edx",
             "mov [rdi + 8], ecx",
             "pop rbx",
-            // 我们使用指向数组的指针来存储值，以简化 Rust 代码，但代价是增加了几条汇编指令
-            // 然而，这对于汇编的工作方式来说更明确，与显式寄存器输出（如 `out("ecx") val`）相反
-            // 即使指针本身只是一个输入，尽管它写在后面
+            // We use a pointer to an array for storing the values to simplify
+            // the Rust code at the cost of a couple more asm instructions
+            // This is more explicit with how the asm works however, as opposed
+            // to explicit register outputs such as `out("ecx") val`
+            // The *pointer itself* is only an input even though it's written behind
             in("rdi") name_buf.as_mut_ptr(),
-            // 选择 cpuid 0，也指定 eax 为被破坏的寄存器
+            // select cpuid 0, also specify eax as clobbered
             inout("eax") 0 => _,
-            // cpuid 也会破坏这些寄存器
+            // cpuid clobbers these registers too
             out("ecx") _,
             out("edx") _,
         );
@@ -238,188 +232,197 @@ fn main() {
     let name = core::str::from_utf8(&name_buf).unwrap();
     println!("CPU Manufacturer ID: {}", name);
 }
-
-# #[cfg(not(target_arch = "x86_64"))]
-# fn main() {}
 ```
 
-在上面的示例中，我们使用 `cpuid` 指令读取 CPU 制造商 ID。这条指令将最大支持的 `cpuid` 参数写入 `eax`，并将 CPU 制造商 ID 以 ASCII 字节的形式依次写入 `ebx`、`edx` 和 `ecx`。
+上例使用 `cpuid` 指令读取 CPU 制造商 ID。该指令将支持的最大 `cpuid` 参数写入 `eax`，并按 ASCII 字节顺序将 CPU 制造商 ID 写入 `ebx`、`edx` 和 `ecx`。
 
-即使 `eax` 从未被读取，我们仍然需要告诉编译器该寄存器已被修改，以便编译器可以保存汇编之前这些寄存器中的任何值。这是通过将其声明为输出，但使用 `_` 而不是变量名来完成的，这表示输出值将被丢弃。
+即使后续不会读取 `eax`，仍要告知编译器该寄存器已被修改，以便编译器保存汇编执行前这些寄存器中的值。做法是将寄存器声明为输出，并用 `_` 代替变量名，表示丢弃输出值。
 
-这段代码还解决了 LLVM 将 `ebx` 作为保留寄存器的限制。这意味着 LLVM 假设它对该寄存器有完全控制权，并且在退出汇编块之前必须将其恢复到原始状态，所以它不能用作输入或输出 **除非** 编译器使用它来满足通用寄存器类（例如 `in(reg)`）。当使用保留寄存器时，这使得 `reg` 操作数很危险，因为我们可能会在不知不觉中破坏输入或输出，因为它们共享同一个寄存器。
+这段代码也绕过了 LLVM 将 `ebx` 作为保留寄存器的限制。LLVM 假定自己完全控制该寄存器，因此在离开汇编块前必须恢复其原值；所以该寄存器不能用作输入或输出，**除非**编译器用它满足通用寄存器类（例如 `in(reg)`）。使用保留寄存器时，`reg` 操作数可能很危险，因为输入或输出可能意外与其共用寄存器，导致值被破坏。
 
-为了解决这个问题，我们使用 `rdi` 来存储指向输出数组的指针，通过 `push` 保存 `ebx`，在汇编块内将 `ebx` 中的值读入数组，然后通过 `pop` 将 `ebx` 恢复到原始状态。`push` 和 `pop` 使用寄存器的完整 64 位 `rbx` 版本，以确保整个寄存器被保存。在 32 位目标上，代码将在 `push`/`pop` 中使用 `ebx`。
+为避免这个问题，代码使用 `rdi` 保存输出数组的指针，通过 `push` 保存 `ebx`，在汇编块中把 `ebx` 的内容写入数组，再用 `pop` 恢复 `ebx`。`push` 和 `pop` 使用寄存器完整的 64 位版本 `rbx`，以确保整个寄存器都被保存。对于 32 位目标，代码会在 `push`/`pop` 中使用 `ebx`。
 
-这也可以与通用寄存器类一起使用，以在汇编代码中获得一个临时寄存器：
+也可以使用通用寄存器类，在汇编代码中取得一个临时寄存器：
 
 ```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
+fn main() {
+    use std::arch::asm;
 
-// 使用移位和加法将 x 乘以 6
-let mut x: u64 = 4;
-unsafe {
-    asm!(
-        "mov {tmp}, {x}",
-        "shl {tmp}, 1",
-        "shl {x}, 2",
-        "add {x}, {tmp}",
-        x = inout(reg) x,
-        tmp = out(reg) _,
-    );
+    // Multiply x by 6 using shifts and adds
+    let mut x: u64 = 4;
+    unsafe {
+        asm!(
+            "mov {tmp}, {x}",
+            "shl {tmp}, 1",
+            "shl {x}, 2",
+            "add {x}, {tmp}",
+            x = inout(reg) x,
+            tmp = out(reg) _,
+        );
+    }
+    assert_eq!(x, 4 * 6);
 }
-assert_eq!(x, 4 * 6);
-# }
 ```
 
 ## 符号操作数和 ABI 破坏
 
-默认情况下，`asm!` 假设任何未指定为输出的寄存器将由汇编代码保留其内容。`asm!` 的 \[`clobber_abi`\] 参数告诉编译器根据给定的调用约定 ABI 自动插入必要的破坏操作数：在该 ABI 中未完全保留的任何寄存器将被视为被破坏。可以提供多个 `clobber_abi` 参数，并且将插入所有指定 ABI 的所有破坏操作数。
+默认情况下，`asm!` 假设汇编代码会保留所有未声明为输出的寄存器内容。`asm!` 的 `clobber_abi` 参数会根据指定的调用约定 ABI 自动插入必要的破坏操作数：该 ABI 中未完全保留的寄存器都会被视为已破坏。可以指定多个 `clobber_abi` 参数，编译器会插入所有指定 ABI 对应的破坏操作数。
 
 ```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
+fn main() {
+    use std::arch::asm;
 
-extern "C" fn foo(arg: i32) -> i32 {
-    println!("arg = {}", arg);
-    arg * 2
-}
-
-fn call_foo(arg: i32) -> i32 {
-    unsafe {
-        let result;
-        asm!(
-            "call {}",
-            // 要调用的函数指针
-            in(reg) foo,
-            // 第一个参数在 rdi 中
-            in("rdi") arg,
-            // 返回值在 rax 中
-            out("rax") result,
-            // 将所有未被 "C" 调用约定保留的寄存器标记为被破坏。
-            clobber_abi("C"),
-        );
-        result
+    extern "C" fn foo(arg: i32) -> i32 {
+        println!("arg = {}", arg);
+        arg.wrapping_mul(2)
     }
+
+    fn call_foo(arg: i32) -> i32 {
+        unsafe {
+            let result;
+            asm!(
+                "call {}",
+                // Function pointer to call
+                in(reg) foo as extern "C" fn(i32) -> i32,
+                // 1st argument in rdi
+                in("rdi") arg,
+                // Return value in rax
+                out("rax") result,
+                // Mark all registers which are not preserved by the "C" calling
+                // convention as clobbered.
+                clobber_abi("C"),
+            );
+            result
+        }
+    }
+    assert_eq!(call_foo(21), 42);
 }
-# }
 ```
+
+在 x86-64 Linux 上，调用通过 `rdi` 传递参数，并通过 `rax` 读取返回值。预期会输出 `arg = 21`，并返回 `42`。其他平台可能使用不同的参数寄存器。
 
 ## 寄存器模板修饰符
 
-在某些情况下，需要对寄存器名称插入到模板字符串中的方式进行精细控制。当一种架构的汇编语言为同一个寄存器有多个名称时，就需要这样做，每个名称通常是寄存器的一个子集的“视图”（例如 64 位寄存器的低 32 位）。
+有时需要精细控制插入模板字符串的寄存器名称格式。当某种架构的汇编语言对同一寄存器有多个名称时，就会用到这项功能；这些名称通常代表寄存器的不同子部分，例如 64 位寄存器的低 32 位。
 
-默认情况下，编译器总是会选择引用完整寄存器大小的名称（例如 x86 - 64 上的 `rax`，x86 上的 `eax` 等）。
+默认情况下，编译器始终选择表示完整寄存器宽度的名称，例如 x86-64 上的 `rax`、x86 上的 `eax` 等。
 
-可以通过在模板字符串操作数上使用修饰符来覆盖这个默认设置，就像你在格式字符串中那样：
+与格式字符串类似，可以给模板字符串操作数添加修饰符来覆盖默认行为：
 
 ```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
+fn main() {
+    use std::arch::asm;
 
-let mut x: u16 = 0xab;
+    let mut x: u16 = 0xab;
 
-unsafe {
-    asm!("mov {0:h}, {0:l}", inout(reg_abcd) x);
+    unsafe {
+        asm!("mov {0:h}, {0:l}", inout(reg_abcd) x);
+    }
+
+    assert_eq!(x, 0xabab);
 }
-
-assert_eq!(x, 0xabab);
-# }
 ```
 
-在这个示例中，我们使用 `reg_abcd` 寄存器类来限制寄存器分配器使用 4 个传统的 x86 寄存器（`ax`、`bx`、`cx`、`dx`），其中前两个字节可以独立寻址。
+这个示例使用 `reg_abcd` 寄存器类，将寄存器分配限制在 4 个传统 x86 寄存器（`ax`、`bx`、`cx`、`dx`）之内；这些寄存器的低两个字节可以分别寻址。
 
-假设寄存器分配器选择将 `x` 分配到 `ax` 寄存器中。`h` 修饰符将发出该寄存器高字节的寄存器名称，`l` 修饰符将发出低字节的寄存器名称。因此，汇编代码将扩展为 `mov ah, al`，这会将值的低字节复制到高字节。
+假设寄存器分配器将 `x` 放在 `ax` 中。`h` 修饰符会生成该寄存器高字节的名称，`l` 修饰符会生成低字节的名称。因此，汇编展开为 `mov ah, al`，把数值的低字节复制到高字节。
 
-如果你使用较小的数据类型（例如 `u16`）与操作数，而忘记使用模板修饰符，编译器将发出警告并建议使用正确的修饰符。
+如果操作数使用较小的数据类型（例如 `u16`）却没有使用模板修饰符，编译器会发出警告并建议正确的修饰符。
 
 ## 内存地址操作数
 
-有时汇编指令需要通过内存地址/内存位置传递操作数。你必须手动使用目标架构指定的内存地址语法。例如，在 x86/x86_64 上使用 Intel 汇编语法时，你应该将输入/输出用 `[]` 括起来，以表明它们是内存操作数：
+有时汇编指令需要通过内存地址或内存位置传递操作数。你必须手动使用目标架构规定的内存地址语法。例如，在 x86/x86_64 上使用 Intel 汇编语法时，应将输入或输出放在 `[]` 中，以表示它是内存操作数：
 
 ```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
+fn main() {
+    use std::arch::asm;
 
-fn load_fpu_control_word(control: u16) {
+    let value: u64 = 37;
+    let copy: u64;
     unsafe {
-        asm!("fldcw [{}]", in(reg) &control, options(nostack));
+        asm!(
+            "mov {result}, [{address}]",
+            address = in(reg) &value,
+            result = out(reg) copy,
+            options(readonly, nostack),
+        );
     }
+    assert_eq!(copy, 37);
 }
-# }
 ```
+
+该地址在整个读取期间都指向有效的 `u64`（英文说明如此表述；不过示例中的参数实际声明为 `u16`，即 16 位控制字）。方括号表示读取该地址处的内容。这个示例会读取内存，因此不能使用 `nomem`。
 
 ## 标签
 
-任何对命名标签的重用，无论是局部的还是其他的，都可能导致汇编器或链接器错误，或者可能导致其他奇怪的行为。命名标签的重用可能以多种方式发生，包括：
+重复使用命名标签（无论是否为局部标签）都可能导致汇编器或链接器报错，也可能引发其他异常行为。标签重复可能由多种情况造成，包括：
 
-- 显式地：在一个 `asm!` 块中多次使用同一个标签，或者在多个块中多次使用。
-- 通过内联隐式地：编译器允许实例化 `asm!` 块的多个副本，例如当包含它的函数在多个地方被内联时。
-- 通过 LTO 隐式地：LTO 可能会导致来自 _其他 crate_ 的代码被放置在同一个代码生成单元中，因此可能会引入任意标签。
+- 显式重复：在一个 `asm!` 块中多次使用同一标签，或在多个块中重复使用。
+- 内联导致的隐式重复：编译器可以实例化 `asm!` 块的多个副本，例如包含该块的函数被内联到多个位置时。
+- LTO 导致的隐式重复：LTO 可能会将其他 crate 的代码放入同一代码生成单元，因此可能引入任意标签。
 
-因此，你应该仅在 inline 汇编代码中使用 GNU 汇编器 **数字** \[局部标签\]。在汇编代码中定义符号可能会由于重复的符号定义而导致汇编器和/或链接器错误。
+因此，内联汇编中应只使用 GNU 汇编器的**数字局部标签**。在汇编代码中定义符号可能因为符号重复而导致汇编器或链接器报错。
 
-此外，在 x86 上使用默认的 Intel 语法时，由于 \[LLVM 错误\]，你不应该使用仅由 `0` 和 `1` 数字组成的标签，例如 `0`、`11` 或 `101010`，因为它们最终可能会被解释为二进制值。使用 `options(att_syntax)` 将避免任何歧义，但这会影响整个 `asm!` 块的语法。（有关 `options` 的更多信息，请参见下面的 [选项](#选项)。）
+此外，在 x86 默认 Intel 语法下，由于可能与二进制字面量混淆，不应使用完全由数字 `0` 和 `1` 组成的标签，例如 `0`、`11` 或 `101010`，因为它们可能被解释为二进制值。使用 `options(att_syntax)` 可以避免歧义，但会改变整个 `asm!` 块的语法。关于 `options` 的更多信息，请参阅下面的“选项”一节。
 
 ```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
+fn main() {
+    use std::arch::asm;
 
-let mut a = 0;
-unsafe {
-    asm!(
-        "mov {0}, 10",
-        "2:",
-        "sub {0}, 1",
-        "cmp {0}, 3",
-        "jle 2f",
-        "jmp 2b",
-        "2:",
-        "add {0}, 2",
-        out(reg) a
-    );
+    let a: u64;
+    unsafe {
+        asm!(
+            "mov {0}, 10",
+            "2:",
+            "sub {0}, 1",
+            "cmp {0}, 3",
+            "jle 2f",
+            "jmp 2b",
+            "2:",
+            "add {0}, 2",
+            out(reg) a
+        );
+    }
+    assert_eq!(a, 5);
 }
-assert_eq!(a, 5);
-# }
 ```
 
-这会将 `{0}` 寄存器的值从 10 递减到 3，然后加 2 并存储在 `a` 中。
+这会将 `{0}` 寄存器中的值从 10 递减到 3，然后加 2 并存入 `a`。
 
-这个示例展示了几点：
+这个示例说明了几点：
 
-- 首先，同一个数字可以在同一个内联块中多次用作标签。
-- 其次，当一个数字标签用作引用（例如作为指令操作数）时，应该在数字标签后添加后缀“b”（“向后”）或“f”（“向前”）。然后它将引用在这个方向上由这个数字定义的最近标签。
+- 首先，在同一个内联块中可以多次使用同一个数字作为标签。
+- 其次，将数字标签作为引用（例如用作指令操作数）时，应在数字后加 `b`（“向后”）或 `f`（“向前”）后缀。这样会引用沿该方向最近的同号标签。
 
 ## 选项
 
-默认情况下，内联汇编块的处理方式与具有自定义调用约定的外部 FFI 函数调用相同：它可以读取/写入内存，具有可观察的副作用等。然而，在许多情况下，希望向编译器提供更多关于汇编代码实际操作的信息，以便它可以更好地进行优化。
+默认情况下，内联汇编块的处理方式与使用自定义调用约定的外部 FFI 函数调用相同：它可以读写内存、产生可观察副作用等。不过，很多情况下，向编译器提供更多关于汇编实际行为的信息，可以帮助编译器更好地优化代码。
 
-让我们以之前的 `add` 指令示例为例：
+以之前的 `add` 指令示例为例：
 
 ```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
+fn main() {
+    use std::arch::asm;
 
-let mut a: u64 = 4;
-let b: u64 = 4;
-unsafe {
-    asm!(
-        "add {0}, {1}",
-        inlateout(reg) a, in(reg) b,
-        options(pure, nomem, nostack),
-    );
+    let mut a: u64 = 4;
+    let b: u64 = 4;
+    unsafe {
+        asm!(
+            "add {0}, {1}",
+            inlateout(reg) a, in(reg) b,
+            options(pure, nomem, nostack),
+        );
+    }
+    assert_eq!(a, 8);
 }
-assert_eq!(a, 8);
-# }
 ```
 
-选项可以作为 `asm!` 宏的可选最后一个参数提供。我们在这里指定了三个选项：
+选项可以作为 `asm!` 宏的可选末尾参数。这里指定了三个选项：
 
-- `pure` 表示汇编代码没有可观察的副作用，并且其输出仅取决于其输入。这允许编译器优化器减少对内联汇编的调用次数，甚至完全消除它。
-- `nomem` 表示汇编代码不读取或写入内存。默认情况下，编译器会假设内联汇编可以读取或写入它可以访问的任何内存地址（例如通过作为操作数传递的指针，或全局变量）。
-- `nostack` 表示汇编代码不将任何数据推送到堆栈上。这允许编译器使用诸如 x86 - 64 上的堆栈红区等优化来避免堆栈指针调整。
+- `pure` 表示汇编没有可观察副作用，且输出只取决于输入。编译器优化器因此可以减少调用内联汇编的次数，甚至完全移除它。
+- `nomem` 表示汇编不读写内存。默认情况下，编译器会假设内联汇编可以读写任何它能访问的内存地址，例如通过操作数传入的指针或全局变量访问的地址。
+- `nostack` 表示汇编不会向栈中压入任何数据。这使编译器能够使用 x86-64 栈红区等优化，避免调整栈指针。
 
-这些允许编译器更好地优化使用 `asm!` 的代码，例如通过消除不需要输出的纯 `asm!` 块。
+这些选项能帮助编译器更好地优化使用 `asm!` 的代码，例如移除输出不再需要的纯汇编块。
 
-有关可用选项及其效果的完整列表，请参阅 [参考文档](https://doc.rust-lang.org/stable/reference/inline-assembly.html)。
+所有可用选项及其作用，请参阅[参考文档](https://doc.rust-lang.org/stable/reference/inline-assembly.html)。

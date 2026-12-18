@@ -1,3 +1,3 @@
 # Resumo
 
-Parabéns! Concluiu o laboratório de Montagem Inline. Pode praticar mais laboratórios no LabEx para melhorar as suas competências.
+Parabéns! Você concluiu o laboratório de assembly inline. Continue praticando em outros laboratórios do LabEx para aprimorar suas habilidades.

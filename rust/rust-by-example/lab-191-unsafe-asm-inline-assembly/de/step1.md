@@ -1,221 +1,211 @@
 # Inline-Assembly
 
-Rust bietet Unterstützung für Inline-Assembly über das `asm!`-Makro. Es kann verwendet werden, um handgeschriebene Assembly-Code in die von dem Compiler generierte Assembly-Ausgabe einzubetten. Im Allgemeinen sollte dies nicht erforderlich sein, kann aber erforderlich sein, wenn die erforderliche Leistung oder Genauigkeit nicht anders erreicht werden kann. Der Zugang zu niedrigen Hardware-Primitiven, z.B. im Kernel-Code, kann auch diese Funktionalität erfordern.
+In diesem Schritt führst du kleine Programme mit dem Makro `asm!` aus. Die Assemblersprache und Aufrufkonventionen in den Beispielen gelten für x86-64 unter Linux. Prüfe vor dem Kompilieren mit `rustc -vV`, ob als Host ein x86-64-Linux-System angegeben ist. Andere Ziele können andere Registernamen, Instruktionen oder Aufrufkonventionen verwenden.
 
-> **Hinweis**: Die hier gezeigten Beispiele sind in x86/x86-64-Assembly angegeben, aber auch andere Architekturen werden unterstützt.
-
-Inline-Assembly wird derzeit auf folgenden Architekturen unterstützt:
-
-- x86 und x86-64
-- ARM
-- AArch64
-- RISC-V
+Mit Inline-Assembly kannst du Instruktionen in die vom Compiler erzeugte Ausgabe einbetten. Wenn gewöhnlicher Rust-Code denselben Vorgang ausdrücken kann, solltest du ihn bevorzugen. Bei Assembly bist du selbst dafür verantwortlich, alle Eingaben, Ausgaben, Registeränderungen und Speichereffekte korrekt anzugeben.
 
 ## Grundlegende Verwendung
 
-Lassen Sie uns mit dem einfachsten möglichen Beispiel beginnen:
+Beginnen wir mit dem einfachsten möglichen Beispiel:
 
 ```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
+fn main() {
+    use std::arch::asm;
 
-unsafe {
-    asm!("nop");
+    unsafe {
+        asm!("nop");
+    }
 }
-# }
 ```
 
-Dies wird einen NOP (keine Aktion) Befehl in die von dem Compiler generierte Assembly einfügen. Beachten Sie, dass alle `asm!`-Aufrufe innerhalb eines `unsafe`-Blocks sein müssen, da sie beliebige Anweisungen einfügen können und verschiedene Invarianten brechen können. Die einzufügenden Anweisungen werden als String-Literal im ersten Argument der `asm!`-Makro aufgelistet.
+Damit wird eine NOP-Instruktion (no operation) in die vom Compiler erzeugte Assembly eingefügt. Beachte, dass jeder Aufruf von `asm!` innerhalb eines `unsafe`-Blocks stehen muss, da beliebige Instruktionen eingefügt und dadurch Invarianten verletzt werden können. Die einzufügenden Instruktionen stehen als Zeichenfolgenliteral im ersten Argument des Makros `asm!`.
 
 ## Eingaben und Ausgaben
 
-Einen Befehl einzufügen, der nichts tut, ist ziemlich langweilig. Lassen Sie uns etwas tun, das tatsächlich auf Daten wirkt:
+Eine Instruktion einzufügen, die nichts tut, ist wenig spannend. Sehen wir uns stattdessen ein Beispiel an, das Daten verarbeitet:
 
 ```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
+fn main() {
+    use std::arch::asm;
 
-let x: u64;
-unsafe {
-    asm!("mov {}, 5", out(reg) x);
+    let x: u64;
+    unsafe {
+        asm!("mov {}, 5", out(reg) x);
+    }
+    assert_eq!(x, 5);
 }
-assert_eq!(x, 5);
-# }
 ```
 
-Dies wird den Wert `5` in die `u64`-Variable `x` schreiben. Sie können sehen, dass der String-Literal, den wir verwenden, um Anweisungen anzugeben, tatsächlich ein Template-String ist. Er wird von den gleichen Regeln wie Rust-Format-Strings beherrscht. Die Argumente, die in das Template eingefügt werden, sehen jedoch etwas anders aus, als Sie es vielleicht gewohnt sind. Zunächst müssen wir angeben, ob die Variable eine Eingabe oder eine Ausgabe der Inline-Assembly ist. In diesem Fall ist es eine Ausgabe. Wir haben dies durch Schreiben von `out` deklariert. Wir müssen auch angeben, in welchem Registertyp die Assembly die Variable erwartet. In diesem Fall legen wir es in einem beliebigen allgemeinen Register fest, indem wir `reg` angeben. Der Compiler wird ein passendes Register auswählen, um in das Template einzufügen, und wird die Variable danach lesen, nachdem die Inline-Assembly ausgeführt wurde.
+Damit wird der Wert `5` in die Variable vom Typ `u64` mit dem Namen `x` geschrieben. Das Zeichenfolgenliteral mit den Instruktionen ist tatsächlich eine Vorlagenzeichenfolge und folgt denselben Regeln wie ein Rust-Formatstring. Die in die Vorlage eingefügten Argumente sehen jedoch anders aus. Zunächst muss angegeben werden, ob die Variable eine Eingabe oder eine Ausgabe der Inline-Assembly ist. Hier ist sie eine Ausgabe, angegeben mit `out`. Außerdem wird festgelegt, welche Art Register die Assembly für die Variable erwartet. Mit `reg` wird ein beliebiges Allzweckregister ausgewählt. Der Compiler wählt ein geeignetes Register für die Vorlage aus und liest den Wert nach Ende der Inline-Assembly von dort aus.
 
-Lassen Sie uns ein weiteres Beispiel betrachten, das auch eine Eingabe verwendet:
-
-```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
-
-let i: u64 = 3;
-let o: u64;
-unsafe {
-    asm!(
-        "mov {0}, {1}",
-        "add {0}, 5",
-        out(reg) o,
-        in(reg) i,
-    );
-}
-assert_eq!(o, 8);
-# }
-```
-
-Dies wird `5` zur Eingabe in der Variable `i` addieren und das Ergebnis in die Variable `o` schreiben. Die besondere Art, wie diese Assembly dies tut, ist, dass sie zuerst den Wert von `i` in die Ausgabe kopiert und dann `5` hinzuaddiert.
-
-Das Beispiel zeigt ein paar Dinge:
-
-Zunächst können wir sehen, dass `asm!` mehrere Template-String-Argumente erlaubt; jedes wird als separate Zeile von Assembly-Code behandelt, als wären sie alle mit Zeilenumbrüchen dazwischen verbunden. Dies macht es einfach, Assembly-Code zu formatieren.
-
-Zweitens können wir sehen, dass Eingaben durch Schreiben von `in` statt `out` deklariert werden.
-
-Drittens können wir sehen, dass wir eine Argumentnummer oder einen Namen wie in jedem Format-String angeben können. Für Inline-Assembly-Templates ist dies besonders nützlich, da Argumente oft mehrmals verwendet werden. Für komplexeren Inline-Assembly wird diese Funktion im Allgemeinen empfohlen, da sie die Lesbarkeit verbessert und die Anweisungen ohne Änderung der Argumentreihenfolge neu anordnen lässt.
-
-Wir können das obige Beispiel weiter verfeinern, um den `mov`-Befehl zu vermeiden:
+Hier folgt ein weiteres Beispiel, das auch eine Eingabe verwendet:
 
 ```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
+fn main() {
+    use std::arch::asm;
 
-let mut x: u64 = 3;
-unsafe {
-    asm!("add {0}, 5", inout(reg) x);
-}
-assert_eq!(x, 8);
-# }
-```
-
-Wir können sehen, dass `inout` verwendet wird, um ein Argument anzugeben, das sowohl Eingabe als auch Ausgabe ist. Dies unterscheidet sich davon, separate Eingaben und Ausgaben anzugeben, indem es sichergestellt ist, dass beide auf dasselbe Register zugewiesen werden.
-
-Es ist auch möglich, unterschiedliche Variablen für die Eingabe- und Ausgabeteile eines `inout`-Operanden anzugeben:
-
-```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
-
-let x: u64 = 3;
-let y: u64;
-unsafe {
-    asm!("add {0}, 5", inout(reg) x => y);
-}
-assert_eq!(y, 8);
-# }
-```
-
-## Spätausgabebetreiber
-
-Der Rust-Compiler ist konservativ bei der Zuweisung von Operanden. Es wird angenommen, dass ein `out` zu jeder Zeit geschrieben werden kann und daher nicht seinen Speicherort mit einem anderen Argument teilen kann. Um jedoch die optimale Leistung zu gewährleisten, ist es wichtig, möglichst wenige Register zu verwenden, damit sie nicht gespeichert und neu geladen werden müssen, wenn der Inline-Assembly-Block ausgeführt wird. Um dies zu erreichen, bietet Rust einen `lateout`-Spezifizierer. Dies kann für jede Ausgabe verwendet werden, die erst nach dem Verbrauch aller Eingaben geschrieben wird. Es gibt auch eine `inlateout`-Variante dieses Spezifizierers.
-
-Hier ist ein Beispiel, in dem `inlateout` in `release`-Modus oder anderen optimierten Fällen _nicht_ verwendet werden kann:
-
-```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
-
-let mut a: u64 = 4;
-let b: u64 = 4;
-let c: u64 = 4;
-unsafe {
-    asm!(
-        "add {0}, {1}",
-        "add {0}, {2}",
-        inout(reg) a,
-        in(reg) b,
-        in(reg) c,
-    );
-}
-assert_eq!(a, 12);
-# }
-```
-
-Das obige könnte in nicht optimierten Fällen (`Debug`-Modus) gut funktionieren, aber wenn Sie optimierte Leistung (`release`-Modus oder andere optimierte Fälle) möchten, könnte es nicht funktionieren.
-
-Das liegt daran, dass im optimierten Fall der Compiler frei ist, dasselbe Register für die Eingaben `b` und `c` zuzuweisen, da er weiß, dass sie den gleichen Wert haben. Er muss jedoch ein separates Register für `a` zuweisen, da er `inout` und nicht `inlateout` verwendet. Wenn `inlateout` verwendet würde, könnten `a` und `c` auf dasselbe Register zugewiesen werden, was dazu führen würde, dass die erste Anweisung den Wert von `c` überschreibt und die Assembly-Code den falschen Wert produziert.
-
-Das folgende Beispiel kann jedoch `inlateout` verwenden, da die Ausgabe erst nach dem Lesen aller Eingaberegister geändert wird:
-
-```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
-
-let mut a: u64 = 4;
-let b: u64 = 4;
-unsafe {
-    asm!("add {0}, {1}", inlateout(reg) a, in(reg) b);
-}
-assert_eq!(a, 8);
-# }
-```
-
-Wie Sie sehen können, wird dieser Assembly-Fragment weiterhin korrekt funktionieren, wenn `a` und `b` auf dasselbe Register zugewiesen werden.
-
-## Explizite Registerbetreiber
-
-Einige Anweisungen erfordern, dass die Operanden in einem bestimmten Register sind. Daher bietet Rust Inline-Assembly einige spezifischere Einschränkungsspezifizierer. Während `reg` im Allgemeinen auf jeder Architektur verfügbar ist, sind explizite Register stark architekturspezifisch. Beispielsweise können für x86 die allgemeinen Register `eax`, `ebx`, `ecx`, `edx`, `ebp`, `esi` und `edi` unter anderen durch ihren Namen angesprochen werden.
-
-```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
-
-let cmd = 0xd1;
-unsafe {
-    asm!("out 0x64, eax", in("eax") cmd);
-}
-# }
-```
-
-In diesem Beispiel rufen wir den `out`-Befehl auf, um den Inhalt der `cmd`-Variable an Port `0x64` auszugeben. Da der `out`-Befehl nur `eax` (und seine Unterregister) als Operand akzeptiert, mussten wir den `eax`-Einschränkungsspezifizierer verwenden.
-
-> **Hinweis**: Anders als bei anderen Operandentypen können explizite Registerbetreiber nicht im Template-String verwendet werden: Sie können nicht `{}` verwenden und sollten stattdessen den Registernamen direkt schreiben. Außerdem müssen sie am Ende der Operandenliste nach allen anderen Operandentypen erscheinen.
-
-Betrachten Sie dieses Beispiel, das die x86 `mul`-Anweisung verwendet:
-
-```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
-
-fn mul(a: u64, b: u64) -> u128 {
-    let lo: u64;
-    let hi: u64;
-
+    let i: u64 = 3;
+    let o: u64;
     unsafe {
         asm!(
-            // Die x86 mul-Anweisung nimmt rax als implizite Eingabe und schreibt
-            // das 128-Bit-Ergebnis der Multiplikation in rax:rdx.
-            "mul {}",
-            in(reg) a,
-            inlateout("rax") b => lo,
-            lateout("rdx") hi
+            "mov {0}, {1}",
+            "add {0}, 5",
+            out(reg) o,
+            in(reg) i,
         );
     }
-
-    ((hi as u128) << 64) + lo as u128
+    assert_eq!(o, 8);
 }
-# }
 ```
 
-Dies verwendet die `mul`-Anweisung, um zwei 64-Bit-Eingaben mit einem 128-Bit-Ergebnis zu multiplizieren. Der einzige explizite Operand ist ein Register, das wir aus der Variable `a` füllen. Der zweite Operand ist implizit und muss das `rax`-Register sein, das wir aus der Variable `b` füllen. Die unteren 64 Bits des Ergebnisses werden in `rax` gespeichert, aus dem wir die Variable `lo` füllen. Die höheren 64 Bits werden in `rdx` gespeichert, aus dem wir die Variable `hi` füllen.
+Damit werden `5` zur Eingabe in der Variable `i` addiert und das Ergebnis in `o` geschrieben. Die Assembly kopiert zunächst den Wert aus `i` in die Ausgabe und addiert dann `5`.
+
+Das Beispiel zeigt mehrere Dinge:
+
+Erstens erlaubt `asm!` mehrere Vorlagenzeichenfolgen als Argumente. Jede wird als eigene Assemblyzeile behandelt, als wären die Zeilen durch Zeilenumbrüche verbunden. Das erleichtert die Formatierung des Assemblycodes.
+
+Zweitens werden Eingaben mit `in` statt `out` deklariert.
+
+Drittens kannst du wie in jedem Formatstring eine Argumentnummer oder einen Namen angeben. Das ist bei Vorlagen für Inline-Assembly besonders nützlich, weil Argumente oft mehrfach verwendet werden. Bei komplexerer Inline-Assembly wird diese Möglichkeit im Allgemeinen empfohlen: Sie verbessert die Lesbarkeit und erlaubt es, Instruktionen umzuordnen, ohne die Argumentreihenfolge zu ändern.
+
+Das obige Beispiel lässt sich weiter verfeinern, sodass die Instruktion `mov` entfällt:
+
+```rust
+fn main() {
+    use std::arch::asm;
+
+    let mut x: u64 = 3;
+    unsafe {
+        asm!("add {0}, 5", inout(reg) x);
+    }
+    assert_eq!(x, 8);
+}
+```
+
+`inout` kennzeichnet ein Argument, das zugleich Eingabe und Ausgabe ist. Anders als bei getrennt angegebenen Eingabe- und Ausgabeoperanden wird dabei garantiert, dass beide demselben Register zugewiesen werden.
+
+Für Eingabe und Ausgabe eines `inout`-Operanden können auch unterschiedliche Variablen angegeben werden:
+
+```rust
+fn main() {
+    use std::arch::asm;
+
+    let x: u64 = 3;
+    let y: u64;
+    unsafe {
+        asm!("add {0}, 5", inout(reg) x => y);
+    }
+    assert_eq!(y, 8);
+}
+```
+
+## Späte Ausgabeoperanden
+
+Der Rust-Compiler teilt Operanden konservativ zu. Es wird angenommen, dass `out` jederzeit beschrieben werden kann. Daher darf der Operand seinen Speicherort nicht mit einem anderen Argument teilen. Für optimale Leistung ist es jedoch wichtig, möglichst wenige Register zu verwenden, damit diese nicht vor und nach dem Inline-Assembly-Block gespeichert und erneut geladen werden müssen. Dafür bietet Rust den Spezifizierer `lateout`. Er kann für Ausgaben verwendet werden, die erst beschrieben werden, nachdem alle Eingaben gelesen wurden. Außerdem gibt es die Variante `inlateout`.
+
+Das folgende Beispiel kann `inlateout` im Modus `release` und in anderen optimierten Fällen nicht verwenden:
+
+```rust
+fn main() {
+    use std::arch::asm;
+
+    let mut a: u64 = 4;
+    let b: u64 = 4;
+    let c: u64 = 4;
+    unsafe {
+        asm!(
+            "add {0}, {1}",
+            "add {0}, {2}",
+            inout(reg) a,
+            in(reg) b,
+            in(reg) c,
+        );
+    }
+    assert_eq!(a, 12);
+}
+```
+
+Das Beispiel ist sowohl in Debug- als auch in optimierten Builds korrekt, weil es `inout` verwendet. Der Compiler darf für die gleichen Eingabewerte `b` und `c` dasselbe Register verwenden, aber `a` benötigt ein eigenes Register. Die erste Addition ändert `a`, während die zweite noch den ursprünglichen Wert von `c` benötigt. `inlateout` für `a` könnte es dem Compiler erlauben, das Register von `c` wiederzuverwenden und so ein falsches Ergebnis erzeugen.
+
+Das folgende Beispiel kann dagegen `inlateout` verwenden, weil die Ausgabe erst geändert wird, nachdem alle Eingaberegister gelesen wurden:
+
+```rust
+fn main() {
+    use std::arch::asm;
+
+    let mut a: u64 = 4;
+    let b: u64 = 4;
+    unsafe {
+        asm!("add {0}, {1}", inlateout(reg) a, in(reg) b);
+    }
+    assert_eq!(a, 8);
+}
+```
+
+Dieser Assemblyabschnitt funktioniert also auch dann korrekt, wenn `a` und `b` demselben Register zugewiesen werden.
+
+## Explizite Registeroperanden
+
+Einige Instruktionen verwenden implizite Operanden in festgelegten Registern. Um eine Einschränkung zu zeigen, kannst du auch ein Register ausdrücklich auswählen. Hier kehrt `bswap` die Bytes eines 32-Bit-Werts in `eax` um.
+
+```rust
+fn main() {
+    use std::arch::asm;
+
+    let mut value: u32 = 0x12345678;
+    unsafe {
+        asm!("bswap eax", inout("eax") value);
+    }
+    assert_eq!(value, 0x78563412);
+}
+```
+
+Bei einem expliziten Registeroperand schreibst du den Registernamen direkt in die Vorlage; ein Platzhalter `{}` ist nicht erforderlich. Positionsoperanden müssen vor benannten und expliziten Operanden stehen. Welche Register verfügbar sind, hängt vom Ziel und den Compilerbeschränkungen ab.
+
+Betrachte dieses Beispiel mit der x86-Instruktion `mul`:
+
+```rust
+fn main() {
+    use std::arch::asm;
+
+    fn mul(a: u64, b: u64) -> u128 {
+        let lo: u64;
+        let hi: u64;
+
+        unsafe {
+            asm!(
+                // The x86 mul instruction takes rax as an implicit input and writes
+                // the 128-bit result of the multiplication to rdx:rax (high:low).
+                "mul {}",
+                in(reg) a,
+                inlateout("rax") b => lo,
+                lateout("rdx") hi
+            );
+        }
+
+        ((hi as u128) << 64) + lo as u128
+    }
+    assert_eq!(mul(u64::MAX, 2), u128::from(u64::MAX) * 2);
+}
+```
+
+Die Instruktion `mul` multipliziert zwei 64-Bit-Eingaben und erzeugt ein 128-Bit-Ergebnis. Der einzige explizite Operand ist ein Register, das mit dem Wert aus `a` belegt wird. Der zweite Operand ist implizit und muss im Register `rax` liegen; dafür wird der Wert aus `b` verwendet. Die niedrigen 64 Ergebnisbits stehen in `rax` und werden in `lo` übernommen. Die hohen 64 Bits stehen in `rdx` und werden in `hi` übernommen. Das Registerpaar rdx:rax enthält das Ergebnis also in der Reihenfolge hoch:niedrig.
 
 ## Belegte Register
 
-In vielen Fällen wird die Inline-Assembly den Zustand ändern, der nicht als Ausgabe benötigt wird. Normalerweise liegt dies daran, dass wir in der Assembly ein Zwischenregister verwenden müssen oder dass Anweisungen den Zustand ändern, den wir nicht weiter untersuchen müssen. Dieser Zustand wird im Allgemeinen als "belegt" bezeichnet. Wir müssen dem Compiler davon erzählen, da er möglicherweise diesen Zustand um die Inline-Assembly-Block herum speichern und wiederherstellen muss.
+Inline-Assembly verändert häufig Zustände, die nicht als Ausgabe benötigt werden. Das kann an einem Scratch-Register liegen oder daran, dass eine Instruktion weitere, nicht ausgewertete Zustände ändert. Solche Zustände gelten als „belegt“ (clobbered). Der Compiler muss davon erfahren, damit er sie bei Bedarf vor und nach dem Inline-Assembly-Block sichern und wiederherstellen kann.
 
 ```rust
 use std::arch::asm;
 
-# #[cfg(target_arch = "x86_64")]
 fn main() {
-    // drei Einträge zu je vier Bytes
+    // three entries of four bytes each
     let mut name_buf = [0_u8; 12];
-    // Die Zeichenkette wird als ASCII in ebx, edx, ecx in dieser Reihenfolge gespeichert
-    // Da ebx reserviert ist, muss die asm den Wert von ebx beibehalten.
-    // Daher pushen und popen wir es um die Haupt-asm herum.
-    // 64-Bit-Modus auf 64-Bit-Prozessoren erlaubt nicht das Pushen/Popen von
-    // 32-Bit-Registern (wie ebx), daher müssen wir das erweiterte rbx-Register verwenden.
+    // String is stored as ascii in ebx, edx, ecx in order
+    // Because ebx is reserved, the asm needs to preserve the value of it.
+    // So we push and pop it around the main asm.
+    // 64 bit mode on 64 bit processors does not allow pushing/popping of
+    // 32 bit registers (like ebx), so we have to use the extended rbx register instead.
 
     unsafe {
         asm!(
@@ -225,208 +215,214 @@ fn main() {
             "mov [rdi + 4], edx",
             "mov [rdi + 8], ecx",
             "pop rbx",
-            // Wir verwenden einen Zeiger auf ein Array zum Speichern der Werte, um
-            // den Rust-Code zu vereinfachen
-            // Dies hat den Preis von ein paar zusätzlichen asm-Anweisungen
-            // Dies ist jedoch expliziter, wie die asm funktioniert, im Gegensatz
-            // zu expliziten Registerausgaben wie `out("ecx") val`
-            // Der *Zeiger selbst* ist nur eine Eingabe, auch wenn er hinter
-            // geschrieben wird
+            // We use a pointer to an array for storing the values to simplify
+            // the Rust code at the cost of a couple more asm instructions
+            // This is more explicit with how the asm works however, as opposed
+            // to explicit register outputs such as `out("ecx") val`
+            // The *pointer itself* is only an input even though it's written behind
             in("rdi") name_buf.as_mut_ptr(),
-            // Wählen Sie cpuid 0, geben Sie auch eax als belegte an
+            // select cpuid 0, also specify eax as clobbered
             inout("eax") 0 => _,
-            // cpuid belegt auch diese Register
+            // cpuid clobbers these registers too
             out("ecx") _,
             out("edx") _,
         );
     }
 
     let name = core::str::from_utf8(&name_buf).unwrap();
-    println!("CPU-Hersteller-ID: {}", name);
+    println!("CPU Manufacturer ID: {}", name);
 }
-
-# #[cfg(not(target_arch = "x86_64"))]
-# fn main() {}
 ```
 
-Im obigen Beispiel verwenden wir die `cpuid`-Anweisung, um die CPU-Hersteller-ID zu lesen. Dieser Befehl schreibt in `eax` mit dem maximal unterstützten `cpuid`-Argument und in `ebx`, `edx` und `ecx` mit der CPU-Hersteller-ID als ASCII-Bytes in dieser Reihenfolge.
+Im Beispiel liest die Instruktion `cpuid` die CPU-Hersteller-ID. `eax` erhält das maximal unterstützte `cpuid`-Argument; `ebx`, `edx` und `ecx` enthalten anschließend die ASCII-Bytes der Hersteller-ID in genau dieser Reihenfolge.
 
-Auch wenn `eax` nie gelesen wird, müssen wir dem Compiler trotzdem mitteilen, dass das Register geändert wurde, damit der Compiler alle Werte, die in diesen Registern waren, vor der asm speichern kann. Dies wird dadurch erreicht, dass es als Ausgabe deklariert wird, aber mit `_` statt eines Variablennamens, was angibt, dass der Ausgabewert verworfen werden soll.
+Auch wenn `eax` später nicht gelesen wird, musst du dem Compiler mitteilen, dass das Register verändert wurde. So kann er vorherige Werte sichern. Dazu wird es als Ausgabe angegeben, aber statt eines Variablennamens steht `_` dort; der Ausgabewert wird dadurch verworfen.
 
-Dieser Code umgeht auch die Einschränkung, dass `ebx` ein reserviertes Register von LLVM ist. Das bedeutet, dass LLVM annimmt, dass es volle Kontrolle über das Register hat und es vor dem Verlassen des asm-Blocks in seinen ursprünglichen Zustand wiederhergestellt werden muss, daher kann es nicht als Eingabe oder Ausgabe verwendet werden **außer** wenn der Compiler es verwendet, um eine allgemeine Registerklasse zu erfüllen (z.B. `in(reg)`). Dies macht `reg`-Operanden gefährlich, wenn reservierte Register verwendet werden, da wir ungewollt unseren Eingaben oder Ausgaben schaden könnten, da sie das gleiche Register teilen.
+Der Code umgeht außerdem die Einschränkung, dass LLVM `ebx` als reserviertes Register behandelt. LLVM geht davon aus, das Register vollständig zu kontrollieren; deshalb muss es vor Verlassen des Assemblyblocks in seinen ursprünglichen Zustand zurückversetzt werden. Es kann daher nicht als Eingabe oder Ausgabe verwendet werden, außer wenn der Compiler es zur Erfüllung einer allgemeinen Registerklasse verwendet, etwa mit `in(reg)`. Registeroperanden der Klasse `reg` sind bei reservierten Registern riskant: Ohne es zu bemerken, könnten Eingabe und Ausgabe dasselbe Register teilen und sich gegenseitig überschreiben.
 
-Um dies zu umgehen, verwenden wir `rdi` zum Speichern des Zeigers auf das Ausgabearray, speichern `ebx` über `push`, lesen von `ebx` innerhalb des asm-Blocks in das Array und stellen dann `ebx` in seinen ursprünglichen Zustand über `pop` wieder her. Die `push` und `pop` verwenden die volle 64-Bit-Version des Registers `rbx`, um sicherzustellen, dass das gesamte Register gespeichert wird. Auf 32-Bit-Zielen würde der Code stattdessen `ebx` in der `push`/`pop` verwenden.
+Hier dient `rdi` als Zeiger auf das Ausgabearray. Der Code sichert `ebx` mit `push`, liest den Wert aus `ebx` innerhalb des Assemblyblocks in das Array und stellt dann `ebx` mit `pop` wieder her. `push` und `pop` verwenden die vollständige 64-Bit-Version `rbx`, damit das ganze Register gesichert wird. Auf 32-Bit-Zielen würde stattdessen `ebx` für `push` und `pop` verwendet.
 
-Dies kann auch mit einer allgemeinen Registerklasse verwendet werden, um ein Zwischenregister für die Verwendung innerhalb des asm-Codes zu erhalten:
-
-```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
-
-// Multiplizieren Sie x mit 6 mithilfe von Schieben und Addieren
-let mut x: u64 = 4;
-unsafe {
-    asm!(
-        "mov {tmp}, {x}",
-        "shl {tmp}, 1",
-        "shl {x}, 2",
-        "add {x}, {tmp}",
-        x = inout(reg) x,
-        tmp = out(reg) _,
-    );
-}
-assert_eq!(x, 4 * 6);
-# }
-```
-
-## Symboloperanden und ABI-Belege
-
-Standardmäßig nimmt `asm!` an, dass der Inhalt jedes Registers, das nicht als Ausgabe angegeben ist, durch den Assembly-Code beibehalten wird. Der \[`clobber_abi`\]-Parameter von `asm!`告诉编译器，根据给定的调用约定 ABI 自动插入必要的覆盖操作数：在该 ABI 中未完全保留的任何寄存器将被视为已覆盖。可以提供多个`clobber_abi`参数，并且将插入所有指定 ABI 的所有覆盖。
+Eine allgemeine Registerklasse kann außerdem ein Scratch-Register für die Verwendung innerhalb des Assemblycodes bereitstellen:
 
 ```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
+fn main() {
+    use std::arch::asm;
 
-extern "C" fn foo(arg: i32) -> i32 {
-    println!("arg = {}", arg);
-    arg * 2
-}
-
-fn call_foo(arg: i32) -> i32 {
+    // Multiply x by 6 using shifts and adds
+    let mut x: u64 = 4;
     unsafe {
-        let result;
         asm!(
-            "call {}",
-            // Funktionszeiger auf aufzurufende Funktion
-            in(reg) foo,
-            // 1. Argument in rdi
-            in("rdi") arg,
-            // Rückgabewert in rax
-            out("rax") result,
-            // Markieren Sie alle Register, die nicht durch die "C"-Aufrufkonvention
-            // beibehalten werden, als belegte.
-            clobber_abi("C"),
+            "mov {tmp}, {x}",
+            "shl {tmp}, 1",
+            "shl {x}, 2",
+            "add {x}, {tmp}",
+            x = inout(reg) x,
+            tmp = out(reg) _,
         );
-        result
     }
+    assert_eq!(x, 4 * 6);
 }
-# }
 ```
+
+## Symboloperanden und ABI-Clobbers
+
+Standardmäßig nimmt `asm!` an, dass der Assemblycode den Inhalt jedes Registers beibehält, das nicht als Ausgabe angegeben wurde. Das Argument `clobber_abi` von `asm!` weist den Compiler an, entsprechend der angegebenen ABI (Aufrufkonvention) automatisch alle erforderlichen Clobber-Operanden einzufügen. Register, die von dieser ABI nicht vollständig erhalten bleiben, gelten dabei als belegt. Mehrere `clobber_abi`-Argumente sind möglich; die Clobbers aller angegebenen ABIs werden eingefügt.
+
+```rust
+fn main() {
+    use std::arch::asm;
+
+    extern "C" fn foo(arg: i32) -> i32 {
+        println!("arg = {}", arg);
+        arg.wrapping_mul(2)
+    }
+
+    fn call_foo(arg: i32) -> i32 {
+        unsafe {
+            let result;
+            asm!(
+                "call {}",
+                // Function pointer to call
+                in(reg) foo as extern "C" fn(i32) -> i32,
+                // 1st argument in rdi
+                in("rdi") arg,
+                // Return value in rax
+                out("rax") result,
+                // Mark all registers which are not preserved by the "C" calling
+                // convention as clobbered.
+                clobber_abi("C"),
+            );
+            result
+        }
+    }
+    assert_eq!(call_foo(21), 42);
+}
+```
+
+Unter x86-64 Linux wird das Argument bei diesem Aufruf über `rdi` übergeben und der Rückgabewert über `rax` gelesen. Erwarte `arg = 21` und den Rückgabewert `42`. Andere Plattformen können andere Argumentregister verwenden.
 
 ## Registervorlagenmodifizierer
 
-In einigen Fällen ist eine feine Kontrolle über die Art und Weise erforderlich, wie ein Registername im Template-String formatiert wird, wenn er eingefügt wird. Dies ist erforderlich, wenn die Assembly-Sprache einer Architektur mehrere Namen für dasselbe Register hat, wobei jeder normalerweise eine "Ansicht" über einen Teil des Registers ist (z.B. die unteren 32 Bits eines 64-Bit-Registers).
+Manchmal musst du genau steuern, wie ein Registername in die Vorlagenzeichenfolge eingesetzt wird. Das ist nötig, wenn die Assemblersprache einer Architektur mehrere Namen für dasselbe Register verwendet. Jeder Name stellt gewöhnlich eine Ansicht auf einen Teil des Registers dar, zum Beispiel auf dessen untere 32 Bits.
 
-Standardmäßig wird der Compiler immer den Namen wählen, der auf die volle Registergröße verweist (z.B. `rax` auf x86-64, `eax` auf x86 usw.).
+Standardmäßig wählt der Compiler immer den Namen für die volle Registergröße, zum Beispiel `rax` auf x86-64 oder `eax` auf x86.
 
-Dieser Standard kann durch die Verwendung von Modifizierern auf den Template-String-Operanden überschrieben werden, genauso wie bei Format-Strings:
-
-```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
-
-let mut x: u16 = 0xab;
-
-unsafe {
-    asm!("mov {0:h}, {0:l}", inout(reg_abcd) x);
-}
-
-assert_eq!(x, 0xabab);
-# }
-```
-
-In diesem Beispiel verwenden wir die `reg_abcd`-Registerklasse, um den Registerzuweisungsalgorithmus auf die 4 legacy x86-Registern (`ax`, `bx`, `cx`, `dx`) zu beschränken, von denen die ersten beiden Bytes unabhängig angesprochen werden können.
-
-Angenommen, der Registerzuweisungsalgorithmus hat entschieden, `x` im `ax`-Register zuzuweisen. Der `h`-Modifizierer wird den Registernamen für das obere Byte dieses Registers ausgeben und der `l`-Modifizierer wird den Registernamen für das untere Byte ausgeben. Der asm-Code wird daher wie folgt erweitert: `mov ah, al`, was das untere Byte des Werts in das obere Byte kopiert.
-
-Wenn Sie einen kleineren Datentyp (z.B. `u16`) mit einem Operanden verwenden und vergessen, Template-Modifizierer zu verwenden, wird der Compiler eine Warnung ausgeben und den richtigen Modifizierer vorschlagen, der verwendet werden soll.
-
-## Speicheradressbetreiber
-
-Manchmal erfordern Assembly-Anweisungen Operanden, die über Speicheradressen/Speicherorte übergeben werden. Sie müssen manuell die von der Zielarchitektur angegebene Speicheradress-Syntax verwenden. Beispielsweise bei x86/x86_64 mit Intel-Assembly-Syntax sollten Sie Eingaben/Ausgaben in `[]` einschließen, um anzuzeigen, dass es sich um Speicheroperanden handelt:
+Wie bei Formatstrings lässt sich dieses Verhalten mit Modifizierern an den Operanden in der Vorlagenzeichenfolge überschreiben:
 
 ```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
+fn main() {
+    use std::arch::asm;
 
-fn load_fpu_control_word(control: u16) {
+    let mut x: u16 = 0xab;
+
     unsafe {
-        asm!("fldcw [{}]", in(reg) &control, options(nostack));
+        asm!("mov {0:h}, {0:l}", inout(reg_abcd) x);
     }
+
+    assert_eq!(x, 0xabab);
 }
-# }
 ```
+
+Hier beschränkt die Registerklasse `reg_abcd` den Registerzuweiser auf die vier älteren x86-Register `ax`, `bx`, `cx` und `dx`. Bei diesen lassen sich die ersten beiden Bytes unabhängig ansprechen.
+
+Angenommen, der Registerzuweiser weist `x` dem Register `ax` zu. Der Modifizierer `h` gibt den Namen des oberen Bytes dieses Registers aus, `l` den des unteren Bytes. Der Assemblycode wird dadurch zu `mov ah, al` erweitert: Das untere Byte des Werts wird in das obere Byte kopiert.
+
+Wenn du mit einem kleineren Datentyp wie `u16` einen Operanden verwendest und den Vorlagenmodifizierer vergisst, gibt der Compiler eine Warnung aus und schlägt den richtigen Modifizierer vor.
+
+## Speicheradressoperanden
+
+Manche Assemblyinstruktionen erwarten Operanden, die über Speicheradressen oder Speicherstellen übergeben werden. Die von der Zielarchitektur vorgegebene Syntax für Speicheradressen musst du selbst verwenden. Bei x86/x86_64 mit Intel-Syntax umschließt du Eingaben und Ausgaben beispielsweise mit `[]`, um Speicheroperanden zu kennzeichnen:
+
+```rust
+fn main() {
+    use std::arch::asm;
+
+    let value: u64 = 37;
+    let copy: u64;
+    unsafe {
+        asm!(
+            "mov {result}, [{address}]",
+            address = in(reg) &value,
+            result = out(reg) copy,
+            options(readonly, nostack),
+        );
+    }
+    assert_eq!(copy, 37);
+}
+```
+
+Die Adresse verweist während des gesamten Lesevorgangs auf ein gültiges `u64`. Die Klammern laden den Inhalt dieser Adresse. Da das Beispiel Speicher liest, wäre `nomem` hier falsch.
 
 ## Labels
 
-Jede Wiederverwendung eines benannten Labels, lokal oder anderswo, kann zu einem Assembler- oder Linkerfehler führen oder kann auch andere seltsame Verhaltensweisen verursachen. Die Wiederverwendung eines benannten Labels kann auf verschiedene Weise passieren, einschließlich:
+Die Wiederverwendung eines benannten Labels kann zu einem Assembler- oder Linkerfehler oder anderem unerwartetem Verhalten führen. Dazu kann es auf verschiedene Weise kommen:
 
-- explizit: Verwendung eines Labels mehrmals in einem `asm!`-Block oder mehrmals in verschiedenen Blöcken.
-- implizit über Inlining: Der Compiler ist berechtigt, mehrere Kopien eines `asm!`-Blocks zu instanziieren, z.B. wenn die Funktion, die ihn enthält, an mehreren Stellen inlined wird.
-- implizit über LTO: LTO kann dazu führen, dass Code aus _anderen Crates_ in die gleiche Codegenerierungs-Einheit platziert wird und daher beliebige Labels mitbringen kann.
+- ausdrücklich: Ein Label wird innerhalb eines `asm!`-Blocks oder in mehreren Blöcken wiederholt.
+- implizit durch Inlining: Der Compiler darf mehrere Kopien eines `asm!`-Blocks erzeugen, etwa wenn die enthaltende Funktion an mehreren Stellen inline eingesetzt wird.
+- implizit durch LTO: LTO kann Code aus anderen Crates in dieselbe Codegenerierungseinheit übernehmen und dadurch beliebige Labels einbringen.
 
-Als Ergebnis sollten Sie nur GNU-Assembler **numerische** \[lokale Labels\] innerhalb des Inline-Assembly-Codes verwenden. Das Definieren von Symbolen im Assembly-Code kann aufgrund doppelter Symboldefinitionen zu Assembler- und/oder Linkerfehlern führen.
+Verwende deshalb innerhalb von Inline-Assembly nur **numerische** lokale Labels des GNU-Assemblers. Symbole im Assemblycode zu definieren kann wegen doppelter Symboldefinitionen zu Assembler- oder Linkerfehlern führen.
 
-Außerdem bei x86, wenn die standardmäßige Intel-Syntax verwendet wird, aufgrund eines \[LLVM-Bugs\] sollten Sie keine Labels verwenden, die ausschließlich aus `0` und `1` Ziffern bestehen, z.B. `0`, `11` oder `101010`, da sie möglicherweise als binäre Werte interpretiert werden. Die Verwendung von `options(att_syntax)` vermeidet jede Mehrdeutigkeit, aber das wirkt sich auf die Syntax des gesamten `asm!`-Blocks aus. (Siehe [Optionen](#optionen), unten, für mehr Informationen zu `optionen`.)
+Bei x86 mit der voreingestellten Intel-Syntax solltest du außerdem Labels vermeiden, die nur aus den Ziffern `0` und `1` bestehen, zum Beispiel `0`, `11` oder `101010`. Wegen möglicher Verwechslung mit binären Literalen könnten sie als Binärwerte interpretiert werden. `options(att_syntax)` beseitigt diese Mehrdeutigkeit, ändert aber die Syntax des gesamten `asm!`-Blocks. Weitere Informationen stehen im letzten Abschnitt zu `options`.
 
 ```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
+fn main() {
+    use std::arch::asm;
 
-let mut a = 0;
-unsafe {
-    asm!(
-        "mov {0}, 10",
-        "2:",
-        "sub {0}, 1",
-        "cmp {0}, 3",
-        "jle 2f",
-        "jmp 2b",
-        "2:",
-        "add {0}, 2",
-        out(reg) a
-    );
+    let a: u64;
+    unsafe {
+        asm!(
+            "mov {0}, 10",
+            "2:",
+            "sub {0}, 1",
+            "cmp {0}, 3",
+            "jle 2f",
+            "jmp 2b",
+            "2:",
+            "add {0}, 2",
+            out(reg) a
+        );
+    }
+    assert_eq!(a, 5);
 }
-assert_eq!(a, 5);
-# }
 ```
 
-Dies wird den Wert des `{0}`-Registers von 10 auf 3 dekrementieren, dann 2 hinzufügen und ihn in `a` speichern.
+Der Wert des Registers `{0}` wird von 10 bis 3 heruntergezählt. Anschließend werden 2 addiert und das Ergebnis in `a` gespeichert.
 
-Dieses Beispiel zeigt ein paar Dinge:
+Das Beispiel zeigt zwei Dinge:
 
-- Erstens, dass die gleiche Zahl als Label mehrmals im selben Inline-Block verwendet werden kann.
-- Zweitens, dass wenn ein numerisches Label als Referenz verwendet wird (z.B. als Anweisungsoperand), den Suffixen "b" ("rückwärts") oder "f" ("vorwärts") zum numerischen Label hinzugefügt werden sollte. Es wird dann auf das nächste von dieser Zahl definierte Label in diese Richtung verweisen.
+- Dieselbe Zahl kann innerhalb desselben Inline-Blocks mehrfach als Label verwendet werden.
+- Wird ein numerisches Label als Referenz verwendet, etwa als Operand einer Instruktion, werden die Suffixe „b“ (zurück) oder „f“ (vorwärts) angehängt. Die Referenz zeigt dann auf das nächstgelegene Label mit dieser Zahl in der angegebenen Richtung.
 
 ## Optionen
 
-Standardmäßig wird ein Inline-Assembly-Block auf die gleiche Weise behandelt wie ein externer FFI-Funktionsaufruf mit einer benutzerdefinierten Aufrufkonvention: es kann Speicher lesen/schreiben, beobachtbare Seiteneffekte haben usw. In vielen Fällen ist es jedoch wünschenswert, dem Compiler mehr Informationen über das zu geben, was der Assembly-Code tatsächlich tut, damit er besser optimieren kann.
+Standardmäßig wird ein Inline-Assembly-Block wie ein externer FFI-Funktionsaufruf mit benutzerdefinierter Aufrufkonvention behandelt: Er kann Speicher lesen und schreiben, beobachtbare Seiteneffekte haben und Ähnliches. Oft ist es jedoch sinnvoll, dem Compiler genauer mitzuteilen, was der Assemblycode tatsächlich tut, damit er besser optimieren kann.
 
-Nehmen wir unser vorheriges Beispiel eines `add`-Befehls:
+Sehen wir uns das vorherige Beispiel mit der Instruktion `add` an:
 
 ```rust
-# #[cfg(target_arch = "x86_64")] {
-use std::arch::asm;
+fn main() {
+    use std::arch::asm;
 
-let mut a: u64 = 4;
-let b: u64 = 4;
-unsafe {
-    asm!(
-        "add {0}, {1}",
-        inlateout(reg) a, in(reg) b,
-        options(pure, nomem, nostack),
-    );
+    let mut a: u64 = 4;
+    let b: u64 = 4;
+    unsafe {
+        asm!(
+            "add {0}, {1}",
+            inlateout(reg) a, in(reg) b,
+            options(pure, nomem, nostack),
+        );
+    }
+    assert_eq!(a, 8);
 }
-assert_eq!(a, 8);
-# }
 ```
 
-Optionen können als optionaler letzter Parameter an das `asm!`-Makro übergeben werden. Wir haben hier drei Optionen angegeben:
+Optionen können als optionales letztes Argument an das Makro `asm!` übergeben werden. Hier sind drei Optionen angegeben:
 
-- `pure` bedeutet, dass der asm-Code keine beobachtbaren Seiteneffekte hat und dass seine Ausgabe ausschließlich von seinen Eingaben abhängt. Dies ermöglicht es dem Compiler-Optimierer, den Inline-asm weniger oft aufzurufen oder ihn sogar vollständig zu eliminieren.
-- `nomem` bedeutet, dass der asm-Code nicht auf Speicher liest oder schreibt. Standardmäßig wird der Compiler annehmen, dass Inline-Assembly beliebige Speicheradressen lesen oder schreiben kann, auf die es zugreifen kann (z.B. über einen als Operand übergebenen Zeiger oder eine globale Variable).
-- `nostack` bedeutet, dass der asm-Code keine Daten auf den Stapel pusht. Dies ermöglicht es dem Compiler, Optimierungen wie die Stack-Red-Zone auf x86-64 zu verwenden, um Stack-Zeiger-Anpassungen zu vermeiden.
+- `pure` bedeutet, dass der Assemblycode keine beobachtbaren Seiteneffekte hat und seine Ausgabe ausschließlich von den Eingaben abhängt. Der Compileroptimierer darf den Inline-Assemblycode dadurch seltener aufrufen oder vollständig entfernen.
+- `nomem` bedeutet, dass der Assemblycode keinen Speicher liest oder beschreibt. Standardmäßig nimmt der Compiler an, Inline-Assembly könne auf jede für sie erreichbare Speicheradresse zugreifen, etwa über einen übergebenen Zeiger oder eine globale Variable.
+- `nostack` bedeutet, dass der Assemblycode keine Daten auf den Stack legt. Damit kann der Compiler zum Beispiel auf x86-64 die Stack-Red-Zone nutzen und Anpassungen des Stackzeigers vermeiden.
 
-Diese ermöglichen es dem Compiler, den Code mit `asm!` besser zu optimieren, z.B. indem er reine `asm!`-Blöcke eliminieren kann, deren Ausgabe nicht benötigt wird.
+Diese Angaben verbessern die Optimierung von Code mit `asm!`. Beispielsweise können reine `asm!`-Blöcke entfallen, wenn ihre Ausgabe nicht benötigt wird.
 
-Siehe die [Referenz](https://doc.rust-lang.org/stable/reference/inline-assembly.html) für die vollständige Liste der verfügbaren Optionen und ihrer Auswirkungen.
+Die vollständige Liste der verfügbaren Optionen und ihrer Auswirkungen findest du in der [Referenz](https://doc.rust-lang.org/stable/reference/inline-assembly.html).

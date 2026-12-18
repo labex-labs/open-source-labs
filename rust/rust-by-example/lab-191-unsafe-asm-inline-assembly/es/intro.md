@@ -1,5 +1,5 @@
 # Introducción
 
-En este laboratorio, exploraremos el uso de la ensamblado en línea en Rust utilizando la macro `asm!`. Cubriremos el uso básico del ensamblado en línea, entradas y salidas, operandos de salida tardía, operandos de registro explícitos, registros afectados, operandos de símbolo y afectaciones ABI, modificadores de plantilla de registro, operandos de dirección de memoria, etiquetas y opciones para optimizar el código de ensamblado.
+En este laboratorio explorarás el ensamblado en línea de Rust mediante la macro `asm!`. Verás su uso básico, operandos de entrada y salida, salidas tardías, registros explícitos y alterados, operandos de símbolo y convenciones ABI, modificadores de plantilla de registro, direcciones de memoria, etiquetas y opciones que permiten optimizar el ensamblado.
 
-> **Nota:** Si el laboratorio no especifica un nombre de archivo, puede usar cualquier nombre de archivo que desee. Por ejemplo, puede usar `main.rs`, compilar y ejecutarlo con `rustc main.rs && ./main`.
+Trabaja en un entorno x86-64 Linux con una versión estable reciente de Rust. Cada ejemplo es un programa completo e independiente. Guarda un bloque cada vez como `main.rs`. Ejecuta `rustc main.rs && ./main` y luego `rustc -O main.rs && ./main` para comparar las compilaciones. Si una aserción se cumple, no se imprime nada; los ejemplos que muestran un valor indican qué salida esperar.
