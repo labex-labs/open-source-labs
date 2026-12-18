@@ -8,4 +8,4 @@ Sobald die Datei geöffnet ist, können ihre Inhalte mit der `read_to_string`-Me
 
 Im bereitgestellten Beispiel werden die Inhalte der `hello.txt`-Datei gelesen und auf der Konsole ausgegeben. Das `drop`-Trait wird verwendet, um sicherzustellen, dass die Datei geschlossen wird, wenn das `file`-Objekt außer Gültigkeitsbereich gelangt.
 
-> **Hinweis:** Wenn das Lab keinen Dateinamen angibt, können Sie einen beliebigen Dateinamen verwenden. Beispielsweise können Sie `main.rs` verwenden, es mit `rustc main.rs &&./main` kompilieren und ausführen.
+> **Hinweis:** Wenn das Lab keinen Dateinamen angibt, können Sie einen beliebigen Dateinamen verwenden. Beispielsweise können Sie `main.rs` verwenden, es mit `rustc main.rs && ./main` kompilieren und ausführen.

@@ -10,4 +10,4 @@ Si vous avez besoin de travailler avec des chaînes d'octets, Rust fournit des l
 
 Il est important de noter que `str` et `String` doivent toujours être des séquences UTF-8 valides. Si vous avez besoin de travailler avec des chaînes dans différentes encodages, vous pouvez utiliser des boîtes à outils externes comme `encoding` pour effectuer des conversions entre les encodages de caractères.
 
-> **Note** : Si le laboratoire ne spécifie pas de nom de fichier, vous pouvez utiliser n'importe quel nom de fichier que vous voulez. Par exemple, vous pouvez utiliser `main.rs`, le compiler et l'exécuter avec `rustc main.rs &&./main`.
+> **Note** : Si le laboratoire ne spécifie pas de nom de fichier, vous pouvez utiliser n'importe quel nom de fichier que vous voulez. Par exemple, vous pouvez utiliser `main.rs`, le compiler et l'exécuter avec `rustc main.rs && ./main`.

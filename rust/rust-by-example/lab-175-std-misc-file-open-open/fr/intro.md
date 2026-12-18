@@ -8,4 +8,4 @@ Une fois le fichier ouvert, son contenu peut être lu en utilisant la méthode `
 
 Dans l'exemple fourni, le contenu du fichier `hello.txt` est lu et affiché à la console. Le trait `drop` est utilisé pour s'assurer que le fichier est fermé lorsque l'objet `file` sort de portée.
 
-> **Note:** Si le laboratoire ne spécifie pas de nom de fichier, vous pouvez utiliser n'importe quel nom de fichier que vous voulez. Par exemple, vous pouvez utiliser `main.rs`, le compiler et l'exécuter avec `rustc main.rs &&./main`.
+> **Note:** Si le laboratoire ne spécifie pas de nom de fichier, vous pouvez utiliser n'importe quel nom de fichier que vous voulez. Par exemple, vous pouvez utiliser `main.rs`, le compiler et l'exécuter avec `rustc main.rs && ./main`.

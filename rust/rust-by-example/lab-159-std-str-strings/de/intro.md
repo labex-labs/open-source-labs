@@ -10,4 +10,4 @@ Wenn Sie mit Byte-Strings arbeiten müssen, bietet Rust Byte-Stringliterale mit 
 
 Es ist wichtig zu beachten, dass `str` und `String` immer gültige UTF-8-Sequenzen sein müssen. Wenn Sie mit Strings in anderen Codierungen arbeiten müssen, können Sie externe Crates wie `encoding` verwenden, um Umwandlungen zwischen Zeichensätzen durchzuführen.
 
-> **Hinweis:** Wenn das Lab keinen Dateinamen angibt, können Sie einen beliebigen Dateinamen verwenden. Beispielsweise können Sie `main.rs` verwenden und es mit `rustc main.rs &&./main` kompilieren und ausführen.
+> **Hinweis:** Wenn das Lab keinen Dateinamen angibt, können Sie einen beliebigen Dateinamen verwenden. Beispielsweise können Sie `main.rs` verwenden und es mit `rustc main.rs && ./main` kompilieren und ausführen.

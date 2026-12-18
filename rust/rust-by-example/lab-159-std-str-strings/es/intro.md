@@ -10,4 +10,4 @@ Si es necesario trabajar con cadenas de bytes, Rust proporciona literales de cad
 
 Es importante tener en cuenta que `str` y `String` deben siempre ser secuencias UTF-8 válidas. Si es necesario trabajar con cadenas en diferentes codificaciones, se pueden utilizar cajas externas como `encoding` para realizar conversiones entre codificaciones de caracteres.
 
-> **Nota:** Si el laboratorio no especifica un nombre de archivo, puede utilizar cualquier nombre de archivo que desee. Por ejemplo, puede utilizar `main.rs`, compilar y ejecutarlo con `rustc main.rs &&./main`.
+> **Nota:** Si el laboratorio no especifica un nombre de archivo, puede utilizar cualquier nombre de archivo que desee. Por ejemplo, puede utilizar `main.rs`, compilar y ejecutarlo con `rustc main.rs && ./main`.

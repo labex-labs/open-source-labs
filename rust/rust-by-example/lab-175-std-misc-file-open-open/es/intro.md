@@ -8,4 +8,4 @@ Una vez que el archivo está abierto, su contenido se puede leer utilizando el m
 
 En el ejemplo proporcionado, se lee el contenido del archivo `hello.txt` y se imprime en la consola. La característica `drop` se utiliza para asegurarse de que el archivo se cierre cuando el objeto `file` sale del ámbito.
 
-> **Nota:** Si el laboratorio no especifica un nombre de archivo, puede utilizar cualquier nombre de archivo que desee. Por ejemplo, puede utilizar `main.rs`, compilar y ejecutarlo con `rustc main.rs &&./main`.
+> **Nota:** Si el laboratorio no especifica un nombre de archivo, puede utilizar cualquier nombre de archivo que desee. Por ejemplo, puede utilizar `main.rs`, compilar y ejecutarlo con `rustc main.rs && ./main`.
