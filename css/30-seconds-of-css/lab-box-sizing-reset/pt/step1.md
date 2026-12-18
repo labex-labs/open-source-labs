@@ -2,7 +2,7 @@
 
 `index.html` e `style.css` já foram fornecidos na VM.
 
-Para garantir que a `width` (largura) e a `height` (altura) de um elemento não sejam afetadas por `border` (borda) ou `padding` (preenchimento), use a propriedade CSS `box-sizing: border-box`. Isso inclui o `padding` e a `border` no cálculo da `width` e `height` do elemento. Se você deseja herdar a propriedade `box-sizing` de um elemento pai, use `box-sizing: inherit`.
+Para que as dimensões definidas por `width` e `height` não sejam afetadas por `border` ou `padding`, use a propriedade CSS `box-sizing: border-box`. Ela inclui `padding` e `border` no cálculo de `width` e `height`. Para herdar `box-sizing` de um elemento pai, use `box-sizing: inherit`.
 
 Aqui está um exemplo de como usar a propriedade `box-sizing` com dois elementos `div`:
 

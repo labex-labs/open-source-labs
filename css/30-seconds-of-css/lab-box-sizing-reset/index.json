@@ -86,12 +86,12 @@
   "i18n": [
     {
       "lang": "zh",
-      "title": "CSS 中的盒模型大小重置",
-      "description": "在本实验中，我们将探讨 CSS 编程中的盒模型大小重置概念。本实验将介绍如何重置盒模型，并防止元素的宽度和高度受到边框或内边距的影响。在实验结束时，你将全面了解盒模型大小属性，以及如何使用它来优化网页设计。",
+      "title": "CSS 盒模型大小重置",
+      "description": "学习如何在 CSS 中重置盒模型，使用 box-sizing 属性避免元素宽高受到边框和内边距的影响。",
       "meta": {
-        "title": "掌握 CSS 中的盒模型大小重置",
-        "description": "探索 CSS 编程中的盒模型大小重置概念，并学习如何重置盒模型以优化网页设计。",
-        "keywords": "CSS，网页设计，盒模型大小，CSS 实践，边框盒，盒模型，CSS 游乐场，CSS 实验，CSS 练习"
+        "title": "CSS 盒模型大小重置",
+        "description": "了解 box-sizing: border-box 和 box-sizing: inherit 的用法，掌握盒模型重置对网页布局的影响。",
+        "keywords": "CSS，盒模型，box-sizing，网页设计，边框，内边距，CSS 实践"
       },
       "details": {
         "steps": [
@@ -100,23 +100,23 @@
             "text": "zh/step1.md",
             "verify": [
               {
-                "name": "验证网络服务的运行状态",
+                "name": "检查 Web 服务是否正在运行",
                 "file": "verify1-1.sh",
-                "hint": "请点击右下角的“Go Live”在端口 8080 上运行网络服务。然后，你可以刷新“Web 8080”标签页来预览网页。",
+                "hint": "点击右下角的“Go Live”，在端口 8080 上启动 Web 服务。然后刷新“Web 8080”标签页预览网页。",
                 "timeout": 0,
                 "showstderr": true
               },
               {
-                "name": "验证 index.html 的修改状态",
+                "name": "检查 index.html 是否已修改",
                 "file": "verify1-2.sh",
-                "hint": "请按照步骤完成实验。",
+                "hint": "请按照步骤完成实验，并确认已修改 `index.html`。",
                 "timeout": 0,
                 "showstderr": true
               },
               {
-                "name": "验证 style.css 的修改状态",
+                "name": "检查 style.css 是否已修改",
                 "file": "verify1-3.sh",
-                "hint": "请按照步骤完成实验。",
+                "hint": "请按照步骤完成实验，并确认已修改 `style.css`。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -135,37 +135,37 @@
     },
     {
       "lang": "es",
-      "title": "Reset de Box-Sizing en CSS",
-      "description": "En este laboratorio, exploraremos el concepto de Reset de Box-Sizing en la programación CSS. El laboratorio cubrirá cómo restablecer el modelo de caja y evitar que el ancho y el alto de un elemento se vean afectados por el borde o el relleno. Al final del laboratorio, tendrás una comprensión profunda de la propiedad box-sizing y cómo se puede utilizar para mejorar el diseño de tus páginas web.",
+      "title": "Restablecimiento de Box-Sizing en CSS",
+      "description": "Explora el restablecimiento del modelo de caja en CSS y aprende a evitar que los bordes y el relleno alteren las dimensiones de los elementos mediante box-sizing.",
       "meta": {
-        "title": "Dominando el Reset de Box-Sizing en CSS",
-        "description": "Explora el concepto de Reset de Box-Sizing en la programación CSS y aprende cómo restablecer el modelo de caja para un mejor diseño web.",
-        "keywords": "css, diseño web, tamaño de caja, práctica de css, caja con borde, modelo de caja, playground de css, laboratorio de css, ejercicios de css"
+        "title": "Dominio del restablecimiento de Box-Sizing en CSS",
+        "description": "Explora el restablecimiento de Box-Sizing en CSS y aprende a restablecer el modelo de caja para mejorar el diseño web.",
+        "keywords": "CSS, diseño web, box sizing, práctica de CSS, border box, modelo de caja, CSS playground, laboratorio CSS, ejercicios CSS"
       },
       "details": {
         "steps": [
           {
-            "title": "Reset de Box-Sizing",
+            "title": "Restablecimiento de Box-Sizing",
             "text": "es/step1.md",
             "verify": [
               {
-                "name": "Verificar el estado de ejecución del servicio web",
+                "name": "Verificar que el servicio web esté en ejecución",
                 "file": "verify1-1.sh",
-                "hint": "Haga clic en 'Go Live' en la esquina inferior derecha para ejecutar el servicio web en el puerto 8080. Luego, puede actualizar la pestaña **Web 8080** para previsualizar la página web.",
+                "hint": "Haz clic en Go Live, en la esquina inferior derecha, para iniciar el servicio web en el puerto 8080. Después actualiza la pestaña Web 8080 para previsualizar la página.",
                 "timeout": 0,
                 "showstderr": true
               },
               {
-                "name": "Verificar el estado de la modificación de index.html",
+                "name": "Verificar la modificación de index.html",
                 "file": "verify1-2.sh",
-                "hint": "Siga los pasos para completar el laboratorio.",
+                "hint": "Sigue los pasos para completar el laboratorio.",
                 "timeout": 0,
                 "showstderr": true
               },
               {
-                "name": "Verificar el estado de la modificación de style.css",
+                "name": "Verificar la modificación de style.css",
                 "file": "verify1-3.sh",
-                "hint": "Siga los pasos para completar el laboratorio.",
+                "hint": "Sigue los pasos para completar el laboratorio.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -234,11 +234,11 @@
     {
       "lang": "de",
       "title": "Box-Sizing-Reset in CSS",
-      "description": "In diesem Lab werden wir das Konzept des Box-Sizing-Resets in der CSS-Programmierung erkunden. Das Lab behandelt, wie das Box-Modell zurückgesetzt und verhindert werden kann, dass die Breite und Höhe eines Elements durch den Rand oder das Innenabstand beeinflusst werden. Am Ende des Labs werden Sie das box-sizing-Eigenschaft vollständig verstehen und wissen, wie es zur Verbesserung der Gestaltung Ihrer Webseiten verwendet werden kann.",
+      "description": "In diesem Lab lernst du den Box-Sizing-Reset in CSS kennen. Du setzt das Box-Modell so zurück, dass border und padding die width und height eines Elements nicht beeinflussen. Anschließend weißt du, wie sich die Eigenschaft box-sizing für ein verlässliches Seitenlayout einsetzen lässt.",
       "meta": {
-        "title": "Meisterhaftes Box-Sizing-Reset in CSS",
-        "description": "Erkunden Sie das Konzept des Box-Sizing-Resets in der CSS-Programmierung und lernen Sie, wie Sie das Box-Modell zurücksetzen, um die Webgestaltung zu verbessern.",
-        "keywords": "css, web design, box sizing, css Übung, border box, box modell, css Spielplatz, css Lab, css Übungen"
+        "title": "Box-Sizing-Reset in CSS meistern",
+        "description": "Lerne den Box-Sizing-Reset in CSS kennen und setze das Box-Modell so zurück, dass border und padding die Abmessungen eines Elements nicht verändern.",
+        "keywords": "css, Webdesign, Box-Sizing, CSS-Übung, border-box, Box-Modell, CSS-Spielplatz, CSS-Lab, CSS-Übungen"
       },
       "details": {
         "steps": [
@@ -247,23 +247,23 @@
             "text": "de/step1.md",
             "verify": [
               {
-                "name": "Überprüfen des Laufzustands des Webdiensts",
+                "name": "Laufstatus des Webdiensts prüfen",
                 "file": "verify1-1.sh",
-                "hint": "Bitte klicken Sie auf 'Go Live' in der unteren rechten Ecke, um den Webdienst auf Port 8080 auszuführen. Anschließend können Sie die Registerkarte **Web 8080** aktualisieren, um die Webseite anzuschauen.",
+                "hint": "Klicke unten rechts auf 'Go Live', um den Webdienst auf Port 8080 zu starten. Aktualisiere anschließend den Tab **Web 8080**, um die Webseite in der Vorschau zu sehen.",
                 "timeout": 0,
                 "showstderr": true
               },
               {
-                "name": "Überprüfen des Status der Änderungen an index.html",
+                "name": "Änderungen an index.html prüfen",
                 "file": "verify1-2.sh",
-                "hint": "Bitte folgen Sie den Schritten, um das Lab abzuschließen.",
+                "hint": "Folge den Schritten, um das Lab abzuschließen.",
                 "timeout": 0,
                 "showstderr": true
               },
               {
-                "name": "Überprüfen des Status der Änderungen an style.css",
+                "name": "Änderungen an style.css prüfen",
                 "file": "verify1-3.sh",
-                "hint": "Bitte folgen Sie den Schritten, um das Lab abzuschließen.",
+                "hint": "Folge den Schritten, um das Lab abzuschließen.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -282,12 +282,12 @@
     },
     {
       "lang": "ja",
-      "title": "CSS におけるボックスサイズのリセット",
-      "description": "この実験では、CSS プログラミングにおけるボックスサイズのリセットの概念を探ります。この実験では、ボックスモデルをリセットし、要素の幅と高さが境界線や余白の影響を受けないようにする方法を学びます。実験が終了するとき、あなたはボックスサイズプロパティとそれがどのように使われてウェブページのデザインを向上させることができるかを十分に理解しているでしょう。",
+      "title": "CSS のボックスサイズをリセットする",
+      "description": "CSS の box-sizing を使って、border と padding を含めた width と height の計算方法を制御します。",
       "meta": {
-        "title": "CSS のボックスサイズリセットをマスターする",
-        "description": "CSS プログラミングにおけるボックスサイズのリセットの概念を探り、ウェブデザインを向上させるためにボックスモデルをリセットする方法を学びましょう。",
-        "keywords": "css, ウェブデザイン，ボックスサイズ，css 練習，境界線ボックス，ボックスモデル，css プレイグラウンド，css 実験，css 演習"
+        "title": "CSS のボックスサイズリセット",
+        "description": "CSS の box-sizing プロパティを使い、border と padding が要素の width と height に与える影響を制御する方法を学びます。",
+        "keywords": "CSS, ボックスモデル, box-sizing, width, height, border, padding, Web デザイン"
       },
       "details": {
         "steps": [
@@ -296,23 +296,23 @@
             "text": "ja/step1.md",
             "verify": [
               {
-                "name": "ウェブサービスの実行状態を確認する",
+                "name": "Web サービスの起動状態を確認する",
                 "file": "verify1-1.sh",
-                "hint": "右下隅の「Go Live」をクリックして 8080 ポートでウェブサービスを実行してください。その後、**Web 8080** タブを更新してウェブページをプレビューできます。",
+                "hint": "右下の 'Go Live' をクリックしてポート 8080 で Web サービスを起動してください。その後、**Web 8080** タブを更新してページをプレビューします。",
                 "timeout": 0,
                 "showstderr": true
               },
               {
                 "name": "index.html の変更状態を確認する",
                 "file": "verify1-2.sh",
-                "hint": "実験を完了する手順に従ってください。",
+                "hint": "手順に従って実験を完了してください。",
                 "timeout": 0,
                 "showstderr": true
               },
               {
                 "name": "style.css の変更状態を確認する",
                 "file": "verify1-3.sh",
-                "hint": "実験を完了する手順に従ってください。",
+                "hint": "手順に従って実験を完了してください。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -331,37 +331,37 @@
     },
     {
       "lang": "ru",
-      "title": "Сброс размеров коробки в CSS",
-      "description": "В этом практическом занятии мы изучим концепцию сброса размеров коробки в программировании CSS. В практическом занятии будет показано, как сбросить модель коробки и предотвратить влияние ширины и высоты элемента от границы или отступов. В конце практического занятия вы глубоко освоите свойство размеров коробки и научитесь использовать его для улучшения дизайна своих веб-страниц.",
+      "title": "Сброс модели блока в CSS",
+      "description": "Изучите сброс модели блока в CSS: задайте размеры элемента так, чтобы border и padding учитывались внутри width и height, и примените свойство box-sizing при оформлении веб-страниц.",
       "meta": {
-        "title": "Мастерство сброса размеров коробки в CSS",
-        "description": "Изучите концепцию сброса размеров коробки в программировании CSS и узнайте, как сбросить модель коробки для улучшения веб-дизайна.",
-        "keywords": "css, веб-дизайн, размер коробки, практика css, граница коробки, модель коробки, css-площадка, css-практическое занятие, упражнения по css"
+        "title": "Сброс модели блока в CSS: свойство box-sizing",
+        "description": "Разберитесь, как сброс box model и box-sizing: border-box влияют на размеры элементов, границы и внутренние отступы.",
+        "keywords": "CSS, веб-дизайн, модель блока, box model, box-sizing, border-box, CSS-практика, CSS-упражнения"
       },
       "details": {
         "steps": [
           {
-            "title": "Сброс размеров коробки",
+            "title": "Сброс модели блока",
             "text": "ru/step1.md",
             "verify": [
               {
-                "name": "Проверить статус работы веб-сервиса",
+                "name": "Проверьте, что веб-сервис запущен",
                 "file": "verify1-1.sh",
-                "hint": "Пожалуйста, нажмите кнопку 'Go Live' в нижнем правом углу, чтобы запустить веб-сервис на порту 8080. Затем вы можете обновить вкладку **Web 8080**, чтобы просмотреть веб-страницу.",
+                "hint": "Нажмите 'Go Live' в правом нижнем углу, чтобы запустить веб-сервис на порту 8080. Затем обновите вкладку **Web 8080**, чтобы просмотреть страницу.",
                 "timeout": 0,
                 "showstderr": true
               },
               {
-                "name": "Проверить статус изменения index.html",
+                "name": "Проверьте изменение файла index.html",
                 "file": "verify1-2.sh",
-                "hint": "Пожалуйста, следуйте шагам, чтобы завершить практическое занятие.",
+                "hint": "Следуйте инструкциям шаг за шагом, чтобы выполнить лабораторную работу.",
                 "timeout": 0,
                 "showstderr": true
               },
               {
-                "name": "Проверить статус изменения style.css",
+                "name": "Проверьте изменение файла style.css",
                 "file": "verify1-3.sh",
-                "hint": "Пожалуйста, следуйте шагам, чтобы завершить практическое занятие.",
+                "hint": "Следуйте инструкциям шаг за шагом, чтобы выполнить лабораторную работу.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -380,12 +380,12 @@
     },
     {
       "lang": "ko",
-      "title": "CSS 의 Box-Sizing Reset",
-      "description": "이 랩에서는 CSS 프로그래밍에서 Box-Sizing Reset 의 개념을 탐구합니다. 랩에서는 박스 모델을 재설정하고 요소의 너비와 높이가 border 또는 padding 의 영향을 받지 않도록 하는 방법을 다룹니다. 랩을 마치면 box-sizing 속성과 이를 사용하여 웹 페이지 디자인을 향상시키는 방법에 대한 완벽한 이해를 얻게 될 것입니다.",
+      "title": "CSS에서 Box-Sizing Reset 적용하기",
+      "description": "CSS에서 Box-Sizing Reset을 적용해 박스 모델을 초기화하고 `width`와 `height` 계산에 `border`와 `padding`을 포함하는 방법을 익힙니다.",
       "meta": {
-        "title": "CSS 에서 Box-Sizing Reset 마스터하기",
-        "description": "CSS 프로그래밍에서 Box-Sizing Reset 의 개념을 탐구하고 향상된 웹 디자인을 위해 박스 모델을 재설정하는 방법을 배우세요.",
-        "keywords": "css, 웹 디자인, box sizing, css 연습, border box, 박스 모델, css 플레이그라운드, css 랩, css 튜토리얼"
+        "title": "CSS Box-Sizing Reset: 일관된 요소 크기 설정하기",
+        "description": "`box-sizing: border-box`와 `box-sizing: inherit`를 사용해 CSS 박스 모델을 초기화하고 요소의 `width`, `height`, `border`, `padding`을 다루는 방법을 알아봅니다.",
+        "keywords": "CSS, Box-Sizing Reset, box-sizing, 박스 모델, border-box, 요소 크기, CSS 실습, 웹 디자인"
       },
       "details": {
         "steps": [
@@ -396,21 +396,21 @@
               {
                 "name": "웹 서비스 실행 상태 확인",
                 "file": "verify1-1.sh",
-                "hint": "오른쪽 하단의 'Go Live'를 클릭하여 웹 서비스를 포트 8080 에서 실행하세요. 그런 다음 **Web 8080** 탭을 새로 고쳐 웹 페이지를 미리 볼 수 있습니다.",
+                "hint": "오른쪽 아래의 Go Live를 클릭해 포트 8080에서 웹 서비스를 실행하세요. 그런 다음 Web 8080 탭을 새로 고쳐 페이지를 미리 보세요.",
                 "timeout": 0,
                 "showstderr": true
               },
               {
                 "name": "index.html 수정 상태 확인",
                 "file": "verify1-2.sh",
-                "hint": "랩을 완료하려면 단계를 따르세요.",
+                "hint": "단계를 따라 실습을 완료하세요.",
                 "timeout": 0,
                 "showstderr": true
               },
               {
                 "name": "style.css 수정 상태 확인",
                 "file": "verify1-3.sh",
-                "hint": "랩을 완료하려면 단계를 따르세요.",
+                "hint": "단계를 따라 실습을 완료하세요.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -429,12 +429,12 @@
     },
     {
       "lang": "pt",
-      "title": "Box-Sizing Reset em CSS",
-      "description": "Neste laboratório, exploraremos o conceito de Box-Sizing Reset na programação CSS. O laboratório abordará como resetar o box-model e evitar que a largura e a altura de um elemento sejam afetadas por border ou padding. Ao final do laboratório, você terá uma compreensão completa da propriedade box-sizing e como ela pode ser usada para aprimorar o design de suas páginas web.",
+      "title": "Box-Sizing Reset",
+      "description": "Entenda o Box-Sizing Reset em CSS e use `box-sizing` para impedir que `border` e `padding` alterem as dimensões definidas por `width` e `height`.",
       "meta": {
-        "title": "Dominando o Box-Sizing Reset em CSS",
-        "description": "Explore o conceito de Box-Sizing Reset na programação CSS e aprenda como resetar o box-model para um design web aprimorado.",
-        "keywords": "css, design web, box sizing, prática css, border box, box model, playground css, laboratório css, exercícios css"
+        "title": "Box-Sizing Reset em CSS",
+        "description": "Aprenda a usar `box-sizing: border-box` e `box-sizing: inherit` para controlar o modelo de caixa e o dimensionamento de elementos.",
+        "keywords": "CSS, Box-Sizing Reset, box-sizing, width, height, border, padding, modelo de caixa, prática de CSS"
       },
       "details": {
         "steps": [
@@ -443,9 +443,9 @@
             "text": "pt/step1.md",
             "verify": [
               {
-                "name": "Verificar o status de execução do serviço web",
+                "name": "Verificar se o serviço web está em execução",
                 "file": "verify1-1.sh",
-                "hint": "Por favor, clique em 'Go Live' no canto inferior direito para executar o serviço web na porta 8080. Em seguida, você pode atualizar a aba **Web 8080** para visualizar a página web.",
+                "hint": "Clique em 'Go Live' no canto inferior direito para iniciar o serviço web na porta 8080. Em seguida, atualize a aba **Web 8080** para visualizar a página.",
                 "timeout": 0,
                 "showstderr": true
               },

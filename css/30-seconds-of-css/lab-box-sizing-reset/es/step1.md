@@ -1,10 +1,10 @@
-# Reset de Box-Sizing
+# Restablecimiento de Box-Sizing
 
-`index.html` y `style.css` ya se han proporcionado en la máquina virtual.
+`index.html` y `style.css` ya están disponibles en la máquina virtual.
 
-Para garantizar que el `ancho` y el `alto` de un elemento no se vean afectados por el `borde` o el `relleno`, utiliza la propiedad CSS `box-sizing: border-box`. Esto incluye el `relleno` y el `borde` en el cálculo del `ancho` y el `alto` del elemento. Si quieres heredar la propiedad `box-sizing` de un elemento padre, utiliza `box-sizing: inherit`.
+Para evitar que `width` y `height` de un elemento se vean afectados por `border` o `padding`, usa la propiedad CSS `box-sizing: border-box`. Esta incluye `padding` y `border` en el cálculo de `width` y `height` del elemento. Si quieres heredar la propiedad `box-sizing` de un elemento padre, usa `box-sizing: inherit`.
 
-Aquí hay un ejemplo de uso de la propiedad `box-sizing` con dos elementos `div`:
+Este es un ejemplo del uso de `box-sizing` con dos elementos `div`:
 
 ```html
 <div class="box">border-box</div>
@@ -36,6 +36,6 @@ Aquí hay un ejemplo de uso de la propiedad `box-sizing` con dos elementos `div`
 }
 ```
 
-En este ejemplo, el primer elemento `div` tiene `box-sizing: border-box`, y el segundo elemento `div` tiene `box-sizing: content-box`.
+En este ejemplo, el primer elemento `div` tiene `box-sizing: border-box` y el segundo elemento `div` tiene `box-sizing: content-box`.
 
-Haga clic en 'Go Live' en la esquina inferior derecha para ejecutar el servicio web en el puerto 8080. Luego, puede actualizar la pestaña **Web 8080** para previsualizar la página web.
+Haz clic en Go Live, en la esquina inferior derecha, para iniciar el servicio web en el puerto 8080. Después, actualiza la pestaña Web 8080 para previsualizar la página.

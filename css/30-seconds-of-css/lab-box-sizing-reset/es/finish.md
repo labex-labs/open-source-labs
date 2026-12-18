@@ -1,3 +1,3 @@
 # Resumen
 
-¡Felicidades! Has completado el laboratorio de Reset de Box-Sizing. Puedes practicar más laboratorios en LabEx para mejorar tus habilidades.
+¡Enhorabuena! Has completado el laboratorio de restablecimiento de Box-Sizing. Puedes practicar más laboratorios en LabEx para seguir mejorando tus habilidades.

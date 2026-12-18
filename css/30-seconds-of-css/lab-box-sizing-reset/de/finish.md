@@ -1,3 +1,3 @@
 # Zusammenfassung
 
-Herzlichen Glückwunsch! Sie haben das Box-Sizing-Reset-Lab abgeschlossen. Sie können in LabEx weitere Labs absolvieren, um Ihre Fähigkeiten zu verbessern.
+Du hast das Lab zum Box-Sizing-Reset abgeschlossen. In weiteren Labs von LabEx kannst du deine CSS-Kenntnisse vertiefen.

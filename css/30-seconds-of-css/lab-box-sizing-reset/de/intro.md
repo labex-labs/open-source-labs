@@ -1,7 +1,7 @@
 # Einführung
 
-In diesem Lab werden wir das Konzept der Box-Sizing-Reset in der CSS-Programmierung erkunden. Das Lab behandelt, wie das Box-Modell zurückgesetzt und verhindert werden kann, dass die `width` und `height` eines Elements durch `border` oder `padding` beeinflusst werden. Am Ende des Labs werden Sie das `box-sizing`-Eigenschaft vollständig verstehen und wissen, wie es zur Verbesserung der Gestaltung Ihrer Webseiten verwendet werden kann.
+In diesem Lab lernst du den Box-Sizing-Reset in CSS kennen. Du setzt das Box-Modell so zurück, dass `border` und `padding` die `width` und `height` eines Elements nicht beeinflussen. Anschließend weißt du, wie sich die Eigenschaft `box-sizing` für ein verlässliches Seitenlayout einsetzen lässt.
 
 <div class="text-xs text-gray-500 dark:text-gray-400 mt-4 border-t border-l-2 border-gray-300 dark:border-gray-600 pt-2 pl-4">
-Dies ist ein Guided Lab, das schrittweise Anweisungen bietet, um Ihnen beim Lernen und Üben zu helfen. Befolgen Sie die Anweisungen sorgfältig, um jeden Schritt abzuschließen und praktische Erfahrungen zu sammeln. Historische Daten zeigen, dass dies ein Labor der Stufe <span class="text-green-600 dark:text-green-400">Anfänger</span> mit einer Abschlussquote von <span class="text-green-600 dark:text-green-400">100%</span> ist. Es hat eine positive Bewertungsrate von <span class="text-primary-600 dark:text-primary-400">100%</span> von den Lernenden erhalten.
+Dies ist ein Guided Lab mit Schritt-für-Schritt-Anleitungen zum Lernen und Üben. Folge den Anweisungen, um jeden Schritt abzuschließen und praktische Erfahrung zu sammeln. Historische Daten stufen dieses Lab als <span class="text-green-600 dark:text-green-400">Anfänger</span>-Niveau ein; die Abschlussquote beträgt <span class="text-green-600 dark:text-green-400">100%</span>. Außerdem bewerteten Lernende das Lab zu <span class="text-primary-600 dark:text-primary-400">100%</span> positiv.
 </div>

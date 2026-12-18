@@ -1,10 +1,10 @@
 # Box-Sizing-Reset
 
-`index.html` und `style.css` wurden bereits in der VM bereitgestellt.
+`index.html` und `style.css` sind bereits in der VM vorhanden.
 
-Um sicherzustellen, dass die `width` und `height` eines Elements nicht durch `border` oder `padding` beeinflusst werden, verwenden Sie die CSS-Eigenschaft `box-sizing: border-box`. Dies umfasst die `padding` und den `border` bei der Berechnung der `width` und `height` des Elements. Wenn Sie die `box-sizing`-Eigenschaft von einem übergeordneten Element vererben möchten, verwenden Sie `box-sizing: inherit`.
+Damit `border` und `padding` die `width` und `height` eines Elements nicht beeinflussen, verwende die CSS-Eigenschaft `box-sizing: border-box`. Dabei werden `padding` und `border` in die Berechnung von `width` und `height` einbezogen. Soll ein Element den `box-sizing`-Wert seines übergeordneten Elements übernehmen, verwende `box-sizing: inherit`.
 
-Hier ist ein Beispiel für die Verwendung der `box-sizing`-Eigenschaft mit zwei `div`-Elementen:
+Das folgende Beispiel zeigt die Eigenschaft `box-sizing` mit zwei `div`-Elementen:
 
 ```html
 <div class="box">border-box</div>
@@ -36,6 +36,6 @@ Hier ist ein Beispiel für die Verwendung der `box-sizing`-Eigenschaft mit zwei 
 }
 ```
 
-In diesem Beispiel hat das erste `div`-Element `box-sizing: border-box`, und das zweite `div`-Element hat `box-sizing: content-box`.
+Im Beispiel verwendet das erste `div`-Element `box-sizing: border-box`, das zweite `div`-Element dagegen `box-sizing: content-box`.
 
-Bitte klicken Sie auf 'Go Live' in der unteren rechten Ecke, um den Webdienst auf Port 8080 auszuführen. Anschließend können Sie die Registerkarte **Web 8080** aktualisieren, um die Webseite anzuschauen.
+Klicke unten rechts auf 'Go Live', um den Webdienst auf Port 8080 zu starten. Aktualisiere anschließend den Tab **Web 8080**, um die Webseite in der Vorschau zu sehen.

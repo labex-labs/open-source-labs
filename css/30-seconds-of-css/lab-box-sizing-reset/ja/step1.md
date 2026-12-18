@@ -1,10 +1,10 @@
 # ボックスサイズのリセット
 
-VM には既に `index.html` と `style.css` が用意されています。
+VM には `index.html` と `style.css` が用意されています。
 
-要素の `幅` と `高さ` が `境界線` や `余白` の影響を受けないようにするには、`box-sizing: border-box` という CSS プロパティを使用します。これは、要素の `幅` と `高さ` の計算に `余白` と `境界線` を含みます。親要素から `ボックスサイズ` プロパティを継承したい場合は、`box-sizing: inherit` を使用します。
+要素の `width` と `height` が `border` や `padding` によって変わらないようにするには、CSS プロパティ `box-sizing: border-box` を使います。この設定では、要素の `width` と `height` の計算に `padding` と `border` が含まれます。親要素の `box-sizing` の値を引き継ぐには `box-sizing: inherit` を使います。
 
-2 つの `div` 要素で `ボックスサイズ` プロパティを使用する例を以下に示します。
+2 つの `div` 要素に `box-sizing` を設定する例です。
 
 ```html
 <div class="box">border-box</div>
@@ -36,6 +36,6 @@ VM には既に `index.html` と `style.css` が用意されています。
 }
 ```
 
-この例では、最初の `div` 要素は `box-sizing: border-box` で、2 番目の `div` 要素は `box-sizing: content-box` です。
+この例では、最初の `div` 要素は `box-sizing: border-box` を使い、2 番目は `box-sizing: content-box` を使っています。
 
-右下隅の「Go Live」をクリックして 8080 ポートでウェブサービスを実行してください。その後、**Web 8080** タブを更新してウェブページをプレビューできます。
+右下の「Go Live」をクリックしてポート 8080 で Web サービスを起動します。その後、「Web 8080」タブを更新すると、ページをプレビューできます。
