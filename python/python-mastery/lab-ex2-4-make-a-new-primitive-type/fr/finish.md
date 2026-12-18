@@ -1,5 +1,5 @@
 # Résumé
 
-Dans ce laboratoire, vous avez appris à créer votre propre type primitif en Python. Plus précisément, vous avez maîtrisé la création d'une classe d'entiers mutables similaire aux types intégrés, l'implémentation de méthodes spéciales pour l'affichage des objets, l'ajout de la prise en charge des opérations mathématiques et de comparaison, ainsi que la conversion de types pour différents contextes Python.
+Dans ce lab, vous avez créé un type personnalisé mutable qui se comporte comme un entier : vous avez défini son initialisation et sa représentation, ajouté des opérations arithmétiques et de comparaison, puis mis en œuvre des conversions utiles dans différents contextes Python.
 
-Ces concepts sont essentiels pour comprendre le modèle d'objets de Python et peuvent être utilisés pour créer des types personnalisés qui s'intègrent bien aux opérations intégrées. Pour approfondir vos connaissances, envisagez d'implémenter plus d'opérations mathématiques, d'ajouter la prise en charge d'autres fonctions intégrées et d'explorer des types complexes tels que les collections personnalisées. Les types personnalisés en Python sont un outil puissant pour étendre le langage selon des besoins spécifiques.
+Ces notions aident à comprendre le modèle objet de Python et à créer des types qui fonctionnent avec les opérations intégrées. Pour aller plus loin, vous pouvez implémenter d'autres opérations mathématiques, prendre en charge d'autres fonctions intégrées ou explorer des types plus complexes, comme des collections personnalisées.

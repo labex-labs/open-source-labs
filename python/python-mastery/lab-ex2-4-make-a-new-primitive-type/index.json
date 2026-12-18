@@ -144,8 +144,13 @@
               {
                 "name": "验证 MutInt 类是否创建",
                 "file": "verify1-1.sh",
-                "hint": "确保你已在 mutint.py 中使用 __init__ 方法创建了 MutInt 类"
+                "hint": "确保你已在 mutint.py 中使用 __init__ 方法创建了 MutInt 类",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "zh/step1_solution.md"
             ]
           },
           {
@@ -155,8 +160,13 @@
               {
                 "name": "验证字符串表示方法",
                 "file": "verify2-1.sh",
-                "hint": "确保你已为 MutInt 类添加了 __str__、__repr__ 和 __format__ 方法"
+                "hint": "确保你已为 MutInt 类添加了 __str__、__repr__ 和 __format__ 方法",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "zh/step2_solution.md"
             ]
           },
           {
@@ -166,8 +176,13 @@
               {
                 "name": "验证数学运算方法",
                 "file": "verify3-1.sh",
-                "hint": "确保你已为 MutInt 类添加了 __add__、__radd__ 和 __iadd__ 方法"
+                "hint": "确保你已为 MutInt 类添加了 __add__、__radd__ 和 __iadd__ 方法",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "zh/step3_solution.md"
             ]
           },
           {
@@ -177,8 +192,13 @@
               {
                 "name": "验证比较方法",
                 "file": "verify4-1.sh",
-                "hint": "确保你已添加比较方法和 @total_ordering 装饰器"
+                "hint": "确保你已添加比较方法和 @total_ordering 装饰器",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "zh/step4_solution.md"
             ]
           },
           {
@@ -188,8 +208,13 @@
               {
                 "name": "验证类型转换方法",
                 "file": "verify5-1.sh",
-                "hint": "确保你已添加 __int__、__float__ 和 __index__ 方法"
+                "hint": "确保你已添加 __int__、__float__ 和 __index__ 方法",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "zh/step5_solution.md"
             ]
           }
         ],
@@ -215,58 +240,83 @@
       "details": {
         "steps": [
           {
-            "title": "Crear una clase básica MutInt",
+            "title": "Creación de una clase MutInt básica",
             "text": "es/step1.md",
             "verify": [
               {
-                "name": "Verificar la creación de la clase MutInt",
                 "file": "verify1-1.sh",
+                "timeout": 0,
+                "showstderr": true,
+                "name": "Verificar la creación de la clase MutInt",
                 "hint": "Asegúrate de haber creado la clase MutInt con el método __init__ en mutint.py"
               }
+            ],
+            "solutions": [
+              "es/step1_solution.md"
             ]
           },
           {
-            "title": "Mejorar la representación en cadena",
+            "title": "Mejorando la representación en cadena",
             "text": "es/step2.md",
             "verify": [
               {
-                "name": "Verificar los métodos de representación en cadena",
                 "file": "verify2-1.sh",
+                "timeout": 0,
+                "showstderr": true,
+                "name": "Verificar los métodos de representación en cadena",
                 "hint": "Asegúrate de haber agregado los métodos __str__, __repr__ y __format__ a la clase MutInt"
               }
+            ],
+            "solutions": [
+              "es/step2_solution.md"
             ]
           },
           {
-            "title": "Agregar operaciones matemáticas",
+            "title": "Añadiendo operaciones matemáticas",
             "text": "es/step3.md",
             "verify": [
               {
-                "name": "Verificar los métodos de operaciones matemáticas",
                 "file": "verify3-1.sh",
+                "timeout": 0,
+                "showstderr": true,
+                "name": "Verificar los métodos de operaciones matemáticas",
                 "hint": "Asegúrate de haber agregado los métodos __add__, __radd__ y __iadd__ a la clase MutInt"
               }
+            ],
+            "solutions": [
+              "es/step3_solution.md"
             ]
           },
           {
-            "title": "Implementar operaciones de comparación",
+            "title": "Implementando operaciones de comparación",
             "text": "es/step4.md",
             "verify": [
               {
-                "name": "Verificar los métodos de comparación",
                 "file": "verify4-1.sh",
+                "timeout": 0,
+                "showstderr": true,
+                "name": "Verificar los métodos de comparación",
                 "hint": "Asegúrate de haber agregado los métodos de comparación y el decorador @total_ordering"
               }
+            ],
+            "solutions": [
+              "es/step4_solution.md"
             ]
           },
           {
-            "title": "Agregar conversiones de tipo",
+            "title": "Agregando Conversiones de Tipo",
             "text": "es/step5.md",
             "verify": [
               {
-                "name": "Verificar los métodos de conversión de tipo",
                 "file": "verify5-1.sh",
+                "timeout": 0,
+                "showstderr": true,
+                "name": "Verificar los métodos de conversión de tipo",
                 "hint": "Asegúrate de haber agregado los métodos __int__, __float__ y __index__"
               }
+            ],
+            "solutions": [
+              "es/step5_solution.md"
             ]
           }
         ],
@@ -283,13 +333,17 @@
     {
       "lang": "fr",
       "title": "Créer un nouveau type primitif",
-      "description": "Créez une classe MutInt de base, améliorez sa représentation sous forme de chaîne de caractères, ajoutez des opérations mathématiques et de comparaison, et implémentez des conversions de types pour créer un nouveau type primitif en Python.",
+      "description": "Créez une classe `MutInt` de base, améliorez sa représentation sous forme de chaîne, ajoutez des opérations mathématiques et de comparaison, puis implémentez des conversions de type.",
       "meta": {
-        "title": "Créer un nouveau type primitif",
-        "description": "Créez une classe MutInt de base, améliorez sa représentation sous forme de chaîne de caractères, ajoutez des opérations mathématiques et de comparaison, et implémentez des conversions de types pour créer un nouveau type primitif en Python.",
-        "keywords": "Python, nouveau type primitif, classe MutInt, opérations mathématiques, conversions de types"
+        "title": "Créer un nouveau type numérique personnalisé en Python",
+        "description": "Apprenez à créer une classe mutable comparable à un entier et à intégrer les méthodes spéciales de Python.",
+        "keywords": "Python, type numérique personnalisé, classe MutInt, opérations mathématiques, conversions de type"
       },
       "details": {
+        "intro": {
+          "title": "Introduction",
+          "text": "fr/intro.md"
+        },
         "steps": [
           {
             "title": "Création d'une classe MutInt de base",
@@ -298,8 +352,13 @@
               {
                 "name": "Vérifier la création de la classe MutInt",
                 "file": "verify1-1.sh",
-                "hint": "Assurez-vous d'avoir créé la classe MutInt avec la méthode __init__ dans mutint.py"
+                "hint": "Assurez-vous d'avoir créé la classe MutInt avec la méthode __init__ dans mutint.py",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "fr/step1_solution.md"
             ]
           },
           {
@@ -309,8 +368,13 @@
               {
                 "name": "Vérifier les méthodes de représentation sous forme de chaîne de caractères",
                 "file": "verify2-1.sh",
-                "hint": "Assurez-vous d'avoir ajouté les méthodes __str__, __repr__ et __format__ à la classe MutInt"
+                "hint": "Assurez-vous d'avoir ajouté les méthodes __str__, __repr__ et __format__ à la classe MutInt",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "fr/step2_solution.md"
             ]
           },
           {
@@ -320,8 +384,13 @@
               {
                 "name": "Vérifier les méthodes d'opérations mathématiques",
                 "file": "verify3-1.sh",
-                "hint": "Assurez-vous d'avoir ajouté les méthodes __add__, __radd__ et __iadd__ à la classe MutInt"
+                "hint": "Assurez-vous d'avoir ajouté les méthodes __add__, __radd__ et __iadd__ à la classe MutInt",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "fr/step3_solution.md"
             ]
           },
           {
@@ -331,8 +400,13 @@
               {
                 "name": "Vérifier les méthodes de comparaison",
                 "file": "verify4-1.sh",
-                "hint": "Assurez-vous d'avoir ajouté les méthodes de comparaison et le décorateur @total_ordering"
+                "hint": "Assurez-vous d'avoir ajouté les méthodes de comparaison et le décorateur @total_ordering",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "fr/step4_solution.md"
             ]
           },
           {
@@ -342,85 +416,111 @@
               {
                 "name": "Vérifier les méthodes de conversion de type",
                 "file": "verify5-1.sh",
-                "hint": "Assurez-vous d'avoir ajouté les méthodes __int__, __float__ et __index__"
+                "hint": "Assurez-vous d'avoir ajouté les méthodes __int__, __float__ et __index__",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "fr/step5_solution.md"
             ]
           }
         ],
-        "intro": {
-          "text": "fr/intro.md",
-          "title": "Introduction"
-        },
         "finish": {
-          "text": "fr/finish.md",
-          "title": "Résumé"
+          "title": "Résumé",
+          "text": "fr/finish.md"
         }
       }
     },
     {
       "lang": "de",
       "title": "Einen neuen primitiven Typ erstellen",
-      "description": "Erstellen Sie eine grundlegende MutInt - Klasse, verbessern Sie ihre String - Darstellung, fügen Sie mathematische und Vergleichsoperationen hinzu und implementieren Sie Typkonvertierungen, um einen neuen primitiven Typ in Python zu erstellen.",
+      "description": "Erstelle mit einer MutInt-Klasse einen neuen veränderlichen primitiven Typ in Python. Implementiere Stringdarstellung, mathematische und Vergleichsoperationen sowie Typumwandlungen.",
       "meta": {
-        "title": "Einen neuen primitiven Typ erstellen",
-        "description": "Erstellen Sie eine grundlegende MutInt - Klasse, verbessern Sie ihre String - Darstellung, fügen Sie mathematische und Vergleichsoperationen hinzu und implementieren Sie Typkonvertierungen, um einen neuen primitiven Typ in Python zu erstellen.",
-        "keywords": "Python, neuer primitiver Typ, MutInt - Klasse, mathematische Operationen, Typkonvertierungen"
+        "title": "Einen neuen primitiven Typ in Python erstellen",
+        "description": "Erweitere eine veränderliche MutInt-Klasse um Stringdarstellung, Addition, Vergleiche, Typumwandlungen und Indexunterstützung.",
+        "keywords": "Python, MutInt, veränderliche Ganzzahl, spezielle Methoden, Addition, Vergleich, Typumwandlung"
       },
       "details": {
         "steps": [
           {
-            "title": "Erstellen einer grundlegenden MutInt - Klasse",
+            "title": "Eine grundlegende MutInt-Klasse erstellen",
             "text": "de/step1.md",
             "verify": [
               {
                 "name": "Überprüfen der Erstellung der MutInt - Klasse",
                 "file": "verify1-1.sh",
-                "hint": "Stellen Sie sicher, dass Sie die MutInt - Klasse mit der __init__ - Methode in mutint.py erstellt haben"
+                "hint": "Stellen Sie sicher, dass Sie die MutInt - Klasse mit der __init__ - Methode in mutint.py erstellt haben",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "de/step1_solution.md"
             ]
           },
           {
-            "title": "Verbessern der String - Darstellung",
+            "title": "Stringdarstellung verbessern",
             "text": "de/step2.md",
             "verify": [
               {
                 "name": "Überprüfen der String - Darstellungsmethoden",
                 "file": "verify2-1.sh",
-                "hint": "Stellen Sie sicher, dass Sie die Methoden __str__, __repr__ und __format__ zur MutInt - Klasse hinzugefügt haben"
+                "hint": "Stellen Sie sicher, dass Sie die Methoden __str__, __repr__ und __format__ zur MutInt - Klasse hinzugefügt haben",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "de/step2_solution.md"
             ]
           },
           {
-            "title": "Hinzufügen von mathematischen Operationen",
+            "title": "Mathematische Operationen hinzufügen",
             "text": "de/step3.md",
             "verify": [
               {
                 "name": "Überprüfen der mathematischen Operationsmethoden",
                 "file": "verify3-1.sh",
-                "hint": "Stellen Sie sicher, dass Sie die Methoden __add__, __radd__ und __iadd__ zur MutInt - Klasse hinzugefügt haben"
+                "hint": "Stellen Sie sicher, dass Sie die Methoden __add__, __radd__ und __iadd__ zur MutInt - Klasse hinzugefügt haben",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "de/step3_solution.md"
             ]
           },
           {
-            "title": "Implementierung von Vergleichsoperationen",
+            "title": "Vergleichsoperationen implementieren",
             "text": "de/step4.md",
             "verify": [
               {
                 "name": "Überprüfen der Vergleichsmethoden",
                 "file": "verify4-1.sh",
-                "hint": "Stellen Sie sicher, dass Sie die Vergleichsmethoden und den @total_ordering - Dekorator hinzugefügt haben"
+                "hint": "Stellen Sie sicher, dass Sie die Vergleichsmethoden und den @total_ordering - Dekorator hinzugefügt haben",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "de/step4_solution.md"
             ]
           },
           {
-            "title": "Hinzufügen von Typkonvertierungen",
+            "title": "Typumwandlungen hinzufügen",
             "text": "de/step5.md",
             "verify": [
               {
                 "name": "Überprüfen der Typkonvertierungsmethoden",
                 "file": "verify5-1.sh",
-                "hint": "Stellen Sie sicher, dass Sie die Methoden __int__, __float__ und __index__ hinzugefügt haben"
+                "hint": "Stellen Sie sicher, dass Sie die Methoden __int__, __float__ und __index__ hinzugefügt haben",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "de/step5_solution.md"
             ]
           }
         ],
@@ -436,12 +536,12 @@
     },
     {
       "lang": "ja",
-      "title": "新しいプリミティブ型を作成する",
-      "description": "基本的な MutInt クラスを作成し、その文字列表現を改善し、数学的および比較演算を追加し、型変換を実装して、Python で新しいプリミティブ型を作成します。",
+      "title": "Python で新しいプリミティブ型を作る",
+      "description": "可変整数を表す MutInt クラスを段階的に作成します。文字列表現、加算、比較、型変換の特殊メソッドを実装し、Python のオブジェクトプロトコルを学びます。",
       "meta": {
-        "title": "新しいプリミティブ型を作成する",
-        "description": "基本的な MutInt クラスを作成し、その文字列表現を改善し、数学的および比較演算を追加し、型変換を実装して、Python で新しいプリミティブ型を作成します。",
-        "keywords": "Python, 新しいプリミティブ型，MutInt クラス，数学的演算，型変換"
+        "title": "Python で新しいプリミティブ型を実装する",
+        "description": "MutInt クラスを通じて、Python の特殊メソッドによる文字列表現、加算、比較、型変換の実装方法を学びます。",
+        "keywords": "Python、プリミティブ型、MutInt、特殊メソッド、加算、比較、型変換"
       },
       "details": {
         "steps": [
@@ -450,10 +550,15 @@
             "text": "ja/step1.md",
             "verify": [
               {
-                "name": "MutInt クラスの作成を確認する",
                 "file": "verify1-1.sh",
-                "hint": "mutint.py で __init__ メソッドを持つ MutInt クラスを作成したことを確認してください"
+                "timeout": 0,
+                "showstderr": true,
+                "name": "MutInt クラスの作成を確認する",
+                "hint": "`mutint.py` に `__init__` メソッドを持つ `MutInt` クラスを作成してください。"
               }
+            ],
+            "solutions": [
+              "ja/step1_solution.md"
             ]
           },
           {
@@ -461,21 +566,31 @@
             "text": "ja/step2.md",
             "verify": [
               {
-                "name": "文字列表現メソッドの確認",
                 "file": "verify2-1.sh",
-                "hint": "MutInt クラスに __str__、__repr__、__format__ メソッドを追加したことを確認してください"
+                "timeout": 0,
+                "showstderr": true,
+                "name": "文字列表現メソッドを確認する",
+                "hint": "`MutInt` クラスに `__str__`、`__repr__`、`__format__` メソッドを追加してください。"
               }
+            ],
+            "solutions": [
+              "ja/step2_solution.md"
             ]
           },
           {
-            "title": "数学演算の追加",
+            "title": "数学的演算の追加",
             "text": "ja/step3.md",
             "verify": [
               {
-                "name": "数学演算メソッドの確認",
                 "file": "verify3-1.sh",
-                "hint": "MutInt クラスに __add__、__radd__、__iadd__ メソッドを追加したことを確認してください"
+                "timeout": 0,
+                "showstderr": true,
+                "name": "算術演算メソッドを確認する",
+                "hint": "`MutInt` クラスに `__add__`、`__radd__`、`__iadd__` メソッドを追加してください。"
               }
+            ],
+            "solutions": [
+              "ja/step3_solution.md"
             ]
           },
           {
@@ -483,10 +598,15 @@
             "text": "ja/step4.md",
             "verify": [
               {
-                "name": "比較メソッドの確認",
                 "file": "verify4-1.sh",
-                "hint": "比較メソッドと @total_ordering デコレータを追加したことを確認してください"
+                "timeout": 0,
+                "showstderr": true,
+                "name": "比較メソッドを確認する",
+                "hint": "比較メソッドと `@total_ordering` デコレータを追加してください。"
               }
+            ],
+            "solutions": [
+              "ja/step4_solution.md"
             ]
           },
           {
@@ -494,10 +614,15 @@
             "text": "ja/step5.md",
             "verify": [
               {
-                "name": "型変換メソッドの確認",
                 "file": "verify5-1.sh",
-                "hint": "__int__、__float__、__index__ メソッドを追加したことを確認してください"
+                "timeout": 0,
+                "showstderr": true,
+                "name": "型変換メソッドを確認する",
+                "hint": "`__int__`、`__float__`、`__index__` メソッドを追加してください。"
               }
+            ],
+            "solutions": [
+              "ja/step5_solution.md"
             ]
           }
         ],
@@ -529,8 +654,13 @@
               {
                 "name": "Проверка создания класса MutInt",
                 "file": "verify1-1.sh",
-                "hint": "Убедитесь, что вы создали класс MutInt с методом __init__ в файле mutint.py"
+                "hint": "Убедитесь, что вы создали класс MutInt с методом __init__ в файле mutint.py",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "ru/step1_solution.md"
             ]
           },
           {
@@ -540,8 +670,13 @@
               {
                 "name": "Проверка методов строкового представления",
                 "file": "verify2-1.sh",
-                "hint": "Убедитесь, что вы добавили методы __str__, __repr__ и __format__ в класс MutInt"
+                "hint": "Убедитесь, что вы добавили методы __str__, __repr__ и __format__ в класс MutInt",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "ru/step2_solution.md"
             ]
           },
           {
@@ -551,8 +686,13 @@
               {
                 "name": "Проверка методов математических операций",
                 "file": "verify3-1.sh",
-                "hint": "Убедитесь, что вы добавили методы __add__, __radd__ и __iadd__ в класс MutInt"
+                "hint": "Убедитесь, что вы добавили методы __add__, __radd__ и __iadd__ в класс MutInt",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "ru/step3_solution.md"
             ]
           },
           {
@@ -562,8 +702,13 @@
               {
                 "name": "Проверка методов сравнения",
                 "file": "verify4-1.sh",
-                "hint": "Убедитесь, что вы добавили методы сравнения и декоратор @total_ordering"
+                "hint": "Убедитесь, что вы добавили методы сравнения и декоратор @total_ordering",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "ru/step4_solution.md"
             ]
           },
           {
@@ -571,16 +716,22 @@
             "text": "ru/step5.md",
             "verify": [
               {
-                "name": "Проверка методов преобразования типов",
+                "name": "Проверка преобразований типов",
                 "file": "verify5-1.sh",
-                "hint": "Убедитесь, что вы добавили методы __int__, __float__ и __index__"
+                "hint": "Добавьте методы __int__, __float__ и __index__ в класс MutInt.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "ru/step5_solution.md"
             ]
           }
         ],
         "intro": {
           "text": "ru/intro.md",
-          "title": "Введение"
+          "title": "Введение",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ru/finish.md",
@@ -604,10 +755,15 @@
             "text": "ko/step1.md",
             "verify": [
               {
-                "name": "MutInt 클래스 생성 확인",
+                "name": "Verify MutInt Class Creation",
                 "file": "verify1-1.sh",
-                "hint": "mutint.py 파일에 __init__ 메서드를 포함하는 MutInt 클래스를 생성했는지 확인하세요."
+                "hint": "Make sure you've created the MutInt class with __init__ method in mutint.py",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "ko/step1_solution.md"
             ]
           },
           {
@@ -615,10 +771,15 @@
             "text": "ko/step2.md",
             "verify": [
               {
-                "name": "문자열 표현 메서드 확인",
+                "name": "Verify String Representation Methods",
                 "file": "verify2-1.sh",
-                "hint": "MutInt 클래스에 __str__, __repr__, __format__ 메서드를 추가했는지 확인하세요."
+                "hint": "Ensure you've added the __str__, __repr__, and __format__ methods to the MutInt class",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "ko/step2_solution.md"
             ]
           },
           {
@@ -626,10 +787,15 @@
             "text": "ko/step3.md",
             "verify": [
               {
-                "name": "수학 연산 메서드 확인",
+                "name": "Verify Math Operation Methods",
                 "file": "verify3-1.sh",
-                "hint": "MutInt 클래스에 __add__, __radd__, __iadd__ 메서드를 추가했는지 확인하세요."
+                "hint": "Make sure you've added the __add__, __radd__, and __iadd__ methods to the MutInt class",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "ko/step3_solution.md"
             ]
           },
           {
@@ -637,10 +803,15 @@
             "text": "ko/step4.md",
             "verify": [
               {
-                "name": "비교 메서드 확인",
+                "name": "Verify Comparison Methods",
                 "file": "verify4-1.sh",
-                "hint": "비교 메서드와 @total_ordering 데코레이터를 추가했는지 확인하세요."
+                "hint": "Make sure you've added the comparison methods and the @total_ordering decorator",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "ko/step4_solution.md"
             ]
           },
           {
@@ -648,10 +819,15 @@
             "text": "ko/step5.md",
             "verify": [
               {
-                "name": "타입 변환 메서드 확인",
+                "name": "Verify Type Conversion Methods",
                 "file": "verify5-1.sh",
-                "hint": "__int__, __float__, __index__ 메서드를 추가했는지 확인하세요."
+                "hint": "Make sure you've added the __int__, __float__, and __index__ methods",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "ko/step5_solution.md"
             ]
           }
         ],
@@ -668,23 +844,32 @@
     {
       "lang": "pt",
       "title": "Criar um Novo Tipo Primitivo",
-      "description": "Crie uma classe MutInt básica, melhore sua representação de string, adicione operações matemáticas e de comparação e implemente conversões de tipo para criar um novo tipo primitivo em Python.",
+      "description": "Crie a classe MutInt, aprimore sua representação textual, implemente operações matemáticas e de comparação e adicione conversões de tipo para construir um novo tipo primitivo em Python.",
       "meta": {
-        "title": "Criar um Novo Tipo Primitivo em Python",
-        "description": "Aprenda a criar sua própria classe MutInt, adicionar operações matemáticas e de comparação e implementar conversões de tipo para um novo tipo primitivo em Python. Tutorial passo a passo.",
-        "keywords": "Python, tipo primitivo, classe MutInt, operações matemáticas, conversões de tipo, tutorial Python, criar classe em Python"
+        "title": "Como Criar um Novo Tipo Primitivo em Python com MutInt",
+        "description": "Aprenda a criar uma classe MutInt mutável em Python, com representação textual, operações matemáticas e de comparação e conversões para tipos padrão.",
+        "keywords": "Python, tipo primitivo, classe MutInt, métodos especiais, operações matemáticas, comparação, conversão de tipos"
       },
       "details": {
+        "intro": {
+          "title": "Introdução",
+          "text": "pt/intro.md"
+        },
         "steps": [
           {
-            "title": "Criando uma Classe MutInt Básica",
+            "title": "Criando uma Classe `MutInt` Básica",
             "text": "pt/step1.md",
             "verify": [
               {
-                "name": "Verificar a Criação da Classe MutInt",
+                "name": "Verificar a criação da classe MutInt",
                 "file": "verify1-1.sh",
-                "hint": "Certifique-se de ter criado a classe MutInt com o método __init__ em mutint.py"
+                "hint": "Confirme que a classe MutInt foi criada em mutint.py com o método __init__.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "pt/step1_solution.md"
             ]
           },
           {
@@ -692,10 +877,15 @@
             "text": "pt/step2.md",
             "verify": [
               {
-                "name": "Verificar Métodos de Representação de String",
+                "name": "Verificar os métodos de representação textual",
                 "file": "verify2-1.sh",
-                "hint": "Certifique-se de ter adicionado os métodos __str__, __repr__ e __format__ à classe MutInt"
+                "hint": "Confirme que os métodos __str__, __repr__ e __format__ foram adicionados à classe MutInt.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "pt/step2_solution.md"
             ]
           },
           {
@@ -703,10 +893,15 @@
             "text": "pt/step3.md",
             "verify": [
               {
-                "name": "Verificar Métodos de Operações Matemáticas",
+                "name": "Verificar os métodos de operações matemáticas",
                 "file": "verify3-1.sh",
-                "hint": "Certifique-se de ter adicionado os métodos __add__, __radd__ e __iadd__ à classe MutInt"
+                "hint": "Confirme que os métodos __add__, __radd__ e __iadd__ foram adicionados à classe MutInt.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "pt/step3_solution.md"
             ]
           },
           {
@@ -714,10 +909,15 @@
             "text": "pt/step4.md",
             "verify": [
               {
-                "name": "Verificar Métodos de Comparação",
+                "name": "Verificar os métodos de comparação",
                 "file": "verify4-1.sh",
-                "hint": "Certifique-se de ter adicionado os métodos de comparação e o decorador @total_ordering"
+                "hint": "Confirme que os métodos de comparação e o decorador @total_ordering foram adicionados.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "pt/step4_solution.md"
             ]
           },
           {
@@ -725,20 +925,21 @@
             "text": "pt/step5.md",
             "verify": [
               {
-                "name": "Verificar Métodos de Conversão de Tipo",
+                "name": "Verificar os métodos de conversão de tipo",
                 "file": "verify5-1.sh",
-                "hint": "Certifique-se de ter adicionado os métodos __int__, __float__ e __index__"
+                "hint": "Confirme que os métodos __int__, __float__ e __index__ foram adicionados.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "pt/step5_solution.md"
             ]
           }
         ],
-        "intro": {
-          "text": "pt/intro.md",
-          "title": "Introdução"
-        },
         "finish": {
-          "text": "pt/finish.md",
-          "title": "Resumo"
+          "title": "Resumo",
+          "text": "pt/finish.md"
         }
       }
     }

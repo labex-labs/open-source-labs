@@ -1,9 +1,11 @@
-# ソース配布物の作成
+# ソース配布物を作成する
 
-コードの配布物を作成するには、`setup.py` ファイルを使用します。たとえば：
+この手順では、Lab の Python 3 インタープリターを使ってソースアーカイブをビルドし、含まれるファイルを確認します。
 
 ```bash
-$ python setup.py sdist
+cd ~/project/porty-app
+python3 setup.py sdist
+tar -tzf dist/porty-0.0.1.tar.gz
 ```
 
-これにより、`dist/` ディレクトリに `.tar.gz` または `.zip` ファイルが作成されます。そのファイルは、これから他の人に渡すことができるものです。
+`porty-0.0.1` を先頭とするパスの下に `portfolio.csv`、`prices.csv`、`setup.py`、`porty/stock.py` があることを確認します。CSV ファイルが見つからない場合は、配置場所と `MANIFEST.in` の綴りを確認してから再ビルドしてください。

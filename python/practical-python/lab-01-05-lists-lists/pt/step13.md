@@ -1,4 +1,4 @@
-# Exercício 1.25: Listas de qualquer coisa
+# Exercício 1.25: Listas de qualquer tipo
 
 Listas podem conter qualquer tipo de objeto, incluindo outras listas (por exemplo, listas aninhadas). Experimente:
 

@@ -4,9 +4,9 @@
 
 ```python
 for name in names:
-    # 使用 name
-    # 例如 print(name)
-  ...
+    # use name
+    # e.g. print(name)
+    ...
 ```
 
 这类似于其他编程语言中的 `foreach` 语句。

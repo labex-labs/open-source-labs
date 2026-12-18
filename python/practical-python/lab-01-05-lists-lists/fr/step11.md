@@ -1,6 +1,6 @@
 # Exercice 1.23 : Tri
 
-Voulez trier une liste? Utilisez la méthode `sort()`. Essayez :
+Pour trier une liste, utilisez la méthode `sort()` :
 
 ```python
 >>> symlist.sort()
@@ -9,7 +9,7 @@ Voulez trier une liste? Utilisez la méthode `sort()`. Essayez :
 >>>
 ```
 
-Voulez trier dans l'ordre inverse? Essayez ceci :
+Pour la trier dans l'ordre inverse, essayez ceci :
 
 ```python
 >>> symlist.sort(reverse=True)
@@ -18,4 +18,4 @@ Voulez trier dans l'ordre inverse? Essayez ceci :
 >>>
 ```
 
-Note : Trier une liste modifie son contenu "en place". C'est-à-dire que les éléments de la liste sont réorganisés, mais aucun nouvelle liste n'est créée à la suite.
+Note : le tri modifie le contenu de la liste « sur place ». Les éléments sont réordonnés dans la liste existante ; aucune nouvelle liste n'est créée.

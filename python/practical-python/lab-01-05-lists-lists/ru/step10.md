@@ -3,7 +3,7 @@
 Используйте метод `append()`, чтобы добавить символ `'RHT'` в конец `symlist`.
 
 ```python
->>> symlist.append('RHT') # добавить 'RHT'
+>>> symlist.append('RHT') # append 'RHT'
 >>> symlist
 ['HPQ', 'AAPL', 'AIG', 'MSFT', 'YHOO', 'GOOG', 'RHT']
 >>>
@@ -12,7 +12,7 @@
 Используйте метод `insert()`, чтобы вставить символ `'AA'` в качестве второго элемента списка.
 
 ```python
->>> symlist.insert(1, 'AA') # Вставить 'AA' в качестве второго элемента списка
+>>> symlist.insert(1, 'AA') # Insert 'AA' as the second item in the list
 >>> symlist
 ['HPQ', 'AA', 'AAPL', 'AIG', 'MSFT', 'YHOO', 'GOOG', 'RHT']
 >>>
@@ -21,7 +21,7 @@
 Используйте метод `remove()`, чтобы удалить `'MSFT'` из списка.
 
 ```python
->>> symlist.remove('MSFT') # Удалить 'MSFT'
+>>> symlist.remove('MSFT') # Remove 'MSFT'
 >>> symlist
 ['HPQ', 'AA', 'AAPL', 'AIG', 'YHOO', 'GOOG', 'RHT']
 >>>
@@ -32,7 +32,7 @@
 _Примечание: для списка вполне нормально иметь дублирующие значения._
 
 ```python
->>> symlist.append('YHOO') # Добавить 'YHOO'
+>>> symlist.append('YHOO') # Append 'YHOO'
 >>> symlist
 ['HPQ', 'AA', 'AAPL', 'AIG', 'YHOO', 'GOOG', 'RHT', 'YHOO']
 >>>
@@ -41,7 +41,7 @@ _Примечание: для списка вполне нормально им�
 Используйте метод `index()`, чтобы найти первую позицию `'YHOO'` в списке.
 
 ```python
->>> symlist.index('YHOO') # Найти первый индекс 'YHOO'
+>>> symlist.index('YHOO') # Find the first index of 'YHOO'
 4
 >>> symlist[4]
 'YHOO'
@@ -59,7 +59,7 @@ _Примечание: для списка вполне нормально им�
 Удалите первое вхождение `'YHOO'`.
 
 ```python
->>> symlist.remove('YHOO') # Удалить первое вхождение 'YHOO'
+>>> symlist.remove('YHOO') # Remove first occurrence 'YHOO'
 >>> symlist
 ['HPQ', 'AA', 'AAPL', 'AIG', 'GOOG', 'RHT', 'YHOO']
 >>>

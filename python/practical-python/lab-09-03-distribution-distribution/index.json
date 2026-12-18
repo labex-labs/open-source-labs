@@ -240,7 +240,9 @@
               {
                 "name": "验证 setup.py 中是否导入了 setuptools",
                 "file": "verify1-1.sh",
-                "hint": "请按照说明完成步骤。"
+                "hint": "请按照说明完成步骤。",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
@@ -251,18 +253,22 @@
               {
                 "name": "验证 MANIFEST.in 文件是否存在",
                 "file": "verify2-1.sh",
-                "hint": "请按照说明完成步骤。"
+                "hint": "请按照说明完成步骤。",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
           {
-            "title": "创建源发行版",
+            "title": "创建源代码发行版",
             "text": "zh/step3.md",
             "verify": [
               {
                 "name": "验证'sdist' 命令的 Bash 历史记录",
                 "file": "verify3-1.sh",
-                "hint": "请按照说明完成步骤。"
+                "hint": "请按照说明完成步骤。",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
@@ -273,18 +279,22 @@
               {
                 "name": "验证压缩存档的 Bash 历史记录",
                 "file": "verify4-1.sh",
-                "hint": "请按照说明完成步骤。"
+                "hint": "请按照说明完成步骤。",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
           {
-            "title": "注释",
+            "title": "说明",
             "text": "zh/step5.md",
             "verify": [
               {
                 "name": "此步骤目前没有验证",
                 "file": "verify5-1.sh",
-                "hint": "此步骤目前没有验证"
+                "hint": "此步骤目前没有验证",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
@@ -295,11 +305,13 @@
               {
                 "name": "验证 Porty 应用程序目录是否存在",
                 "file": "verify6-1.sh",
-                "hint": "请按照说明完成步骤。"
+                "hint": "请按照说明完成步骤。",
+                "timeout": 0,
+                "showstderr": true
               }
             ],
             "solutions": [
-              "result_9.5.md"
+              "zh/result_9.5.md"
             ]
           }
         ],
@@ -315,79 +327,99 @@
     },
     {
       "lang": "es",
-      "title": "Los fundamentos del compartir código de Python",
-      "description": "En algún momento es posible que desees entregar tu código a alguien más, quizás solo a un compañero de trabajo. Esta sección presenta la técnica más básica para hacerlo. Para obtener información más detallada, necesitarás consultar la Guía del Usuario de Empaquetado de Python.",
+      "title": "Fundamentos para compartir código en Python",
+      "description": "Aprende la técnica más básica para compartir tu código de Python y dónde consultar más información sobre su empaquetado.",
       "meta": {
         "title": "Empaquetado de Python | Código de Python práctico",
-        "description": "Aprende cómo crear y distribuir tu código de Python utilizando el archivo setup.py, un paso crucial para que otras personas puedan acceder a tu trabajo.",
-        "keywords": "Python, Empaquetado, setup.py, Distribución, Compartir código"
+        "description": "Aprende la técnica básica para compartir código de Python y consulta la guía oficial de empaquetado para obtener más información.",
+        "keywords": "Python, empaquetado, setup.py, distribución, compartir código"
       },
       "details": {
         "steps": [
           {
-            "title": "Crear un archivo setup.py",
+            "title": "Creando un archivo setup.py",
             "text": "es/step1.md",
             "verify": [
               {
-                "name": "Verificar la presencia de la importación de setuptools en setup.py",
+                "name": "Comprobar los metadatos del paquete",
                 "file": "verify1-1.sh",
-                "hint": "Siga las instrucciones para completar los pasos."
+                "hint": "Guarda setup.py junto a la carpeta porty.",
+                "timeout": 0,
+                "showstderr": true
               }
-            ]
+            ],
+            "solutions": []
           },
           {
             "title": "Creando MANIFEST.in",
             "text": "es/step2.md",
             "verify": [
               {
-                "name": "Verificar la presencia del archivo MANIFEST.in",
+                "name": "Comprobar la regla de inclusión de CSV",
                 "file": "verify2-1.sh",
-                "hint": "Siga las instrucciones para completar los pasos."
+                "hint": "Coloca MANIFEST.in junto a setup.py e incluye los archivos CSV.",
+                "timeout": 0,
+                "showstderr": true
               }
-            ]
+            ],
+            "solutions": []
           },
           {
             "title": "Creando una distribución de código fuente",
             "text": "es/step3.md",
             "verify": [
               {
-                "name": "Verificar el historial de Bash para el comando'sdist'",
+                "name": "Inspeccionar el archivo de código fuente",
                 "file": "verify3-1.sh",
-                "hint": "Siga las instrucciones para completar los pasos."
+                "hint": "Vuelve a crear el archivo e incluye ambos CSV y el módulo stock.",
+                "timeout": 0,
+                "showstderr": true
               }
-            ]
+            ],
+            "solutions": []
           },
           {
             "title": "Instalando tu código",
             "text": "es/step4.md",
             "verify": [
               {
-                "name": "Verificar el historial de Bash para los archivos comprimidos",
+                "name": "Comprobar la distribución instalada",
                 "file": "verify4-1.sh",
-                "hint": "Siga las instrucciones para completar los pasos."
+                "hint": "Instala el archivo local con el intérprete del entorno porty-env.",
+                "timeout": 0,
+                "showstderr": true
               }
-            ]
+            ],
+            "solutions": []
           },
           {
             "title": "Comentario",
             "text": "es/step5.md",
             "verify": [
               {
-                "name": "En este momento este paso no tiene verificación",
+                "name": "Comprobar la ruta del módulo instalado",
                 "file": "verify5-1.sh",
-                "hint": "En este momento este paso no tiene verificación"
+                "hint": "Comprueba la importación desde fuera del directorio de fuentes.",
+                "timeout": 0,
+                "showstderr": true
               }
-            ]
+            ],
+            "solutions": []
           },
           {
-            "title": "Ejercicio 9.5: Crea un paquete",
+            "title": "Ejercicio 9.5: Crear un paquete",
             "text": "es/step6.md",
             "verify": [
               {
-                "name": "Verifica la existencia del directorio de la aplicación Porty",
+                "name": "Comprobar la estructura del paquete",
                 "file": "verify6-1.sh",
-                "hint": "Sigue las instrucciones para completar los pasos."
+                "hint": "Revisa setup.py, MANIFEST.in y el directorio del paquete.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "es/result_9.5.md"
             ]
           }
         ],
@@ -404,11 +436,11 @@
     {
       "lang": "fr",
       "title": "Les bases du partage de code Python",
-      "description": "À un moment donné, vous souhaiterez peut-être donner votre code à quelqu'un d'autre, peut-être simplement à un collègue de travail. Cette section présente la technique la plus basique pour le faire. Pour plus d'informations détaillées, vous devrez consulter le Guide de l'utilisateur du packaging Python.",
+      "description": "Découvrez la méthode de base pour distribuer du code Python avec setup.py, inclure les fichiers de données, créer une distribution source et installer votre package dans un environnement virtuel.",
       "meta": {
-        "title": "Le packaging Python | Code Python pratique",
-        "description": "Découvrez comment créer et distribuer votre code Python à l'aide du fichier setup.py, une étape cruciale pour rendre votre travail accessible aux autres.",
-        "keywords": "Python, Packaging, setup.py, Distribution, Partage de code"
+        "title": "Distribuer du code Python avec setup.py | Code Python pratique",
+        "description": "Préparez un package Python, incluez ses fichiers de données dans une archive source, installez-le dans un environnement virtuel et vérifiez le module installé.",
+        "keywords": "Python, packaging, setup.py, MANIFEST.in, distribution source, environnement virtuel"
       },
       "details": {
         "steps": [
@@ -417,9 +449,11 @@
             "text": "fr/step1.md",
             "verify": [
               {
-                "name": "Vérifier la présence de l'import setuptools dans setup.py",
+                "name": "Vérifier les métadonnées du package",
                 "file": "verify1-1.sh",
-                "hint": "Veuillez suivre les instructions pour compléter les étapes."
+                "hint": "Enregistrez setup.py à côté du dossier porty.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
@@ -428,9 +462,11 @@
             "text": "fr/step2.md",
             "verify": [
               {
-                "name": "Vérifier la présence du fichier MANIFEST.in",
+                "name": "Vérifier la règle d’inclusion des fichiers CSV",
                 "file": "verify2-1.sh",
-                "hint": "Veuillez suivre les instructions pour compléter les étapes."
+                "hint": "Placez MANIFEST.in à côté de setup.py et incluez les fichiers CSV.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
@@ -439,9 +475,11 @@
             "text": "fr/step3.md",
             "verify": [
               {
-                "name": "Vérifier l'historique Bash pour la commande'sdist'",
+                "name": "Examiner l’archive source",
                 "file": "verify3-1.sh",
-                "hint": "Veuillez suivre les instructions pour compléter les étapes."
+                "hint": "Reconstruisez l’archive avec les deux fichiers CSV et le module stock.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
@@ -450,9 +488,11 @@
             "text": "fr/step4.md",
             "verify": [
               {
-                "name": "Vérifier l'historique Bash pour les archives compressées",
+                "name": "Vérifier la distribution installée",
                 "file": "verify4-1.sh",
-                "hint": "Veuillez suivre les instructions pour compléter les étapes."
+                "hint": "Installez l’archive locale avec l’interpréteur de porty-env.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
@@ -461,9 +501,11 @@
             "text": "fr/step5.md",
             "verify": [
               {
-                "name": "Cette étape n'a pas de vérification pour le moment",
+                "name": "Vérifier le chemin du module installé",
                 "file": "verify5-1.sh",
-                "hint": "Cette étape n'a pas de vérification pour le moment"
+                "hint": "Vérifiez l’importation depuis un emplacement extérieur au dossier source.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
@@ -472,75 +514,92 @@
             "text": "fr/step6.md",
             "verify": [
               {
-                "name": "Vérifier l'existence du répertoire de l'application Porty",
+                "name": "Vérifier l’arborescence du package",
                 "file": "verify6-1.sh",
-                "hint": "Veuillez suivre les instructions pour compléter les étapes."
+                "hint": "Vérifiez setup.py, MANIFEST.in et le dossier du package.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "fr/result_9.5.md"
             ]
           }
         ],
         "intro": {
-          "text": "fr/intro.md",
-          "title": "Introduction"
+          "title": "Introduction",
+          "text": "fr/intro.md"
         },
         "finish": {
-          "text": "fr/finish.md",
-          "title": "Résumé"
+          "title": "Résumé",
+          "text": "fr/finish.md"
         }
       }
     },
     {
       "lang": "de",
       "title": "Grundlagen zum Teilen von Python-Code",
-      "description": "Zu einem bestimmten Zeitpunkt möchten Sie vielleicht Ihren Code an jemand anderen geben, möglicherweise nur an einen Kollegen. Dieser Abschnitt gibt die am einfachsten zu verstehende Technik dazu. Für detailliertere Informationen müssen Sie sich an die Python Packaging User Guide wenden.",
+      "description": "Lerne die Grundlagen kennen, um ein Python-Paket mit setup.py zu erstellen, CSV-Dateien in eine Quelldistribution aufzunehmen, das Archiv in einer virtuellen Umgebung zu installieren und die Paketstruktur zu prüfen.",
       "meta": {
-        "title": "Python-Packaging | Praktischer Python-Code",
-        "description": "Lernen Sie, wie Sie Ihren Python-Code mit der setup.py-Datei erstellen und verteilen, ein entscheidender Schritt, um Ihre Arbeit anderen zugänglich zu machen.",
-        "keywords": "Python, Packaging, setup.py, Distribution, Code-Sharing"
+        "title": "Python-Pakete erstellen und verteilen | Praktischer Python-Code",
+        "description": "Erstelle mit setup.py ein Python-Paket, nimm CSV-Dateien in das Quellarchiv auf, installiere die Distribution in einer virtuellen Umgebung und überprüfe ihre Struktur.",
+        "keywords": "Python, Paketierung, setup.py, Quelldistribution, MANIFEST.in, virtuelle Umgebung"
       },
       "details": {
+        "intro": {
+          "title": "Einführung",
+          "text": "de/intro.md"
+        },
         "steps": [
           {
-            "title": "Erstellen einer setup.py-Datei",
+            "title": "Eine setup.py-Datei erstellen",
             "text": "de/step1.md",
             "verify": [
               {
-                "name": "Verifizieren Sie das Vorhandensein der setuptools-Import in setup.py",
+                "name": "Paketmetadaten überprüfen",
                 "file": "verify1-1.sh",
-                "hint": "Bitte folgen Sie den Anweisungen, um die Schritte abzuschließen."
+                "hint": "Speichere setup.py neben dem Ordner porty.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
           {
-            "title": "Erstellen von MANIFEST.in",
+            "title": "MANIFEST.in erstellen",
             "text": "de/step2.md",
             "verify": [
               {
-                "name": "Verifizieren Sie das Vorhandensein der MANIFEST.in-Datei",
+                "name": "CSV-Aufnahmeregel überprüfen",
                 "file": "verify2-1.sh",
-                "hint": "Bitte folgen Sie den Anweisungen, um die Schritte abzuschließen."
+                "hint": "Lege MANIFEST.in neben setup.py ab und nimm die CSV-Dateien darin auf.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
           {
-            "title": "Erstellen einer Quellverteilung",
+            "title": "Eine Quelldistribution erstellen",
             "text": "de/step3.md",
             "verify": [
               {
-                "name": "Verifizieren Sie die Bash-Geschichte für den Befehl'sdist'",
+                "name": "Quellarchiv untersuchen",
                 "file": "verify3-1.sh",
-                "hint": "Bitte folgen Sie den Anweisungen, um die Schritte abzuschließen."
+                "hint": "Erstelle das Archiv mit beiden CSV-Dateien und dem Modul stock neu.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
           {
-            "title": "Installieren Ihres Codes",
+            "title": "Deinen Code installieren",
             "text": "de/step4.md",
             "verify": [
               {
-                "name": "Verifizieren Sie die Bash-Geschichte für komprimierte Archive",
+                "name": "Installierte Distribution überprüfen",
                 "file": "verify4-1.sh",
-                "hint": "Bitte folgen Sie den Anweisungen, um die Schritte abzuschließen."
+                "hint": "Installiere das lokale Archiv mit dem Interpreter aus porty-env.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
@@ -549,97 +608,110 @@
             "text": "de/step5.md",
             "verify": [
               {
-                "name": "Dieser Schritt hat momentan keine Verifizierung",
+                "name": "Installationspfad des Moduls überprüfen",
                 "file": "verify5-1.sh",
-                "hint": "Dieser Schritt hat momentan keine Verifizierung"
+                "hint": "Prüfe den Import von außerhalb des Quellverzeichnisses.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
           {
-            "title": "Übung 9.5: Erstellen eines Pakets",
+            "title": "Übung 9.5: Ein Paket erstellen",
             "text": "de/step6.md",
             "verify": [
               {
-                "name": "Verifizieren Sie das Vorhandensein des Porty-Anwendungsverzeichnisses",
+                "name": "Paketstruktur überprüfen",
                 "file": "verify6-1.sh",
-                "hint": "Bitte folgen Sie den Anweisungen, um die Schritte abzuschließen."
+                "hint": "Prüfe setup.py, MANIFEST.in und das Paketverzeichnis.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "de/result_9.5.md"
             ]
           }
         ],
-        "intro": {
-          "text": "de/intro.md",
-          "title": "Einführung"
-        },
         "finish": {
-          "text": "de/finish.md",
-          "title": "Zusammenfassung"
+          "title": "Zusammenfassung",
+          "text": "de/finish.md"
         }
       }
     },
     {
       "lang": "ja",
-      "title": "Python コードの共有の基本",
-      "description": "いつかは、おそらく同僚だけでも、コードを他の人に渡したい場合があります。このセクションでは、その最も基本的な手法を紹介します。より詳細な情報については、Python パッケージングユーザーガイドを参照する必要があります。",
+      "title": "Python コード共有の基本",
+      "description": "同僚などに Python コードを渡すための基本を学びます。setup.py でパッケージを構成し、MANIFEST.in で CSV ファイルをソース配布物に含め、ローカルアーカイブのビルドと仮想環境へのインストールを確認します。",
       "meta": {
-        "title": "Python パッケージング | 実用的な Python コード",
-        "description": "setup.py ファイルを使って Python コードを作成して配布する方法を学びましょう。これは、自分の作業を他の人に共有するための重要なステップです。",
-        "keywords": "Python, パッケージング，setup.py, 配布，コード共有"
+        "title": "Python パッケージの作成と配布 | 実践 Python",
+        "description": "setup.py と MANIFEST.in を使って Python コードをパッケージ化し、ソース配布物を作成して仮想環境にインストールする方法を学びます。",
+        "keywords": "Python、パッケージ、setup.py、MANIFEST.in、ソース配布、コード共有"
       },
       "details": {
         "steps": [
           {
-            "title": "setup.py ファイルの作成",
+            "title": "setup.py ファイルを作成する",
             "text": "ja/step1.md",
             "verify": [
               {
-                "name": "setup.py における setuptools のインポートの有無を確認する",
                 "file": "verify1-1.sh",
-                "hint": "手順を完了するために、指示に従ってください。"
+                "timeout": 0,
+                "showstderr": true,
+                "name": "パッケージメタデータを確認する",
+                "hint": "`setup.py` を `porty` フォルダーの隣に保存してください。"
               }
             ]
           },
           {
-            "title": "MANIFEST.in の作成",
+            "title": "MANIFEST.in を作成する",
             "text": "ja/step2.md",
             "verify": [
               {
-                "name": "MANIFEST.in ファイルの存在を確認する",
                 "file": "verify2-1.sh",
-                "hint": "手順を完了するために、指示に従ってください。"
+                "timeout": 0,
+                "showstderr": true,
+                "name": "CSV の収録ルールを確認する",
+                "hint": "`MANIFEST.in` を `setup.py` の隣に置き、CSV ファイルを含めてください。"
               }
             ]
           },
           {
-            "title": "ソース配布の作成",
+            "title": "ソース配布物を作成する",
             "text": "ja/step3.md",
             "verify": [
               {
-                "name": "「sdist」コマンドの Bash 履歴を確認する",
                 "file": "verify3-1.sh",
-                "hint": "手順を完了するために、指示に従ってください。"
+                "timeout": 0,
+                "showstderr": true,
+                "name": "ソースアーカイブの内容を確認する",
+                "hint": "CSV ファイル 2 つと stock モジュールを含めて、アーカイブを再ビルドしてください。"
               }
             ]
           },
           {
-            "title": "コードのインストール",
+            "title": "自分のコードをインストールする",
             "text": "ja/step4.md",
             "verify": [
               {
-                "name": "圧縮されたアーカイブの Bash 履歴を確認する",
                 "file": "verify4-1.sh",
-                "hint": "手順を完了するために、指示に従ってください。"
+                "timeout": 0,
+                "showstderr": true,
+                "name": "インストール済み配布物を確認する",
+                "hint": "ローカルのアーカイブを `porty-env` の Python でインストールしてください。"
               }
             ]
           },
           {
-            "title": "解説",
+            "title": "インストールされたモジュールを確認する",
             "text": "ja/step5.md",
             "verify": [
               {
-                "name": "このステップは現在、検証はありません",
                 "file": "verify5-1.sh",
-                "hint": "このステップは現在、検証はありません"
+                "timeout": 0,
+                "showstderr": true,
+                "name": "インストール先のモジュールパスを確認する",
+                "hint": "ソースディレクトリの外からインポートし、インストール先のパスを確認してください。"
               }
             ]
           },
@@ -648,10 +720,15 @@
             "text": "ja/step6.md",
             "verify": [
               {
-                "name": "Porty アプリケーションディレクトリの存在を確認する",
                 "file": "verify6-1.sh",
-                "hint": "手順を完了するために、指示に従ってください。"
+                "timeout": 0,
+                "showstderr": true,
+                "name": "パッケージ構成を確認する",
+                "hint": "`setup.py`、`MANIFEST.in`、パッケージディレクトリの配置を確認してください。"
               }
+            ],
+            "solutions": [
+              "ja/result_9.5.md"
             ]
           }
         ],
@@ -667,12 +744,12 @@
     },
     {
       "lang": "ru",
-      "title": "Основы разделения Python-кода",
-      "description": "В какой-то момент вы, возможно, захотите передать свой код кому-то другому, возможно, просто коллеге. В этом разделе представлены самые базовые методы этого. Для более подробной информации вам нужно обратиться к Руководству пользователя по упаковке Python.",
+      "title": "Основы распространения кода на Python",
+      "description": "Узнайте, как подготовить Python-проект к передаче коллеге: создать setup.py, включить данные в исходный архив и установить пакет в виртуальную среду.",
       "meta": {
-        "title": "Упаковка Python | Практический Python-код",
-        "description": "Изучите, как создавать и распространять свой Python-код с использованием файла setup.py, важного шага для того, чтобы другие могли получить доступ к вашему коду.",
-        "keywords": "Python, Упаковка, setup.py, Распространение, Обмен кодом"
+        "title": "Упаковка и распространение Python-кода",
+        "description": "Создайте пакет Python с setup.py и MANIFEST.in, соберите исходный архив, установите его в виртуальную среду и проверьте импорт установленного модуля.",
+        "keywords": "Python, упаковка Python, setup.py, MANIFEST.in, исходный дистрибутив, распространение кода"
       },
       "details": {
         "steps": [
@@ -681,9 +758,11 @@
             "text": "ru/step1.md",
             "verify": [
               {
-                "name": "Проверить наличие импорта setuptools в setup.py",
+                "name": "Проверьте метаданные пакета.",
                 "file": "verify1-1.sh",
-                "hint": "Пожалуйста, следуйте инструкциям для завершения шагов."
+                "hint": "Сохраните setup.py рядом с каталогом porty.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
@@ -692,9 +771,11 @@
             "text": "ru/step2.md",
             "verify": [
               {
-                "name": "Проверить наличие файла MANIFEST.in",
+                "name": "Проверьте правило включения CSV-файлов.",
                 "file": "verify2-1.sh",
-                "hint": "Пожалуйста, следуйте инструкциям для завершения шагов."
+                "hint": "Поместите MANIFEST.in рядом с setup.py и включите CSV-файлы.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
@@ -703,9 +784,11 @@
             "text": "ru/step3.md",
             "verify": [
               {
-                "name": "Проверить историю Bash для команды'sdist'",
+                "name": "Проверьте содержимое исходного архива.",
                 "file": "verify3-1.sh",
-                "hint": "Пожалуйста, следуйте инструкциям для завершения шагов."
+                "hint": "Пересоберите архив, включив оба CSV-файла и модуль stock.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
@@ -714,9 +797,11 @@
             "text": "ru/step4.md",
             "verify": [
               {
-                "name": "Проверить историю Bash для сжатых архивов",
+                "name": "Проверьте установленный дистрибутив.",
                 "file": "verify4-1.sh",
-                "hint": "Пожалуйста, следуйте инструкциям для завершения шагов."
+                "hint": "Установите локальный архив с помощью интерпретатора из porty-env.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
@@ -725,27 +810,35 @@
             "text": "ru/step5.md",
             "verify": [
               {
-                "name": "На данный момент этот шаг не имеет проверки",
+                "name": "Проверьте путь к установленному модулю.",
                 "file": "verify5-1.sh",
-                "hint": "На данный момент этот шаг не имеет проверки"
+                "hint": "Проверьте импорт за пределами каталога с исходным кодом.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
           {
-            "title": "Упражнение 9.5: Создайте пакет",
+            "title": "Упражнение 9.5: Создание пакета",
             "text": "ru/step6.md",
             "verify": [
               {
-                "name": "Проверьте существование каталога приложения Porty",
+                "name": "Проверьте структуру пакета.",
                 "file": "verify6-1.sh",
-                "hint": "Пожалуйста, следуйте инструкциям для завершения шагов."
+                "hint": "Проверьте setup.py, MANIFEST.in и каталог пакета.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "ru/result_9.5.md"
             ]
           }
         ],
         "intro": {
           "text": "ru/intro.md",
-          "title": "Введение"
+          "title": "Введение",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ru/finish.md",
@@ -756,78 +849,98 @@
     {
       "lang": "ko",
       "title": "Python 코드 공유 기본",
-      "description": "언젠가는 동료와 같은 다른 사람에게 코드를 제공해야 할 수 있습니다. 이 섹션에서는 가장 기본적인 기술을 제공합니다. 더 자세한 정보는 Python Packaging User Guide 를 참조하십시오.",
+      "description": "동료와 코드를 공유할 때 사용할 수 있는 가장 기본적인 패키징 방법을 알아봅니다. 더 자세한 내용은 Python Packaging User Guide를 참조하세요.",
       "meta": {
-        "title": "Python 패키징 | 실용적인 Python 코드",
-        "description": "setup.py 파일을 사용하여 Python 코드를 생성하고 배포하는 방법을 배우세요. 이는 다른 사람들에게 작업을 공유하는 데 중요한 단계입니다.",
-        "keywords": "Python, 패키징, setup.py, 배포, 코드 공유, 파이썬 패키징"
+        "title": "Python 코드 패키징과 배포 기초",
+        "description": "setup.py와 MANIFEST.in으로 Python 코드를 패키징하고, 소스 배포판을 만들고, 가상 환경에 설치한 뒤 실제 가져오기 경로를 확인합니다.",
+        "keywords": "Python, 패키징, setup.py, MANIFEST.in, 배포, 코드 공유"
       },
       "details": {
         "steps": [
           {
-            "title": "setup.py 파일 생성",
+            "title": "setup.py 파일 만들기",
             "text": "ko/step1.md",
             "verify": [
               {
-                "name": "setup.py 파일 내 setuptools import 확인",
+                "name": "Check package metadata",
                 "file": "verify1-1.sh",
-                "hint": "단계별 지침을 따라 완료하십시오."
+                "hint": "Save setup.py beside the porty folder.",
+                "timeout": 0,
+                "showstderr": true
               }
-            ]
+            ],
+            "solutions": []
           },
           {
-            "title": "MANIFEST.in 생성",
+            "title": "MANIFEST.in 만들기",
             "text": "ko/step2.md",
             "verify": [
               {
-                "name": "MANIFEST.in 파일 존재 여부 확인",
+                "name": "Check the CSV inclusion rule",
                 "file": "verify2-1.sh",
-                "hint": "단계별 지침을 따라 완료하십시오."
+                "hint": "Place MANIFEST.in beside setup.py and include the CSV files.",
+                "timeout": 0,
+                "showstderr": true
               }
-            ]
+            ],
+            "solutions": []
           },
           {
-            "title": "소스 배포판 생성",
+            "title": "소스 배포판 만들기",
             "text": "ko/step3.md",
             "verify": [
               {
-                "name": "'sdist' 명령어에 대한 Bash 히스토리 확인",
+                "name": "Inspect the source archive",
                 "file": "verify3-1.sh",
-                "hint": "단계별 지침을 따라 완료하십시오."
+                "hint": "Rebuild the archive with both CSV files and the stock module.",
+                "timeout": 0,
+                "showstderr": true
               }
-            ]
+            ],
+            "solutions": []
           },
           {
             "title": "코드 설치",
             "text": "ko/step4.md",
             "verify": [
               {
-                "name": "압축 아카이브에 대한 Bash 히스토리 확인",
+                "name": "Check the installed distribution",
                 "file": "verify4-1.sh",
-                "hint": "단계별 지침을 따라 완료하십시오."
+                "hint": "Install the local archive using the porty-env interpreter.",
+                "timeout": 0,
+                "showstderr": true
               }
-            ]
+            ],
+            "solutions": []
           },
           {
-            "title": "주석",
+            "title": "설명",
             "text": "ko/step5.md",
             "verify": [
               {
-                "name": "현재 이 단계는 검증이 없습니다.",
+                "name": "Check the installed module path",
                 "file": "verify5-1.sh",
-                "hint": "현재 이 단계는 검증이 없습니다."
+                "hint": "Check the import from outside the source directory.",
+                "timeout": 0,
+                "showstderr": true
               }
-            ]
+            ],
+            "solutions": []
           },
           {
-            "title": "연습 9.5: 패키지 만들기",
+            "title": "연습문제 9.5: 패키지 만들기",
             "text": "ko/step6.md",
             "verify": [
               {
-                "name": "Porty 애플리케이션 디렉토리 존재 여부 확인",
+                "name": "Check the package layout",
                 "file": "verify6-1.sh",
-                "hint": "단계별 지침을 따라 완료하십시오."
+                "hint": "Check setup.py, MANIFEST.in and the package directory.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "ko/result_9.5.md"
             ]
           }
         ],
@@ -843,23 +956,29 @@
     },
     {
       "lang": "pt",
-      "title": "Compartilhando o Básico do Código Python",
-      "description": "Em algum momento, você pode querer fornecer seu código para outra pessoa, possivelmente apenas um colega de trabalho. Esta seção apresenta a técnica mais básica para fazer isso. Para informações mais detalhadas, você precisará consultar o Guia do Usuário de Empacotamento Python.",
+      "title": "Distribuição de Pacotes Python",
+      "description": "Prepare e distribua um pacote Python usando setup.py, MANIFEST.in, um arquivo de distribuição de código-fonte e um ambiente virtual.",
       "meta": {
-        "title": "Empacotamento Python | Código Python Prático",
-        "description": "Aprenda a criar e distribuir seu código Python usando o arquivo setup.py, um passo crucial para tornar seu trabalho acessível a outras pessoas. Descubra como compartilhar código Python de forma eficiente.",
-        "keywords": "Python, Empacotamento, setup.py, Distribuição, Compartilhamento de Código, Pacotes Python"
+        "title": "Como Criar e Distribuir um Pacote Python",
+        "description": "Aprenda a organizar os módulos e arquivos de dados de um pacote Python, criar uma distribuição de código-fonte e instalá-la em um ambiente virtual.",
+        "keywords": "Python, empacotamento, setup.py, MANIFEST.in, distribuição de código-fonte, pacote Python, ambiente virtual"
       },
       "details": {
+        "intro": {
+          "title": "Introdução",
+          "text": "pt/intro.md"
+        },
         "steps": [
           {
-            "title": "Criando um arquivo setup.py",
+            "title": "Criando o arquivo setup.py",
             "text": "pt/step1.md",
             "verify": [
               {
-                "name": "Verificar a Presença da Importação setuptools em setup.py",
+                "name": "Verificar os metadados do pacote",
                 "file": "verify1-1.sh",
-                "hint": "Por favor, siga as instruções para completar os passos."
+                "hint": "Salve setup.py ao lado do diretório porty.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
@@ -868,9 +987,11 @@
             "text": "pt/step2.md",
             "verify": [
               {
-                "name": "Verificar a Presença do Arquivo MANIFEST.in",
+                "name": "Verificar a regra de inclusão dos arquivos CSV",
                 "file": "verify2-1.sh",
-                "hint": "Por favor, siga as instruções para completar os passos."
+                "hint": "Coloque MANIFEST.in ao lado de setup.py e inclua os arquivos CSV.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
@@ -879,9 +1000,11 @@
             "text": "pt/step3.md",
             "verify": [
               {
-                "name": "Verificar o Histórico do Bash para o Comando 'sdist'",
+                "name": "Inspecionar o arquivo de distribuição de código-fonte",
                 "file": "verify3-1.sh",
-                "hint": "Por favor, siga as instruções para completar os passos."
+                "hint": "Crie novamente o arquivo de distribuição com os dois arquivos CSV e o módulo stock.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
@@ -890,20 +1013,24 @@
             "text": "pt/step4.md",
             "verify": [
               {
-                "name": "Verificar o Histórico do Bash para Arquivos Compactados",
+                "name": "Verificar a distribuição instalada",
                 "file": "verify4-1.sh",
-                "hint": "Por favor, siga as instruções para completar os passos."
+                "hint": "Instale o arquivo de distribuição local usando o interpretador de porty-env.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
           {
-            "title": "Comentários",
+            "title": "Comentário",
             "text": "pt/step5.md",
             "verify": [
               {
-                "name": "Este passo não possui verificação no momento",
+                "name": "Verificar o caminho do módulo instalado",
                 "file": "verify5-1.sh",
-                "hint": "Este passo não possui verificação no momento"
+                "hint": "Verifique a importação a partir de fora do diretório de código-fonte.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
@@ -912,20 +1039,21 @@
             "text": "pt/step6.md",
             "verify": [
               {
-                "name": "Verificar a Existência do Diretório da Aplicação Porty",
+                "name": "Verificar a estrutura do pacote",
                 "file": "verify6-1.sh",
-                "hint": "Por favor, siga as instruções para completar os passos."
+                "hint": "Confira setup.py, MANIFEST.in e o diretório do pacote.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "pt/result_9.5.md"
             ]
           }
         ],
-        "intro": {
-          "text": "pt/intro.md",
-          "title": "Introdução"
-        },
         "finish": {
-          "text": "pt/finish.md",
-          "title": "Resumo"
+          "title": "Resumo",
+          "text": "pt/finish.md"
         }
       }
     }

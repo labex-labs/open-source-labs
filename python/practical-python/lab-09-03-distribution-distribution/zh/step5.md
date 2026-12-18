@@ -1,3 +1,10 @@
 # 说明
 
-上述步骤描述了创建一个可提供给他人的 Python 代码包的绝对最基本要点。实际上，根据第三方依赖项、你的应用程序是否包含外部代码（即 C/C++）等情况，它可能会复杂得多。涵盖这些内容超出了本课程的范围。我们只是迈出了微小的第一步。
+本步骤会在源代码树之外检查已安装的副本。否则，Python 可能会优先找到本地源代码目录。
+
+```bash
+cd ~/project
+~/project/porty-env/bin/python -c "import porty.stock; print(porty.stock.__file__)"
+```
+
+查找位于 `porty-env` 下、以 `porty/stock.py` 结尾的路径。此示例仅使用纯 Python。额外依赖和编译扩展可能需要其他构建工具。

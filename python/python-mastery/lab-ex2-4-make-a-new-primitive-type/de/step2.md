@@ -1,4 +1,4 @@
-# Verbesserung der String - Darstellung
+# Stringdarstellung verbessern
 
 Wenn Sie in Python ein `MutInt` - Objekt ausgeben, sehen Sie eine Ausgabe wie `<__main__.MutInt object at 0x...>`. Diese Ausgabe ist nicht sehr hilfreich, da sie Ihnen den tatsächlichen Wert des `MutInt` - Objekts nicht mitteilt. Um es einfacher zu machen, zu verstehen, was das Objekt repräsentiert, werden wir spezielle Methoden für die String - Darstellung implementieren.
 

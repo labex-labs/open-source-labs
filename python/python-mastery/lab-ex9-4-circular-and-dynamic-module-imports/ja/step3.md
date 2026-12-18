@@ -1,33 +1,23 @@
-# サブクラス登録の実装
+# サブクラス登録を実装する
 
-プログラミングにおいて、循環インポート（Circular imports）は厄介な問題になります。フォーマッタークラスを直接インポートする代わりに、登録パターンを使用することができます。このパターンでは、サブクラスが自身を親クラスに登録します。これは循環インポートを回避するための一般的で効果的な方法です。
-
-まず、クラスのモジュール名を調べる方法を理解しましょう。モジュール名は、登録パターンで使用するため重要です。これを行うために、ターミナルで Python コマンドを実行します。
+この手順では、フォーマッタークラスを辞書に登録する方式に置き換えます。まず、新しいプロセスからモジュール名を確認します。
 
 ```bash
 cd ~/project/structly
-python3 -c "from structly.tableformat.formats.text import TextTableFormatter; print(TextTableFormatter.__module__); print(TextTableFormatter.__module__.split('.')[-1])"
+python3 -c "from tableformat.formats.text import TextTableFormatter; print(TextTableFormatter.__module__); print(TextTableFormatter.__module__.split('.')[-1])"
 ```
 
-このコマンドを実行すると、次のような出力が表示されます。
-
-```
-structly.tableformat.formats.text
-text
-```
-
-この出力は、クラス自体からモジュール名を抽出できることを示しています。後でこのモジュール名を使用してサブクラスを登録します。
-
-次に、`tableformat/formatter.py`ファイルの`TableFormatter`クラスを変更して、登録メカニズムを追加しましょう。WebIDE でこのファイルを開きます。`TableFormatter`クラスにいくつかのコードを追加します。このコードは、サブクラスを自動的に登録するのに役立ちます。
+`tableformat.formats.text` に続いて `text` と表示されることを確認します。次に `structly/tableformat/formatter.py` の `TableFormatter` クラスだけを置き換えます。下にある 3 つのインポートは、今は残してください。
 
 ```python
 class TableFormatter(ABC):
-    _formats = { }  # Dictionary to store registered formatters
+    _formats = {}
 
-    @classmethod
     def __init_subclass__(cls):
+        super().__init_subclass__()
         name = cls.__module__.split('.')[-1]
-        TableFormatter._formats[name] = cls
+        if cls.__module__.startswith(f'{__package__}.formats.'):
+            TableFormatter._formats[name] = cls
 
     @abstractmethod
     def headings(self, headers):
@@ -38,9 +28,9 @@ class TableFormatter(ABC):
         pass
 ```
 
-`__init_subclass__`メソッドは Python の特殊メソッドです。`TableFormatter`のサブクラスが作成されるたびに呼び出されます。このメソッドでは、サブクラスのモジュール名を抽出し、それをキーとして`_formats`辞書にサブクラスを登録します。
+サブクラスが定義されると、Python は `__init_subclass__` を呼び出します。モジュール名の最後の要素をキーにします。このモジュール判定により、このファイル内のミックスインが作る一時的なサブクラスは登録されません。
 
-次に、登録辞書を使用するように`create_formatter`関数を変更する必要があります。この関数は、指定された名前に基づいて適切なフォーマッターを作成する役割を持っています。
+既存の `create_formatter` 関数を次の実装に置き換え、保存します。
 
 ```python
 def create_formatter(name, column_formats=None, upper_headers=False):
@@ -50,7 +40,7 @@ def create_formatter(name, column_formats=None, upper_headers=False):
 
     if column_formats:
         class formatter_cls(ColumnFormatMixin, formatter_cls):
-              formats = column_formats
+            formats = column_formats
 
     if upper_headers:
         class formatter_cls(UpperHeadersMixin, formatter_cls):
@@ -59,22 +49,10 @@ def create_formatter(name, column_formats=None, upper_headers=False):
     return formatter_cls()
 ```
 
-これらの変更を加えた後、ファイルを保存します。次に、プログラムが引き続き動作するかどうかをテストしましょう。`stock.py`スクリプトを実行します。
+登録された名前を確認して、1 行をテストします。
 
 ```bash
-python3 stock.py
+python3 -c "from tableformat.formatter import TableFormatter, create_formatter; print(sorted(TableFormatter._formats)); create_formatter('text').row(['IBM', 50, 91.1])"
 ```
 
-プログラムが正常に実行されれば、変更によって何かが壊れていないことを意味します。次に、登録がどのように機能するかを確認するために、`_formats`辞書の内容を見てみましょう。
-
-```bash
-python3 -c "from structly.tableformat.formatter import TableFormatter; print(TableFormatter._formats)"
-```
-
-次のような出力が表示されるはずです。
-
-```
-{'text': <class 'structly.tableformat.formats.text.TextTableFormatter'>, 'csv': <class 'structly.tableformat.formats.csv.CSVTableFormatter'>, 'html': <class 'structly.tableformat.formats.html.HTMLTableFormatter'>}
-```
-
-この出力は、サブクラスが`_formats`辞書に正しく登録されていることを確認しています。ただし、ファイルの途中にまだいくつかのインポート文があります。次のステップでは、動的インポート（Dynamic imports）を使用してこの問題を解決します。
+`['csv', 'html', 'text']` に続いて株式データの行が表示されることを確認してください。基底クラスの下にあるインポートがまだ残っているため、3 つのフォーマッターモジュールはすべて起動時に読み込まれます。

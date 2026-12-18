@@ -1,4 +1,4 @@
-# Übung 1.19: Extrahieren und Neuzuweisen von Listelementen
+# Übung 1.19: Listenelemente entnehmen und neu zuweisen
 
 Versuchen Sie einige Zugriffe:
 

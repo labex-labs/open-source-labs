@@ -1,4 +1,4 @@
-# Exercício 1.24: Juntando tudo de volta
+# Exercício 1.24: Reunir tudo novamente
 
 Quer pegar uma lista de strings e juntá-las em uma única string? Use o método `join()` de strings assim (nota: isso parece estranho no início).
 

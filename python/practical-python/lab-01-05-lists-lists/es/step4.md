@@ -3,10 +3,10 @@
 Puedes eliminar elementos ya sea por valor del elemento o por índice:
 
 ```python
-# Usando el valor
+# Using the value
 names.remove('Curtis')
 
-# Usando el índice
+# Using the index
 del names[1]
 ```
 

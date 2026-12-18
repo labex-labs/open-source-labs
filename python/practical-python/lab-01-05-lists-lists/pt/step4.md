@@ -1,4 +1,4 @@
-# Remoção de Listas
+# Remoção de Elementos em Listas
 
 Você pode remover itens por valor do elemento ou por índice:
 

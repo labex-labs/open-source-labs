@@ -12,28 +12,28 @@ from functools import total_ordering
 @total_ordering
 class MutInt:
     """
-    作成後に値を変更できる可変整数クラス。
+    A mutable integer class that allows its value to be modified after creation.
     """
     __slots__ = ['value']
 
     def __init__(self, value):
-        """整数値で初期化します。"""
+        """Initialize with an integer value."""
         self.value = value
 
     def __str__(self):
-        """印刷用の文字列表現を返します。"""
+        """Return a string representation for printing."""
         return str(self.value)
 
     def __repr__(self):
-        """開発者向けの文字列表現を返します。"""
+        """Return a developer - friendly string representation."""
         return f'MutInt({self.value!r})'
 
     def __format__(self, fmt):
-        """書式指定による文字列の書式設定をサポートします。"""
+        """Support string formatting with format specifications."""
         return format(self.value, fmt)
 
     def __add__(self, other):
-        """加算を処理します：self + other。"""
+        """Handle addition: self + other."""
         if isinstance(other, MutInt):
             return MutInt(self.value + other.value)
         elif isinstance(other, int):
@@ -42,11 +42,11 @@ class MutInt:
             return NotImplemented
 
     def __radd__(self, other):
-        """逆加算を処理します：other + self。"""
+        """Handle reversed addition: other + self."""
         return self.__add__(other)
 
     def __iadd__(self, other):
-        """インプレース加算を処理します：self += other。"""
+        """Handle in - place addition: self += other."""
         if isinstance(other, MutInt):
             self.value += other.value
             return self
@@ -57,7 +57,7 @@ class MutInt:
             return NotImplemented
 
     def __eq__(self, other):
-        """等価比較を処理します：self == other。"""
+        """Handle equality comparison: self == other."""
         if isinstance(other, MutInt):
             return self.value == other.value
         elif isinstance(other, int):
@@ -66,7 +66,7 @@ class MutInt:
             return NotImplemented
 
     def __lt__(self, other):
-        """より小さい比較を処理します：self < other。"""
+        """Handle less - than comparison: self < other."""
         if isinstance(other, MutInt):
             return self.value < other.value
         elif isinstance(other, int):
@@ -75,17 +75,17 @@ class MutInt:
             return NotImplemented
 
     def __int__(self):
-        """int に変換します。"""
+        """Convert to int."""
         return self.value
 
     def __float__(self):
-        """float に変換します。"""
+        """Convert to float."""
         return float(self.value)
 
-    __index__ = __int__  # 配列のインデックス操作や、インデックスを必要とするその他の操作をサポートします
+    __index__ = __int__  # Support array indexing and other operations requiring an index
 
     def __lshift__(self, other):
-        """左シフトを処理します：self << other。"""
+        """Handle left shift: self << other."""
         if isinstance(other, MutInt):
             return MutInt(self.value << other.value)
         elif isinstance(other, int):
@@ -94,7 +94,7 @@ class MutInt:
             return NotImplemented
 
     def __rlshift__(self, other):
-        """逆左シフトを処理します：other << self。"""
+        """Handle reversed left shift: other << self."""
         if isinstance(other, int):
             return MutInt(other << self.value)
         else:
@@ -120,28 +120,28 @@ class MutInt:
 
 from mutint import MutInt
 
-# MutInt オブジェクトを作成します
+# Create a MutInt object
 a = MutInt(3)
 
-# 変換をテストします
+# Test conversions
 print(f"int(a): {int(a)}")
 print(f"float(a): {float(a)}")
 
-# インデックスとして使用してテストします
+# Test using as an index
 names = ['Dave', 'Guido', 'Paula', 'Thomas', 'Lewis']
 print(f"names[a]: {names[a]}")
 
-# ビット演算で使用してテストします (__index__ が必要です)
-print(f"1 << a: {1 << a}")  # 3 だけ左にシフトします
+# Test using in bit operations (requires __index__)
+print(f"1 << a: {1 << a}")  # Shift left by 3
 
-# hex/oct/bin 関数を使用してテストします (__index__ が必要です)
+# Test hex/oct/bin functions (requires __index__)
 print(f"hex(a): {hex(a)}")
 print(f"oct(a): {oct(a)}")
 print(f"bin(a): {bin(a)}")
 
-# 変更して再度テストします
+# Modify and test again
 a.value = 4
-print(f"\n値を 4 に変更した後：")
+print(f"\nAfter changing value to 4:")
 print(f"int(a): {int(a)}")
 print(f"names[a]: {names[a]}")
 ```
@@ -163,7 +163,7 @@ hex(a): 0x3
 oct(a): 0o3
 bin(a): 0b11
 
-値を 4 に変更した後:
+After changing value to 4:
 int(a): 4
 names[a]: Lewis
 ```
@@ -186,28 +186,28 @@ from functools import total_ordering
 @total_ordering
 class MutInt:
     """
-    作成後に値を変更できる可変整数クラス。
+    A mutable integer class that allows its value to be modified after creation.
     """
     __slots__ = ['value']
 
     def __init__(self, value):
-        """整数値で初期化します。"""
+        """Initialize with an integer value."""
         self.value = value
 
     def __str__(self):
-        """印刷用の文字列表現を返します。"""
+        """Return a string representation for printing."""
         return str(self.value)
 
     def __repr__(self):
-        """開発者向けの文字列表現を返します。"""
+        """Return a developer - friendly string representation."""
         return f'MutInt({self.value!r})'
 
     def __format__(self, fmt):
-        """書式指定による文字列の書式設定をサポートします。"""
+        """Support string formatting with format specifications."""
         return format(self.value, fmt)
 
     def __add__(self, other):
-        """加算を処理します：self + other。"""
+        """Handle addition: self + other."""
         if isinstance(other, MutInt):
             return MutInt(self.value + other.value)
         elif isinstance(other, int):
@@ -216,11 +216,11 @@ class MutInt:
             return NotImplemented
 
     def __radd__(self, other):
-        """逆加算を処理します：other + self。"""
+        """Handle reversed addition: other + self."""
         return self.__add__(other)
 
     def __iadd__(self, other):
-        """インプレース加算を処理します：self += other。"""
+        """Handle in - place addition: self += other."""
         if isinstance(other, MutInt):
             self.value += other.value
             return self
@@ -231,7 +231,7 @@ class MutInt:
             return NotImplemented
 
     def __eq__(self, other):
-        """等価比較を処理します：self == other。"""
+        """Handle equality comparison: self == other."""
         if isinstance(other, MutInt):
             return self.value == other.value
         elif isinstance(other, int):
@@ -240,7 +240,7 @@ class MutInt:
             return NotImplemented
 
     def __lt__(self, other):
-        """より小さい比較を処理します：self < other。"""
+        """Handle less - than comparison: self < other."""
         if isinstance(other, MutInt):
             return self.value < other.value
         elif isinstance(other, int):
@@ -249,17 +249,17 @@ class MutInt:
             return NotImplemented
 
     def __int__(self):
-        """int に変換します。"""
+        """Convert to int."""
         return self.value
 
     def __float__(self):
-        """float に変換します。"""
+        """Convert to float."""
         return float(self.value)
 
-    __index__ = __int__  # 配列のインデックス操作や、インデックスを必要とするその他の操作をサポートします
+    __index__ = __int__  # Support array indexing and other operations requiring an index
 
     def __lshift__(self, other):
-        """左シフトを処理します：self << other。"""
+        """Handle left shift: self << other."""
         if isinstance(other, MutInt):
             return MutInt(self.value << other.value)
         elif isinstance(other, int):
@@ -268,7 +268,7 @@ class MutInt:
             return NotImplemented
 
     def __rlshift__(self, other):
-        """逆左シフトを処理します：other << self。"""
+        """Handle reversed left shift: other << self."""
         if isinstance(other, int):
             return MutInt(other << self.value)
         else:

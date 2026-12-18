@@ -3,8 +3,8 @@
 Listen können Elemente beliebigen Typs enthalten. Fügen Sie ein neues Element hinzu, indem Sie `append()` verwenden:
 
 ```python
-names.append('Murphy')    # Fügt am Ende hinzu
-names.insert(2, 'Aretha') # Fügt in die Mitte ein
+names.append('Murphy')    # Adds at end
+names.insert(2, 'Aretha') # Inserts in middle
 ```
 
 Verwenden Sie `+`, um Listen zu konkatenieren:

@@ -1,8 +1,8 @@
 # Ajout de conversions de type
 
-Notre classe `MutInt` prend actuellement en charge les opérations d'addition et de comparaison. Cependant, elle ne fonctionne pas avec les fonctions de conversion intégrées de Python telles que `int()` et `float()`. Ces fonctions de conversion sont très utiles en Python. Par exemple, lorsque vous souhaitez convertir une valeur en un entier ou un nombre à virgule flottante pour différents calculs ou opérations, vous vous fiez à ces fonctions. Ajoutons donc les capacités à notre classe `MutInt` pour qu'elle fonctionne avec elles.
+`MutInt` prend maintenant en charge l'addition et les comparaisons, mais pas encore les conversions intégrées `int()` et `float()`. Ajoutons les méthodes qui permettent d'utiliser l'objet dans ces contextes.
 
-1. Ouvrez `mutint.py` dans le WebIDE et mettez-le à jour avec le code suivant :
+1. Ouvrez `mutint.py` dans le WebIDE et remplacez son contenu par le code suivant :
 
 ```python
 # mutint.py
@@ -101,19 +101,17 @@ class MutInt:
             return NotImplemented
 ```
 
-Nous avons ajouté trois nouvelles méthodes à la classe `MutInt` :
+Nous ajoutons cinq méthodes à `MutInt`. La conversion `int()` appelle `__int__()` pour récupérer la valeur entière d’un objet `MutInt`, tandis que `float()` appelle `__float__()` pour produire un flottant. Si `a` est un objet `MutInt`, ces méthodes permettent donc de convertir `a` en entier ou en nombre à virgule flottante.
 
-1. `__int__()` : cette méthode est appelée lorsque vous utilisez la fonction `int()` sur un objet de notre classe `MutInt`. Par exemple, si vous avez un objet `MutInt` `a`, et que vous écrivez `int(a)`, Python appellera la méthode `__int__()` de l'objet `a`.
-2. `__float__()` : de même, cette méthode est appelée lorsque vous utilisez la fonction `float()` sur notre objet `MutInt`.
-3. `__index__()` : cette méthode est utilisée pour les opérations qui nécessitent spécifiquement un index entier. Par exemple, lorsque vous souhaitez accéder à un élément dans une liste en utilisant un index, ou effectuer des opérations de longueur de bits (bit-length operations), Python a besoin d'un index entier.
-4. `__lshift__()`: Cette méthode gère les opérations de décalage à gauche (left shift operations) lorsque l'objet `MutInt` se trouve à gauche de l'opérateur `<<`.
-5. `__rlshift__()`: Cette méthode gère les opérations de décalage à gauche (left shift operations) lorsque l'objet `MutInt` se trouve à droite de l'opérateur `<<`.
+1. `__int__()` est appelée par `int(a)` pour convertir un objet `MutInt` en entier.
+2. `__float__()` est appelée par `float(a)` pour produire un nombre à virgule flottante.
+3. `__index__()` fournit un entier aux opérations qui exigent un index, par exemple l'indexation et le découpage de listes, le calcul de longueur en bits et les fonctions `hex()`, `oct()` et `bin()`.
+4. `__lshift__()` traite l'opérateur de décalage à gauche `<<` lorsque `MutInt` est à gauche.
+5. `__rlshift__()` traite le décalage lorsque `MutInt` est à droite, comme dans `1 << a`.
 
-La méthode `__index__` est cruciale pour les opérations qui exigent un index entier, comme l'indexation de liste, le découpage (slicing) et les opérations de longueur de bits. Dans notre implémentation simple, nous la définissons comme étant la même que `__int__` car la valeur de notre objet `MutInt` peut être directement utilisée comme index entier.
+Ici, `__index__` est défini comme `__int__`, car la valeur interne peut servir directement d'index entier. Les deux méthodes de décalage permettent aux objets de participer aux opérations de décalage binaire.
 
-Les méthodes `__lshift__` et `__rlshift__` sont essentielles pour prendre en charge les opérations de décalage de bits vers la gauche (bitwise left shift operations). Elles permettent à nos objets `MutInt` de participer à des opérations au niveau du bit, ce qui est une exigence courante pour les types similaires aux entiers.
-
-2. Créez un nouveau fichier de test appelé `test_conversions.py` pour tester ces nouvelles méthodes :
+2. Créez `test_conversions.py` pour tester ces méthodes :
 
 ```python
 # test_conversions.py
@@ -146,13 +144,13 @@ print(f"int(a): {int(a)}")
 print(f"names[a]: {names[a]}")
 ```
 
-3. Exécutez le script de test :
+3. Exécutez le script :
 
 ```bash
 python3 /home/labex/project/test_conversions.py
 ```
 
-Vous devriez voir une sortie similaire à celle-ci :
+Vous devez obtenir une sortie semblable à celle-ci :
 
 ```
 int(a): 3
@@ -168,15 +166,13 @@ int(a): 4
 names[a]: Lewis
 ```
 
-Maintenant, notre classe `MutInt` peut être convertie en types Python standard et utilisée dans des opérations qui nécessitent un index entier.
+`MutInt` peut maintenant être converti en types Python standard et utilisé là où un index entier est requis. La méthode `__index__()` permet notamment l'indexation, les opérations binaires et les fonctions `hex()`, `oct()` et `bin()`.
 
-La méthode `__index__` est particulièrement importante. Elle a été introduite dans Python pour permettre aux objets d'être utilisés dans des situations où un index entier est requis, telles que l'indexation de liste, les opérations au niveau du bit et diverses fonctions comme `hex()`, `oct()` et `bin()`.
-
-Avec ces ajouts, notre classe `MutInt` est maintenant un type primitif assez complet. Elle peut être utilisée dans la plupart des contextes où un entier régulier serait utilisé, avec l'avantage supplémentaire d'être mutable.
+Avec ces ajouts, `MutInt` fonctionne dans de nombreux contextes qui attendent un entier, tout en restant mutable.
 
 ## Implémentation complète de MutInt
 
-Voici notre implémentation complète de `MutInt` avec toutes les fonctionnalités que nous avons ajoutées :
+Voici la classe complète avec les fonctionnalités ajoutées :
 
 ```python
 # mutint.py
@@ -275,4 +271,8 @@ class MutInt:
             return NotImplemented
 ```
 
-Cette implémentation couvre les aspects clés de la création d'un nouveau type primitif en Python. Pour la rendre encore plus complète, vous pourriez implémenter des méthodes supplémentaires pour d'autres opérations comme la soustraction, la multiplication, la division, etc.
+Cette implémentation couvre les principaux éléments d'un type numérique personnalisé. Vous pourriez la compléter avec d'autres méthodes, par exemple pour la soustraction, la multiplication ou la division.
+
+La classe `MutInt` fournit aussi `__index__()` pour les opérations d’indexation. `__lshift__()` implémente `<<` lorsque `MutInt` est l’opérande de gauche ; `__rlshift__()` gère `MutInt` à droite. Ainsi, `MutInt` est utilisable pour l’indexation et les décalages.
+
+La méthode `__index__` permet à `MutInt` d’être utilisé comme index. `__lshift__` implémente le décalage `<<`, tandis que `__rlshift__` gère l’opérande `MutInt` à droite.

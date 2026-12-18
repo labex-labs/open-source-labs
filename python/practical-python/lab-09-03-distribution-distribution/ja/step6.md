@@ -1,5 +1,12 @@
-# 演習 9.5：パッケージの作成
+# 演習 9.5: パッケージを作成する
 
-演習 9.3 で作成した `porty-app/` コードを使って、ここで説明した手順を再現できるかどうか確認してみましょう。具体的には、トップレベルのディレクトリに `setup.py` ファイルと `MANIFEST.in` ファイルを追加します。`python setup.py sdist` を実行してソース配布ファイルを作成します。
+この手順では、同僚に渡すつもりでパッケージの構成を確認します。`porty-app/` の配置を前の手順と照らし合わせてください。`setup.py` と `MANIFEST.in` は `porty/` に対してどこに置くべきでしょうか。
 
-最後のステップとして、作成したパッケージを Python 仮想環境にインストールできるかどうか確認してみましょう。
+```bash
+cd ~/project
+ls porty-app
+ls porty-app/porty
+~/project/porty-env/bin/python -c "from importlib.metadata import version; print(version('porty'))"
+```
+
+バージョン `0.0.1` が表示されることを確認します。共有するアーカイブは `dist/` 内にあります。`porty.egg-info` などのビルド出力も存在する場合があります。

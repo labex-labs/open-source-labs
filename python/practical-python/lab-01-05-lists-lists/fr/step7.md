@@ -1,6 +1,6 @@
 # Exercice 1.19 : Extraction et réaffectation d'éléments de liste
 
-Essayez quelques consultations :
+Essayez quelques accès par index :
 
 ```python
 >>> symlist[0]
@@ -23,7 +23,7 @@ Essayez de réaffecter une valeur :
 >>>
 ```
 
-Prenez quelques tranches :
+Effectuez quelques tranches de liste :
 
 ```python
 >>> symlist[0:3]
@@ -33,7 +33,7 @@ Prenez quelques tranches :
 >>>
 ```
 
-Créez une liste vide et ajoutez un élément à celle-ci.
+Créez une liste vide et ajoutez-y un élément :
 
 ```python
 >>> mysyms = []
@@ -42,7 +42,7 @@ Créez une liste vide et ajoutez un élément à celle-ci.
 ['GOOG']
 ```
 
-Vous pouvez réaffecter une partie d'une liste à une autre liste. Par exemple :
+Vous pouvez réaffecter une portion de liste à une autre liste. Par exemple :
 
 ```python
 >>> symlist[-2:] = mysyms
@@ -51,4 +51,4 @@ Vous pouvez réaffecter une partie d'une liste à une autre liste. Par exemple :
 >>>
 ```
 
-Lorsque vous faites cela, la liste du côté gauche (`symlist`) sera redimensionnée en conséquence pour adapter la liste du côté droit (`mysyms`). Par exemple, dans l'exemple ci-dessus, les deux derniers éléments de `symlist` ont été remplacés par l'unique élément de la liste `mysyms`.
+La liste à gauche de l'affectation (`symlist`) est redimensionnée pour recevoir les éléments de droite (`mysyms`). Dans cet exemple, les deux derniers éléments de `symlist` sont remplacés par l'unique élément de la liste `mysyms`.

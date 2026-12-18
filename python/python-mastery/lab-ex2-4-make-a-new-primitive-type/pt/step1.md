@@ -13,12 +13,12 @@ Vamos começar criando uma classe básica para o nosso tipo Inteiro Mutável. Em
 
 class MutInt:
     """
-    Uma classe de inteiro mutável que permite que seu valor seja modificado após a criação.
+    A mutable integer class that allows its value to be modified after creation.
     """
     __slots__ = ['value']
 
     def __init__(self, value):
-        """Inicializa com um valor inteiro."""
+        """Initialize with an integer value."""
         self.value = value
 ```
 

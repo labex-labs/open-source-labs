@@ -1,25 +1,13 @@
 # 探究循环导入
 
-循环导入是指两个或多个模块相互依赖的情况。具体来说，当模块 A 导入模块 B，而模块 B 也直接或间接地导入模块 A 时，就会出现这种情况。这会形成一个依赖循环，Python 的导入系统无法正确解决这个问题。简单来说，Python 在尝试确定先导入哪个模块时会陷入循环，这可能会导致程序出错。
-
-让我们通过代码实验来看看循环导入会如何引发问题。
-
-首先，我们将运行股票程序，检查它在当前结构下是否能正常工作。这一步有助于我们建立一个基准，在进行任何更改之前，了解程序按预期运行的情况。
+本步骤将重现循环导入并恢复正确的导入顺序。在 `~/project/structly` 目录中运行命令。直接导入 `tableformat` 包，以便独立测试它，而不依赖外层包或作品集数据文件。
 
 ```bash
 cd ~/project/structly
-python3 stock.py
+python3 -c "from tableformat import create_formatter; create_formatter('text').row(['IBM', 50, 91.1])"
 ```
 
-程序应该能正确运行，并以格式化表格的形式显示股票数据。如果可以正常运行，这意味着当前的代码结构没有循环导入问题，运行良好。
-
-现在，我们要修改 `formatter.py` 文件。通常，将导入语句移到文件顶部是一个好的做法。这样可以使代码更有条理，一眼就能看懂。
-
-```bash
-cd ~/project/structly
-```
-
-在 WebIDE 中打开 `tableformat/formatter.py` 文件。我们将把以下导入语句移到文件顶部，放在现有导入语句之后。这些导入语句是针对不同的表格格式化器的，如文本、CSV 和 HTML 格式。
+预期得到包含 `IBM`、`50` 和 `91.1` 的一行输出。在 WebIDE 中打开 `structly/tableformat/formatter.py`，将下面三行移到 `abc` 导入语句之后的紧接位置。删除它们原来的位置并保存文件。
 
 ```python
 from .formats.text import TextTableFormatter
@@ -27,65 +15,12 @@ from .formats.csv import CSVTableFormatter
 from .formats.html import HTMLTableFormatter
 ```
 
-现在，文件开头应该如下所示：
-
-```python
-# formatter.py
-from abc import ABC, abstractmethod
-from .mixins import ColumnFormatMixin, UpperHeadersMixin
-from .formats.text import TextTableFormatter
-from .formats.csv import CSVTableFormatter
-from .formats.html import HTMLTableFormatter
-
-class TableFormatter(ABC):
-    @abstractmethod
-    def headings(self, headers):
-        pass
-
-    @abstractmethod
-    def row(self, rowdata):
-        pass
-```
-
-保存文件，然后再次尝试运行股票程序。
+重新运行测试以启动一个全新的解释器。
 
 ```bash
-python3 stock.py
+python3 -c "from tableformat import create_formatter; create_formatter('text').row(['IBM', 50, 91.1])"
 ```
 
-你应该会看到一条关于 `TableFormatter` 未定义的错误消息。这是循环导入问题的明显迹象。
+预期出现提及 `TableFormatter` 和“部分初始化模块”的 `ImportError`。Python 已经为 `formatter.py` 创建了模块对象，但当 `text.py` 尝试导入基类时，模块执行还没有运行到类定义。
 
-问题的产生是由于以下一系列事件：
-
-1. `formatter.py` 尝试从 `formats/text.py` 导入 `TextTableFormatter`。
-2. `formats/text.py` 从 `formatter.py` 导入 `TableFormatter`。
-3. 当 Python 尝试解析这些导入时，它会陷入循环，因为它无法决定先完全导入哪个模块。
-
-让我们撤销更改，使程序再次正常工作。编辑 `tableformat/formatter.py` 文件，将导入语句移回原来的位置（在 `TableFormatter` 类定义之后）。
-
-```python
-# formatter.py
-from abc import ABC, abstractmethod
-from .mixins import ColumnFormatMixin, UpperHeadersMixin
-
-class TableFormatter(ABC):
-    @abstractmethod
-    def headings(self, headers):
-        pass
-
-    @abstractmethod
-    def row(self, rowdata):
-        pass
-
-from .formats.text import TextTableFormatter
-from .formats.csv import CSVTableFormatter
-from .formats.html import HTMLTableFormatter
-```
-
-再次运行程序，确认它能正常工作。
-
-```bash
-python3 stock.py
-```
-
-这表明，尽管从代码组织的角度来看，将导入语句放在文件中间不是最佳做法，但这样做是为了避免循环导入问题。在接下来的步骤中，我们将探索更好的解决方案。
+将这三行移回完整的 `TableFormatter` 类之后、`class ColumnFormatMixin` 之前。保存并再次运行相同命令。看到股票数据行重新出现后即可继续。

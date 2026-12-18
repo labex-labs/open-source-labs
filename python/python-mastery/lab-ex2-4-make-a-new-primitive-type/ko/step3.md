@@ -9,28 +9,28 @@
 
 class MutInt:
     """
-    생성 후 값을 수정할 수 있는 가변 정수 클래스입니다.
+    A mutable integer class that allows its value to be modified after creation.
     """
     __slots__ = ['value']
 
     def __init__(self, value):
-        """정수 값으로 초기화합니다."""
+        """Initialize with an integer value."""
         self.value = value
 
     def __str__(self):
-        """인쇄를 위한 문자열 표현을 반환합니다."""
+        """Return a string representation for printing."""
         return str(self.value)
 
     def __repr__(self):
-        """개발자 친화적인 문자열 표현을 반환합니다."""
+        """Return a developer-friendly string representation."""
         return f'MutInt({self.value!r})'
 
     def __format__(self, fmt):
-        """형식 사양을 사용하여 문자열 형식을 지원합니다."""
+        """Support string formatting with format specifications."""
         return format(self.value, fmt)
 
     def __add__(self, other):
-        """덧셈 처리: self + other."""
+        """Handle addition: self + other."""
         if isinstance(other, MutInt):
             return MutInt(self.value + other.value)
         elif isinstance(other, int):
@@ -39,12 +39,12 @@ class MutInt:
             return NotImplemented
 
     def __radd__(self, other):
-        """역순 덧셈 처리: other + self."""
-        # +와 같은 교환 연산의 경우 __add__를 재사용할 수 있습니다.
+        """Handle reversed addition: other + self."""
+        # For commutative operations like +, we can reuse __add__
         return self.__add__(other)
 
     def __iadd__(self, other):
-        """제자리 덧셈 처리: self += other."""
+        """Handle in-place addition: self += other."""
         if isinstance(other, MutInt):
             self.value += other.value
             return self
@@ -68,36 +68,36 @@ class MutInt:
 
 from mutint import MutInt
 
-# MutInt 객체 생성
+# Create MutInt objects
 a = MutInt(3)
 b = MutInt(5)
 
-# 일반 덧셈 테스트
+# Test regular addition
 c = a + b
 print(f"a + b = {c}")
 
-# int 를 사용한 덧셈 테스트
+# Test addition with int
 d = a + 10
 print(f"a + 10 = {d}")
 
-# 역순 덧셈 테스트
+# Test reversed addition
 e = 7 + a
 print(f"7 + a = {e}")
 
-# 제자리 덧셈 테스트
+# Test in-place addition
 print(f"Before a += 5: a = {a}")
 a += 5
 print(f"After a += 5: a = {a}")
 
-# 참조 공유를 사용한 제자리 덧셈 테스트
-f = a  # f 와 a 는 동일한 객체를 가리킵니다.
+# Test in-place addition with reference sharing
+f = a  # f and a point to the same object
 print(f"Before a += 10: a = {a}, f = {f}")
 a += 10
 print(f"After a += 10: a = {a}, f = {f}")
 
-# 지원되지 않는 연산 테스트
+# Test unsupported operation
 try:
-    result = a + 3.5  # float 를 더하는 것은 지원되지 않습니다.
+    result = a + 3.5  # Adding a float is not supported
     print(f"a + 3.5 = {result}")
 except TypeError as e:
     print(f"Error when adding float: {e}")
@@ -131,7 +131,7 @@ Error when adding float: unsupported operand type(s) for +: 'MutInt' and 'float'
 ```python
 a = [1, 2, 3]
 b = a
-a += [4, 5]  # a 와 b 가 모두 업데이트됩니다.
+a += [4, 5]  # Both a and b are updated
 ```
 
 반대로, 튜플과 같은 불변 유형 (immutable types) 의 경우 `+=`는 새 객체를 생성합니다.
@@ -139,5 +139,5 @@ a += [4, 5]  # a 와 b 가 모두 업데이트됩니다.
 ```python
 c = (1, 2, 3)
 d = c
-c += (4, 5)  # c 는 새 객체이고, d 는 여전히 이전 객체를 가리킵니다.
+c += (4, 5)  # c is a new object, d still points to the old one
 ```

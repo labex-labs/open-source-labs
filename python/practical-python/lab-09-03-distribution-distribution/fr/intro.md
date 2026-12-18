@@ -1,3 +1,3 @@
 # Introduction
 
-À un moment donné, vous souhaiterez peut-être donner votre code à quelqu'un d'autre, peut-être simplement à un collègue de travail. Cette section présente la technique la plus basique pour le faire. Pour plus d'informations détaillées, vous devrez consulter le [Python Packaging User Guide](https://packaging.python.org).
+À un moment donné, vous souhaiterez peut-être transmettre votre code à quelqu'un d'autre, par exemple à un collègue. Cette section présente la méthode la plus élémentaire pour le faire. Pour des informations plus détaillées, consultez le [Python Packaging User Guide](https://packaging.python.org).

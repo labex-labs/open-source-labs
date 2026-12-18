@@ -3,10 +3,10 @@
 要素の値またはインデックスを使って要素を削除できます。
 
 ```python
-# 値を使った場合
+# Using the value
 names.remove('Curtis')
 
-# インデックスを使った場合
+# Using the index
 del names[1]
 ```
 

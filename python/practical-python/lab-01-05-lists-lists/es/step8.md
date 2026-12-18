@@ -5,5 +5,5 @@ El bucle `for` funciona recorriendo datos en una secuencia como una lista. Prueb
 ```python
 >>> for s in symlist:
         print('s =', s)
-# Mira la salida
+# Look at the output
 ```

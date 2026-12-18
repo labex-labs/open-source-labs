@@ -1,13 +1,13 @@
 # Suppression d'éléments dans une liste
 
-Vous pouvez supprimer des éléments soit par valeur d'élément, soit par index :
+Vous pouvez supprimer un élément par sa valeur ou par son index :
 
 ```python
-# En utilisant la valeur
+# Using the value
 names.remove('Curtis')
 
-# En utilisant l'index
+# Using the index
 del names[1]
 ```
 
-Supprimer un élément ne crée pas de trou. Les autres éléments se déplaceront vers le haut pour combler l'espace laissé vacant. Si l'élément apparaît plus d'une fois, `remove()` ne supprimera que la première occurrence.
+La suppression ne crée pas de trou : les autres éléments se décalent pour occuper la place libérée. Si la valeur apparaît plusieurs fois, `remove()` ne supprime que sa première occurrence.

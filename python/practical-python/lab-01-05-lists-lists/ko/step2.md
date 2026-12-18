@@ -3,8 +3,8 @@
 리스트는 모든 유형의 항목을 저장할 수 있습니다. `append()`를 사용하여 새 항목을 추가합니다.
 
 ```python
-names.append('Murphy')    # 끝에 추가 (Adds at end)
-names.insert(2, 'Aretha') # 중간에 삽입 (Inserts in middle)
+names.append('Murphy')    # Adds at end
+names.insert(2, 'Aretha') # Inserts in middle
 ```
 
 `+`를 사용하여 리스트를 연결합니다.

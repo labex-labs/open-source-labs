@@ -1,0 +1,55 @@
+# 3단계 해답
+
+다음 프로그램을 `mutint.py`에 작성합니다.
+
+```python
+# mutint.py
+
+class MutInt:
+    __slots__ = ["value"]
+
+    def __init__(self, value):
+        self.value = value
+
+    def __str__(self):
+        return str(self.value)
+
+    def __repr__(self):
+        return f"MutInt({self.value!r})"
+
+    def __format__(self, fmt):
+        return format(self.value, fmt)
+
+    # Implement the "+" operator. Forward operands (MutInt + other)
+    def __add__(self, other):
+        if isinstance(other, MutInt):
+            return MutInt(self.value + other.value)
+        elif isinstance(other, int):
+            return MutInt(self.value + other)
+        else:
+            return NotImplemented
+
+    # Support for reversed operands (other + MutInt)
+    __radd__ = __add__
+
+    # Support for in-place update (MutInt += other)
+    def __iadd__(self, other):
+        if isinstance(other, MutInt):
+            self.value += other.value
+            return self
+        elif isinstance(other, int):
+            self.value += other
+            return self
+        else:
+            return NotImplemented
+```
+
+
+터미널에서 다음 명령으로 프로그램을 실행합니다.
+
+```bash
+python3 -i mutint.py
+```
+
+
+마지막으로 `Python Shell`에서 3단계에 필요한 코드를 실행합니다.

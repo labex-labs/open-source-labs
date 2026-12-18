@@ -1,9 +1,9 @@
-# Exercice 1.20 : Boucler sur les éléments d'une liste
+# Exercice 1.20 : Itération sur les éléments d'une liste
 
-La boucle `for` fonctionne en parcourant les données d'une séquence telle qu'une liste. Vérifiez cela en tapant la boucle suivante et en observant ce qui se passe :
+La boucle `for` parcourt les données d'une séquence, par exemple une liste. Saisissez la boucle suivante et observez ce qui se passe :
 
 ```python
 >>> for s in symlist:
         print('s =', s)
-# Regardez la sortie
+# Look at the output
 ```

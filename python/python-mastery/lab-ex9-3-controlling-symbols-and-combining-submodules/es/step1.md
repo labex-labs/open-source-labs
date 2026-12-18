@@ -1,6 +1,6 @@
 # Comprendiendo la complejidad de las importaciones de paquetes
 
-Cuando empieces a trabajar con paquetes de Python, rápidamente te darás cuenta de que importar módulos puede volverse bastante complicado y prolijo. Esta complejidad puede hacer que tu código sea más difícil de leer y escribir. En este laboratorio, analizaremos de cerca este problema y aprenderemos cómo simplificar el proceso de importación.
+En este paso, inspeccionarás el paquete `structly` proporcionado en WebIDE. Cuando empieces a trabajar con paquetes de Python, rápidamente te darás cuenta de que importar módulos puede volverse bastante complicado y prolijo. Esta complejidad puede hacer que tu código sea más difícil de leer y escribir. En este laboratorio, analizaremos de cerca este problema y aprenderemos cómo simplificar el proceso de importación.
 
 ## Estructura actual de importación
 

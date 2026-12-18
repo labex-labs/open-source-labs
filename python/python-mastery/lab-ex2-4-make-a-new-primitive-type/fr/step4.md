@@ -1,8 +1,8 @@
 # Implémentation d'opérations de comparaison
 
-Actuellement, nos objets `MutInt` ne peuvent pas être comparés entre eux ou avec des entiers normaux. En Python, les opérations de comparaison telles que `==`, `<`, `<=`, `>`, `>=` sont très utiles lorsqu'on travaille avec des objets. Elles nous permettent de déterminer les relations entre différents objets, ce qui est crucial dans de nombreux scénarios de programmation tels que le tri, le filtrage et les instructions conditionnelles. Ajoutons donc la fonctionnalité de comparaison à notre classe `MutInt` en implémentant les méthodes spéciales pour les opérations de comparaison.
+Les objets `MutInt` ne peuvent pas encore être comparés entre eux ni avec des entiers ordinaires. Les opérateurs `==`, `<`, `<=`, `>` et `>=` servent notamment au tri, au filtrage et aux conditions. Nous allons ajouter ces opérations à la classe.
 
-1. Ouvrez le fichier `mutint.py` dans le WebIDE et mettez - le à jour avec le code suivant :
+1. Ouvrez `mutint.py` dans le WebIDE et remplacez son contenu par le code suivant :
 
 ```python
 # mutint.py
@@ -75,13 +75,13 @@ class MutInt:
             return NotImplemented
 ```
 
-Nous avons apporté plusieurs améliorations clés :
+Voici les principales modifications apportées à `MutInt` :
 
-1. Importez et utilisez le décorateur `@total_ordering` du module `functools`. Le décorateur `@total_ordering` est un outil puissant en Python. Il nous permet d'économiser beaucoup de temps et d'efforts lors de l'implémentation des méthodes de comparaison pour une classe. Au lieu de définir manuellement les six méthodes de comparaison (`__eq__`, `__ne__`, `__lt__`, `__le__`, `__gt__`, `__ge__`), nous n'avons besoin que de définir `__eq__` et une autre méthode de comparaison (dans notre cas, `__lt__`). Le décorateur générera ensuite automatiquement les quatre autres méthodes de comparaison pour nous.
-2. Ajoutez la méthode `__eq__()` pour gérer les comparaisons d'égalité (`==`). Cette méthode est utilisée pour vérifier si deux objets `MutInt` ou un objet `MutInt` et un entier ont la même valeur.
-3. Ajoutez la méthode `__lt__()` pour gérer les comparaisons de "inférieur à" (`<`). Cette méthode est utilisée pour déterminer si un objet `MutInt` ou un objet `MutInt` comparé à un entier a une valeur plus petite.
+1. Le décorateur `@total_ordering` du module `functools` évite d'écrire manuellement toutes les méthodes d'ordre. En définissant `__eq__()` et une méthode d'ordre — ici `__lt__()` — il fournit les quatre autres méthodes `__ne__`, `__le__`, `__gt__` et `__ge__`.
+2. `__eq__()` gère l'égalité (`==`) entre deux objets `MutInt`, ou entre un objet `MutInt` et un entier.
+3. `__lt__()` gère la comparaison « inférieur à » (`<`) entre ces mêmes types. Pour `MutInt`, `__lt__()` compare les valeurs et accepte aussi un entier ordinaire ; `__lt__()` est la méthode d’ordre utilisée avec `@total_ordering`.
 
-4. Créez un nouveau fichier de test appelé `test_comparisons.py` pour tester ces nouvelles méthodes :
+4. Créez `test_comparisons.py` pour tester les méthodes :
 
 ```python
 # test_comparisons.py
@@ -113,15 +113,15 @@ print(f"c >= a: {c >= a}")  # Should be True (5 >= 3)
 print(f"a == '3': {a == '3'}")  # Should be False (different types)
 ```
 
-Dans ce fichier de test, nous créons plusieurs objets `MutInt` et effectuons différentes opérations de comparaison sur eux. Nous comparons également des objets `MutInt` avec des entiers normaux et un type différent (une chaîne de caractères dans ce cas). En exécutant ces tests, nous pouvons vérifier que nos méthodes de comparaison fonctionnent comme prévu.
+Le script compare plusieurs objets `MutInt`, des entiers et une chaîne de caractères. Ces tests montrent comment les méthodes réagissent aux types pris en charge et à un type différent.
 
-3. Exécutez le script de test :
+3. Exécutez le script :
 
 ```bash
 python3 /home/labex/project/test_comparisons.py
 ```
 
-Vous devriez voir une sortie similaire à ceci :
+Vous devez voir un résultat similaire à celui-ci :
 
 ```
 a == b: True
@@ -137,8 +137,12 @@ c >= a: True
 a == '3': False
 ```
 
-Maintenant, notre classe `MutInt` prend en charge toutes les opérations de comparaison.
+La classe `MutInt` prend désormais en charge les comparaisons. Le décorateur `@total_ordering` déduit les méthodes manquantes à partir de `__eq__()` et de `__lt__()`.
 
-Le décorateur `@total_ordering` est particulièrement utile car il nous évite d'avoir à implémenter manuellement les six méthodes de comparaison. En fournissant simplement `__eq__` et `__lt__`, Python peut dériver automatiquement les quatre autres méthodes de comparaison.
+Pour rendre une classe personnalisée plus polyvalente, ses méthodes de comparaison peuvent prendre en charge à la fois les objets du même type et les types intégrés pertinents. Ici, les méthodes comparent `MutInt` à un autre `MutInt` ou à un entier.
 
-Lors de l'implémentation de classes personnalisées, il est généralement une bonne pratique de les faire fonctionner à la fois avec des objets du même type et avec des types intégrés lorsque cela a du sens. C'est pourquoi nos méthodes de comparaison gèrent à la fois les objets `MutInt` et les entiers normaux. De cette façon, notre classe `MutInt` peut être utilisée plus flexiblement dans différents scénarios de programmation.
+Pour `MutInt`, `__eq__()` compare les valeurs. La méthode `__eq__()` prend en charge un autre `MutInt` ou un entier. `__eq__()` et `__lt__()` sont les deux méthodes définies ; `__lt__()` compare les valeurs de `MutInt`, `__lt__()` compare aussi un entier, et `__lt__()` fournit la relation d’ordre.
+
+La méthode `__eq__` compare les valeurs, et `__lt__` définit l’ordre. `__eq__` vérifie aussi l’égalité avec un entier ; `__lt__` compare également un `MutInt` à un entier.
+
+Avec ces règles, `__eq__` et `__lt__` permettent de comparer `MutInt` aux types compatibles.

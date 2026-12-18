@@ -1,4 +1,4 @@
-# Implementierung von Vergleichsoperationen
+# Vergleichsoperationen implementieren
 
 Derzeit können unsere `MutInt` - Objekte nicht miteinander oder mit normalen Ganzzahlen verglichen werden. In Python sind Vergleichsoperationen wie `==`, `<`, `<=`, `>`, `>=` sehr nützlich, wenn man mit Objekten arbeitet. Sie ermöglichen es uns, Beziehungen zwischen verschiedenen Objekten festzustellen, was in vielen Programmier-Szenarien wie Sortieren, Filtern und bedingten Anweisungen von entscheidender Bedeutung ist. Fügen wir daher Vergleichsfunktionen zu unserer `MutInt` - Klasse hinzu, indem wir die speziellen Methoden für Vergleichsoperationen implementieren.
 

@@ -4,9 +4,9 @@ Verwenden Sie `for`, um über die Inhalte der Liste zu iterieren.
 
 ```python
 for name in names:
-    # Verwenden Sie name
-    # z.B. print(name)
-  ...
+    # use name
+    # e.g. print(name)
+    ...
 ```
 
 Dies ähnelt einem `foreach`-Statement in anderen Programmiersprachen.

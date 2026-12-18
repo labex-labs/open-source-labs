@@ -1,4 +1,4 @@
-# Erstellen einer Liste
+# Eine Liste erstellen
 
 Verwenden Sie eckige Klammern, um einen Listenliteralen zu definieren:
 

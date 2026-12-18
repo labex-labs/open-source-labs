@@ -1,4 +1,4 @@
-# Exercício 1.19: Extraindo e reatribuindo elementos de lista
+# Exercício 1.19: Extração e reatribuição de elementos de lista
 
 Experimente algumas pesquisas:
 

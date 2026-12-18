@@ -1,5 +1,5 @@
 # Einführung
 
-In diesem Lab werden Sie zwei entscheidende Konzepte im Zusammenhang mit Importen in Python kennenlernen. Modulimporte in Python können manchmal zu komplexen Abhängigkeiten führen, was zu Fehlern oder ineffizienten Code-Strukturen führt. Zirkuläre Importe, bei denen zwei oder mehr Module sich gegenseitig importieren, schaffen eine Abhängigkeits-Schleife, die Probleme verursachen kann, wenn sie nicht richtig verwaltet werden.
+In diesem Lab lernst du zwei wichtige Konzepte rund um Python-Importe kennen. Modulimporte können komplexe Abhängigkeiten erzeugen, die zu Fehlern oder einer ineffizienten Programmstruktur führen. Bei zirkulären Importen importieren zwei oder mehr Module einander. Dadurch entsteht ein Abhängigkeitszyklus, der Probleme verursachen kann, wenn er nicht sorgfältig behandelt wird.
 
-Sie werden auch dynamische Importe untersuchen, die es ermöglichen, Module zur Laufzeit statt beim Start des Programms zu laden. Dies bietet Flexibilität und hilft, Import-bezogene Probleme zu vermeiden. Die Ziele dieses Labs sind es, die Probleme bei zirkulären Importen zu verstehen, Lösungen zu implementieren, um sie zu vermeiden, und zu lernen, wie man dynamische Modulimporte effektiv nutzt.
+Außerdem lernst du dynamische Importe kennen. Sie laden Module erst zur Laufzeit statt bereits beim Programmstart. Das sorgt für Flexibilität und kann importbedingte Probleme vermeiden. Ziel dieses Labs ist es, Probleme mit zirkulären Importen zu verstehen, Lösungen zu ihrer Vermeidung umzusetzen und dynamische Modulimporte wirksam einzusetzen.

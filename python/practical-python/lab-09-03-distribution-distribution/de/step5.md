@@ -1,3 +1,10 @@
 # Kommentar
 
-Die obigen Schritte beschreiben die absolut minimalsten Grundlagen für das Erstellen eines Python-Code-Pakets, das Sie an andere Personen geben können. In der Realität kann es je nach Drittanbieterabhängigkeiten, ob Ihre Anwendung fremden Code (z.B. C/C++) enthält, usw. viel komplizierter sein. Dies liegt außerhalb des Rahmens dieses Kurses. Wir haben nur einen winzigen ersten Schritt getan.
+In diesem Schritt prüfst du die installierte Kopie außerhalb des Quellbaums. Andernfalls könnte Python zuerst den lokalen Ordner finden.
+
+```bash
+cd ~/project
+~/project/porty-env/bin/python -c "import porty.stock; print(porty.stock.__file__)"
+```
+
+Suche nach einem Pfad unter `porty-env`, der mit `porty/stock.py` endet. Dieses Beispiel verwendet reines Python. Zusätzliche Abhängigkeiten und kompilierte Erweiterungen können weitere Build-Werkzeuge erfordern.

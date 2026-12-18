@@ -1,18 +1,18 @@
 # 从包中导出所有内容
 
-在 Python 中，包的组织对于有效管理代码至关重要。现在，我们将进一步完善包的组织。我们将定义在包级别应该导出哪些符号。导出符号意味着让某些函数、类或变量可供代码的其他部分或可能使用你包的其他开发者使用。
+本步骤将用 `__all__` 指定从 `structly` 执行通配符导入时可用的名称。借助 `__all__`，可以控制 `import *` 实际导入的符号；`from structly import *` 会使用 `__init__.py` 中定义的规则。
 
-## 向包中添加 `__all__`
+在 Python 中，良好的包组织有助于有效管理代码。现在，我们将进一步整理包结构，定义包级别导出的符号。导出符号是指让其他代码或包的使用者能够访问特定函数、类或变量。
 
-当你使用 Python 包时，你可能希望控制当有人使用 `from structly import *` 语句时哪些符号是可访问的。这就是 `__all__` 列表发挥作用的地方。通过在包的 `__init__.py` 文件中添加一个 `__all__` 列表，你可以精确控制当有人使用 `from structly import *` 语句时哪些符号是可用的。
+## 在包中添加 `__all__`
 
-首先，让我们创建或更新 `__init__.py` 文件。如果文件不存在，我们将使用 `touch` 命令来创建它。
+使用 `from structly import *`（也就是 `import *`）时，可以通过 `__init__.py` 中的 `__all__` 列表精确控制哪些符号可用。若文件不存在，可使用 `touch` 创建。`__all__` 列表还明确记录了希望公开的符号。`__all__` 列表还明确记录了希望公开的符号。
 
 ```bash
 touch ~/project/structly/__init__.py
 ```
 
-现在，打开 `__init__.py` 文件并添加一个 `__all__` 列表。这个列表应该包含我们想要导出的所有符号。这些符号根据它们的来源进行分组，例如 `structure`、`reader` 和 `tableformat` 模块。
+打开 `__init__.py` 并添加 `__all__` 列表。按符号来源模块 `structure`、`reader` 和 `tableformat` 对名称分组。
 
 ```python
 # structly/__init__.py
@@ -23,35 +23,35 @@ from .tableformat import *
 
 # Define what symbols are exported when using "from structly import *"
 __all__ = ['Structure',  # from structure
-           'read_csv_as_instances', 'read_csv_as_dicts', 'read_csv_as_columns',  # from reader
+           'read_csv_as_instances', 'read_csv_as_dicts',  # from reader
            'create_formatter', 'print_table']  # from tableformat
 ```
 
-添加代码后，保存文件并退出编辑器。
+添加代码后保存文件并退出编辑器。
 
 ## 理解 `import *`
 
-在大多数 Python 代码中，通常不建议使用 `from module import *` 模式。这有几个原因：
+大多数 Python 代码通常不建议使用 `from module import *` 这种 `import *` 写法，原因包括：
 
-1. 它可能会用意外的符号污染你的命名空间。这意味着你的当前命名空间中可能会出现你意想不到的变量或函数，这可能会导致命名冲突。
-2. 它会使特定符号的来源不明确。当你使用 `import *` 时，很难判断一个符号来自哪个模块，这会使你的代码更难理解和维护。
-3. 它可能会导致遮蔽问题。当局部变量或函数与另一个模块中的变量或函数同名时，就会发生遮蔽，这可能会导致意外的行为。
+- 它可能把意料之外的符号引入当前命名空间，导致名称冲突。
+- 符号来源不明确，使代码更难理解和维护。
+- 可能出现名称遮蔽，即本地变量或函数与其他模块中的同名符号相互覆盖，造成意料之外的行为。
 
-然而，在特定情况下，使用 `import *` 是合适的：
+不过，以下场景使用 `import *` 可能合适：
 
-- 对于设计为作为一个整体使用的包。如果一个包旨在作为一个单一单元使用，那么使用 `import *` 可以更方便地访问所有必要的符号。
-- 当一个包通过 `__all__` 定义了清晰的接口时。通过使用 `__all__` 列表，你可以控制导出哪些符号，从而更安全地使用 `import *`。
-- 对于交互式使用，例如在 Python REPL（读取 - 求值 - 打印循环）中。在交互式环境中，一次性导入所有符号可能会很方便。
+- 对于设计为整体使用的包，它能便于一次访问所需符号。
+- 包通过 `__all__` 定义清晰接口时，可以控制导出内容，让通配符导入更安全。
+- 在 Python REPL 等交互环境中，一次导入所有名称会比较方便。
 
-## 使用 `import *` 进行测试
+## 测试通配符导入
 
-为了验证我们可以一次性导入所有符号，让我们创建另一个测试文件。我们将使用 `touch` 命令来创建文件。
+为了验证能否一次导入所有符号，再创建一个测试文件。使用 `touch` 创建文件，或在命令行中通过 `cd` 切换到项目目录后操作。
 
 ```bash
 touch ~/project/test_import_all.py
 ```
 
-现在，打开 `test_import_all.py` 文件并添加以下内容。这段代码从 `structly` 包中导入所有符号，然后测试一些重要的符号是否可用。
+打开 `test_import_all.py`，加入下列内容。代码会从 `structly` 导入所有符号，然后检查其中几个重要名称是否可用。
 
 ```python
 # Test importing everything at once
@@ -67,11 +67,11 @@ print(f"print_table symbol is available: {print_table is not None}")
 print("All symbols successfully imported!")
 ```
 
-保存文件并退出编辑器。现在，让我们运行测试。首先，使用 `cd` 命令导航到项目目录，然后运行 Python 脚本。
+保存并退出文件。切换到项目目录并运行脚本。
 
 ```bash
 cd ~/project
-python test_import_all.py
+python3 test_import_all.py
 ```
 
-如果一切设置正确，你应该会看到确认所有符号都已成功导入的信息。
+如果设置正确，你将看到所有符号均成功导入的确认信息。

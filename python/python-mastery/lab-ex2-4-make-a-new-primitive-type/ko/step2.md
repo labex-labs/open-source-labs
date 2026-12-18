@@ -9,24 +9,24 @@ Python 에서 `MutInt` 객체를 인쇄하면 `<__main__.MutInt object at 0x...>
 
 class MutInt:
     """
-    생성 후 값을 수정할 수 있는 가변 정수 클래스입니다.
+    A mutable integer class that allows its value to be modified after creation.
     """
     __slots__ = ['value']
 
     def __init__(self, value):
-        """정수 값으로 초기화합니다."""
+        """Initialize with an integer value."""
         self.value = value
 
     def __str__(self):
-        """인쇄를 위한 문자열 표현을 반환합니다."""
+        """Return a string representation for printing."""
         return str(self.value)
 
     def __repr__(self):
-        """개발자 친화적인 문자열 표현을 반환합니다."""
+        """Return a developer-friendly string representation."""
         return f'MutInt({self.value!r})'
 
     def __format__(self, fmt):
-        """형식 사양을 사용하여 문자열 형식을 지원합니다."""
+        """Support string formatting with format specifications."""
         return format(self.value, fmt)
 ```
 
@@ -43,21 +43,21 @@ class MutInt:
 
 from mutint import MutInt
 
-# MutInt 객체 생성
+# Create a MutInt object
 a = MutInt(3)
 
-# 문자열 표현 테스트
+# Test string representation
 print(f"str(a): {str(a)}")
 print(f"repr(a): {repr(a)}")
 
-# 직접 인쇄 테스트
+# Test direct printing
 print(f"Print a: {a}")
 
-# 문자열 형식 지정 테스트
+# Test string formatting
 print(f"Formatted with padding: '{a:*^10}'")
 print(f"Formatted as decimal: '{a:d}'")
 
-# 가변성 테스트
+# Test mutability
 a.value = 42
 print(f"After changing value, repr(a): {repr(a)}")
 ```

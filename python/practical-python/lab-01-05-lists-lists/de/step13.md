@@ -1,4 +1,4 @@
-# Übung 1.25: Listen von beliebigen Objekten
+# Übung 1.25: Listen mit beliebigen Objekten
 
 Listen können beliebige Arten von Objekten enthalten, einschließlich anderer Listen (z.B. geschachtelte Listen). Testen Sie dies:
 

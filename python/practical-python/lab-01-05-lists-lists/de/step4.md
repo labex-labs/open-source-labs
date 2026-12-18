@@ -1,12 +1,12 @@
-# Entfernen von Elementen aus Listen
+# Listenelemente entfernen
 
 Sie können Elemente entweder nach Elementwert oder nach Index entfernen:
 
 ```python
-# Mit dem Wert
+# Using the value
 names.remove('Curtis')
 
-# Mit dem Index
+# Using the index
 del names[1]
 ```
 

@@ -1,8 +1,8 @@
 # Amélioration de la représentation sous forme de chaîne de caractères
 
-Lorsque vous affichez un objet `MutInt` en Python, vous verrez une sortie du type `<__main__.MutInt object at 0x...>`. Cette sortie n'est pas très utile car elle ne vous indique pas la valeur réelle de l'objet `MutInt`. Pour faciliter la compréhension de ce que représente l'objet, nous allons implémenter des méthodes spéciales pour la représentation sous forme de chaîne de caractères.
+Quand vous affichez directement un objet `MutInt`, Python produit un texte comme `<__main__.MutInt object at 0x...>`. Cette représentation n'indique pas sa valeur. Nous allons définir des méthodes spéciales pour rendre l'objet plus facile à comprendre.
 
-1. Ouvrez le fichier `mutint.py` dans le WebIDE et mettez - le à jour avec le code suivant :
+1. Ouvrez `mutint.py` dans le WebIDE et remplacez son contenu par le code suivant :
 
 ```python
 # mutint.py
@@ -30,13 +30,13 @@ class MutInt:
         return format(self.value, fmt)
 ```
 
-Nous avons ajouté trois méthodes importantes à la classe `MutInt` :
+La classe `MutInt` dispose maintenant de trois méthodes importantes :
 
-- `__str__()` : Cette méthode est appelée lorsque vous utilisez la fonction `str()` sur l'objet ou lorsque vous affichez directement l'objet. Elle doit retourner une chaîne de caractères lisible par un humain.
-- `__repr__()` : Cette méthode fournit la représentation sous forme de chaîne de caractères "officielle" de l'objet. Elle est principalement utilisée pour le débogage et devrait idéalement retourner une chaîne de caractères qui, si elle est passée à la fonction `eval()`, recréerait l'objet.
-- `__format__()` : Cette méthode vous permet d'utiliser le système de formatage de chaînes de caractères de Python avec vos objets `MutInt`. Vous pouvez utiliser des spécifications de formatage telles que le remplissage et le formatage de nombres.
+- `__str__()` est appelée par `str()` et par `print()` sur un objet `MutInt` ; cette méthode doit renvoyer une chaîne lisible par une personne.
+- `__repr__()` fournit la représentation « officielle » de l'objet, surtout utile au débogage. Idéalement, son résultat peut être passé à `eval()` pour recréer l'objet.
+- `__format__()` permet d'utiliser les spécifications de formatage de chaînes avec un objet `MutInt`, par exemple pour l'alignement ou le format des nombres.
 
-2. Créez un nouveau fichier de test appelé `test_string_repr.py` pour tester ces nouvelles méthodes :
+2. Créez `test_string_repr.py` pour tester ces méthodes :
 
 ```python
 # test_string_repr.py
@@ -62,7 +62,7 @@ a.value = 42
 print(f"After changing value, repr(a): {repr(a)}")
 ```
 
-Dans ce fichier de test, nous importons d'abord la classe `MutInt`. Ensuite, nous créons un objet `MutInt` avec la valeur `3`. Nous testons les méthodes `__str__()` et `__repr__()` en utilisant les fonctions `str()` et `repr()`. Nous testons également l'affichage direct, le formatage de chaînes de caractères et la mutabilité de l'objet `MutInt`.
+Ce fichier importe la classe, crée un `MutInt` de valeur `3`, puis teste `__str__()` et `__repr__()` avec `str()` et `repr()`. Il teste également l'affichage direct, le formatage et la mutabilité de l'objet.
 
 3. Exécutez le script de test :
 
@@ -70,7 +70,7 @@ Dans ce fichier de test, nous importons d'abord la classe `MutInt`. Ensuite, nou
 python3 /home/labex/project/test_string_repr.py
 ```
 
-Lorsque vous exécutez cette commande, Python exécutera le script `test_string_repr.py`. Vous devriez voir une sortie similaire à ceci :
+Python exécute `test_string_repr.py` et doit afficher un résultat similaire à celui-ci :
 
 ```
 str(a): 3
@@ -81,8 +81,8 @@ Formatted as decimal: '3'
 After changing value, repr(a): MutInt(42)
 ```
 
-Maintenant, nos objets `MutInt` s'affichent correctement. La représentation sous forme de chaîne de caractères montre la valeur sous - jacente, et nous pouvons utiliser le formatage de chaînes de caractères tout comme avec les entiers normaux.
+La représentation affiche maintenant la valeur interne, et le formatage des chaînes fonctionne comme avec des entiers ordinaires.
 
-La différence entre `__str__()` et `__repr__()` est que `__str__()` est destinée à produire une sortie conviviale pour l'humain, tandis que `__repr__()` devrait idéalement produire une chaîne de caractères qui, lorsqu'elle est passée à `eval()`, recréerait l'objet. C'est pourquoi nous avons inclus le nom de la classe dans la méthode `__repr__()`.
+`__str__()` vise un affichage convivial. `__repr__()` vise une représentation utile au débogage qui, idéalement, recrée l'objet lorsqu'elle est passée à `eval()` ; c'est pourquoi elle inclut le nom de la classe. Enfin, `__format__()` permet d'appliquer les spécifications de formatage prévues par Python.
 
-La méthode `__format__()` permet à notre objet de fonctionner avec le système de formatage de Python, nous pouvons donc utiliser des spécifications de formatage telles que le remplissage et le formatage de nombres.
+Pour `MutInt`, `__str__()` définit le texte lisible ; `__repr__()` donne une représentation utile au débogage de `MutInt`, et `__repr__()` peut aider à reconstruire l’objet `MutInt`.

@@ -3,8 +3,8 @@
 Las listas pueden contener elementos de cualquier tipo. Agrega un nuevo elemento usando `append()`:
 
 ```python
-names.append('Murphy')    # Agrega al final
-names.insert(2, 'Aretha') # Inserta en el medio
+names.append('Murphy')    # Adds at end
+names.insert(2, 'Aretha') # Inserts in middle
 ```
 
 Utiliza `+` para concatenar listas:

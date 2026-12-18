@@ -3,11 +3,11 @@
 使用 `in` 或 `not in` 运算符来检查 `'AIG'`、`'AA'` 和 `'CAT'` 是否在符号列表中。
 
 ```python
->>> # 'AIG' 是否在 `symlist` 中？
+>>> # Is 'AIG' IN the `symlist`?
 True
->>> # 'AA' 是否在 `symlist` 中？
+>>> # Is 'AA' IN the `symlist`?
 False
->>> # 'CAT' 是否不在 `symlist` 中？
+>>> # Is 'CAT' NOT IN the `symlist`?
 True
 >>>
 ```

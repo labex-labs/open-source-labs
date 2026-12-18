@@ -12,28 +12,28 @@ from functools import total_ordering
 @total_ordering
 class MutInt:
     """
-    생성 후 값을 수정할 수 있는 가변 정수 클래스입니다.
+    A mutable integer class that allows its value to be modified after creation.
     """
     __slots__ = ['value']
 
     def __init__(self, value):
-        """정수 값으로 초기화합니다."""
+        """Initialize with an integer value."""
         self.value = value
 
     def __str__(self):
-        """인쇄를 위한 문자열 표현을 반환합니다."""
+        """Return a string representation for printing."""
         return str(self.value)
 
     def __repr__(self):
-        """개발자 친화적인 문자열 표현을 반환합니다."""
+        """Return a developer - friendly string representation."""
         return f'MutInt({self.value!r})'
 
     def __format__(self, fmt):
-        """형식 사양을 사용하여 문자열 형식을 지원합니다."""
+        """Support string formatting with format specifications."""
         return format(self.value, fmt)
 
     def __add__(self, other):
-        """덧셈 처리: self + other."""
+        """Handle addition: self + other."""
         if isinstance(other, MutInt):
             return MutInt(self.value + other.value)
         elif isinstance(other, int):
@@ -42,11 +42,11 @@ class MutInt:
             return NotImplemented
 
     def __radd__(self, other):
-        """역순 덧셈 처리: other + self."""
+        """Handle reversed addition: other + self."""
         return self.__add__(other)
 
     def __iadd__(self, other):
-        """제자리 덧셈 처리: self += other."""
+        """Handle in - place addition: self += other."""
         if isinstance(other, MutInt):
             self.value += other.value
             return self
@@ -57,7 +57,7 @@ class MutInt:
             return NotImplemented
 
     def __eq__(self, other):
-        """동등성 비교 처리: self == other."""
+        """Handle equality comparison: self == other."""
         if isinstance(other, MutInt):
             return self.value == other.value
         elif isinstance(other, int):
@@ -66,7 +66,7 @@ class MutInt:
             return NotImplemented
 
     def __lt__(self, other):
-        """작음 비교 처리: self < other."""
+        """Handle less - than comparison: self < other."""
         if isinstance(other, MutInt):
             return self.value < other.value
         elif isinstance(other, int):
@@ -75,17 +75,17 @@ class MutInt:
             return NotImplemented
 
     def __int__(self):
-        """int 로 변환합니다."""
+        """Convert to int."""
         return self.value
 
     def __float__(self):
-        """float 로 변환합니다."""
+        """Convert to float."""
         return float(self.value)
 
-    __index__ = __int__  # 배열 인덱싱 및 인덱스가 필요한 기타 연산 지원
+    __index__ = __int__  # Support array indexing and other operations requiring an index
 
     def __lshift__(self, other):
-        """왼쪽 시프트 처리: self << other."""
+        """Handle left shift: self << other."""
         if isinstance(other, MutInt):
             return MutInt(self.value << other.value)
         elif isinstance(other, int):
@@ -94,7 +94,7 @@ class MutInt:
             return NotImplemented
 
     def __rlshift__(self, other):
-        """역순 왼쪽 시프트 처리: other << self."""
+        """Handle reversed left shift: other << self."""
         if isinstance(other, int):
             return MutInt(other << self.value)
         else:
@@ -120,28 +120,28 @@ class MutInt:
 
 from mutint import MutInt
 
-# MutInt 객체 생성
+# Create a MutInt object
 a = MutInt(3)
 
-# 변환 테스트
+# Test conversions
 print(f"int(a): {int(a)}")
 print(f"float(a): {float(a)}")
 
-# 인덱스로 사용 테스트
+# Test using as an index
 names = ['Dave', 'Guido', 'Paula', 'Thomas', 'Lewis']
 print(f"names[a]: {names[a]}")
 
-# 비트 연산에서 사용 테스트 (__index__ 필요)
-print(f"1 << a: {1 << a}")  # 3 만큼 왼쪽으로 시프트
+# Test using in bit operations (requires __index__)
+print(f"1 << a: {1 << a}")  # Shift left by 3
 
-# 16 진수/8 진수/2 진수 함수 테스트 (__index__ 필요)
+# Test hex/oct/bin functions (requires __index__)
 print(f"hex(a): {hex(a)}")
 print(f"oct(a): {oct(a)}")
 print(f"bin(a): {bin(a)}")
 
-# 수정하고 다시 테스트
+# Modify and test again
 a.value = 4
-print(f"\n값을 4 로 변경한 후:")
+print(f"\nAfter changing value to 4:")
 print(f"int(a): {int(a)}")
 print(f"names[a]: {names[a]}")
 ```
@@ -163,7 +163,7 @@ hex(a): 0x3
 oct(a): 0o3
 bin(a): 0b11
 
-값을 4로 변경한 후:
+After changing value to 4:
 int(a): 4
 names[a]: Lewis
 ```
@@ -186,28 +186,28 @@ from functools import total_ordering
 @total_ordering
 class MutInt:
     """
-    생성 후 값을 수정할 수 있는 가변 정수 클래스입니다.
+    A mutable integer class that allows its value to be modified after creation.
     """
     __slots__ = ['value']
 
     def __init__(self, value):
-        """정수 값으로 초기화합니다."""
+        """Initialize with an integer value."""
         self.value = value
 
     def __str__(self):
-        """인쇄를 위한 문자열 표현을 반환합니다."""
+        """Return a string representation for printing."""
         return str(self.value)
 
     def __repr__(self):
-        """개발자 친화적인 문자열 표현을 반환합니다."""
+        """Return a developer - friendly string representation."""
         return f'MutInt({self.value!r})'
 
     def __format__(self, fmt):
-        """형식 사양을 사용하여 문자열 형식을 지원합니다."""
+        """Support string formatting with format specifications."""
         return format(self.value, fmt)
 
     def __add__(self, other):
-        """덧셈 처리: self + other."""
+        """Handle addition: self + other."""
         if isinstance(other, MutInt):
             return MutInt(self.value + other.value)
         elif isinstance(other, int):
@@ -216,11 +216,11 @@ class MutInt:
             return NotImplemented
 
     def __radd__(self, other):
-        """역순 덧셈 처리: other + self."""
+        """Handle reversed addition: other + self."""
         return self.__add__(other)
 
     def __iadd__(self, other):
-        """제자리 덧셈 처리: self += other."""
+        """Handle in - place addition: self += other."""
         if isinstance(other, MutInt):
             self.value += other.value
             return self
@@ -231,7 +231,7 @@ class MutInt:
             return NotImplemented
 
     def __eq__(self, other):
-        """동등성 비교 처리: self == other."""
+        """Handle equality comparison: self == other."""
         if isinstance(other, MutInt):
             return self.value == other.value
         elif isinstance(other, int):
@@ -240,7 +240,7 @@ class MutInt:
             return NotImplemented
 
     def __lt__(self, other):
-        """작음 비교 처리: self < other."""
+        """Handle less - than comparison: self < other."""
         if isinstance(other, MutInt):
             return self.value < other.value
         elif isinstance(other, int):
@@ -249,17 +249,17 @@ class MutInt:
             return NotImplemented
 
     def __int__(self):
-        """int 로 변환합니다."""
+        """Convert to int."""
         return self.value
 
     def __float__(self):
-        """float 로 변환합니다."""
+        """Convert to float."""
         return float(self.value)
 
-    __index__ = __int__  # 배열 인덱싱 및 인덱스가 필요한 기타 연산 지원
+    __index__ = __int__  # Support array indexing and other operations requiring an index
 
     def __lshift__(self, other):
-        """왼쪽 시프트 처리: self << other."""
+        """Handle left shift: self << other."""
         if isinstance(other, MutInt):
             return MutInt(self.value << other.value)
         elif isinstance(other, int):
@@ -268,7 +268,7 @@ class MutInt:
             return NotImplemented
 
     def __rlshift__(self, other):
-        """역순 왼쪽 시프트 처리: other << self."""
+        """Handle reversed left shift: other << self."""
         if isinstance(other, int):
             return MutInt(other << self.value)
         else:

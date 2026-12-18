@@ -1,13 +1,13 @@
 # Exercice 1.21 : Tests d'appartenance
 
-Utilisez l'opérateur `in` ou `not in` pour vérifier si `'AIG'`, `'AA'` et `'CAT'` sont dans la liste de symboles.
+Utilisez l'opérateur `in` ou `not in` pour vérifier si `'AIG'`, `'AA'` et `'CAT'` se trouvent dans la liste des symboles.
 
 ```python
->>> # Est-ce que 'AIG' EST DANS `symlist`?
+>>> # Is 'AIG' IN the `symlist`?
 True
->>> # Est-ce que 'AA' EST DANS `symlist`?
+>>> # Is 'AA' IN the `symlist`?
 False
->>> # Est-ce que 'CAT' N'EST PAS DANS `symlist`?
+>>> # Is 'CAT' NOT IN the `symlist`?
 True
 >>>
 ```

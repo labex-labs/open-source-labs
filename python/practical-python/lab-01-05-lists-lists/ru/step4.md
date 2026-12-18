@@ -3,10 +3,10 @@
 Вы можете удалять элементы списка либо по значению, либо по индексу:
 
 ```python
-# Используя значение
+# Using the value
 names.remove('Curtis')
 
-# Используя индекс
+# Using the index
 del names[1]
 ```
 

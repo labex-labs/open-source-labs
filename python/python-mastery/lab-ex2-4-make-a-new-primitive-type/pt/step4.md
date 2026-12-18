@@ -12,28 +12,28 @@ from functools import total_ordering
 @total_ordering
 class MutInt:
     """
-    Uma classe de inteiro mutável que permite que seu valor seja modificado após a criação.
+    A mutable integer class that allows its value to be modified after creation.
     """
     __slots__ = ['value']
 
     def __init__(self, value):
-        """Inicializa com um valor inteiro."""
+        """Initialize with an integer value."""
         self.value = value
 
     def __str__(self):
-        """Retorna uma representação de string para impressão."""
+        """Return a string representation for printing."""
         return str(self.value)
 
     def __repr__(self):
-        """Retorna uma representação de string amigável para desenvolvedores."""
+        """Return a developer-friendly string representation."""
         return f'MutInt({self.value!r})'
 
     def __format__(self, fmt):
-        """Suporta formatação de string com especificações de formato."""
+        """Support string formatting with format specifications."""
         return format(self.value, fmt)
 
     def __add__(self, other):
-        """Lida com a adição: self + other."""
+        """Handle addition: self + other."""
         if isinstance(other, MutInt):
             return MutInt(self.value + other.value)
         elif isinstance(other, int):
@@ -42,11 +42,11 @@ class MutInt:
             return NotImplemented
 
     def __radd__(self, other):
-        """Lida com a adição invertida: other + self."""
+        """Handle reversed addition: other + self."""
         return self.__add__(other)
 
     def __iadd__(self, other):
-        """Lida com a adição in-place: self += other."""
+        """Handle in-place addition: self += other."""
         if isinstance(other, MutInt):
             self.value += other.value
             return self
@@ -57,7 +57,7 @@ class MutInt:
             return NotImplemented
 
     def __eq__(self, other):
-        """Lida com a comparação de igualdade: self == other."""
+        """Handle equality comparison: self == other."""
         if isinstance(other, MutInt):
             return self.value == other.value
         elif isinstance(other, int):
@@ -66,7 +66,7 @@ class MutInt:
             return NotImplemented
 
     def __lt__(self, other):
-        """Lida com a comparação menor que: self < other."""
+        """Handle less-than comparison: self < other."""
         if isinstance(other, MutInt):
             return self.value < other.value
         elif isinstance(other, int):

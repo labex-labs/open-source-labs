@@ -3,7 +3,7 @@
 `append()` メソッドを使って、シンボル `'RHT'` を `symlist` の末尾に追加します。
 
 ```python
->>> symlist.append('RHT') # 'RHT' を追加
+>>> symlist.append('RHT') # append 'RHT'
 >>> symlist
 ['HPQ', 'AAPL', 'AIG', 'MSFT', 'YHOO', 'GOOG', 'RHT']
 >>>
@@ -12,7 +12,7 @@
 `insert()` メソッドを使って、シンボル `'AA'` をリストの 2 番目の項目として挿入します。
 
 ```python
->>> symlist.insert(1, 'AA') # 'AA' をリストの 2 番目の項目として挿入
+>>> symlist.insert(1, 'AA') # Insert 'AA' as the second item in the list
 >>> symlist
 ['HPQ', 'AA', 'AAPL', 'AIG', 'MSFT', 'YHOO', 'GOOG', 'RHT']
 >>>
@@ -21,7 +21,7 @@
 `remove()` メソッドを使って、リストから `'MSFT'` を削除します。
 
 ```python
->>> symlist.remove('MSFT') # 'MSFT' を削除
+>>> symlist.remove('MSFT') # Remove 'MSFT'
 >>> symlist
 ['HPQ', 'AA', 'AAPL', 'AIG', 'YHOO', 'GOOG', 'RHT']
 >>>
@@ -32,7 +32,7 @@
 _注：リストに重複する値があるのは完全に正常です。_
 
 ```python
->>> symlist.append('YHOO') # 'YHOO' を追加
+>>> symlist.append('YHOO') # Append 'YHOO'
 >>> symlist
 ['HPQ', 'AA', 'AAPL', 'AIG', 'YHOO', 'GOOG', 'RHT', 'YHOO']
 >>>
@@ -41,7 +41,7 @@ _注：リストに重複する値があるのは完全に正常です。_
 `index()` メソッドを使って、リスト内の `'YHOO'` の最初の位置を見つけます。
 
 ```python
->>> symlist.index('YHOO') # 'YHOO' の最初のインデックスを見つける
+>>> symlist.index('YHOO') # Find the first index of 'YHOO'
 4
 >>> symlist[4]
 'YHOO'
@@ -59,7 +59,7 @@ _注：リストに重複する値があるのは完全に正常です。_
 最初に出現する `'YHOO'` を削除します。
 
 ```python
->>> symlist.remove('YHOO') # 最初に出現する 'YHOO' を削除
+>>> symlist.remove('YHOO') # Remove first occurrence 'YHOO'
 >>> symlist
 ['HPQ', 'AA', 'AAPL', 'AIG', 'GOOG', 'RHT', 'YHOO']
 >>>

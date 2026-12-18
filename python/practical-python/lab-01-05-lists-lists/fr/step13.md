@@ -1,6 +1,6 @@
 # Exercice 1.25 : Listes de tout
 
-Les listes peuvent contenir n'importe quel type d'objet, y compris d'autres listes (par exemple, des listes imbriquées). Essayez :
+Une liste peut contenir des objets de n'importe quel type, y compris d'autres listes (listes imbriquées). Essayez :
 
 ```python
 >>> nums = [101, 102, 103]
@@ -9,9 +9,9 @@ Les listes peuvent contenir n'importe quel type d'objet, y compris d'autres list
 ['spam', ['YHOO', 'RHT', 'HPQ', 'GOOG', 'AIG', 'AAPL', 'AA'], [101, 102, 103]]
 ```
 
-Prenez soin de bien examiner la sortie ci-dessus. `items` est une liste avec trois éléments. Le premier élément est une chaîne de caractères, mais les deux autres éléments sont des listes.
+Observez attentivement la sortie : `items` contient trois éléments. Le premier est une chaîne ; les deux autres sont des listes.
 
-Vous pouvez accéder aux éléments des listes imbriquées en utilisant plusieurs opérations d'indexation.
+Vous pouvez accéder aux éléments des listes imbriquées en combinant plusieurs opérations d'indexation.
 
 ```python
 >>> items[0]
@@ -31,4 +31,4 @@ Vous pouvez accéder aux éléments des listes imbriquées en utilisant plusieur
 >>>
 ```
 
-Même si techniquement il est possible de créer des structures de liste très complexes, en règle générale, il est préférable de garder les choses simples. Habituellement, les listes contiennent des éléments de la même sorte de valeur. Par exemple, une liste composée entièrement de nombres ou une liste de chaînes de caractères. Mélanger différents types de données dans la même liste est souvent un bon moyen de vous faire exploser la tête, il est donc préférable de l'éviter.
+Même si l'on peut construire des structures de listes très complexes, il est généralement préférable de rester simple. En général, une liste contient des valeurs du même type, par exemple uniquement des nombres ou des chaînes. Mélanger différents types de données dans une même liste complique souvent inutilement le code et doit être évité.

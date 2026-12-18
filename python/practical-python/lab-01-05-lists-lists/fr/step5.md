@@ -1,22 +1,22 @@
-# Tri d'une liste
+# Tri des listes
 
-Les listes peuvent être triées "en place".
+La méthode `sort()` trie une liste « sur place » :
 
 ```python
 s = [10, 1, 7, 3]
 s.sort()                    # [1, 3, 7, 10]
 
-# Tri dans l'ordre inverse
+# Reverse order
 s = [10, 1, 7, 3]
 s.sort(reverse=True)        # [10, 7, 3, 1]
 
-# Cela fonctionne avec n'importe quel type de données ordonnée
-s = ['foo', 'bar','spam']
-s.sort()                    # ['bar', 'foo','spam']
+# It works with any ordered data
+s = ['foo', 'bar', 'spam']
+s.sort()                    # ['bar', 'foo', 'spam']
 ```
 
-Utilisez `sorted()` si vous préférez créer une nouvelle liste :
+Pour obtenir une nouvelle liste triée sans modifier la liste d'origine, utilisez plutôt `sorted()` :
 
 ```python
-t = sorted(s)               # s est inchangé, t contient les valeurs triées
+t = sorted(s)               # s unchanged, t holds sorted values
 ```

@@ -1,5 +1,5 @@
 # Zusammenfassung
 
-In diesem Lab haben Sie mehrere wichtige Techniken zur Organisation von Python - Paketen gelernt. Zunächst haben Sie die Verwendung der Variable `__all__` beherrscht, um die von einem Modul exportierten Symbole explizit zu definieren. Zweitens haben Sie eine benutzerfreundlichere Paketschnittstelle erstellt, indem Sie Symbole aus Untermodulen vom obersten Paketniveau aus erneut exportiert haben.
+In diesem Lab hast du wichtige Techniken zur Organisation von Python-Paketen kennengelernt. Zunächst hast du mit `__all__` ausdrücklich festgelegt, welche Namen ein Modul exportiert. Anschließend hast du eine benutzerfreundlichere Paketschnittstelle erstellt, indem du Namen aus Untermodulen im obersten Paket erneut exportiert hast.
 
-Diese Techniken sind unerlässlich für die Erstellung von sauberen, wartbaren und benutzerfreundlichen Python - Paketen. Sie ermöglichen es Ihnen, die Sichtweise des Benutzers zu steuern, den Importprozess zu vereinfachen und den Code logisch zu organisieren, wenn Ihr Projekt wächst.
+Diese Techniken helfen dir, saubere und wartbare Python-Pakete zu erstellen. Du kannst damit die für Nutzer sichtbare Schnittstelle kontrollieren, Importe vereinfachen und den Code beim Wachsen des Projekts logisch strukturieren.

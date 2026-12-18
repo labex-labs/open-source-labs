@@ -3,11 +3,11 @@
 Verwenden Sie den `in`- oder `not in`-Operator, um zu überprüfen, ob `'AIG'`, `'AA'` und `'CAT'` in der Liste der Symbole enthalten sind.
 
 ```python
->>> # Ist 'AIG' in der `symlist`?
+>>> # Is 'AIG' IN the `symlist`?
 True
->>> # Ist 'AA' in der `symlist`?
+>>> # Is 'AA' IN the `symlist`?
 False
->>> # Ist 'CAT' NICHT in der `symlist`?
+>>> # Is 'CAT' NOT IN the `symlist`?
 True
 >>>
 ```

@@ -1,10 +1,10 @@
-# Operações em Listas
+# Operações com Listas
 
 Listas podem conter itens de qualquer tipo. Adicione um novo item usando `append()`:
 
 ```python
-names.append('Murphy')    # Adiciona ao final
-names.insert(2, 'Aretha') # Insere no meio
+names.append('Murphy')    # Adds at end
+names.insert(2, 'Aretha') # Inserts in middle
 ```
 
 Use `+` para concatenar listas:

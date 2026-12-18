@@ -3,7 +3,7 @@
 Utiliza el método `append()` para agregar el símbolo `'RHT'` al final de `symlist`.
 
 ```python
->>> symlist.append('RHT') # agrega 'RHT'
+>>> symlist.append('RHT') # append 'RHT'
 >>> symlist
 ['HPQ', 'AAPL', 'AIG', 'MSFT', 'YHOO', 'GOOG', 'RHT']
 >>>
@@ -12,7 +12,7 @@ Utiliza el método `append()` para agregar el símbolo `'RHT'` al final de `syml
 Utiliza el método `insert()` para insertar el símbolo `'AA'` como el segundo elemento de la lista.
 
 ```python
->>> symlist.insert(1, 'AA') # Inserta 'AA' como el segundo elemento de la lista
+>>> symlist.insert(1, 'AA') # Insert 'AA' as the second item in the list
 >>> symlist
 ['HPQ', 'AA', 'AAPL', 'AIG', 'MSFT', 'YHOO', 'GOOG', 'RHT']
 >>>
@@ -21,7 +21,7 @@ Utiliza el método `insert()` para insertar el símbolo `'AA'` como el segundo e
 Utiliza el método `remove()` para eliminar `'MSFT'` de la lista.
 
 ```python
->>> symlist.remove('MSFT') # Elimina 'MSFT'
+>>> symlist.remove('MSFT') # Remove 'MSFT'
 >>> symlist
 ['HPQ', 'AA', 'AAPL', 'AIG', 'YHOO', 'GOOG', 'RHT']
 >>>
@@ -32,7 +32,7 @@ Agrega una entrada duplicada de `'YHOO'` al final de la lista.
 _Nota: está perfectamente bien que una lista tenga valores duplicados._
 
 ```python
->>> symlist.append('YHOO') # Agrega 'YHOO'
+>>> symlist.append('YHOO') # Append 'YHOO'
 >>> symlist
 ['HPQ', 'AA', 'AAPL', 'AIG', 'YHOO', 'GOOG', 'RHT', 'YHOO']
 >>>
@@ -41,7 +41,7 @@ _Nota: está perfectamente bien que una lista tenga valores duplicados._
 Utiliza el método `index()` para encontrar la primera posición de `'YHOO'` en la lista.
 
 ```python
->>> symlist.index('YHOO') # Encuentra el primer índice de 'YHOO'
+>>> symlist.index('YHOO') # Find the first index of 'YHOO'
 4
 >>> symlist[4]
 'YHOO'
@@ -59,7 +59,7 @@ Cuenta cuántas veces aparece `'YHOO'` en la lista:
 Elimina la primera aparición de `'YHOO'`.
 
 ```python
->>> symlist.remove('YHOO') # Elimina la primera aparición de 'YHOO'
+>>> symlist.remove('YHOO') # Remove first occurrence 'YHOO'
 >>> symlist
 ['HPQ', 'AA', 'AAPL', 'AIG', 'GOOG', 'RHT', 'YHOO']
 >>>

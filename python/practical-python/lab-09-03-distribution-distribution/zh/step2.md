@@ -1,8 +1,9 @@
 # 创建 MANIFEST.in
 
-如果你的项目还有其他相关文件，请使用 `MANIFEST.in` 文件指定它们。例如：
+本步骤会将两个 CSV 文件纳入源代码归档。在 `~/project/porty-app` 中创建 `MANIFEST.in`，与 `setup.py` 放在同一目录，并写入以下这一行。
 
-    # MANIFEST.in
-    include *.csv
+```text
+include *.csv
+```
 
-将 `MANIFEST.in` 文件放在与 `setup.py` 相同的目录中。
+此模式会将项目根目录中的 CSV 文件包含在源代码发行版中，但不会将它们安装成可导入的 Python 模块。

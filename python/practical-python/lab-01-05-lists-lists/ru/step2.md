@@ -3,8 +3,8 @@
 Списки могут содержать элементы любого типа. Добавьте новый элемент с использованием `append()`:
 
 ```python
-names.append('Murphy')    # Добавляет в конец
-names.insert(2, 'Aretha') # Вставляет в середину
+names.append('Murphy')    # Adds at end
+names.insert(2, 'Aretha') # Inserts in middle
 ```
 
 Используйте `+` для конкатенации списков:

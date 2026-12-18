@@ -1,5 +1,14 @@
 # Exercice 9.5 : Créer un package
 
-Prenez le code `porty-app/` que vous avez créé pour l'exercice 9.3 et voyez si vous pouvez recréer les étapes décrites ici. Plus précisément, ajoutez un fichier `setup.py` et un fichier `MANIFEST.in` au répertoire de niveau supérieur. Créez un fichier de distribution source en exécutant `python setup.py sdist`.
+Dans cette étape, examinez votre package comme si vous deviez le transmettre à un collègue. Comparez l'arborescence de `porty-app/` avec les étapes précédentes. Où `setup.py` et `MANIFEST.in` doivent-ils se trouver par rapport à `porty/` ?
 
-En tant que dernière étape, voyez si vous pouvez installer votre package dans un environnement virtuel Python.
+```bash
+cd ~/project
+ls porty-app
+ls porty-app/porty
+~/project/porty-env/bin/python -c "from importlib.metadata import version; print(version('porty'))"
+```
+
+La version attendue est `0.0.1`. Repérez dans `dist/` l'archive à partager. Les fichiers produits par la compilation, tels que `porty.egg-info`, peuvent également être présents.
+
+Consultez la solution de cette étape dans `result_9.5.md`.

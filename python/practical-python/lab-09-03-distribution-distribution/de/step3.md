@@ -1,9 +1,11 @@
-# Erstellen einer Quellverteilung
+# Eine Quelldistribution erstellen
 
-Um eine Verteilung Ihres Codes zu erstellen, verwenden Sie die `setup.py`-Datei. Beispiel:
+In diesem Schritt erstellst du mit dem Python-3-Interpreter des Labs das Quellarchiv und untersuchst dessen Inhalt.
 
 ```bash
-$ python setup.py sdist
+cd ~/project/porty-app
+python3 setup.py sdist
+tar -tzf dist/porty-0.0.1.tar.gz
 ```
 
-Dies erzeugt eine `.tar.gz`- oder `.zip`-Datei im Verzeichnis `dist/`. Diese Datei können Sie nun an andere weitergeben.
+Suche unter dem Präfix `porty-0.0.1` nach `portfolio.csv`, `prices.csv`, `setup.py` und `porty/stock.py`. Fehlt eine CSV-Datei, überprüfe ihren Speicherort und die Schreibweise in `MANIFEST.in`, und erstelle das Archiv anschließend erneut.

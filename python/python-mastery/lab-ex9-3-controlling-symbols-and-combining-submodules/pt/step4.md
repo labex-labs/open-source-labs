@@ -1,62 +1,56 @@
-# Divisão de Módulos para Melhor Organização do Código
+# Dividindo Módulos para Organizar Melhor o Código
 
-À medida que seus projetos Python crescem, você pode descobrir que um único arquivo de módulo se torna bastante grande e contém vários componentes relacionados, mas distintos. Quando isso acontece, é uma boa prática dividir o módulo em um pacote com submódulos. Essa abordagem torna seu código mais organizado, mais fácil de manter e mais escalável.
+Nesta etapa, você transformará o módulo de formatação em um pacote, mantendo estável o caminho de importação usado por quem o chama.
 
-## Compreendendo a Estrutura Atual
+À medida que os projetos Python crescem, um único arquivo de módulo pode ficar grande e conter vários componentes relacionados, mas distintos. Nesse caso, é uma boa prática dividi-lo em um pacote com submódulos. Isso deixa o código mais organizado, fácil de manter e escalável.
 
-O módulo `tableformat.py` é um bom exemplo de um módulo grande. Ele contém várias classes de formatadores, cada uma responsável por formatar dados de uma maneira diferente:
+## Entendendo a estrutura atual
 
-- `TableFormatter` (classe base): Esta é a classe base para todas as outras classes de formatadores. Ele define a estrutura básica e os métodos que as outras classes herdarão e implementarão.
-- `TextTableFormatter`: Esta classe formata dados em texto simples.
-- `CSVTableFormatter`: Esta classe formata dados em formato CSV (Valores Separados por Vírgula).
-- `HTMLTableFormatter`: Esta classe formata dados em formato HTML (Linguagem de Marcação de Hipertexto).
+O módulo `tableformat.py` é um exemplo de arquivo grande. Ele contém várias classes de formatadores, cada uma responsável por formatar os dados de uma maneira:
 
-Vamos reorganizar este módulo em uma estrutura de pacote com arquivos separados para cada tipo de formatador. Isso tornará o código mais modular e mais fácil de gerenciar.
+- `TableFormatter` (classe base): define a estrutura e os métodos que as outras classes herdam e implementam.
+- `TextTableFormatter`: formata os dados como texto simples.
+- `CSVTableFormatter`: formata os dados no formato CSV (valores separados por vírgula).
+- `HTMLTableFormatter`: formata os dados no formato HTML (linguagem de marcação de hipertexto).
 
-## Passo 1: Limpar Arquivos de Cache
+Vamos reorganizar esse módulo em um pacote com arquivos separados para cada tipo de formatador. Assim, o código ficará mais modular e fácil de gerenciar.
 
-Antes de começarmos a reorganizar o código, é uma boa ideia limpar quaisquer arquivos de cache Python. Esses arquivos são criados pelo Python para acelerar a execução do seu código, mas às vezes podem causar problemas ao fazer alterações no seu código.
+## Etapa 1: Inspecionar o módulo
+
+Use um processo Python novo para cada teste, evitando reutilizar módulos importados anteriormente.
 
 ```bash
 cd ~/project/structly
-rm -rf __pycache__
+ls tableformat.py
 ```
 
-Nos comandos acima, `cd ~/project/structly` altera o diretório atual para o diretório `structly` em seu projeto. `rm -rf __pycache__` exclui o diretório `__pycache__` e todo o seu conteúdo. A opção `-r` significa recursivo, o que significa que ele excluirá todos os arquivos e subdiretórios dentro do diretório `__pycache__`. A opção `-f` significa forçar, o que significa que ele excluirá os arquivos sem pedir confirmação.
+## Etapa 2: Criar a nova estrutura do pacote
 
-## Passo 2: Criar a Nova Estrutura do Pacote
-
-Agora, vamos criar uma nova estrutura de diretórios para nosso pacote. Criaremos um diretório chamado `tableformat` e um subdiretório chamado `formats` dentro dele.
+Agora vamos criar a estrutura de diretórios do pacote: um diretório `tableformat` e, dentro dele, um subdiretório `formats`.
 
 ```bash
 mkdir -p tableformat/formats
 ```
 
-O comando `mkdir` é usado para criar diretórios. A opção `-p` significa pais, o que significa que ele criará todos os diretórios pai necessários, caso eles não existam. Portanto, se o diretório `tableformat` não existir, ele será criado primeiro e, em seguida, o diretório `formats` será criado dentro dele.
+O comando `mkdir` cria diretórios. A opção `-p` (pais) cria também os diretórios pai necessários. Assim, se `tableformat` ainda não existir, ele será criado antes de `formats`.
 
-## Passo 3: Mover e Renomear o Arquivo Original
+## Etapa 3: Mover e renomear o arquivo original
 
-Em seguida, moveremos o arquivo original `tableformat.py` para a nova estrutura e o renomearemos para `formatter.py`.
+Em seguida, mova o arquivo original `tableformat.py` para a nova estrutura e renomeie-o para `formatter.py`.
 
 ```bash
 mv tableformat.py tableformat/formatter.py
 ```
 
-O comando `mv` é usado para mover ou renomear arquivos. Neste caso, estamos movendo o arquivo `tableformat.py` para o diretório `tableformat` e renomeando-o para `formatter.py`.
+O comando `mv` move ou renomeia arquivos. Neste caso, ele coloca `tableformat.py` no diretório `tableformat` com o nome `formatter.py`.
 
-## Passo 4: Dividir o Código em Arquivos Separados
+## Etapa 4: Dividir o código em arquivos separados
 
-Agora precisamos criar arquivos para cada formatador e mover o código relevante para eles.
+Agora, crie os arquivos de cada formatador e coloque neles o código correspondente.
 
 ### 1. Criar o arquivo do formatador base
 
-```bash
-touch tableformat/formatter.py
-```
-
-O comando `touch` é usado para criar um arquivo vazio. Neste caso, estamos criando um arquivo chamado `formatter.py` no diretório `tableformat`.
-
-Manteremos a classe base `TableFormatter` e quaisquer funções utilitárias gerais, como `print_table` e `create_formatter`, neste arquivo. O arquivo deve ser parecido com:
+Abra `tableformat/formatter.py` depois de movê-lo. Substitua todo o conteúdo pela implementação compacta abaixo, preparada para este exercício. Ela cobre os três formatos simples usados no teste e omite os argumentos opcionais de formatação da versão original.
 
 ```python
 # Base TableFormatter class and utility functions
@@ -102,15 +96,15 @@ def create_formatter(fmt):
         raise ValueError(f'Unknown format {fmt}')
 ```
 
-A variável `__all__` é usada para especificar quais símbolos devem ser importados quando você usa `from module import *`. Neste caso, estamos especificando que apenas os símbolos `TableFormatter`, `print_table` e `create_formatter` devem ser importados.
+A variável `__all__` define quais símbolos são importados por `from module import *`. Aqui, somente `TableFormatter`, `print_table` e `create_formatter` serão exportados.
 
-A classe `TableFormatter` é a classe base para todas as outras classes de formatadores. Ele define dois métodos, `headings` e `row`, que devem ser implementados pelas subclasses.
+A classe `TableFormatter` é a classe base dos outros formatadores e define os métodos `headings` e `row`, que as subclasses devem implementar.
 
-A função `print_table` é uma função utilitária que recebe uma lista de objetos, uma lista de nomes de colunas e um objeto formatador e imprime os dados em uma tabela formatada.
+A função `print_table` recebe uma lista de objetos, uma lista de nomes de colunas e um objeto formatador e imprime os dados em uma tabela formatada.
 
-A função `create_formatter` é uma função de fábrica que recebe um nome de formato como argumento e retorna um objeto formatador apropriado.
+A função de fábrica `create_formatter` recebe um nome de formato e retorna o objeto formatador correspondente.
 
-Salve e saia do arquivo após fazer essas alterações.
+Concluída essa alteração, salve o arquivo e saia do editor.
 
 ### 2. Criar o formatador de texto
 
@@ -118,7 +112,7 @@ Salve e saia do arquivo após fazer essas alterações.
 touch tableformat/formats/text.py
 ```
 
-Adicionaremos apenas a classe `TextTableFormatter` a este arquivo.
+Adicione somente a classe `TextTableFormatter` a esse arquivo.
 
 ```python
 # Text formatter implementation
@@ -139,13 +133,13 @@ class TextTableFormatter(TableFormatter):
         print(' '.join('%10s' % d for d in rowdata))
 ```
 
-A variável `__all__` especifica que apenas o símbolo `TextTableFormatter` deve ser importado quando você usa `from module import *`.
+A variável `__all__` especifica que apenas `TextTableFormatter` será exportada por `from module import *`.
 
 A instrução `from ..formatter import TableFormatter` importa a classe `TableFormatter` do arquivo `formatter.py` no diretório pai.
 
-A classe `TextTableFormatter` herda da classe `TableFormatter` e implementa os métodos `headings` e `row` para formatar os dados em texto simples.
+A classe `TextTableFormatter` herda de `TableFormatter` e implementa `headings` e `row` para formatar dados como texto simples.
 
-Salve e saia do arquivo após fazer essas alterações.
+Depois de editar o formatador de texto, salve o arquivo e feche o editor.
 
 ### 3. Criar o formatador CSV
 
@@ -153,7 +147,7 @@ Salve e saia do arquivo após fazer essas alterações.
 touch tableformat/formats/csv.py
 ```
 
-Adicionaremos apenas a classe `CSVTableFormatter` a este arquivo.
+Adicione somente a classe `CSVTableFormatter` a esse arquivo.
 
 ```python
 # CSV formatter implementation
@@ -173,9 +167,9 @@ class CSVTableFormatter(TableFormatter):
         print(','.join(str(d) for d in rowdata))
 ```
 
-Semelhante às etapas anteriores, estamos especificando a variável `__all__`, importando a classe `TableFormatter` e implementando os métodos `headings` e `row` para formatar os dados em formato CSV.
+Como nas etapas anteriores, defina `__all__`, importe `TableFormatter` e implemente `headings` e `row` para formatar os dados em CSV.
 
-Salve e saia do arquivo após fazer essas alterações.
+Ao terminar o formatador CSV, salve o arquivo e saia do editor.
 
 ### 4. Criar o formatador HTML
 
@@ -183,7 +177,7 @@ Salve e saia do arquivo após fazer essas alterações.
 touch tableformat/formats/html.py
 ```
 
-Adicionaremos apenas a classe `HTMLTableFormatter` a este arquivo.
+Adicione somente a classe `HTMLTableFormatter` a esse arquivo.
 
 ```python
 # HTML formatter implementation
@@ -209,38 +203,40 @@ class HTMLTableFormatter(TableFormatter):
         print('</tr>')
 ```
 
-Novamente, estamos especificando a variável `__all__`, importando a classe `TableFormatter` e implementando os métodos `headings` e `row` para formatar os dados em formato HTML.
+Mais uma vez, defina `__all__`, importe `TableFormatter` e implemente `headings` e `row` para formatar os dados em HTML.
 
-Salve e saia do arquivo após fazer essas alterações.
+Quando o formatador HTML estiver pronto, salve o arquivo e feche o editor.
 
-## Passo 5: Criar Arquivos de Inicialização do Pacote
+## Etapa 5: Criar arquivos de inicialização do pacote
 
-Em Python, os arquivos `__init__.py` são usados para marcar diretórios como pacotes Python. Precisamos criar arquivos `__init__.py` nos diretórios `tableformat` e `formats`.
+Em Python, os arquivos `__init__.py` marcam diretórios como pacotes. Crie um arquivo `__init__.py` nos diretórios `tableformat` e `formats`.
 
-### 1. Criar um para o pacote `tableformat`
+### 1. Criar o arquivo do pacote `tableformat`
 
 ```bash
 touch tableformat/__init__.py
 ```
 
-Adicione este conteúdo ao arquivo:
+Adicione o conteúdo abaixo ao arquivo:
 
 ```python
 # Re-export the original symbols from tableformat.py
-from .formatter import *
+from .formatter import create_formatter, print_table
+
+__all__ = ['create_formatter', 'print_table']
 ```
 
-Esta instrução importa todos os símbolos do arquivo `formatter.py` e os disponibiliza quando você importa o pacote `tableformat`.
+Essas declarações disponibilizam as funções `create_formatter` e `print_table` no nível do pacote. As classes concretas permanecem em seus próprios módulos.
 
-Salve e saia do arquivo após fazer essas alterações.
+Após editar o inicializador, salve o arquivo e saia do editor.
 
-### 2. Criar um para o pacote `formats`
+### 2. Criar o arquivo do pacote `formats`
 
 ```bash
 touch tableformat/formats/__init__.py
 ```
 
-Você pode deixar este arquivo vazio ou adicionar uma docstring simples:
+Você pode deixar esse arquivo vazio ou adicionar uma docstring simples:
 
 ```python
 '''
@@ -248,20 +244,20 @@ Format implementations for different output formats.
 '''
 ```
 
-A docstring fornece uma breve descrição do que o pacote `formats` faz.
+A docstring descreve brevemente a finalidade do pacote `formats`.
 
-Salve e saia do arquivo após fazer essas alterações.
+Por fim, salve o teste e feche o editor.
 
-## Passo 6: Testar a Nova Estrutura
+## Etapa 6: Testar a nova estrutura
 
-Vamos criar um teste simples para verificar se nossas alterações funcionam corretamente.
+Vamos criar um teste simples para confirmar que as alterações funcionam.
 
 ```bash
 cd ~/project
 touch test_tableformat.py
 ```
 
-Adicione este conteúdo ao arquivo `test_tableformat.py`:
+Adicione o conteúdo abaixo ao arquivo `test_tableformat.py`:
 
 ```python
 # Test the tableformat package restructuring
@@ -299,12 +295,14 @@ print("\nHTML Format:")
 print_table(data, ['name', 'value'], html_fmt)
 ```
 
-Este código de teste importa as funções e classes necessárias do pacote `structly`, cria formatadores de cada tipo, define alguns dados de teste e, em seguida, testa cada formatador imprimindo os dados no formato correspondente.
+Esse teste importa as funções e classes necessárias do pacote `structly`, cria um formatador de cada tipo, define dados de teste e testa cada formatador imprimindo os dados no formato correspondente.
 
-Salve e saia do arquivo após fazer essas alterações. Agora execute o teste:
+Salve o arquivo e saia do editor. Em seguida, execute o teste:
 
 ```bash
-python test_tableformat.py
+python3 test_tableformat.py
 ```
 
-Você deve ver os mesmos dados formatados de três maneiras diferentes (texto, CSV e HTML). Se você vir a saída esperada, significa que a reorganização do seu código foi bem-sucedida.
+Você deverá ver os mesmos dados formatados de três maneiras: texto, CSV e HTML. Se o resultado esperado aparecer, a reorganização do código foi concluída com sucesso.
+
+Esses exemplos simples usam valores fixos. Para texto arbitrário, use um gravador CSV para tratar as aspas e escape os valores antes de renderizá-los em HTML.

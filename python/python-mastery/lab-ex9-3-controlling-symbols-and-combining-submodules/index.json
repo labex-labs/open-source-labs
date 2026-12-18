@@ -154,19 +154,26 @@
               {
                 "name": "验证目录导航",
                 "file": "verify1-1.sh",
-                "hint": "确保你已查看 structly 包的内容"
+                "hint": "确保你已查看 structly 包的内容",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
           {
-            "title": "使用 __all__ 控制导出的符号",
+            "title": "使用 `__all__` 控制导出的符号",
             "text": "zh/step2.md",
             "verify": [
               {
                 "name": "验证 __all__ 声明",
                 "file": "verify2-1.sh",
-                "hint": "确保你已将 __all__ 添加到所有必要的文件中"
+                "hint": "确保你已将 __all__ 添加到所有必要的文件中",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "zh/step2_solution.md"
             ]
           },
           {
@@ -176,8 +183,13 @@
               {
                 "name": "验证 __init__.py 中的 __all__",
                 "file": "verify3-1.sh",
-                "hint": "确保你已将 __all__ 添加到 __init__.py 文件中"
+                "hint": "确保你已将 __all__ 添加到 __init__.py 文件中",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "zh/step3_solution.md"
             ]
           },
           {
@@ -187,8 +199,13 @@
               {
                 "name": "验证目录结构",
                 "file": "verify4-1.sh",
-                "hint": "确保你已创建正确的目录结构和文件"
+                "hint": "确保你已创建正确的目录结构和文件",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "zh/step4_solution.md"
             ]
           }
         ],
@@ -214,25 +231,33 @@
       "details": {
         "steps": [
           {
-            "title": "Comprendiendo la complejidad de la importación de paquetes",
+            "title": "Comprendiendo la complejidad de las importaciones de paquetes",
             "text": "es/step1.md",
             "verify": [
               {
-                "name": "Verificar la navegación por directorios",
+                "name": "Verificar el contenido del paquete",
                 "file": "verify1-1.sh",
-                "hint": "Asegúrate de haber visto el contenido del paquete structly"
+                "hint": "Asegúrate de haber revisado los archivos proporcionados del paquete structly.",
+                "timeout": 0,
+                "showstderr": true
               }
-            ]
+            ],
+            "solutions": []
           },
           {
             "title": "Control de símbolos exportados con __all__",
             "text": "es/step2.md",
             "verify": [
               {
-                "name": "Verificar declaraciones de __all__",
+                "name": "Verificar las declaraciones de __all__",
                 "file": "verify2-1.sh",
-                "hint": "Asegúrate de haber agregado __all__ a todos los archivos necesarios"
+                "hint": "Asegúrate de haber agregado __all__ a todos los archivos necesarios.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "es/step2_solution.md"
             ]
           },
           {
@@ -242,8 +267,13 @@
               {
                 "name": "Verificar __all__ en __init__.py",
                 "file": "verify3-1.sh",
-                "hint": "Asegúrate de haber agregado __all__ al archivo __init__.py"
+                "hint": "Asegúrate de haber agregado __all__ al archivo __init__.py.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "es/step3_solution.md"
             ]
           },
           {
@@ -253,8 +283,13 @@
               {
                 "name": "Verificar la estructura de directorios",
                 "file": "verify4-1.sh",
-                "hint": "Asegúrate de haber creado la estructura de directorios y archivos correctos"
+                "hint": "Asegúrate de haber creado la estructura de directorios y los archivos correctos.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "es/step4_solution.md"
             ]
           }
         ],
@@ -270,12 +305,12 @@
     },
     {
       "lang": "fr",
-      "title": "Contrôle des symboles et combinaison de sous - modules",
-      "description": "Comprenez la complexité de l'importation de packages, contrôlez les symboles exportés avec `__all__`, exportez tout depuis le package et divisez les modules pour une meilleure organisation du code en Python.",
+      "title": "Contrôler les symboles et combiner les sous-modules",
+      "description": "Contrôlez les symboles exportés avec `__all__`, réunissez les importations des sous-modules et répartissez le module de formatage en packages et fichiers distincts.",
       "meta": {
-        "title": "Contrôle des symboles et combinaison de sous - modules",
-        "description": "Comprenez la complexité de l'importation de packages, contrôlez les symboles exportés avec `__all__`, exportez tout depuis le package et divisez les modules pour une meilleure organisation du code en Python.",
-        "keywords": "Python, contrôle des symboles, combinaison de sous - modules, __all__, division de modules"
+        "title": "Contrôler les symboles et organiser les packages Python",
+        "description": "Apprenez à utiliser `__all__`, à réexporter les noms publics d’un package et à répartir un module en sous-modules de formatage.",
+        "keywords": "Python, packages, modules, __all__, sous-modules, organisation du code"
       },
       "details": {
         "steps": [
@@ -284,9 +319,11 @@
             "text": "fr/step1.md",
             "verify": [
               {
-                "name": "Vérifier la navigation dans le répertoire",
+                "name": "Vérifier les modules fournis",
                 "file": "verify1-1.sh",
-                "hint": "Assurez - vous d'avoir consulté le contenu du package structly"
+                "hint": "Consultez le contenu du package structly.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
@@ -295,10 +332,15 @@
             "text": "fr/step2.md",
             "verify": [
               {
-                "name": "Vérifier les déclarations de __all__",
+                "name": "Vérifier les déclarations __all__",
                 "file": "verify2-1.sh",
-                "hint": "Assurez-vous d'avoir ajouté __all__ à tous les fichiers nécessaires"
+                "hint": "Ajoutez __all__ à tous les fichiers nécessaires.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "fr/step2_solution.md"
             ]
           },
           {
@@ -308,8 +350,13 @@
               {
                 "name": "Vérifier __all__ dans __init__.py",
                 "file": "verify3-1.sh",
-                "hint": "Assurez-vous d'avoir ajouté __all__ au fichier __init__.py"
+                "hint": "Ajoutez __all__ au fichier __init__.py.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "fr/step3_solution.md"
             ]
           },
           {
@@ -317,142 +364,181 @@
             "text": "fr/step4.md",
             "verify": [
               {
-                "name": "Vérifier la structure du répertoire",
+                "name": "Vérifier l’arborescence des répertoires",
                 "file": "verify4-1.sh",
-                "hint": "Assurez-vous d'avoir créé la structure de répertoire et les fichiers corrects"
+                "hint": "Créez l’arborescence et les fichiers demandés.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "fr/step4_solution.md"
             ]
           }
         ],
         "intro": {
-          "text": "fr/intro.md",
-          "title": "Introduction"
+          "title": "Introduction",
+          "text": "fr/intro.md"
         },
         "finish": {
-          "text": "fr/finish.md",
-          "title": "Résumé"
+          "title": "Résumé",
+          "text": "fr/finish.md"
         }
       }
     },
     {
       "lang": "de",
-      "title": "Kontrolle von Symbolen und Kombination von Untermodulen",
-      "description": "Verstehen Sie die Komplexität des Paketimports, kontrollieren Sie exportierte Symbole mit `__all__`, exportieren Sie alles aus dem Paket und teilen Sie Module für eine bessere Codeorganisation in Python auf.",
+      "title": "Kontrolle exportierter Namen und Organisation von Untermodulen",
+      "description": "Steuere mit __all__, welche Namen Python-Module exportieren, stelle diese über die Paketinitialisierung bereit und teile ein Modul in Unterpakete auf, ohne den Importpfad für aufrufenden Code zu ändern.",
       "meta": {
-        "title": "Kontrolle von Symbolen und Kombination von Untermodulen",
-        "description": "Verstehen Sie die Komplexität des Paketimports, kontrollieren Sie exportierte Symbole mit `__all__`, exportieren Sie alles aus dem Paket und teilen Sie Module für eine bessere Codeorganisation in Python auf.",
-        "keywords": "Python, Symbolkontrolle, Untermodulkombination, __all__, Modulsplitting"
+        "title": "Python-Pakete mit __all__ organisieren",
+        "description": "Lerne, exportierte Namen mit __all__ zu kontrollieren, Untermodulnamen über __init__.py bereitzustellen und ein großes Modul in ein Paket mit Formatierern aufzuteilen.",
+        "keywords": "Python, Pakete, __all__, Untermodule, Modulorganisation, Importe"
       },
       "details": {
+        "intro": {
+          "title": "Einführung",
+          "text": "de/intro.md"
+        },
         "steps": [
           {
-            "title": "Verständnis der Komplexität des Paketimports",
+            "title": "Komplexität von Paketimporten verstehen",
             "text": "de/step1.md",
             "verify": [
               {
-                "name": "Verifizieren Sie die Verzeichnisnavigation",
+                "name": "Bereitgestellte Module prüfen",
                 "file": "verify1-1.sh",
-                "hint": "Stellen Sie sicher, dass Sie den Inhalt des structly - Pakets angesehen haben"
+                "hint": "Stelle sicher, dass du den Inhalt des Pakets structly angesehen hast.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
           {
-            "title": "Kontrolle der exportierten Symbole mit __all__",
+            "title": "Exportierte Namen mit `__all__` steuern",
             "text": "de/step2.md",
             "verify": [
               {
-                "name": "Verifizieren Sie die __all__ - Deklarationen",
+                "name": "__all__-Deklarationen überprüfen",
                 "file": "verify2-1.sh",
-                "hint": "Stellen Sie sicher, dass Sie __all__ in alle erforderlichen Dateien hinzugefügt haben"
+                "hint": "Stelle sicher, dass du __all__ in allen erforderlichen Dateien ergänzt hast.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "de/step2_solution.md"
             ]
           },
           {
-            "title": "Exportieren aller Elemente aus dem Paket",
+            "title": "Alle Namen aus dem Paket exportieren",
             "text": "de/step3.md",
             "verify": [
               {
-                "name": "Verifizieren Sie __all__ in __init__.py",
+                "name": "__all__ in __init__.py überprüfen",
                 "file": "verify3-1.sh",
-                "hint": "Stellen Sie sicher, dass Sie __all__ zur __init__.py - Datei hinzugefügt haben"
+                "hint": "Stelle sicher, dass du __all__ zur Datei __init__.py hinzugefügt hast.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "de/step3_solution.md"
             ]
           },
           {
-            "title": "Modulsplitting für eine bessere Codeorganisation",
+            "title": "Module übersichtlicher organisieren",
             "text": "de/step4.md",
             "verify": [
               {
-                "name": "Verifizieren Sie die Verzeichnisstruktur",
+                "name": "Verzeichnisstruktur überprüfen",
                 "file": "verify4-1.sh",
-                "hint": "Stellen Sie sicher, dass Sie die richtige Verzeichnisstruktur und Dateien erstellt haben"
+                "hint": "Stelle sicher, dass du die richtige Verzeichnisstruktur und die erforderlichen Dateien erstellt hast.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "de/step4_solution.md"
             ]
           }
         ],
-        "intro": {
-          "text": "de/intro.md",
-          "title": "Einführung"
-        },
         "finish": {
-          "text": "de/finish.md",
-          "title": "Zusammenfassung"
+          "title": "Zusammenfassung",
+          "text": "de/finish.md"
         }
       }
     },
     {
       "lang": "ja",
-      "title": "シンボルの制御とサブモジュールの結合",
-      "description": "Python でパッケージのインポートの複雑さを理解し、`__all__` でエクスポートされるシンボルを制御し、パッケージからすべてをエクスポートし、コードをより整理するためにモジュールを分割します。",
+      "title": "Python パッケージの公開シンボル制御とサブモジュール統合",
+      "description": "Python パッケージのインポート構成を整理します。`__all__` でモジュールとパッケージが公開する名前を制御し、サブモジュールを分割しても既存の呼び出し側のインポートを維持する方法を学びます。",
       "meta": {
-        "title": "シンボルの制御とサブモジュールの結合",
-        "description": "Python でパッケージのインポートの複雑さを理解し、`__all__` でエクスポートされるシンボルを制御し、パッケージからすべてをエクスポートし、コードをより整理するためにモジュールを分割します。",
-        "keywords": "Python, シンボル制御，サブモジュール結合，__all__, モジュール分割"
+        "title": "Python パッケージの公開シンボルを制御する",
+        "description": "`__all__` の宣言、パッケージレベルの再エクスポート、フォーマットモジュールの分割を通じて、Python パッケージを整理する方法を学びます。",
+        "keywords": "Python、パッケージ、__all__、公開シンボル、サブモジュール、モジュール分割"
       },
       "details": {
         "steps": [
           {
-            "title": "パッケージインポートの複雑さを理解する",
+            "title": "パッケージのインポートの複雑さを理解する",
             "text": "ja/step1.md",
             "verify": [
               {
-                "name": "ディレクトリの移動を確認する",
                 "file": "verify1-1.sh",
-                "hint": "structly パッケージの内容を確認したことを確認してください"
+                "timeout": 0,
+                "showstderr": true,
+                "name": "提供モジュールの内容を確認する",
+                "hint": "提供された `structly` パッケージの内容を確認してください。"
               }
             ]
           },
           {
-            "title": "__all__ でエクスポートされるシンボルを制御する",
+            "title": "`__all__` で公開するシンボルを制御する",
             "text": "ja/step2.md",
             "verify": [
               {
-                "name": "__all__ の宣言を確認する",
                 "file": "verify2-1.sh",
-                "hint": "必要なすべてのファイルに __all__ を追加したことを確認してください"
+                "timeout": 0,
+                "showstderr": true,
+                "name": "`__all__` の宣言を確認する",
+                "hint": "必要なすべてのファイルに `__all__` を追加してください。"
               }
+            ],
+            "solutions": [
+              "ja/step2_solution.md"
             ]
           },
           {
-            "title": "パッケージからすべてをエクスポートする",
+            "title": "パッケージからすべてのシンボルをエクスポートする",
             "text": "ja/step3.md",
             "verify": [
               {
-                "name": "__init__.py 内の __all__ を確認する",
                 "file": "verify3-1.sh",
-                "hint": "__init__.py ファイルに __all__ を追加したことを確認してください"
+                "timeout": 0,
+                "showstderr": true,
+                "name": "`__init__.py` 内の `__all__` を確認する",
+                "hint": "`__init__.py` に `__all__` を追加してください。"
               }
+            ],
+            "solutions": [
+              "ja/step3_solution.md"
             ]
           },
           {
-            "title": "コードの整理のためのモジュール分割",
+            "title": "コードを整理するためにモジュールを分割する",
             "text": "ja/step4.md",
             "verify": [
               {
-                "name": "ディレクトリ構造を確認する",
                 "file": "verify4-1.sh",
-                "hint": "正しいディレクトリ構造とファイルを作成したことを確認してください"
+                "timeout": 0,
+                "showstderr": true,
+                "name": "ディレクトリ構成を確認する",
+                "hint": "正しいディレクトリ構成とファイルを作成してください。"
               }
+            ],
+            "solutions": [
+              "ja/step4_solution.md"
             ]
           }
         ],
@@ -469,11 +555,11 @@
     {
       "lang": "ru",
       "title": "Управление символами и объединение подмодулей",
-      "description": "Понять сложность импорта пакетов, управлять экспортируемыми символами с помощью `__all__`, экспортировать все из пакета и разделять модули для лучшей организации кода на Python.",
+      "description": "Изучите сложность импорта пакетов Python, настройте экспортируемые символы с помощью `__all__` и разделите модуль форматирования на пакет.",
       "meta": {
         "title": "Управление символами и объединение подмодулей",
-        "description": "Понять сложность импорта пакетов, управлять экспортируемыми символами с помощью `__all__`, экспортировать все из пакета и разделять модули для лучшей организации кода на Python.",
-        "keywords": "Python, управление символами, объединение подмодулей, __all__, разделение модулей"
+        "description": "Изучите сложность импорта пакетов Python, настройте экспортируемые символы с помощью `__all__` и разделите модуль форматирования на пакет.",
+        "keywords": "Python, пакеты, импорт, экспорт символов, __all__, подмодули"
       },
       "details": {
         "steps": [
@@ -482,98 +568,128 @@
             "text": "ru/step1.md",
             "verify": [
               {
-                "name": "Проверить навигацию по директориям",
+                "name": "Проверить предоставленные модули",
                 "file": "verify1-1.sh",
-                "hint": "Убедитесь, что вы просмотрели содержимое пакета structly"
+                "hint": "Убедитесь, что вы просмотрели содержимое пакета structly.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
           {
-            "title": "Управление экспортируемыми символами с помощью __all__",
+            "title": "Управление экспортируемыми символами с помощью `__all__`",
             "text": "ru/step2.md",
             "verify": [
               {
                 "name": "Проверить объявления __all__",
                 "file": "verify2-1.sh",
-                "hint": "Убедитесь, что вы добавили __all__ в все необходимые файлы"
+                "hint": "Убедитесь, что вы добавили __all__ во все необходимые файлы.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "ru/step2_solution.md"
             ]
           },
           {
-            "title": "Экспорт всего содержимого пакета",
+            "title": "Экспорт всех символов из пакета",
             "text": "ru/step3.md",
             "verify": [
               {
                 "name": "Проверить __all__ в __init__.py",
                 "file": "verify3-1.sh",
-                "hint": "Убедитесь, что вы добавили __all__ в файл __init__.py"
+                "hint": "Убедитесь, что вы добавили __all__ в файл __init__.py.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "ru/step3_solution.md"
             ]
           },
           {
-            "title": "Разделение модулей для лучшей организации кода",
+            "title": "Разделение модуля для лучшей организации кода",
             "text": "ru/step4.md",
             "verify": [
               {
                 "name": "Проверить структуру каталогов",
                 "file": "verify4-1.sh",
-                "hint": "Убедитесь, что вы создали правильную структуру каталогов и файлы"
+                "hint": "Убедитесь, что вы создали правильную структуру каталогов и файлов.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "ru/step4_solution.md"
             ]
           }
         ],
         "intro": {
-          "text": "ru/intro.md",
-          "title": "Введение"
+          "title": "Введение",
+          "text": "ru/intro.md"
         },
         "finish": {
-          "text": "ru/finish.md",
-          "title": "Резюме"
+          "title": "Резюме",
+          "text": "ru/finish.md"
         }
       }
     },
     {
       "lang": "ko",
       "title": "심볼 제어 및 하위 모듈 결합",
-      "description": "Python 에서 패키지 임포트 복잡성을 이해하고, `__all__` 로 내보낸 심볼을 제어하고, 패키지에서 모든 것을 내보내고, 더 나은 코드 구성을 위해 모듈을 분할하는 방법을 알아보세요.",
+      "description": "Python 패키지의 가져오기 구조를 이해하고, `__all__`로 공개 심볼을 제어하며, 패키지에서 이름을 통합해 내보내고 모듈을 나누는 방법을 배웁니다.",
       "meta": {
-        "title": "Python 패키지: 심볼 제어 및 하위 모듈 결합 방법",
-        "description": "Python 에서 `__all__` 을 사용하여 심볼을 제어하고, 하위 모듈을 결합하여 코드 구성을 개선하는 방법을 알아보세요. 패키지 임포트, 모듈 분할, Python 패키지 관리 팁.",
-        "keywords": "Python, 심볼 제어, 하위 모듈 결합, __all__, 모듈 분할, Python 패키지, 패키지 임포트, 코드 구성"
+        "title": "Python 패키지의 심볼 제어와 하위 모듈 구성",
+        "description": "`__all__`을 사용해 공개 심볼을 제어하고, 와일드카드 가져오기를 시험하며, 포맷 모듈을 하위 패키지로 나누어 코드를 체계적으로 구성합니다.",
+        "keywords": "Python, 심볼 제어, 하위 모듈, __all__, 모듈 분할, 패키지 가져오기"
       },
       "details": {
         "steps": [
           {
-            "title": "패키지 임포트 복잡성 이해",
+            "title": "패키지 가져오기 구조의 복잡성 이해",
             "text": "ko/step1.md",
             "verify": [
               {
-                "name": "디렉토리 탐색 확인",
+                "name": "Check the supplied modules",
                 "file": "verify1-1.sh",
-                "hint": "structly 패키지 내용을 확인했는지 확인하세요."
+                "hint": "Make sure you've viewed the structly package contents",
+                "timeout": 0,
+                "showstderr": true
               }
-            ]
+            ],
+            "solutions": []
           },
           {
-            "title": "__all__을 사용한 내보낸 심볼 제어",
+            "title": "`__all__`로 내보내는 심볼 제어",
             "text": "ko/step2.md",
             "verify": [
               {
-                "name": "__all__ 선언 확인",
+                "name": "Verify __all__ declarations",
                 "file": "verify2-1.sh",
-                "hint": "필요한 모든 파일에 __all__을 추가했는지 확인하세요."
+                "hint": "Make sure you've added __all__ to all the necessary files",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "ko/step2_solution.md"
             ]
           },
           {
-            "title": "패키지에서 모든 항목 내보내기",
+            "title": "패키지의 모든 이름 내보내기",
             "text": "ko/step3.md",
             "verify": [
               {
-                "name": "__init__.py 의 __all__ 확인",
+                "name": "Verify __all__ in __init__.py",
                 "file": "verify3-1.sh",
-                "hint": "__init__.py 파일에 __all__을 추가했는지 확인하세요."
+                "hint": "Make sure you've added __all__ to the __init__.py file",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "ko/step3_solution.md"
             ]
           },
           {
@@ -581,10 +697,15 @@
             "text": "ko/step4.md",
             "verify": [
               {
-                "name": "디렉토리 구조 확인",
+                "name": "Verify directory structure",
                 "file": "verify4-1.sh",
-                "hint": "올바른 디렉토리 구조와 파일을 생성했는지 확인하세요."
+                "hint": "Make sure you've created the correct directory structure and files",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "ko/step4_solution.md"
             ]
           }
         ],
@@ -600,35 +721,46 @@
     },
     {
       "lang": "pt",
-      "title": "Controlando Símbolos e Combinando Submódulos",
-      "description": "Compreenda a complexidade da importação de pacotes, controle os símbolos exportados com `__all__`, exporte tudo do pacote e divida módulos para melhor organização do código em Python.",
+      "title": "Organização de Pacotes Python: Símbolos e Submódulos",
+      "description": "Aprenda a organizar pacotes Python, controlar os símbolos públicos com __all__, combinar submódulos e dividir módulos em um pacote estruturado.",
       "meta": {
-        "title": "Controlando Símbolos e Combinando Submódulos - Python",
-        "description": "Aprenda a controlar a importação de pacotes Python, usar `__all__` para exportar símbolos, combinar submódulos e organizar seu código de forma eficiente.",
-        "keywords": "Python, controle de símbolos, combinação de submódulos, __all__, divisão de módulos, organização de código Python"
+        "title": "Como Organizar Pacotes e Submódulos Python",
+        "description": "Controle os nomes exportados com __all__, simplifique importações entre submódulos e reorganize um módulo Python em um pacote bem estruturado.",
+        "keywords": "Python, pacotes, módulos, submódulos, __all__, importações, organização de código"
       },
       "details": {
+        "intro": {
+          "title": "Introdução",
+          "text": "pt/intro.md"
+        },
         "steps": [
           {
             "title": "Compreendendo a Complexidade da Importação de Pacotes",
             "text": "pt/step1.md",
             "verify": [
               {
-                "name": "Verificar a navegação no diretório",
+                "name": "Verificar os módulos fornecidos",
                 "file": "verify1-1.sh",
-                "hint": "Certifique-se de ter visualizado o conteúdo do pacote structly"
+                "hint": "Confirme que visualizou o conteúdo do pacote structly.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
           {
-            "title": "Controlando Símbolos Exportados com __all__",
+            "title": "Controlando Símbolos Exportados com `__all__`",
             "text": "pt/step2.md",
             "verify": [
               {
-                "name": "Verificar declarações de __all__",
+                "name": "Verificar as declarações de __all__",
                 "file": "verify2-1.sh",
-                "hint": "Certifique-se de ter adicionado __all__ a todos os arquivos necessários"
+                "hint": "Confirme que adicionou __all__ a todos os arquivos necessários.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "pt/step2_solution.md"
             ]
           },
           {
@@ -638,29 +770,35 @@
               {
                 "name": "Verificar __all__ em __init__.py",
                 "file": "verify3-1.sh",
-                "hint": "Certifique-se de ter adicionado __all__ ao arquivo __init__.py"
+                "hint": "Confirme que adicionou __all__ ao arquivo __init__.py.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "pt/step3_solution.md"
             ]
           },
           {
-            "title": "Divisão de Módulos para Melhor Organização do Código",
+            "title": "Dividindo Módulos para Organizar Melhor o Código",
             "text": "pt/step4.md",
             "verify": [
               {
-                "name": "Verificar estrutura de diretórios",
+                "name": "Verificar a estrutura de diretórios",
                 "file": "verify4-1.sh",
-                "hint": "Certifique-se de ter criado a estrutura de diretórios e arquivos corretos"
+                "hint": "Confirme que criou a estrutura correta de diretórios e arquivos.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "pt/step4_solution.md"
             ]
           }
         ],
-        "intro": {
-          "text": "pt/intro.md",
-          "title": "Introdução"
-        },
         "finish": {
-          "text": "pt/finish.md",
-          "title": "Resumo"
+          "title": "Resumo",
+          "text": "pt/finish.md"
         }
       }
     }

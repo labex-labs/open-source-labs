@@ -1,8 +1,8 @@
 # Ajout d'opérations mathématiques
 
-Actuellement, notre classe `MutInt` ne prend pas en charge les opérations mathématiques telles que l'addition. En Python, pour activer de telles opérations pour une classe personnalisée, nous devons implémenter des méthodes spéciales. Ces méthodes spéciales sont également connues sous le nom de "méthodes magiques" ou "méthodes dunder" car elles sont entourées de doubles underscores. Ajoutons la fonctionnalité d'addition en implémentant les méthodes spéciales pertinentes pour les opérations arithmétiques.
+Pour l'instant, `MutInt` ne prend pas en charge l'addition. En Python, une classe personnalisée peut implémenter des méthodes spéciales, aussi appelées méthodes magiques ou « dunder » car leurs noms sont entourés de deux caractères de soulignement. Ajoutons les méthodes nécessaires à l'addition.
 
-1. Ouvrez le fichier `mutint.py` dans le WebIDE et mettez - le à jour avec le code suivant :
+1. Ouvrez `mutint.py` dans le WebIDE et remplacez son contenu par le code suivant :
 
 ```python
 # mutint.py
@@ -55,13 +55,13 @@ class MutInt:
             return NotImplemented
 ```
 
-Nous avons ajouté trois nouvelles méthodes à la classe `MutInt` :
+La classe comprend trois nouvelles méthodes :
 
-- `__add__()` : Cette méthode est appelée lorsque l'opérateur `+` est utilisé avec notre objet `MutInt` du côté gauche. À l'intérieur de cette méthode, nous vérifions d'abord si l'opérande `other` est une instance de `MutInt` ou un `int`. Si c'est le cas, nous effectuons l'addition et retournons un nouvel objet `MutInt` avec le résultat. Si l'opérande `other` est autre chose, nous retournons `NotImplemented`. Cela indique à Python d'essayer d'autres méthodes ou de lever une `TypeError`.
-- `__radd__()` : Cette méthode est appelée lorsque l'opérateur `+` est utilisé avec notre objet `MutInt` du côté droit. Étant donné que l'addition est une opération commutative (c'est - à - dire que `a + b` est le même que `b + a`), nous pouvons simplement réutiliser la méthode `__add__`.
-- `__iadd__()` : Cette méthode est appelée lorsque l'opérateur `+=` est utilisé sur notre objet `MutInt`. Au lieu de créer un nouvel objet, elle modifie l'objet `MutInt` existant et le retourne.
+- `__add__()` est appelée quand `MutInt` se trouve à gauche de l'opérateur `+`. Elle accepte un autre `MutInt` ou un `int`, renvoie un nouvel objet contenant la somme et renvoie `NotImplemented` pour les autres types afin que Python puisse essayer une autre méthode ou déclencher une `TypeError`.
+- `__radd__()` est appelée quand `MutInt` se trouve à droite de `+`. Comme l'addition est commutative, elle peut réutiliser `__add__()`.
+- `__iadd__()` traite `+=`. Elle modifie l'objet `MutInt` existant, puis le renvoie, au lieu d'en créer un nouveau.
 
-2. Créez un nouveau fichier de test appelé `test_math_ops.py` pour tester ces nouvelles méthodes :
+2. Créez `test_math_ops.py` pour tester ces méthodes :
 
 ```python
 # test_math_ops.py
@@ -103,15 +103,15 @@ except TypeError as e:
     print(f"Error when adding float: {e}")
 ```
 
-Dans ce fichier de test, nous importons d'abord la classe `MutInt`. Ensuite, nous créons quelques objets `MutInt` et effectuons différents types d'opérations d'addition. Nous testons également l'addition en place et le cas où une opération non prise en charge (l'addition d'un nombre à virgule flottante) est tentée.
+Ce script teste l'addition entre deux objets, l'addition d'un entier, l'addition inversée, l'addition en place et le cas non pris en charge d'un flottant.
 
-3. Exécutez le script de test :
+3. Exécutez le script :
 
 ```bash
 python3 /home/labex/project/test_math_ops.py
 ```
 
-Vous devriez voir une sortie similaire à ceci :
+Le résultat doit ressembler à ceci :
 
 ```
 a + b = MutInt(8)
@@ -124,9 +124,9 @@ After a += 10: a = MutInt(18), f = MutInt(18)
 Error when adding float: unsupported operand type(s) for +: 'MutInt' and 'float'
 ```
 
-Maintenant, notre classe `MutInt` prend en charge les opérations d'addition de base. Remarquez que lorsque nous avons utilisé `+=`, tant `a` que `f` ont été mis à jour. Cela montre que `a += 10` a modifié l'objet existant plutôt que de créer un nouveau.
+`MutInt` prend maintenant en charge l'addition. Lors de `a += 10`, `a` et `f` affichent tous deux la nouvelle valeur : les deux variables pointent vers le même objet mutable.
 
-Ce comportement avec les objets mutables est similaire aux types mutables intégrés de Python comme les listes. Par exemple :
+Les listes intégrées sont également mutables :
 
 ```python
 a = [1, 2, 3]
@@ -134,10 +134,14 @@ b = a
 a += [4, 5]  # Both a and b are updated
 ```
 
-En revanche, pour les types immuables comme les tuples, `+=` crée un nouvel objet :
+À l'inverse, un tuple est immuable. L'opération `+=` crée alors un nouvel objet et `d` continue de référencer l'ancien :
 
 ```python
 c = (1, 2, 3)
 d = c
 c += (4, 5)  # c is a new object, d still points to the old one
 ```
+
+Dans `MutInt`, `__add__()` traite l’opérande `other` : `a + b` et `b + a` produisent un nouvel objet `MutInt`. L’opérande `other` non pris en charge ne donne pas un objet `MutInt` ; l’opérateur `+=` met à jour l’objet `MutInt` existant. La classe `MutInt` conserve ainsi sa mutabilité.
+
+La méthode spéciale `__add__` définit le comportement de l’addition directe de `MutInt`.

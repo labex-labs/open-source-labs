@@ -147,7 +147,9 @@
               {
                 "name": "验证文件探索情况",
                 "file": "verify1-1.sh",
-                "hint": "确保你已经查看了 formatter.py 文件以了解其结构"
+                "hint": "确保你已经查看了 formatter.py 文件以了解其结构",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
@@ -158,7 +160,9 @@
               {
                 "name": "验证 formatter.py 文件布局",
                 "file": "verify2-1.sh",
-                "hint": "确保你已将 formatter.py 文件的更改恢复"
+                "hint": "确保你已将 formatter.py 文件的更改恢复",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
@@ -169,8 +173,13 @@
               {
                 "name": "验证 TableFormatter 类的更改",
                 "file": "verify3-1.sh",
-                "hint": "确保你已经添加了 _formats 字典和 __init_subclass__ 方法"
+                "hint": "确保你已经添加了 _formats 字典和 __init_subclass__ 方法",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "zh/step3_solution.md"
             ]
           },
           {
@@ -180,8 +189,13 @@
               {
                 "name": "验证动态导入的实现",
                 "file": "verify4-1.sh",
-                "hint": "确保你已将 __import__ 语句添加到 create_formatter 函数中"
+                "hint": "确保你已将 __import__ 语句添加到 create_formatter 函数中",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "zh/step4_solution.md"
             ]
           }
         ],
@@ -213,9 +227,12 @@
               {
                 "name": "Verificar la exploración del archivo",
                 "file": "verify1-1.sh",
-                "hint": "Asegúrate de haber examinado el archivo formatter.py para entender la estructura"
+                "hint": "Asegúrate de haber examinado el archivo formatter.py para entender la estructura",
+                "timeout": 0,
+                "showstderr": true
               }
-            ]
+            ],
+            "solutions": []
           },
           {
             "title": "Explorando las importaciones circulares",
@@ -224,9 +241,12 @@
               {
                 "name": "Verificar la estructura de formatter.py",
                 "file": "verify2-1.sh",
-                "hint": "Asegúrate de haber revertido los cambios en formatter.py"
+                "hint": "Asegúrate de haber revertido los cambios en formatter.py",
+                "timeout": 0,
+                "showstderr": true
               }
-            ]
+            ],
+            "solutions": []
           },
           {
             "title": "Implementando el registro de subclases",
@@ -235,8 +255,13 @@
               {
                 "name": "Verificar los cambios en la clase TableFormatter",
                 "file": "verify3-1.sh",
-                "hint": "Asegúrate de haber agregado el diccionario _formats y el método __init_subclass__"
+                "hint": "Asegúrate de haber agregado el diccionario _formats y el método __init_subclass__",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "es/step3_solution.md"
             ]
           },
           {
@@ -246,8 +271,13 @@
               {
                 "name": "Verificar la implementación de importaciones dinámicas",
                 "file": "verify4-1.sh",
-                "hint": "Asegúrate de haber agregado la declaración __import__ a la función create_formatter"
+                "hint": "Asegúrate de haber agregado la declaración __import__ a la función create_formatter",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "es/step4_solution.md"
             ]
           }
         ],
@@ -264,11 +294,11 @@
     {
       "lang": "fr",
       "title": "Importations circulaires et dynamiques de modules",
-      "description": "Comprenez le problème d'importation, explorez les importations circulaires, mettez en œuvre l'enregistrement des sous-classes et utilisez les importations dynamiques en Python pour les importations circulaires et dynamiques de modules.",
+      "description": "Comprenez les problèmes d’importation circulaire, mettez en œuvre l’enregistrement des sous-classes et utilisez les importations dynamiques pour charger à la demande les modules Python.",
       "meta": {
         "title": "Importations circulaires et dynamiques de modules",
-        "description": "Comprenez le problème d'importation, explorez les importations circulaires, mettez en œuvre l'enregistrement des sous-classes et utilisez les importations dynamiques en Python pour les importations circulaires et dynamiques de modules.",
-        "keywords": "Python, importations circulaires, importations dynamiques, problème d'importation, enregistrement des sous-classes"
+        "description": "Reproduisez une importation circulaire en Python, enregistrez les sous-classes de formateurs et chargez le format demandé uniquement lorsque nécessaire.",
+        "keywords": "Python, importations circulaires, importations dynamiques, problème d’importation, enregistrement des sous-classes"
       },
       "details": {
         "steps": [
@@ -279,7 +309,9 @@
               {
                 "name": "Vérifier l'exploration du fichier",
                 "file": "verify1-1.sh",
-                "hint": "Assurez-vous d'avoir examiné le fichier formatter.py pour comprendre la structure"
+                "hint": "Assurez-vous d'avoir examiné le fichier formatter.py pour comprendre la structure",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
@@ -290,7 +322,9 @@
               {
                 "name": "Vérifier la disposition de formatter.py",
                 "file": "verify2-1.sh",
-                "hint": "Assurez-vous d'avoir annulé les modifications apportées à formatter.py"
+                "hint": "Assurez-vous d'avoir annulé les modifications apportées à formatter.py",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
@@ -301,8 +335,13 @@
               {
                 "name": "Vérifier les modifications de la classe TableFormatter",
                 "file": "verify3-1.sh",
-                "hint": "Assurez-vous d'avoir ajouté le dictionnaire _formats et la méthode __init_subclass__"
+                "hint": "Assurez-vous d'avoir ajouté le dictionnaire _formats et la méthode __init_subclass__",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "fr/step3_solution.md"
             ]
           },
           {
@@ -312,8 +351,13 @@
               {
                 "name": "Vérifier l'implémentation des importations dynamiques",
                 "file": "verify4-1.sh",
-                "hint": "Assurez-vous d'avoir ajouté l'instruction __import__ à la fonction create_formatter"
+                "hint": "Supprimez les importations statiques des formateurs et chargez chaque format demandé dans create_formatter.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "fr/step4_solution.md"
             ]
           }
         ],
@@ -330,122 +374,152 @@
     {
       "lang": "de",
       "title": "Zirkuläre und dynamische Modulimporte",
-      "description": "Verstehen Sie das Importproblem, erkunden Sie zirkuläre Importe, implementieren Sie die Subklassenregistrierung und nutzen Sie dynamische Importe in Python für zirkuläre und dynamische Modulimporte.",
+      "description": "Verstehe Probleme mit Python-Importen, untersuche zirkuläre Importe, implementiere die Registrierung von Unterklassen und verwende dynamische Importe, um Module bei Bedarf zu laden.",
       "meta": {
         "title": "Zirkuläre und dynamische Modulimporte",
-        "description": "Verstehen Sie das Importproblem, erkunden Sie zirkuläre Importe, implementieren Sie die Subklassenregistrierung und nutzen Sie dynamische Importe in Python für zirkuläre und dynamische Modulimporte.",
-        "keywords": "Python, zirkuläre Importe, dynamische Importe, Importproblem, Subklassenregistrierung"
+        "description": "Verstehe Probleme mit Python-Importen, untersuche zirkuläre Importe, implementiere die Registrierung von Unterklassen und verwende dynamische Importe, um Module bei Bedarf zu laden.",
+        "keywords": "Python, zirkuläre Importe, dynamische Importe, Modulimporte, Unterklassenregistrierung"
       },
       "details": {
+        "intro": {
+          "title": "Einführung",
+          "text": "de/intro.md"
+        },
         "steps": [
           {
-            "title": "Verständnis des Importproblems",
+            "title": "Das Importproblem verstehen",
             "text": "de/step1.md",
             "verify": [
               {
-                "name": "Überprüfen Sie die Dateiuntersuchung",
+                "name": "Dateistruktur untersuchen",
                 "file": "verify1-1.sh",
-                "hint": "Stellen Sie sicher, dass Sie die Datei formatter.py untersucht haben, um die Struktur zu verstehen"
+                "hint": "Stelle sicher, dass du die Datei formatter.py untersucht hast, um ihre Struktur zu verstehen.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
           {
-            "title": "Untersuchung von zirkulären Importen",
+            "title": "Zirkuläre Importe untersuchen",
             "text": "de/step2.md",
             "verify": [
               {
-                "name": "Überprüfen Sie das Layout von formatter.py",
+                "name": "Aufbau von formatter.py überprüfen",
                 "file": "verify2-1.sh",
-                "hint": "Stellen Sie sicher, dass Sie die Änderungen an formatter.py rückgängig gemacht haben"
+                "hint": "Stelle sicher, dass du die Änderungen an formatter.py rückgängig gemacht hast.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
           {
-            "title": "Implementierung der Subklassenregistrierung",
+            "title": "Unterklassen registrieren",
             "text": "de/step3.md",
             "verify": [
               {
-                "name": "Überprüfen Sie die Änderungen an der TableFormatter-Klasse",
+                "name": "Änderungen an der Klasse TableFormatter überprüfen",
                 "file": "verify3-1.sh",
-                "hint": "Stellen Sie sicher, dass Sie das _formats-Dictionary und die __init_subclass__-Methode hinzugefügt haben"
+                "hint": "Stelle sicher, dass du das Wörterbuch _formats und die Methode __init_subclass__ hinzugefügt hast.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "de/step3_solution.md"
             ]
           },
           {
-            "title": "Verwendung dynamischer Importe",
+            "title": "Dynamische Importe verwenden",
             "text": "de/step4.md",
             "verify": [
               {
-                "name": "Überprüfen Sie die Implementierung dynamischer Importe",
+                "name": "Dynamische Importe überprüfen",
                 "file": "verify4-1.sh",
-                "hint": "Stellen Sie sicher, dass Sie die __import__-Anweisung zur create_formatter-Funktion hinzugefügt haben"
+                "hint": "Entferne die statischen Formatiererimporte und lade jedes angeforderte Format innerhalb von create_formatter.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "de/step4_solution.md"
             ]
           }
         ],
-        "intro": {
-          "text": "de/intro.md",
-          "title": "Einführung"
-        },
         "finish": {
-          "text": "de/finish.md",
-          "title": "Zusammenfassung"
+          "title": "Zusammenfassung",
+          "text": "de/finish.md"
         }
       }
     },
     {
       "lang": "ja",
-      "title": "循環インポートと動的モジュールインポート",
-      "description": "Python でインポートの問題を理解し、循環インポートを調査し、サブクラス登録を実装し、動的インポートを使用して、循環インポートと動的モジュールインポートを行います。",
+      "title": "Python の循環インポートと動的インポート",
+      "description": "Python の循環インポートが起きる仕組みを確認し、サブクラス登録を実装します。さらに、必要なフォーマッターだけを実行時に読み込む動的インポートを使い、依存関係を整理します。",
       "meta": {
-        "title": "循環インポートと動的モジュールインポート",
-        "description": "Python でインポートの問題を理解し、循環インポートを調査し、サブクラス登録を実装し、動的インポートを使用して、循環インポートと動的モジュールインポートを行います。",
-        "keywords": "Python, 循環インポート，動的インポート，インポート問題，サブクラス登録"
+        "title": "Python の循環インポートをサブクラス登録と動的インポートで解決する",
+        "description": "循環インポートを再現し、サブクラス登録を実装してから、__import__() を使って要求されたフォーマッターだけを動的に読み込みます。",
+        "keywords": "Python、循環インポート、動的インポート、サブクラス登録、パッケージ"
       },
       "details": {
         "steps": [
           {
-            "title": "インポート問題の理解",
+            "title": "インポートの問題を理解する",
             "text": "ja/step1.md",
             "verify": [
               {
-                "name": "ファイル調査の確認",
                 "file": "verify1-1.sh",
-                "hint": "構造を理解するために、formatter.py ファイルを調べたことを確認してください"
+                "timeout": 0,
+                "showstderr": true,
+                "name": "ファイル構成の調査を確認する",
+                "hint": "構成を把握するために `formatter.py` を調べてください。"
               }
-            ]
+            ],
+            "solutions": []
           },
           {
-            "title": "循環インポートの調査",
+            "title": "循環インポートを調べる",
             "text": "ja/step2.md",
             "verify": [
               {
-                "name": "formatter.py のレイアウトの確認",
                 "file": "verify2-1.sh",
-                "hint": "formatter.py への変更を元に戻したことを確認してください"
+                "timeout": 0,
+                "showstderr": true,
+                "name": "formatter.py の変更が元に戻っていることを確認する",
+                "hint": "`formatter.py` への変更を元に戻してください。"
               }
-            ]
+            ],
+            "solutions": []
           },
           {
-            "title": "サブクラス登録の実装",
+            "title": "サブクラス登録を実装する",
             "text": "ja/step3.md",
             "verify": [
               {
-                "name": "TableFormatter クラスの変更の確認",
                 "file": "verify3-1.sh",
-                "hint": "_formats 辞書と __init_subclass__ メソッドを追加したことを確認してください"
+                "timeout": 0,
+                "showstderr": true,
+                "name": "TableFormatter クラスの変更を確認する",
+                "hint": "`_formats` 辞書と `__init_subclass__` メソッドを追加してください。"
               }
+            ],
+            "solutions": [
+              "ja/step3_solution.md"
             ]
           },
           {
-            "title": "動的インポートの使用",
+            "title": "動的インポートを使う",
             "text": "ja/step4.md",
             "verify": [
               {
-                "name": "動的インポートの実装を確認する",
                 "file": "verify4-1.sh",
-                "hint": "create_formatter 関数に __import__ 文を追加したことを確認してください"
+                "timeout": 0,
+                "showstderr": true,
+                "name": "動的インポートの実装を確認する",
+                "hint": "静的な formatter インポートを削除し、`create_formatter` 内で要求された形式を読み込んでください。"
               }
+            ],
+            "solutions": [
+              "ja/step4_solution.md"
             ]
           }
         ],
@@ -461,12 +535,12 @@
     },
     {
       "lang": "ru",
-      "title": "Циклические и динамические импорты модулей",
-      "description": "Понять проблему импорта, исследовать циклические импорты, реализовать регистрацию подклассов и использовать динамические импорты в Python для циклических и динамических импортов модулей.",
+      "title": "Циклические и динамические импорты в Python",
+      "description": "Разберитесь с зависимостями модулей, воспроизведите циклический импорт, зарегистрируйте подклассы форматтера и загрузите нужный модуль динамически.",
       "meta": {
-        "title": "Циклические и динамические импорты модулей",
-        "description": "Понять проблему импорта, исследовать циклические импорты, реализовать регистрацию подклассов и использовать динамические импорты в Python для циклических и динамических импортов модулей.",
-        "keywords": "Python, циклические импорты, динамические импорты, проблема импорта, регистрация подклассов"
+        "title": "Циклические и динамические импорты в Python",
+        "description": "Проследите зависимости пакета, диагностируйте циклический импорт, реализуйте регистрацию подклассов и научитесь загружать форматтер по запросу.",
+        "keywords": "Python, импорт модулей, циклический импорт, динамический импорт, пакеты, регистрация подклассов"
       },
       "details": {
         "steps": [
@@ -475,32 +549,43 @@
             "text": "ru/step1.md",
             "verify": [
               {
-                "name": "Проверить изучение файла",
+                "name": "Проверьте, что файлы проекта изучены.",
                 "file": "verify1-1.sh",
-                "hint": "Убедитесь, что вы изучили файл formatter.py, чтобы понять его структуру"
+                "hint": "Изучите formatter.py и структуру пакета.",
+                "timeout": 0,
+                "showstderr": true
               }
-            ]
+            ],
+            "solutions": []
           },
           {
             "title": "Исследование циклических импортов",
             "text": "ru/step2.md",
             "verify": [
               {
-                "name": "Проверить структуру formatter.py",
+                "name": "Проверьте расположение импортов в formatter.py.",
                 "file": "verify2-1.sh",
-                "hint": "Убедитесь, что вы вернули исходное состояние файла formatter.py"
+                "hint": "Верните импорты форматтеров на место после определения базового класса.",
+                "timeout": 0,
+                "showstderr": true
               }
-            ]
+            ],
+            "solutions": []
           },
           {
             "title": "Реализация регистрации подклассов",
             "text": "ru/step3.md",
             "verify": [
               {
-                "name": "Проверить изменения в классе TableFormatter",
+                "name": "Проверьте изменения класса TableFormatter.",
                 "file": "verify3-1.sh",
-                "hint": "Убедитесь, что вы добавили словарь _formats и метод __init_subclass__"
+                "hint": "Добавьте словарь _formats и метод __init_subclass__.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "ru/step3_solution.md"
             ]
           },
           {
@@ -508,16 +593,22 @@
             "text": "ru/step4.md",
             "verify": [
               {
-                "name": "Проверить реализацию динамических импортов",
+                "name": "Проверьте динамическую загрузку форматтеров.",
                 "file": "verify4-1.sh",
-                "hint": "Убедитесь, что вы добавили оператор __import__ в функцию create_formatter"
+                "hint": "Удалите статические импорты форматтеров и загружайте нужный формат внутри create_formatter.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "ru/step4_solution.md"
             ]
           }
         ],
         "intro": {
           "text": "ru/intro.md",
-          "title": "Введение"
+          "title": "Введение",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ru/finish.md",
@@ -528,56 +619,72 @@
     {
       "lang": "ko",
       "title": "순환 및 동적 모듈 import",
-      "description": "import 문제 이해, 순환 import 탐구, 서브클래스 등록 구현, Python 에서 순환 및 동적 모듈 import 를 위한 동적 import 사용법.",
+      "description": "Python의 순환 가져오기 문제를 이해하고, 서브클래스 등록을 구현한 다음, 요청된 형식을 필요할 때 불러오는 동적 가져오기를 사용합니다.",
       "meta": {
-        "title": "Python 순환 및 동적 모듈 import - 문제 해결 및 구현",
-        "description": "Python 에서 순환 import 문제 해결, 동적 import 활용, 서브클래스 등록 구현 방법. 모듈 import 관련 문제 해결 및 효율적인 코드 구조 설계.",
-        "keywords": "Python, 순환 import, 동적 import, import 문제, 서브클래스 등록, 파이썬 모듈, 모듈 import 문제 해결, 파이썬 튜토리얼"
+        "title": "Python 순환 및 동적 모듈 가져오기",
+        "description": "순환 모듈 종속성의 원인을 살펴보고, 서브클래스 등록으로 직접 가져오기를 줄이며, 동적 가져오기로 필요한 포매터만 실행 시점에 불러오는 방법을 배웁니다.",
+        "keywords": "Python, 순환 가져오기, 동적 가져오기, import 문제, 서브클래스 등록"
       },
       "details": {
         "steps": [
           {
-            "title": "Import 문제 이해",
+            "title": "가져오기 문제 이해",
             "text": "ko/step1.md",
             "verify": [
               {
-                "name": "파일 탐색 확인",
+                "name": "Verify file exploration",
                 "file": "verify1-1.sh",
-                "hint": "formatter.py 파일을 검토하여 구조를 이해했는지 확인하세요."
+                "hint": "Make sure you've examined the formatter.py file to understand the structure",
+                "timeout": 0,
+                "showstderr": true
               }
-            ]
+            ],
+            "solutions": []
           },
           {
-            "title": "순환 import 탐구",
+            "title": "순환 가져오기 살펴보기",
             "text": "ko/step2.md",
             "verify": [
               {
-                "name": "formatter.py 레이아웃 확인",
+                "name": "Verify formatter.py layout",
                 "file": "verify2-1.sh",
-                "hint": "formatter.py 에 대한 변경 사항을 되돌렸는지 확인하세요."
+                "hint": "Make sure you've reverted the changes to formatter.py",
+                "timeout": 0,
+                "showstderr": true
               }
-            ]
+            ],
+            "solutions": []
           },
           {
             "title": "서브클래스 등록 구현",
             "text": "ko/step3.md",
             "verify": [
               {
-                "name": "TableFormatter 클래스 변경 사항 확인",
+                "name": "Verify the TableFormatter class changes",
                 "file": "verify3-1.sh",
-                "hint": "_formats 딕셔너리와 __init_subclass__ 메서드를 추가했는지 확인하세요."
+                "hint": "Make sure you've added the _formats dictionary and __init_subclass__ method",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "ko/step3_solution.md"
             ]
           },
           {
-            "title": "동적 import 사용",
+            "title": "동적 가져오기 사용",
             "text": "ko/step4.md",
             "verify": [
               {
-                "name": "동적 import 구현 확인",
+                "name": "Verify dynamic imports implementation",
                 "file": "verify4-1.sh",
-                "hint": "create_formatter 함수에 __import__ 문을 추가했는지 확인하세요."
+                "hint": "Remove the static formatter imports and load each requested format inside create_formatter.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "ko/step4_solution.md"
             ]
           }
         ],
@@ -593,34 +700,42 @@
     },
     {
       "lang": "pt",
-      "title": "Importações de Módulos Circulares e Dinâmicas",
-      "description": "Compreenda o problema de importação, explore importações circulares, implemente o registro de subclasses e use importações dinâmicas em Python para importações de módulos circulares e dinâmicas.",
+      "title": "Importações Circulares e Dinâmicas em Python",
+      "description": "Entenda importações circulares em Python, registre subclasses de formatadores e use importações dinâmicas para carregar módulos sob demanda.",
       "meta": {
-        "title": "Importações de Módulos Circulares e Dinâmicas em Python",
-        "description": "Aprenda sobre importações circulares, registro de subclasses e importações dinâmicas em Python. Solucione problemas de importação e crie código mais flexível e mantenível.",
-        "keywords": "Python, importações circulares, importações dinâmicas, problema de importação, registro de subclasses, módulos Python"
+        "title": "Importações Circulares e Dinâmicas em Python",
+        "description": "Aprenda a identificar e resolver importações circulares, registrar subclasses e carregar formatadores dinamicamente em pacotes Python.",
+        "keywords": "Python, importações circulares, importações dinâmicas, registro de subclasses, módulos, pacotes, formatadores"
       },
       "details": {
+        "intro": {
+          "title": "Introdução",
+          "text": "pt/intro.md"
+        },
         "steps": [
           {
             "title": "Compreendendo o Problema de Importação",
             "text": "pt/step1.md",
             "verify": [
               {
-                "name": "Verificar exploração do arquivo",
+                "name": "Verificar a inspeção dos arquivos",
                 "file": "verify1-1.sh",
-                "hint": "Certifique-se de ter examinado o arquivo formatter.py para entender a estrutura"
+                "hint": "Confirme que examinou o arquivo formatter.py para entender a estrutura.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
           {
-            "title": "Explorando Importações Circulares",
+            "title": "Explorando as Importações Circulares",
             "text": "pt/step2.md",
             "verify": [
               {
-                "name": "Verificar layout de formatter.py",
+                "name": "Verificar a estrutura de formatter.py",
                 "file": "verify2-1.sh",
-                "hint": "Certifique-se de ter revertido as alterações em formatter.py"
+                "hint": "Confirme que desfez as alterações em formatter.py e restaurou as três importações para depois da definição de TableFormatter.",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           },
@@ -631,8 +746,13 @@
               {
                 "name": "Verificar as alterações na classe TableFormatter",
                 "file": "verify3-1.sh",
-                "hint": "Certifique-se de ter adicionado o dicionário _formats e o método __init_subclass__"
+                "hint": "Confirme que adicionou o dicionário _formats e o método __init_subclass__.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "pt/step3_solution.md"
             ]
           },
           {
@@ -642,18 +762,19 @@
               {
                 "name": "Verificar a implementação de importações dinâmicas",
                 "file": "verify4-1.sh",
-                "hint": "Certifique-se de ter adicionado a instrução __import__ à função create_formatter"
+                "hint": "Remova as importações estáticas de formatadores e carregue cada formato solicitado dentro de create_formatter.",
+                "timeout": 0,
+                "showstderr": true
               }
+            ],
+            "solutions": [
+              "pt/step4_solution.md"
             ]
           }
         ],
-        "intro": {
-          "text": "pt/intro.md",
-          "title": "Introdução"
-        },
         "finish": {
-          "text": "pt/finish.md",
-          "title": "Resumo"
+          "title": "Resumo",
+          "text": "pt/finish.md"
         }
       }
     }

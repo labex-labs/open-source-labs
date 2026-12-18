@@ -3,8 +3,8 @@
 列表可以容纳任何类型的元素。使用 `append()` 方法添加新元素：
 
 ```python
-names.append('Murphy')    # 在末尾添加
-names.insert(2, 'Aretha') # 在中间插入
+names.append('Murphy')    # Adds at end
+names.insert(2, 'Aretha') # Inserts in middle
 ```
 
 使用 `+` 来连接列表：

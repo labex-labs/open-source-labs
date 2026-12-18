@@ -12,28 +12,28 @@ from functools import total_ordering
 @total_ordering
 class MutInt:
     """
-    생성 후 값을 수정할 수 있는 가변 정수 클래스입니다.
+    A mutable integer class that allows its value to be modified after creation.
     """
     __slots__ = ['value']
 
     def __init__(self, value):
-        """정수 값으로 초기화합니다."""
+        """Initialize with an integer value."""
         self.value = value
 
     def __str__(self):
-        """인쇄를 위한 문자열 표현을 반환합니다."""
+        """Return a string representation for printing."""
         return str(self.value)
 
     def __repr__(self):
-        """개발자 친화적인 문자열 표현을 반환합니다."""
+        """Return a developer-friendly string representation."""
         return f'MutInt({self.value!r})'
 
     def __format__(self, fmt):
-        """형식 사양을 사용하여 문자열 형식을 지원합니다."""
+        """Support string formatting with format specifications."""
         return format(self.value, fmt)
 
     def __add__(self, other):
-        """덧셈 처리: self + other."""
+        """Handle addition: self + other."""
         if isinstance(other, MutInt):
             return MutInt(self.value + other.value)
         elif isinstance(other, int):
@@ -42,11 +42,11 @@ class MutInt:
             return NotImplemented
 
     def __radd__(self, other):
-        """역순 덧셈 처리: other + self."""
+        """Handle reversed addition: other + self."""
         return self.__add__(other)
 
     def __iadd__(self, other):
-        """제자리 덧셈 처리: self += other."""
+        """Handle in-place addition: self += other."""
         if isinstance(other, MutInt):
             self.value += other.value
             return self
@@ -57,7 +57,7 @@ class MutInt:
             return NotImplemented
 
     def __eq__(self, other):
-        """동등성 비교 처리: self == other."""
+        """Handle equality comparison: self == other."""
         if isinstance(other, MutInt):
             return self.value == other.value
         elif isinstance(other, int):
@@ -66,7 +66,7 @@ class MutInt:
             return NotImplemented
 
     def __lt__(self, other):
-        """작음 비교 처리: self < other."""
+        """Handle less-than comparison: self < other."""
         if isinstance(other, MutInt):
             return self.value < other.value
         elif isinstance(other, int):
@@ -88,29 +88,29 @@ class MutInt:
 
 from mutint import MutInt
 
-# MutInt 객체 생성
+# Create MutInt objects
 a = MutInt(3)
 b = MutInt(3)
 c = MutInt(5)
 
-# 동등성 테스트
-print(f"a == b: {a == b}")  # True 여야 함 (동일한 값)
-print(f"a == c: {a == c}")  # False 여야 함 (다른 값)
-print(f"a == 3: {a == 3}")  # True 여야 함 (int 와 비교)
-print(f"a == 5: {a == 5}")  # False 여야 함 (다른 값)
+# Test equality
+print(f"a == b: {a == b}")  # Should be True (same value)
+print(f"a == c: {a == c}")  # Should be False (different values)
+print(f"a == 3: {a == 3}")  # Should be True (comparing with int)
+print(f"a == 5: {a == 5}")  # Should be False (different values)
 
-# 작음 테스트
-print(f"a < c: {a < c}")    # True 여야 함 (3 < 5)
-print(f"c < a: {c < a}")    # False 여야 함 (5 는 < 3 이 아님)
-print(f"a < 4: {a < 4}")    # True 여야 함 (3 < 4)
+# Test less than
+print(f"a < c: {a < c}")    # Should be True (3 < 5)
+print(f"c < a: {c < a}")    # Should be False (5 is not < 3)
+print(f"a < 4: {a < 4}")    # Should be True (3 < 4)
 
-# 다른 비교 테스트 (@total_ordering 에서 제공)
-print(f"a <= b: {a <= b}")  # True 여야 함 (3 <= 3)
-print(f"a > c: {a > c}")    # False 여야 함 (3 은 > 5 가 아님)
-print(f"c >= a: {c >= a}")  # True 여야 함 (5 >= 3)
+# Test other comparisons (provided by @total_ordering)
+print(f"a <= b: {a <= b}")  # Should be True (3 <= 3)
+print(f"a > c: {a > c}")    # Should be False (3 is not > 5)
+print(f"c >= a: {c >= a}")  # Should be True (5 >= 3)
 
-# 다른 유형으로 테스트
-print(f"a == '3': {a == '3'}")  # False 여야 함 (다른 유형)
+# Test with a different type
+print(f"a == '3': {a == '3'}")  # Should be False (different types)
 ```
 
 이 테스트 파일에서는 여러 `MutInt` 객체를 생성하고 이에 대해 다양한 비교 연산을 수행합니다. 또한 `MutInt` 객체를 일반 정수 및 다른 유형 (이 경우 문자열) 과 비교합니다. 이러한 테스트를 실행하여 비교 메서드가 예상대로 작동하는지 확인할 수 있습니다.

@@ -1,22 +1,22 @@
-# Verständnis der Komplexität von Paket-Imports
+# Komplexität von Paketimporten verstehen
 
-Wenn Sie mit Python-Paketen beginnen, werden Sie schnell feststellen, dass das Importieren von Modulen recht kompliziert und umständlich werden kann. Diese Komplexität kann es schwieriger machen, Ihren Code zu lesen und zu schreiben. In diesem Lab werden wir uns dieser Frage genauer ansehen und lernen, wie wir den Importprozess vereinfachen können.
+In diesem Schritt untersuchst du das bereitgestellte Paket `structly` in der WebIDE. Sobald du mit Python-Paketen arbeitest, merkst du schnell, dass Modulimporte recht komplex und ausführlich werden können. Das erschwert das Lesen und Schreiben des Codes. In diesem Lab siehst du dir das genauer an und lernst, wie du den Importprozess vereinfachen kannst.
 
 ## Aktuelle Importstruktur
 
-Zunächst öffnen wir das Terminal. Das Terminal ist ein leistungsfähiges Werkzeug, das es Ihnen ermöglicht, mit dem Betriebssystem Ihres Computers zu interagieren. Sobald das Terminal geöffnet ist, müssen wir in das Projektverzeichnis wechseln. Das Projektverzeichnis ist der Ort, an dem alle Dateien unseres Python-Projekts gespeichert sind. Dazu verwenden wir den Befehl `cd`, der für "change directory" (Verzeichnis wechseln) steht.
+Öffne zuerst das Terminal. Damit kannst du mit dem Betriebssystem deines Computers interagieren. Wechsle anschließend in das Projektverzeichnis, in dem die Dateien des Python-Projekts liegen. Verwende dafür den Befehl `cd`, kurz für „change directory“ (Verzeichnis wechseln).
 
 ```bash
 cd ~/project
 ```
 
-Jetzt, da wir uns im Projektverzeichnis befinden, lassen Sie uns die aktuelle Struktur des `structly`-Pakets untersuchen. Ein Paket in Python ist eine Möglichkeit, verwandte Module zu organisieren. Wir können den Befehl `ls -la` verwenden, um alle Dateien und Verzeichnisse innerhalb des `structly`-Pakets aufzulisten, einschließlich versteckter Dateien.
+Nun kannst du die aktuelle Struktur des Pakets `structly` untersuchen. Das `structly`-Paket organisiert zusammengehörige Python-Module. Mit `ls -la` listest du alle Dateien und Verzeichnisse im Paket auf, auch versteckte.
 
 ```bash
 ls -la structly
 ```
 
-Sie werden feststellen, dass es mehrere Python-Module innerhalb des `structly`-Pakets gibt. Diese Module enthalten Funktionen und Klassen, die wir in unserem Code verwenden können. Wenn wir jedoch die Funktionalität dieser Module nutzen möchten, müssen wir derzeit lange Importanweisungen verwenden. Beispielsweise:
+Im Paket `structly` findest du mehrere Python-Module mit Funktionen und Klassen. Um ihre Funktionalität zu nutzen, sind derzeit jedoch lange Importanweisungen nötig. Zum Beispiel:
 
 ```python
 from structly.structure import Structure
@@ -24,19 +24,19 @@ from structly.reader import read_csv_as_instances
 from structly.tableformat import create_formatter, print_table
 ```
 
-Diese langen Importpfade können mühsam zu schreiben sein, insbesondere wenn Sie sie mehrmals in Ihrem Code verwenden müssen. Sie machen Ihren Code auch weniger lesbar, was ein Problem sein kann, wenn Sie versuchen, Ihren Code zu verstehen oder zu debuggen. In diesem Lab werden wir lernen, wie wir das Paket so organisieren können, dass diese Imports einfacher werden.
+Solche langen Importpfade sind umständlich, vor allem wenn du sie mehrfach im Code brauchst. Außerdem machen sie den Code schwerer lesbar und damit schwieriger zu verstehen oder zu debuggen. In diesem Lab lernst du, das Paket so zu organisieren, dass die Importe einfacher werden.
 
-Lassen Sie uns zunächst den Inhalt der `__init__.py`-Datei des Pakets betrachten. Die `__init__.py`-Datei ist eine besondere Datei in Python-Paketen. Sie wird ausgeführt, wenn das Paket importiert wird, und kann verwendet werden, um das Paket zu initialisieren und alle erforderlichen Imports einzurichten.
+Sehen wir uns zuerst die Datei `__init__.py` des Pakets an. Diese besondere Datei wird beim Import des Pakets ausgeführt und kann es initialisieren sowie erforderliche Importe einrichten.
 
 ```bash
 cat structly/__init__.py
 ```
 
-Sie werden wahrscheinlich feststellen, dass die `__init__.py`-Datei entweder leer ist oder nur sehr wenig Code enthält. In den nächsten Schritten werden wir diese Datei ändern, um unsere Importanweisungen zu vereinfachen.
+Die Datei `__init__.py` ist wahrscheinlich leer oder enthält nur wenig Code. In den nächsten Schritten ändern wir die Datei `__init__.py`, um die Importanweisungen zu vereinfachen.
 
-## Das Ziel
+## Ziel
 
-Bis zum Ende dieses Labs möchten wir in der Lage sein, viel einfachere Importanweisungen zu verwenden. Anstelle der langen Importpfade, die wir zuvor gesehen haben, können wir Anweisungen wie diese verwenden:
+Am Ende dieses Labs sollen deutlich einfachere Importanweisungen möglich sein. Statt der langen Importpfade von oben kannst du beispielsweise Folgendes verwenden:
 
 ```python
 from structly import Structure, read_csv_as_instances, create_formatter, print_table
@@ -48,4 +48,4 @@ Oder sogar:
 from structly import *
 ```
 
-Die Verwendung dieser einfacheren Importanweisungen wird unseren Code sauberer und einfacher zu bearbeiten machen. Es wird uns auch Zeit und Mühe sparen, wenn wir unseren Code schreiben und warten.
+Mit diesen einfacheren Importen wird der Code übersichtlicher und leichter zu bearbeiten. Außerdem sparst du beim Schreiben und Warten Zeit und Aufwand.

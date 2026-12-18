@@ -1,33 +1,23 @@
 # Реализация регистрации подклассов
 
-В программировании циклические импорты могут быть сложной проблемой. Вместо прямого импорта классов форматеров мы можем использовать паттерн регистрации. В этом паттерне подклассы регистрируются у своего родительского класса. Это распространенный и эффективный способ избежать циклических импортов.
-
-Сначала разберемся, как можно узнать имя модуля класса. Имя модуля важно, так как мы будем использовать его в нашем паттерне регистрации. Для этого выполним команду Python в терминале.
+На этом шаге замените логику выбора словарём классов форматтеров. Узнайте имя модуля из нового процесса.
 
 ```bash
 cd ~/project/structly
-python3 -c "from structly.tableformat.formats.text import TextTableFormatter; print(TextTableFormatter.__module__); print(TextTableFormatter.__module__.split('.')[-1])"
+python3 -c "from tableformat.formats.text import TextTableFormatter; print(TextTableFormatter.__module__); print(TextTableFormatter.__module__.split('.')[-1])"
 ```
 
-При выполнении этой команды вы увидите такой вывод:
-
-```
-structly.tableformat.formats.text
-text
-```
-
-Этот вывод показывает, что мы можем извлечь имя модуля из самого класса. Мы будем использовать это имя модуля позже для регистрации подклассов.
-
-Теперь изменим класс `TableFormatter` в файле `tableformat/formatter.py`, чтобы добавить механизм регистрации. Откройте этот файл в WebIDE. Мы добавим некоторый код в класс `TableFormatter`. Этот код поможет нам автоматически регистрировать подклассы.
+Ожидаются `tableformat.formats.text`, затем `text`. В `structly/tableformat/formatter.py` замените только класс `TableFormatter`. Пока оставьте под ним три импорта.
 
 ```python
 class TableFormatter(ABC):
-    _formats = { }  # Dictionary to store registered formatters
+    _formats = {}
 
-    @classmethod
     def __init_subclass__(cls):
+        super().__init_subclass__()
         name = cls.__module__.split('.')[-1]
-        TableFormatter._formats[name] = cls
+        if cls.__module__.startswith(f'{__package__}.formats.'):
+            TableFormatter._formats[name] = cls
 
     @abstractmethod
     def headings(self, headers):
@@ -38,9 +28,9 @@ class TableFormatter(ABC):
         pass
 ```
 
-Метод `__init_subclass__` - это специальный метод в Python. Он вызывается каждый раз, когда создается подкласс `TableFormatter`. В этом методе мы извлекаем имя модуля подкласса и используем его в качестве ключа для регистрации подкласса в словаре `_formats`.
+Python вызывает `__init_subclass__` при определении подкласса. Используйте в качестве ключа последнюю часть имени его модуля. Проверка имени модуля исключает временные подклассы, создаваемые миксинами в этом файле.
 
-Далее нам нужно изменить функцию `create_formatter`, чтобы использовать словарь регистрации. Эта функция отвечает за создание соответствующего форматера на основе заданного имени.
+Замените существующую функцию `create_formatter` этой версией и сохраните файл.
 
 ```python
 def create_formatter(name, column_formats=None, upper_headers=False):
@@ -50,7 +40,7 @@ def create_formatter(name, column_formats=None, upper_headers=False):
 
     if column_formats:
         class formatter_cls(ColumnFormatMixin, formatter_cls):
-              formats = column_formats
+            formats = column_formats
 
     if upper_headers:
         class formatter_cls(UpperHeadersMixin, formatter_cls):
@@ -59,22 +49,10 @@ def create_formatter(name, column_formats=None, upper_headers=False):
     return formatter_cls()
 ```
 
-После внесения этих изменений сохраните файл. Затем проверим, работает ли программа. Мы запустим скрипт `stock.py`.
+Проверьте имена зарегистрированных классов и протестируйте строку таблицы.
 
 ```bash
-python3 stock.py
+python3 -c "from tableformat.formatter import TableFormatter, create_formatter; print(sorted(TableFormatter._formats)); create_formatter('text').row(['IBM', 50, 91.1])"
 ```
 
-Если программа запускается корректно, значит, наши изменения не сломали ничего. Теперь посмотрим на содержимое словаря `_formats`, чтобы увидеть, как работает регистрация.
-
-```bash
-python3 -c "from structly.tableformat.formatter import TableFormatter; print(TableFormatter._formats)"
-```
-
-Вы должны увидеть такой вывод:
-
-```
-{'text': <class 'structly.tableformat.formats.text.TextTableFormatter'>, 'csv': <class 'structly.tableformat.formats.csv.CSVTableFormatter'>, 'html': <class 'structly.tableformat.formats.html.HTMLTableFormatter'>}
-```
-
-Этот вывод подтверждает, что наши подклассы корректно регистрируются в словаре `_formats`. Однако у нас все еще есть некоторые импорты в середине файла. На следующем шаге мы исправим эту проблему с помощью динамических импортов.
+Найдите сначала `['csv', 'html', 'text']`, а затем строку с данными акций. Все три модуля по-прежнему загружаются при запуске, поскольку импорты под базовым классом пока остались.

@@ -1,9 +1,11 @@
 # Création d'une distribution source
 
-Pour créer une distribution de votre code, utilisez le fichier `setup.py`. Par exemple :
+Dans cette étape, vous allez créer l'archive source avec l'interpréteur Python 3 du lab, puis examiner son contenu.
 
 ```bash
-$ python setup.py sdist
+cd ~/project/porty-app
+python3 setup.py sdist
+tar -tzf dist/porty-0.0.1.tar.gz
 ```
 
-Cela créera un fichier `.tar.gz` ou `.zip` dans le répertoire `dist/`. Ce fichier est maintenant quelque chose que vous pouvez distribuer aux autres.
+Vérifiez que `portfolio.csv`, `prices.csv`, `setup.py` et `porty/stock.py` apparaissent sous le préfixe `porty-0.0.1`. Si un fichier CSV manque, vérifiez son emplacement et l'orthographe de `MANIFEST.in`, puis reconstruisez l'archive.

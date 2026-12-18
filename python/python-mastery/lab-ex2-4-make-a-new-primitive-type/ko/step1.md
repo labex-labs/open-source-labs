@@ -13,12 +13,12 @@
 
 class MutInt:
     """
-    생성 후 값을 수정할 수 있는 가변 정수 클래스입니다.
+    A mutable integer class that allows its value to be modified after creation.
     """
     __slots__ = ['value']
 
     def __init__(self, value):
-        """정수 값으로 초기화합니다."""
+        """Initialize with an integer value."""
         self.value = value
 ```
 
@@ -35,15 +35,15 @@ class MutInt:
 
 from mutint import MutInt
 
-# MutInt 객체 생성
+# Create a MutInt object
 a = MutInt(3)
 print(f"Created MutInt with value: {a.value}")
 
-# 값 수정 (가변성 시연)
+# Modify the value (demonstrating mutability)
 a.value = 42
 print(f"Modified value to: {a.value}")
 
-# 더하기 시도 (실패할 것입니다)
+# Try adding (this will fail)
 try:
     result = a + 10
     print(f"Result of a + 10: {result}")

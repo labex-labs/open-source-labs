@@ -1,15 +1,15 @@
-# Itération et recherche dans une liste
+# Itération et recherche dans les listes
 
-Utilisez `for` pour itérer sur le contenu de la liste.
+Utilisez `for` pour parcourir les éléments d'une liste.
 
 ```python
 for name in names:
-    # utilisez name
-    # par exemple, print(name)
-  ...
+    # use name
+    # e.g. print(name)
+    ...
 ```
 
-Cela est similaire à une instruction `foreach` d'autres langages de programmation.
+Cela ressemble à une boucle `foreach` dans d'autres langages de programmation.
 
 Pour trouver rapidement la position d'un élément, utilisez `index()`.
 
@@ -18,6 +18,6 @@ names = ['Elwood','Jake','Curtis']
 names.index('Curtis')   # 2
 ```
 
-Si l'élément est présent plus d'une fois, `index()` renverra l'index de la première occurrence.
+Si l'élément apparaît plusieurs fois, `index()` renvoie l'index de sa première occurrence.
 
-Si l'élément n'est pas trouvé, une exception `ValueError` sera levée.
+Si l'élément est absent, la méthode déclenche une exception `ValueError`.

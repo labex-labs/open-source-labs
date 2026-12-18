@@ -1,5 +1,12 @@
-# Übung 9.5: Erstellen eines Pakets
+# Übung 9.5: Ein Paket erstellen
 
-Nehmen Sie den in Übung 9.3 erstellten `porty-app/`-Code und sehen Sie, ob Sie die hier beschriebenen Schritte wiederholen können. Fügen Sie speziell eine `setup.py`-Datei und eine `MANIFEST.in`-Datei zum obersten Verzeichnis hinzu. Erstellen Sie eine Quellverteilungsdatei, indem Sie `python setup.py sdist` ausführen.
+In diesem Schritt überprüfst du dein Paket so, als würdest du es einer Kollegin oder einem Kollegen übergeben. Vergleiche die Struktur von `porty-app/` mit den vorherigen Schritten. Wo sollten `setup.py` und `MANIFEST.in` relativ zu `porty/` liegen?
 
-Als letzten Schritt sehen Sie, ob Sie Ihr Paket in eine Python-Virtuelle Umgebung installieren können.
+```bash
+cd ~/project
+ls porty-app
+ls porty-app/porty
+~/project/porty-env/bin/python -c "from importlib.metadata import version; print(version('porty'))"
+```
+
+Erwarte die Version `0.0.1`. Finde das Archiv, das du weitergeben kannst, im Verzeichnis `dist/`. Es können auch Build-Ausgaben wie `porty.egg-info` vorhanden sein.

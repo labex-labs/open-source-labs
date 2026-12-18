@@ -3,10 +3,10 @@
 你可以通过元素值或索引来删除列表中的元素：
 
 ```python
-# 使用值
+# Using the value
 names.remove('Curtis')
 
-# 使用索引
+# Using the index
 del names[1]
 ```
 

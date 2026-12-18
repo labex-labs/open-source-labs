@@ -1,4 +1,4 @@
-# Hinzufügen von mathematischen Operationen
+# Mathematische Operationen hinzufügen
 
 Derzeit unterstützt unsere `MutInt` - Klasse keine mathematischen Operationen wie Addition. In Python müssen wir für eine benutzerdefinierte Klasse spezielle Methoden implementieren, um solche Operationen zu ermöglichen. Diese speziellen Methoden werden auch als "Magie - Methoden" oder "Dunder - Methoden" bezeichnet, da sie von doppelten Unterstrichen umgeben sind. Fügen wir die Funktionalität für die Addition hinzu, indem wir die relevanten speziellen Methoden für arithmetische Operationen implementieren.
 

@@ -3,8 +3,8 @@
 リストは任意の型の要素を保持できます。`append()` を使用して新しい要素を追加します。
 
 ```python
-names.append('Murphy')    # 末尾に追加
-names.insert(2, 'Aretha') # 中央に挿入
+names.append('Murphy')    # Adds at end
+names.insert(2, 'Aretha') # Inserts in middle
 ```
 
 `+` を使用してリストを連結します。

@@ -1,4 +1,4 @@
-# Exercício 1.23: Ordenação (Sorting)
+# Exercício 1.23: Ordenação de listas
 
 Quer ordenar uma lista? Use o método `sort()`. Experimente:
 

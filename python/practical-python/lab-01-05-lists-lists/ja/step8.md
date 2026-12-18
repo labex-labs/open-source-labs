@@ -5,5 +5,5 @@
 ```python
 >>> for s in symlist:
         print('s =', s)
-# 出力を見てください
+# Look at the output
 ```

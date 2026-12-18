@@ -1,4 +1,4 @@
-# Hinzufügen von Typkonvertierungen
+# Typumwandlungen hinzufügen
 
 Unsere `MutInt`-Klasse unterstützt derzeit Additions- und Vergleichsoperationen. Sie funktioniert jedoch nicht mit den in Python integrierten Konvertierungsfunktionen wie `int()` und `float()`. Diese Konvertierungsfunktionen sind in Python sehr nützlich. Wenn Sie beispielsweise einen Wert in eine Ganzzahl (Integer) oder eine Gleitkommazahl (Floating-Point Number) für verschiedene Berechnungen oder Operationen konvertieren möchten, verlassen Sie sich auf diese Funktionen. Fügen wir also unserer `MutInt`-Klasse die Fähigkeit hinzu, mit ihnen zu arbeiten.
 
@@ -12,28 +12,28 @@ from functools import total_ordering
 @total_ordering
 class MutInt:
     """
-    Eine veränderliche (mutable) Integer-Klasse, die es ermöglicht, ihren Wert nach der Erstellung zu ändern.
+    A mutable integer class that allows its value to be modified after creation.
     """
     __slots__ = ['value']
 
     def __init__(self, value):
-        """Initialisierung mit einem Integer-Wert."""
+        """Initialize with an integer value."""
         self.value = value
 
     def __str__(self):
-        """Gibt eine String-Repräsentation für die Ausgabe zurück."""
+        """Return a string representation for printing."""
         return str(self.value)
 
     def __repr__(self):
-        """Gibt eine entwicklerfreundliche String-Repräsentation zurück."""
+        """Return a developer - friendly string representation."""
         return f'MutInt({self.value!r})'
 
     def __format__(self, fmt):
-        """Unterstützt String-Formatierung mit Format-Spezifikationen."""
+        """Support string formatting with format specifications."""
         return format(self.value, fmt)
 
     def __add__(self, other):
-        """Behandelt Addition: self + other."""
+        """Handle addition: self + other."""
         if isinstance(other, MutInt):
             return MutInt(self.value + other.value)
         elif isinstance(other, int):
@@ -42,11 +42,11 @@ class MutInt:
             return NotImplemented
 
     def __radd__(self, other):
-        """Behandelt umgekehrte Addition: other + self."""
+        """Handle reversed addition: other + self."""
         return self.__add__(other)
 
     def __iadd__(self, other):
-        """Behandelt In-Place-Addition: self += other."""
+        """Handle in - place addition: self += other."""
         if isinstance(other, MutInt):
             self.value += other.value
             return self
@@ -57,7 +57,7 @@ class MutInt:
             return NotImplemented
 
     def __eq__(self, other):
-        """Behandelt Gleichheitsvergleich: self == other."""
+        """Handle equality comparison: self == other."""
         if isinstance(other, MutInt):
             return self.value == other.value
         elif isinstance(other, int):
@@ -66,7 +66,7 @@ class MutInt:
             return NotImplemented
 
     def __lt__(self, other):
-        """Behandelt Kleiner-als-Vergleich: self < other."""
+        """Handle less - than comparison: self < other."""
         if isinstance(other, MutInt):
             return self.value < other.value
         elif isinstance(other, int):
@@ -75,17 +75,17 @@ class MutInt:
             return NotImplemented
 
     def __int__(self):
-        """Konvertiert zu int (Ganzzahl)."""
+        """Convert to int."""
         return self.value
 
     def __float__(self):
-        """Konvertiert zu float (Gleitkommazahl)."""
+        """Convert to float."""
         return float(self.value)
 
-    __index__ = __int__  # Unterstützt Array-Indizierung und andere Operationen, die einen Index erfordern
+    __index__ = __int__  # Support array indexing and other operations requiring an index
 
     def __lshift__(self, other):
-        """Behandelt Linksschieben: self << other."""
+        """Handle left shift: self << other."""
         if isinstance(other, MutInt):
             return MutInt(self.value << other.value)
         elif isinstance(other, int):
@@ -94,7 +94,7 @@ class MutInt:
             return NotImplemented
 
     def __rlshift__(self, other):
-        """Behandelt umgekehrtes Linksschieben: other << self."""
+        """Handle reversed left shift: other << self."""
         if isinstance(other, int):
             return MutInt(other << self.value)
         else:
@@ -120,28 +120,28 @@ Die Methoden `__lshift__` und `__rlshift__` sind unerlässlich, um bitweise Link
 
 from mutint import MutInt
 
-# Erstellt ein MutInt-Objekt
+# Create a MutInt object
 a = MutInt(3)
 
-# Testet Konvertierungen
+# Test conversions
 print(f"int(a): {int(a)}")
 print(f"float(a): {float(a)}")
 
-# Testet die Verwendung als Index
+# Test using as an index
 names = ['Dave', 'Guido', 'Paula', 'Thomas', 'Lewis']
 print(f"names[a]: {names[a]}")
 
-# Testet die Verwendung in Bitoperationen (erfordert __index__)
-print(f"1 << a: {1 << a}")  # Verschiebt um 3 Stellen nach links
+# Test using in bit operations (requires __index__)
+print(f"1 << a: {1 << a}")  # Shift left by 3
 
-# Testet hex/oct/bin-Funktionen (erfordert __index__)
+# Test hex/oct/bin functions (requires __index__)
 print(f"hex(a): {hex(a)}")
 print(f"oct(a): {oct(a)}")
 print(f"bin(a): {bin(a)}")
 
-# Modifiziert und testet erneut
+# Modify and test again
 a.value = 4
-print(f"\nNachdem der Wert auf 4 geändert wurde:")
+print(f"\nAfter changing value to 4:")
 print(f"int(a): {int(a)}")
 print(f"names[a]: {names[a]}")
 ```
@@ -163,7 +163,7 @@ hex(a): 0x3
 oct(a): 0o3
 bin(a): 0b11
 
-Nachdem der Wert auf 4 geändert wurde:
+After changing value to 4:
 int(a): 4
 names[a]: Lewis
 ```
@@ -186,28 +186,28 @@ from functools import total_ordering
 @total_ordering
 class MutInt:
     """
-    Eine veränderliche (mutable) Integer-Klasse, die es ermöglicht, ihren Wert nach der Erstellung zu ändern.
+    A mutable integer class that allows its value to be modified after creation.
     """
     __slots__ = ['value']
 
     def __init__(self, value):
-        """Initialisierung mit einem Integer-Wert."""
+        """Initialize with an integer value."""
         self.value = value
 
     def __str__(self):
-        """Gibt eine String-Repräsentation für die Ausgabe zurück."""
+        """Return a string representation for printing."""
         return str(self.value)
 
     def __repr__(self):
-        """Gibt eine entwicklerfreundliche String-Repräsentation zurück."""
+        """Return a developer - friendly string representation."""
         return f'MutInt({self.value!r})'
 
     def __format__(self, fmt):
-        """Unterstützt String-Formatierung mit Format-Spezifikationen."""
+        """Support string formatting with format specifications."""
         return format(self.value, fmt)
 
     def __add__(self, other):
-        """Behandelt Addition: self + other."""
+        """Handle addition: self + other."""
         if isinstance(other, MutInt):
             return MutInt(self.value + other.value)
         elif isinstance(other, int):
@@ -216,11 +216,11 @@ class MutInt:
             return NotImplemented
 
     def __radd__(self, other):
-        """Behandelt umgekehrte Addition: other + self."""
+        """Handle reversed addition: other + self."""
         return self.__add__(other)
 
     def __iadd__(self, other):
-        """Behandelt In-Place-Addition: self += other."""
+        """Handle in - place addition: self += other."""
         if isinstance(other, MutInt):
             self.value += other.value
             return self
@@ -231,7 +231,7 @@ class MutInt:
             return NotImplemented
 
     def __eq__(self, other):
-        """Behandelt Gleichheitsvergleich: self == other."""
+        """Handle equality comparison: self == other."""
         if isinstance(other, MutInt):
             return self.value == other.value
         elif isinstance(other, int):
@@ -240,7 +240,7 @@ class MutInt:
             return NotImplemented
 
     def __lt__(self, other):
-        """Behandelt Kleiner-als-Vergleich: self < other."""
+        """Handle less - than comparison: self < other."""
         if isinstance(other, MutInt):
             return self.value < other.value
         elif isinstance(other, int):
@@ -249,17 +249,17 @@ class MutInt:
             return NotImplemented
 
     def __int__(self):
-        """Konvertiert zu int (Ganzzahl)."""
+        """Convert to int."""
         return self.value
 
     def __float__(self):
-        """Konvertiert zu float (Gleitkommazahl)."""
+        """Convert to float."""
         return float(self.value)
 
-    __index__ = __int__  # Unterstützt Array-Indizierung und andere Operationen, die einen Index erfordern
+    __index__ = __int__  # Support array indexing and other operations requiring an index
 
     def __lshift__(self, other):
-        """Behandelt Linksschieben: self << other."""
+        """Handle left shift: self << other."""
         if isinstance(other, MutInt):
             return MutInt(self.value << other.value)
         elif isinstance(other, int):
@@ -268,7 +268,7 @@ class MutInt:
             return NotImplemented
 
     def __rlshift__(self, other):
-        """Behandelt umgekehrtes Linksschieben: other << self."""
+        """Handle reversed left shift: other << self."""
         if isinstance(other, int):
             return MutInt(other << self.value)
         else:

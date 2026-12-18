@@ -3,7 +3,7 @@
 使用 `append()` 方法将符号 `'RHT'` 添加到 `symlist` 的末尾。
 
 ```python
->>> symlist.append('RHT') # 追加 'RHT'
+>>> symlist.append('RHT') # append 'RHT'
 >>> symlist
 ['HPQ', 'AAPL', 'AIG', 'MSFT', 'YHOO', 'GOOG', 'RHT']
 >>>
@@ -12,7 +12,7 @@
 使用 `insert()` 方法将符号 `'AA'` 作为列表中的第二个项目插入。
 
 ```python
->>> symlist.insert(1, 'AA') # 将 'AA' 插入为列表中的第二个项目
+>>> symlist.insert(1, 'AA') # Insert 'AA' as the second item in the list
 >>> symlist
 ['HPQ', 'AA', 'AAPL', 'AIG', 'MSFT', 'YHOO', 'GOOG', 'RHT']
 >>>
@@ -21,7 +21,7 @@
 使用 `remove()` 方法从列表中删除 `'MSFT'`。
 
 ```python
->>> symlist.remove('MSFT') # 删除 'MSFT'
+>>> symlist.remove('MSFT') # Remove 'MSFT'
 >>> symlist
 ['HPQ', 'AA', 'AAPL', 'AIG', 'YHOO', 'GOOG', 'RHT']
 >>>
@@ -32,7 +32,7 @@
 **注意：列表中有重复值是完全可以的。**
 
 ```python
->>> symlist.append('YHOO') # 追加 'YHOO'
+>>> symlist.append('YHOO') # Append 'YHOO'
 >>> symlist
 ['HPQ', 'AA', 'AAPL', 'AIG', 'YHOO', 'GOOG', 'RHT', 'YHOO']
 >>>
@@ -41,7 +41,7 @@
 使用 `index()` 方法找到列表中 `'YHOO'` 的第一个位置。
 
 ```python
->>> symlist.index('YHOO') # 找到 'YHOO' 的第一个索引
+>>> symlist.index('YHOO') # Find the first index of 'YHOO'
 4
 >>> symlist[4]
 'YHOO'
@@ -59,7 +59,7 @@
 删除 `'YHOO'` 的第一次出现。
 
 ```python
->>> symlist.remove('YHOO') # 删除第一次出现的 'YHOO'
+>>> symlist.remove('YHOO') # Remove first occurrence 'YHOO'
 >>> symlist
 ['HPQ', 'AA', 'AAPL', 'AIG', 'GOOG', 'RHT', 'YHOO']
 >>>

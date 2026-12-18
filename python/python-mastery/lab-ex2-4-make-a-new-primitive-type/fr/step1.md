@@ -1,10 +1,10 @@
 # Création d'une classe MutInt de base
 
-Commençons par créer une classe de base pour notre type Entier mutable. En programmation, une classe est comme un modèle pour créer des objets. Dans cette étape, nous allons créer les bases de notre nouveau type primitif. Un type primitif est un type de données de base fourni par un langage de programmation, et ici nous allons en construire un personnalisé.
+Commençons par créer une classe de base pour notre entier mutable. Une classe sert de modèle pour créer des objets. Dans cette étape, nous allons poser les fondations de ce type personnalisé.
 
-1. Ouvrez le WebIDE et accédez au répertoire `/home/labex/project`. Le WebIDE est un environnement de développement intégré où vous pouvez écrire, éditer et exécuter votre code. Accéder à ce répertoire garantit que tous vos fichiers sont organisés en un seul endroit et peuvent interagir correctement les uns avec les autres.
+1. Dans le WebIDE, ouvrez le répertoire `/home/labex/project`. Le WebIDE est un environnement de développement intégré dans lequel vous pouvez écrire, modifier et exécuter du code. Le répertoire du projet permet de garder les fichiers ensemble.
 
-2. Ouvrez le fichier `mutint.py` qui a été créé pour vous lors de l'étape de configuration. Ce fichier sera le lieu de définition de notre classe `MutInt`.
+2. Ouvrez `mutint.py`, créé lors de la préparation du lab. Ce fichier accueillera la définition de la classe `MutInt`.
 
 3. Ajoutez le code suivant pour définir une classe `MutInt` de base :
 
@@ -22,13 +22,13 @@ class MutInt:
         self.value = value
 ```
 
-L'attribut `__slots__` est utilisé pour définir les attributs que cette classe peut avoir. Les attributs sont comme des variables appartenant à un objet de la classe. En utilisant `__slots__`, nous indiquons à Python d'utiliser une méthode plus efficace en mémoire pour stocker les attributs. Dans ce cas, notre classe `MutInt` n'aura qu'un seul attribut appelé `value`. Cela signifie que chaque objet de la classe `MutInt` ne pourra contenir qu'une seule donnée, qui est la valeur entière.
+L'attribut `__slots__` déclare les attributs que les instances de cette classe peuvent posséder. Ici, chaque objet `MutInt` ne stocke qu'une seule valeur, dans `value`. Cette déclaration permet également une représentation des attributs qui utilise moins de mémoire.
 
-La méthode `__init__` est le constructeur de notre classe. Un constructeur est une méthode spéciale qui est appelée lorsqu'un objet de la classe est créé. Il prend un paramètre de valeur et le stocke dans l'attribut `value` de l'instance. Une instance est un objet individuel créé à partir du modèle de la classe.
+La méthode `__init__` initialise une instance au moment de sa création : elle reçoit `value` et le stocke dans l'attribut `value` de l'objet.
 
-Testons notre classe en créant un script Python pour l'utiliser :
+Testons la classe `MutInt` avec le script Python `test_mutint.py`.
 
-4. Créez un nouveau fichier appelé `test_mutint.py` dans le même répertoire :
+4. Dans le même répertoire, créez un fichier `test_mutint.py` :
 
 ```python
 # test_mutint.py
@@ -51,17 +51,15 @@ except TypeError as e:
     print(f"Error when adding: {e}")
 ```
 
-Dans ce script de test, nous importons d'abord la classe `MutInt` à partir du fichier `mutint.py`. Ensuite, nous créons un objet de la classe `MutInt` avec une valeur initiale de 3. Nous affichons la valeur initiale, puis nous la modifions à 42 et affichons la nouvelle valeur. Enfin, nous essayons d'ajouter 10 à l'objet `MutInt`, ce qui entraînera une erreur car notre classe ne prend pas encore en charge l'opération d'addition.
+Ce script importe `MutInt`, crée un objet initialisé à `3`, affiche sa valeur, la remplace par `42` et l'affiche de nouveau. Il essaie ensuite d'ajouter `10` à cet objet. Cette dernière opération échoue, car nous n'avons pas encore défini l'addition pour `MutInt`.
 
-5. Exécutez le script de test en exécutant la commande suivante dans le terminal :
+5. Dans le terminal, exécutez le script :
 
 ```bash
 python3 /home/labex/project/test_mutint.py
 ```
 
-Le terminal est une interface en ligne de commande où vous pouvez exécuter diverses commandes pour interagir avec votre système et votre code. Exécuter cette commande exécutera le script `test_mutint.py`.
-
-Vous devriez voir une sortie similaire à ceci :
+Le terminal affiche un résultat semblable à celui-ci :
 
 ```
 Created MutInt with value: 3
@@ -69,11 +67,13 @@ Modified value to: 42
 Error when adding: unsupported operand type(s) for +: 'MutInt' and 'int'
 ```
 
-Notre classe `MutInt` stocke et met à jour une valeur avec succès. Cependant, elle présente plusieurs limitations :
+La classe `MutInt` stocke et met à jour correctement une valeur. Elle présente toutefois plusieurs limites :
 
-- Elle n'est pas affichée correctement lorsqu'elle est imprimée
-- Elle ne prend pas en charge les opérations mathématiques telles que l'addition
-- Elle ne prend pas en charge les comparaisons
-- Elle ne prend pas en charge les conversions de type
+- Son affichage n'est pas encore parlant.
+- Elle ne prend pas en charge les opérations mathématiques comme l'addition.
+- Elle ne prend pas en charge les comparaisons.
+- Elle ne prend pas en charge les conversions de type.
 
-Dans les étapes suivantes, nous allons résoudre ces limitations une par une pour que notre classe `MutInt` se comporte plus comme un véritable type primitif.
+Les prochaines étapes ajouteront ces fonctions afin que `MutInt` se comporte davantage comme un type numérique intégré.
+
+En résumé, `mutint.py` définit `MutInt` et son `__slots__` décrit les attributs autorisés.

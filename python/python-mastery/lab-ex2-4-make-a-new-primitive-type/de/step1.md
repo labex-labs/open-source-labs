@@ -1,4 +1,4 @@
-# Erstellen einer grundlegenden MutInt - Klasse
+# Eine grundlegende MutInt-Klasse erstellen
 
 Beginnen wir damit, eine grundlegende Klasse für unseren veränderlichen Ganzzahltyp zu erstellen. In der Programmierung ist eine Klasse wie ein Bauplan für die Erstellung von Objekten. In diesem Schritt werden wir die Grundlage für unseren neuen primitiven Datentyp legen. Ein primitiver Datentyp ist ein grundlegender Datentyp, der von einer Programmiersprache bereitgestellt wird, und hier werden wir unseren eigenen benutzerdefinierten Datentyp erstellen.
 

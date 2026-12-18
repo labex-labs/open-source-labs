@@ -1,9 +1,11 @@
-# 소스 배포판 생성
+# 소스 배포판 만들기
 
-코드를 배포하려면 `setup.py` 파일을 사용합니다. 예를 들어:
+이 단계에서는 실습의 Python 3 인터프리터로 소스 아카이브를 만들고, 아카이브에 들어 있는 파일을 살펴봅니다.
 
 ```bash
-$ python setup.py sdist
+cd ~/project/porty-app
+python3 setup.py sdist
+tar -tzf dist/porty-0.0.1.tar.gz
 ```
 
-이렇게 하면 `dist/` 디렉토리에 `.tar.gz` 또는 `.zip` 파일이 생성됩니다. 이 파일은 다른 사람에게 제공할 수 있는 것입니다.
+`porty-0.0.1` 접두 경로 아래에 `portfolio.csv`, `prices.csv`, `setup.py`, `porty/stock.py`가 있는지 확인하세요. CSV 파일이 빠졌다면 위치와 `MANIFEST.in`의 철자를 확인하고 다시 빌드하세요.

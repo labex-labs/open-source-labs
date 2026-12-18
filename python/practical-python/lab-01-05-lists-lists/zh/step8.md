@@ -5,5 +5,5 @@
 ```python
 >>> for s in symlist:
         print('s =', s)
-# 查看输出
+# Look at the output
 ```

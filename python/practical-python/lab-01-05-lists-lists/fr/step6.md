@@ -1,6 +1,6 @@
 # Listes et mathématiques
 
-_Attention : Les listes ne sont pas conçues pour les opérations mathématiques._
+_Avertissement : les listes ne sont pas conçues pour effectuer des opérations mathématiques._
 
 ```python
 >>> nums = [1, 2, 3, 4, 5]
@@ -10,15 +10,15 @@ _Attention : Les listes ne sont pas conçues pour les opérations mathématiques
 [1, 2, 3, 4, 5, 10, 11, 12, 13, 14]
 ```
 
-Plus précisément, les listes ne représentent pas des vecteurs/matrices comme dans MATLAB, Octave, R, etc. Cependant, il existe des packages pour vous aider dans ce domaine (par exemple, [numpy](https://numpy.org)).
+En particulier, les listes ne représentent pas des vecteurs ou des matrices comme dans MATLAB, Octave ou R. Des bibliothèques, comme [numpy](https://numpy.org), peuvent fournir ces fonctionnalités.
 
-Dans cet exercice, nous expérimentons le type de données liste de Python. Dans la dernière section, vous avez travaillé avec des chaînes de caractères contenant des symboles d'actions.
+Dans cet exercice, nous allons examiner le type liste de Python. Dans la dernière section, vous avez manipulé une chaîne contenant des symboles boursiers.
 
 ```python
 >>> symbols = 'HPQ,AAPL,IBM,MSFT,YHOO,DOA,GOOG'
 ```
 
-Divisez-la en une liste de noms en utilisant l'opération `split()` des chaînes de caractères :
+Découpez-la en une liste de noms avec la méthode de chaîne `split()` :
 
 ```python
 >>> symlist = symbols.split(',')

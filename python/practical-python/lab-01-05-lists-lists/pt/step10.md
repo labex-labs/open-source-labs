@@ -1,4 +1,4 @@
-# Exercício 1.22: Adicionando (Appending), inserindo (inserting) e excluindo itens
+# Exercício 1.22: Adicionar, inserir e excluir itens
 
 Use o método `append()` para adicionar o símbolo `'RHT'` ao final de `symlist`.
 

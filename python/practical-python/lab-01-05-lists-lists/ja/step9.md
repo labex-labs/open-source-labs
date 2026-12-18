@@ -3,11 +3,11 @@
 `in` または `not in` 演算子を使って、`'AIG'`、`'AA'`、および `'CAT'` がシンボルのリストに含まれているかどうかを確認します。
 
 ```python
->>> # 'AIG' は `symlist` に含まれていますか？
+>>> # Is 'AIG' IN the `symlist`?
 True
->>> # 'AA' は `symlist` に含まれていますか？
+>>> # Is 'AA' IN the `symlist`?
 False
->>> # 'CAT' は `symlist` に含まれていませんか？
+>>> # Is 'CAT' NOT IN the `symlist`?
 True
 >>>
 ```
