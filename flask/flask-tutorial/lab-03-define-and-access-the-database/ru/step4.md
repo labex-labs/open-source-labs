@@ -18,10 +18,10 @@ def init_app(app):
 # flaskr/__init__.py
 
 def create_app():
-    app =...
-    # существующий код опущен
+    app = ...
+    # existing code omitted
 
-    from. import db
+    from . import db
     db.init_app(app)
 
     return app

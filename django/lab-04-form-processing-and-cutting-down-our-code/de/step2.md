@@ -27,7 +27,7 @@ Sie sollten Grundrechnen können, bevor Sie einen Taschenrechner verwenden.
 ```python
 from django.urls import path
 
-from. import views
+from . import views
 
 app_name = "polls"
 urlpatterns = [
@@ -50,7 +50,7 @@ from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.views import generic
 
-from.models import Choice, Question
+from .models import Choice, Question
 
 
 class IndexView(generic.ListView):
@@ -73,7 +73,7 @@ class ResultsView(generic.DetailView):
 
 
 def vote(request, question_id):
-  ...  # wie oben, keine Änderungen erforderlich.
+    ...  # same as above, no changes needed.
 ```
 
 Wir verwenden hier zwei generische Ansichten: `~django.views.generic.list.ListView` und `~django.views.generic.detail.DetailView`. Die beiden Ansichten abstrahieren jeweils die Konzepte "Zeige eine Liste von Objekten an" und "Zeige eine Detailseite für einen bestimmten Objekttyp an".

@@ -6,11 +6,11 @@
 # flaskr/__init__.py
 
 def create_app():
-    app =...
-    # 省略现有代码
+    app = ...
+    # existing code omitted
 
-    # 导入并注册蓝图
-    from. import auth
+    # Import and register the blueprint
+    from . import auth
     app.register_blueprint(auth.bp)
 
     return app

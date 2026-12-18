@@ -6,11 +6,11 @@ Als nächstes registrieren wir das Blueprint in unserer Anwendung.
 # flaskr/__init__.py
 
 def create_app():
-    app =...
-    # vorhandener Code weggelassen
+    app = ...
+    # existing code omitted
 
-    # importiere und registriere das Blueprint aus der Factory mit app.register_blueprint()
-    from. import blog
+    # import and register the blueprint from the factory using app.register_blueprint()
+    from . import blog
     app.register_blueprint(blog.bp)
     app.add_url_rule('/', endpoint='index')
 

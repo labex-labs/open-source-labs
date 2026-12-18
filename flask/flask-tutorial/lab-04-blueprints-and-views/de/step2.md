@@ -6,11 +6,11 @@ Nachdem das Blueprint erstellt wurde, müssen wir es mit unserer Anwendung regis
 # flaskr/__init__.py
 
 def create_app():
-    app =...
-    # vorhandener Code weggelassen
+    app = ...
+    # existing code omitted
 
-    # Importieren und Registrieren des Blueprints
-    from. import auth
+    # Import and register the blueprint
+    from . import auth
     app.register_blueprint(auth.bp)
 
     return app

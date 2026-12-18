@@ -71,7 +71,7 @@ Il ne reste plus qu'une chose à faire : nous devons dire à l'administrateur qu
 ```python
 from django.contrib import admin
 
-from.models import Question
+from .models import Question
 
 admin.site.register(Question)
 ```

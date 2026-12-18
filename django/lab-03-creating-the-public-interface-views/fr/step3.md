@@ -13,7 +13,7 @@ Modifiez le fichier `polls/views.py` et changez-le pour qu'il ressemble à ceci 
 ```python
 from django.http import HttpResponse
 
-from.models import Question
+from .models import Question
 
 
 def index(request):
@@ -22,7 +22,7 @@ def index(request):
     return HttpResponse(output)
 
 
-# Laissez les autres vues (detail, results, vote) inchangées
+# Leave the rest of the views (detail, results, vote) unchanged
 ```
 
 Il y a cependant un problème ici : la conception de la page est codée en dur dans la vue. Si vous voulez changer la façon dont la page se présente, vous devrez modifier ce code Python. Alors, utilisons le système de gabarit de Django pour séparer la conception du Python en créant un gabarit que la vue peut utiliser.
@@ -63,7 +63,7 @@ Maintenant, mettons à jour notre vue `index` dans `polls/views.py` pour utilise
 from django.http import HttpResponse
 from django.template import loader
 
-from.models import Question
+from .models import Question
 
 
 def index(request):
@@ -94,7 +94,7 @@ C'est un usage très courant de charger un gabarit, de remplir un contexte et de
 ```python
 from django.shortcuts import render
 
-from.models import Question
+from .models import Question
 
 
 def index(request):

@@ -27,7 +27,7 @@
 ```python
 from django.urls import path
 
-from. import views
+from . import views
 
 app_name = "polls"
 urlpatterns = [
@@ -50,7 +50,7 @@ from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.views import generic
 
-from.models import Choice, Question
+from .models import Choice, Question
 
 
 class IndexView(generic.ListView):
@@ -73,7 +73,7 @@ class ResultsView(generic.DetailView):
 
 
 def vote(request, question_id):
-  ...  # то же, что и выше, изменения не требуются.
+    ...  # same as above, no changes needed.
 ```
 
 我们在这里使用了两个通用视图：`~django.views.generic.list.ListView` 和 `~django.views.generic.detail.DetailView`。相应地，这两个视图分别抽象了“显示对象列表”和“显示特定类型对象的详细页面”的概念。

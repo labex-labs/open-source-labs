@@ -3,7 +3,7 @@
 模块可以映射到文件/目录层次结构。让我们详细分析一下文件中的可见性示例：
 
 ```shell
-$ tree.
+$ tree .
 .
 ├── my
 │   ├── inaccessible.rs

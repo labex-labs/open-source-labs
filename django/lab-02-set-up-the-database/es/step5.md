@@ -71,7 +71,7 @@ Solo queda una cosa por hacer: tenemos que decirle al administrador que los obje
 ```python
 from django.contrib import admin
 
-from.models import Question
+from .models import Question
 
 admin.site.register(Question)
 ```

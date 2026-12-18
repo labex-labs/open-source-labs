@@ -13,7 +13,7 @@ Edite el archivo `polls/views.py` y cámbielo para que se vea así:
 ```python
 from django.http import HttpResponse
 
-from.models import Question
+from .models import Question
 
 
 def index(request):
@@ -22,7 +22,7 @@ def index(request):
     return HttpResponse(output)
 
 
-# Deje las demás vistas (detail, results, vote) sin cambios
+# Leave the rest of the views (detail, results, vote) unchanged
 ```
 
 Sin embargo, aquí hay un problema: el diseño de la página está codificado en duro en la vista. Si quieres cambiar la forma en que se ve la página, tendrás que editar este código de Python. Entonces, usemos el sistema de plantillas de Django para separar el diseño del Python creando una plantilla que la vista pueda usar.
@@ -63,7 +63,7 @@ Ahora actualicemos nuestra vista `index` en `polls/views.py` para usar la planti
 from django.http import HttpResponse
 from django.template import loader
 
-from.models import Question
+from .models import Question
 
 
 def index(request):
@@ -94,7 +94,7 @@ Es un idioma muy común cargar una plantilla, llenar un contexto y devolver un o
 ```python
 from django.shortcuts import render
 
-from.models import Question
+from .models import Question
 
 
 def index(request):

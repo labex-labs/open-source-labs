@@ -27,7 +27,7 @@
 ```python
 from django.urls import path
 
-from. import views
+from . import views
 
 app_name = "polls"
 urlpatterns = [
@@ -50,7 +50,7 @@ from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.views import generic
 
-from.models import Choice, Question
+from .models import Choice, Question
 
 
 class IndexView(generic.ListView):
@@ -73,7 +73,7 @@ class ResultsView(generic.DetailView):
 
 
 def vote(request, question_id):
-  ...  # 上と同じで、変更は不要。
+    ...  # same as above, no changes needed.
 ```
 
 ここでは 2 つの汎用ビューを使っています。`~django.views.generic.list.ListView`と`~django.views.generic.detail.DetailView`です。それぞれのビューは、「オブジェクトの一覧を表示する」と「特定の種類のオブジェクトの詳細ページを表示する」という概念を抽象化しています。

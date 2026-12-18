@@ -3,7 +3,7 @@
 Module können in eine Datei-/Verzeichnis-Hierarchie abgebildet werden. Betrachten wir das Beispiel zur Sichtbarkeit in Dateien:
 
 ```shell
-$ tree.
+$ tree .
 .
 ├── my
 │   ├── inaccessible.rs

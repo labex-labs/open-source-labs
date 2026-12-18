@@ -13,7 +13,7 @@ Django 所需要的只是那个 `~django.http.HttpResponse` 对象。或者一�
 ```python
 from django.http import HttpResponse
 
-from.models import Question
+from .models import Question
 
 
 def index(request):
@@ -22,7 +22,7 @@ def index(request):
     return HttpResponse(output)
 
 
-# 其余的视图（detail、results、vote）保持不变
+# Leave the rest of the views (detail, results, vote) unchanged
 ```
 
 不过，这里有个问题：页面的设计在视图中是硬编码的。如果你想改变页面的外观，就必须编辑这段 Python 代码。所以，让我们使用 Django 的模板系统，通过创建一个视图可以使用的模板，将设计与 Python 分开。
@@ -63,7 +63,7 @@ def index(request):
 from django.http import HttpResponse
 from django.template import loader
 
-from.models import Question
+from .models import Question
 
 
 def index(request):
@@ -94,7 +94,7 @@ python manage.py runserver 0.0.0.0:8080
 ```python
 from django.shortcuts import render
 
-from.models import Question
+from .models import Question
 
 
 def index(request):

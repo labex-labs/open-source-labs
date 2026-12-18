@@ -13,7 +13,7 @@
 ```python
 from django.http import HttpResponse
 
-from.models import Question
+from .models import Question
 
 
 def index(request):
@@ -22,7 +22,7 @@ def index(request):
     return HttpResponse(output)
 
 
-# Оставьте остальные представления (detail, results, vote) без изменений
+# Leave the rest of the views (detail, results, vote) unchanged
 ```
 
 Однако здесь есть проблема: дизайн страницы жестко закодирован в представлении. Если вы хотите изменить внешний вид страницы, вам придется редактировать этот Python-код. Поэтому давайте используем систему шаблонов Django, чтобы отделить дизайн от Python, создав шаблон, который может использовать представление.
@@ -63,7 +63,7 @@ def index(request):
 from django.http import HttpResponse
 from django.template import loader
 
-from.models import Question
+from .models import Question
 
 
 def index(request):
@@ -94,7 +94,7 @@ python manage.py runserver 0.0.0.0:8080
 ```python
 from django.shortcuts import render
 
-from.models import Question
+from .models import Question
 
 
 def index(request):

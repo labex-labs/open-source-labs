@@ -6,11 +6,11 @@ Après avoir créé le blueprint, nous devons l'enregistrer avec notre applicati
 # flaskr/__init__.py
 
 def create_app():
-    app =...
-    # code existant omis
+    app = ...
+    # existing code omitted
 
-    # Importez et enregistrez le blueprint
-    from. import auth
+    # Import and register the blueprint
+    from . import auth
     app.register_blueprint(auth.bp)
 
     return app

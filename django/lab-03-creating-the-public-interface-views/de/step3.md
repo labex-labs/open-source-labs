@@ -13,7 +13,7 @@ Bearbeiten Sie die Datei `polls/views.py` und ändern Sie sie so, dass sie wie f
 ```python
 from django.http import HttpResponse
 
-from.models import Question
+from .models import Question
 
 
 def index(request):
@@ -22,7 +22,7 @@ def index(request):
     return HttpResponse(output)
 
 
-# Lassen Sie die restlichen Ansichten (detail, results, vote) unverändert
+# Leave the rest of the views (detail, results, vote) unchanged
 ```
 
 Es gibt hier jedoch ein Problem: Die Design der Seite ist im Code der Ansicht festcodiert. Wenn Sie die Art, wie die Seite aussieht, ändern möchten, müssen Sie diesen Python-Code bearbeiten. Deshalb verwenden wir das Template-System von Django, um das Design von Python zu trennen, indem wir ein Template erstellen, das die Ansicht verwenden kann.
@@ -63,7 +63,7 @@ Lassen Sie uns nun unsere `index`-Ansicht in `polls/views.py` aktualisieren, um 
 from django.http import HttpResponse
 from django.template import loader
 
-from.models import Question
+from .models import Question
 
 
 def index(request):
@@ -94,7 +94,7 @@ Es ist eine sehr häufige Vorgehensweise, ein Template zu laden, einen Kontext z
 ```python
 from django.shortcuts import render
 
-from.models import Question
+from .models import Question
 
 
 def index(request):

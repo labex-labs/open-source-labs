@@ -3,7 +3,7 @@
 Los módulos se pueden mapear a una jerarquía de archivos/directorios. Analicemos el ejemplo de visibilidad en archivos:
 
 ```shell
-$ tree.
+$ tree .
 .
 ├── my
 │   ├── inaccessible.rs

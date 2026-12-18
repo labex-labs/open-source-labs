@@ -18,10 +18,10 @@ Dann importieren und rufen Sie diese Funktion aus der Factory auf. Fügen Sie de
 # flaskr/__init__.py
 
 def create_app():
-    app =...
-    # vorhandener Code weggelassen
+    app = ...
+    # existing code omitted
 
-    from. import db
+    from . import db
     db.init_app(app)
 
     return app

@@ -6,11 +6,11 @@
 # flaskr/__init__.py
 
 def create_app():
-    app =...
-    # существующий код опущен
+    app = ...
+    # existing code omitted
 
-    # Импортируйте и зарегистрируйте блюпринт
-    from. import auth
+    # Import and register the blueprint
+    from . import auth
     app.register_blueprint(auth.bp)
 
     return app

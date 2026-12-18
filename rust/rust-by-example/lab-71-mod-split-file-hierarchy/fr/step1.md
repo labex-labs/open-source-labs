@@ -3,7 +3,7 @@
 Les modules peuvent être mappés à une hiérarchie de fichiers/répertoires. Analysons l'exemple de visibilité dans les fichiers :
 
 ```shell
-$ tree.
+$ tree .
 .
 ├── my
 │   ├── inaccessible.rs
