@@ -27,7 +27,9 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/modules_imports"
+        ]
       },
       {
         "title": "Generate sample data",
@@ -39,7 +41,10 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/keyword_arguments",
+          "python/unpacking"
+        ]
       },
       {
         "title": "Compute Affinity Propagation",
@@ -52,7 +57,8 @@
           }
         ],
         "skills_v2": [
-          "python/attributes_methods"
+          "python/attributes_methods",
+          "python/keyword_arguments"
         ]
       },
       {
@@ -65,7 +71,11 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/loops",
+          "python/unpacking",
+          "python/attributes_methods"
+        ]
       }
     ],
     "intro": {
@@ -100,11 +110,11 @@
     {
       "lang": "zh",
       "title": "亲和传播聚类",
-      "description": "在本实验中，我们将学习如何使用亲和传播算法对数据集进行聚类。亲和传播算法是一种聚类算法，它不需要预先定义聚类的数量，并且能够根据输入数据自动确定聚类的数量。",
+      "description": "在本实验中，我们将学习如何使用亲和传播算法对数据集进行聚类。该算法无需预先指定聚类数量，而是能够根据输入数据自动确定聚类数量。",
       "meta": {
         "title": "掌握亲和传播聚类",
-        "description": "学习如何使用亲和传播算法进行有效的数据聚类，无需预先定义聚类数量。",
-        "keywords": "机器学习，无监督学习，聚类，斯科 ikit 学习，斯科 ikit 学习游乐场，数据分析，亲和传播"
+        "description": "学习如何使用亲和传播算法进行有效的数据聚类，无需预先指定聚类数量。",
+        "keywords": "机器学习, 无监督学习, 聚类, scikit-learn, scikit-learn Playground, 数据分析, 亲和传播"
       },
       "details": {
         "steps": [
@@ -165,12 +175,12 @@
     },
     {
       "lang": "es",
-      "title": "Agrupamiento por Propagación de Afinidad",
-      "description": "En este laboratorio, aprenderemos cómo utilizar el algoritmo de Propagación de Afinidad para realizar el agrupamiento en un conjunto de datos. El algoritmo de Propagación de Afinidad es un algoritmo de agrupamiento que no requiere que se defina previamente el número de clusters y es capaz de determinar automáticamente el número de clusters basado en los datos de entrada.",
+      "title": "Agrupamiento con propagación de afinidad",
+      "description": "Aprende a utilizar el algoritmo de propagación de afinidad para agrupar datos sin definir previamente el número de grupos. El algoritmo puede estimar cuántos grupos hay a partir de los datos de entrada.",
       "meta": {
-        "title": "Dominando el Agrupamiento por Propagación de Afinidad",
-        "description": "Aprende cómo utilizar el algoritmo de Propagación de Afinidad para un efectivo agrupamiento de datos sin números de clusters predefinidos.",
-        "keywords": "aprendizaje automático, aprendizaje no supervisado, agrupamiento, scikit-learn, playground de scikit-learn, análisis de datos, propagación de afinidad"
+        "title": "Agrupamiento con propagación de afinidad en scikit-learn",
+        "description": "Aprende a aplicar la propagación de afinidad para agrupar datos sin especificar de antemano el número de grupos y a evaluar y representar los resultados.",
+        "keywords": "aprendizaje automático, aprendizaje no supervisado, agrupamiento, scikit-learn, análisis de datos, propagación de afinidad"
       },
       "details": {
         "steps": [
@@ -197,7 +207,7 @@
             ]
           },
           {
-            "title": "Calcular la Propagación de Afinidad",
+            "title": "Calcular la propagación de afinidad",
             "text": "es/step3.md",
             "verify": [
               {
@@ -231,45 +241,49 @@
     },
     {
       "lang": "fr",
-      "title": "Regroupement par affinité de propagation",
-      "description": "Dans ce laboratoire, nous allons apprendre à utiliser l'algorithme d'affinité de propagation pour effectuer un regroupement sur un ensemble de données. L'algorithme d'affinité de propagation est un algorithme de regroupement qui ne nécessite pas que le nombre de groupes soit prédéfini et qui est capable de déterminer automatiquement le nombre de groupes en fonction des données d'entrée.",
+      "title": "Regroupement par propagation d'affinités",
+      "description": "Découvrez l'algorithme de propagation d'affinités pour regrouper des données sans définir à l'avance le nombre de groupes. Générez des données, calculez les groupes et évaluez leur qualité avec plusieurs métriques.",
       "meta": {
-        "title": "Maîtriser le regroupement par affinité de propagation",
-        "description": "Apprenez à utiliser l'algorithme d'affinité de propagation pour un regroupement de données efficace sans nombre de groupes prédéfini.",
-        "keywords": "apprentissage automatique, apprentissage non supervisé, regroupement, scikit-learn, terrain de jeu scikit-learn, analyse de données, affinité de propagation"
+        "title": "Maîtriser le regroupement par propagation d'affinités",
+        "description": "Apprenez à utiliser l'algorithme de propagation d'affinités pour regrouper efficacement des données sans nombre de groupes prédéfini.",
+        "keywords": "apprentissage automatique, apprentissage non supervisé, regroupement, scikit-learn, exemples officiels scikit-learn, analyse de données, propagation d'affinités"
       },
       "details": {
+        "intro": {
+          "title": "Introduction",
+          "text": "fr/intro.md"
+        },
         "steps": [
           {
             "title": "Importer les bibliothèques nécessaires",
             "text": "fr/step1.md",
             "verify": [
               {
-                "name": "Cette étape n'a pas de vérification pour le moment",
+                "name": "Cette étape ne comporte pas de vérification pour le moment",
                 "file": "verify1-1.sh",
-                "hint": "Cette étape n'a pas de vérification pour le moment"
+                "hint": "Cette étape ne comporte pas de vérification pour le moment"
               }
             ]
           },
           {
-            "title": "Générer des données d'échantillonnage",
+            "title": "Générer des données d'exemple",
             "text": "fr/step2.md",
             "verify": [
               {
-                "name": "Cette étape n'a pas de vérification pour le moment",
+                "name": "Cette étape ne comporte pas de vérification pour le moment",
                 "file": "verify2-1.sh",
-                "hint": "Cette étape n'a pas de vérification pour le moment"
+                "hint": "Cette étape ne comporte pas de vérification pour le moment"
               }
             ]
           },
           {
-            "title": "Calculer l'affinité de propagation",
+            "title": "Calculer la propagation d'affinités",
             "text": "fr/step3.md",
             "verify": [
               {
-                "name": "Cette étape n'a pas de vérification pour le moment",
+                "name": "Cette étape ne comporte pas de vérification pour le moment",
                 "file": "verify3-1.sh",
-                "hint": "Cette étape n'a pas de vérification pour le moment"
+                "hint": "Cette étape ne comporte pas de vérification pour le moment"
               }
             ]
           },
@@ -278,36 +292,32 @@
             "text": "fr/step4.md",
             "verify": [
               {
-                "name": "Cette étape n'a pas de vérification pour le moment",
+                "name": "Cette étape ne comporte pas de vérification pour le moment",
                 "file": "verify4-1.sh",
-                "hint": "Cette étape n'a pas de vérification pour le moment"
+                "hint": "Cette étape ne comporte pas de vérification pour le moment"
               }
             ]
           }
         ],
-        "intro": {
-          "text": "fr/intro.md",
-          "title": "Introduction"
-        },
         "finish": {
-          "text": "fr/finish.md",
-          "title": "Résumé"
+          "title": "Résumé",
+          "text": "fr/finish.md"
         }
       }
     },
     {
       "lang": "de",
-      "title": "Affinitätsfortpflanzungsklustering",
-      "description": "In diesem Lab werden wir lernen, wie man den Affinitätsfortpflanzungsalgorithmus verwendet, um eine Clusteranalyse auf einem Datensatz durchzuführen. Der Affinitätsfortpflanzungsalgorithmus ist ein Clustering-Algorithmus, der nicht voraussetzt, dass die Anzahl der Cluster vorgegeben ist, und der in der Lage ist, die Anzahl der Cluster automatisch basierend auf den Eingabedaten zu bestimmen.",
+      "title": "Clustering mit Affinity Propagation",
+      "description": "Lerne, den Affinity-Propagation-Algorithmus zum Clustern von Daten zu verwenden, ohne die Anzahl der Cluster vorab festzulegen.",
       "meta": {
-        "title": "Meisterung des Affinitätsfortpflanzungsklusterns",
-        "description": "Lernen Sie, wie man den Affinitätsfortpflanzungsalgorithmus für eine effektive Datenclusterung ohne vorgegebene Clusternummern verwendet.",
-        "keywords": "Maschinenlernen, unüberwachtes Lernen, Clustering, scikit-learn, scikit-learn Spielplatz, Datenanalyse, Affinitätsfortpflanzung"
+        "title": "Clustering mit Affinity Propagation",
+        "description": "Lerne, den Affinity-Propagation-Algorithmus zum Clustern von Daten zu verwenden, ohne die Anzahl der Cluster vorab festzulegen.",
+        "keywords": "maschinelles Lernen, unüberwachtes Lernen, Clustering, scikit-learn, scikit-learn Playground, Datenanalyse, Affinity Propagation"
       },
       "details": {
         "steps": [
           {
-            "title": "Importiere erforderliche Bibliotheken",
+            "title": "Erforderliche Bibliotheken importieren",
             "text": "de/step1.md",
             "verify": [
               {
@@ -318,7 +328,7 @@
             ]
           },
           {
-            "title": "Generiere Beispiel-Daten",
+            "title": "Beispieldaten generieren",
             "text": "de/step2.md",
             "verify": [
               {
@@ -329,7 +339,7 @@
             ]
           },
           {
-            "title": "Berechne Affinitätsfortpflanzung",
+            "title": "Affinity Propagation berechnen",
             "text": "de/step3.md",
             "verify": [
               {
@@ -340,7 +350,7 @@
             ]
           },
           {
-            "title": "Visualisiere das Ergebnis",
+            "title": "Ergebnis darstellen",
             "text": "de/step4.md",
             "verify": [
               {
@@ -364,11 +374,11 @@
     {
       "lang": "ja",
       "title": "Affinity Propagation クラスタリング",
-      "description": "この実験では、Affinity Propagation アルゴリズムを使ってデータセットにクラスタリングを行う方法を学びます。Affinity Propagation アルゴリズムは、事前にクラスタ数を定義する必要がなく、入力データに基づいて自動的にクラスタ数を決定できるクラスタリングアルゴリズムです。",
+      "description": "Affinity Propagationアルゴリズムを使ってデータセットをクラスタリングする方法を学びます。事前にクラスタ数を指定せず、入力データからクラスタ数を決定する手法を確認します。",
       "meta": {
         "title": "Affinity Propagation クラスタリングをマスターする",
-        "description": "事前にクラスタ数を定義せずに、効果的なデータクラスタリングに Affinity Propagation アルゴリズムを使う方法を学びましょう。",
-        "keywords": "機械学習，教師なし学習，クラスタリング，scikit-learn, scikit-learn プレイグラウンド，データ分析，Affinity Propagation"
+        "description": "Affinity Propagationでデータをクラスタリングし、クラスタリング品質を指標で評価する方法を学びます。preferenceがクラスタ中心数に与える一般的な傾向や、結果をプロットする方法も確認します。",
+        "keywords": "機械学習, 教師なし学習, クラスタリング, scikit-learn, データ分析, Affinity Propagation"
       },
       "details": {
         "steps": [
@@ -430,55 +440,55 @@
     {
       "lang": "ru",
       "title": "Кластеризация методом Affinity Propagation",
-      "description": "В этом практическом занятии мы научимся использовать алгоритм Affinity Propagation для кластеризации набора данных. Алгоритм Affinity Propagation - это алгоритм кластеризации, который не требует предварительного определения количества кластеров и способен автоматически определить количество кластеров на основе входных данных.",
+      "description": "Узнайте, как кластеризовать данные с помощью Affinity Propagation — алгоритма, который автоматически определяет число кластеров без предварительно заданного значения.",
       "meta": {
-        "title": "Мастерство в кластеризации методом Affinity Propagation",
-        "description": "Изучите, как использовать алгоритм Affinity Propagation для эффективной кластеризации данных без предварительно заданного количества кластеров.",
-        "keywords": "машинное обучение, обучение без учителя, кластеризация, scikit-learn, scikit-learn playground, анализ данных, Affinity Propagation"
+        "title": "Кластеризация методом Affinity Propagation в scikit-learn",
+        "description": "Изучите кластеризацию методом Affinity Propagation: создайте данные, обучите модель, визуализируйте кластеры и оцените результат с помощью метрик scikit-learn.",
+        "keywords": "машинное обучение, обучение без учителя, кластеризация, scikit-learn, анализ данных, Affinity Propagation"
       },
       "details": {
         "steps": [
           {
-            "title": "Импортировать необходимые библиотеки",
+            "title": "Импорт необходимых библиотек",
             "text": "ru/step1.md",
             "verify": [
               {
-                "name": "На данный момент эта стадия не имеет проверки",
+                "name": "На данный момент для этого шага нет проверки",
                 "file": "verify1-1.sh",
-                "hint": "На данный момент эта стадия не имеет проверки"
+                "hint": "На данный момент для этого шага нет проверки"
               }
             ]
           },
           {
-            "title": "Сгенерировать примерные данные",
+            "title": "Генерация примеров данных",
             "text": "ru/step2.md",
             "verify": [
               {
-                "name": "На данный момент эта стадия не имеет проверки",
+                "name": "На данный момент для этого шага нет проверки",
                 "file": "verify2-1.sh",
-                "hint": "На данный момент эта стадия не имеет проверки"
+                "hint": "На данный момент для этого шага нет проверки"
               }
             ]
           },
           {
-            "title": "Вычислить Affinity Propagation",
+            "title": "Настройка Affinity Propagation",
             "text": "ru/step3.md",
             "verify": [
               {
-                "name": "На данный момент эта стадия не имеет проверки",
+                "name": "На данный момент для этого шага нет проверки",
                 "file": "verify3-1.sh",
-                "hint": "На данный момент эта стадия не имеет проверки"
+                "hint": "На данный момент для этого шага нет проверки"
               }
             ]
           },
           {
-            "title": "Построить результат",
+            "title": "Построение результата",
             "text": "ru/step4.md",
             "verify": [
               {
-                "name": "На данный момент эта стадия не имеет проверки",
+                "name": "На данный момент для этого шага нет проверки",
                 "file": "verify4-1.sh",
-                "hint": "На данный момент эта стадия не имеет проверки"
+                "hint": "На данный момент для этого шага нет проверки"
               }
             ]
           }
@@ -496,11 +506,11 @@
     {
       "lang": "ko",
       "title": "친화도 전파 클러스터링",
-      "description": "이 실습에서는 친화도 전파 알고리즘을 사용하여 데이터 집합에서 클러스터링을 수행하는 방법을 배웁니다. 친화도 전파 알고리즘은 클러스터 개수를 미리 정의할 필요가 없으며, 입력 데이터를 기반으로 클러스터 개수를 자동으로 결정할 수 있는 클러스터링 알고리즘입니다.",
+      "description": "Affinity Propagation 알고리즘을 사용해 클러스터 수를 미리 지정하지 않고 데이터셋을 군집화하는 방법을 배웁니다. 입력 데이터에 따라 알고리즘이 클러스터 수를 자동으로 결정합니다.",
       "meta": {
-        "title": "친화도 전파 클러스터링 마스터하기",
-        "description": "미리 정의된 클러스터 개수 없이 효과적인 데이터 클러스터링을 위해 친화도 전파 알고리즘을 사용하는 방법을 배우세요.",
-        "keywords": "머신러닝, 비지도 학습, 클러스터링, 사이킷런, 사이킷런 플레이그라운드, 데이터 분석, 친화도 전파, 클러스터링 알고리즘"
+        "title": "친화도 전파 클러스터링 익히기",
+        "description": "Affinity Propagation으로 데이터셋을 군집화하고, 군집 결과를 평가하고 시각화하는 방법을 알아봅니다.",
+        "keywords": "머신러닝, 비지도 학습, 클러스터링, scikit-learn, scikit-learn 실습, 데이터 분석, Affinity Propagation"
       },
       "details": {
         "steps": [
@@ -527,7 +537,7 @@
             ]
           },
           {
-            "title": "친화도 전파 계산",
+            "title": "Affinity Propagation 계산",
             "text": "ko/step3.md",
             "verify": [
               {
@@ -562,11 +572,11 @@
     {
       "lang": "pt",
       "title": "Agrupamento por Propagação de Afinidade",
-      "description": "Neste laboratório, aprenderemos a utilizar o algoritmo de Propagação de Afinidade para realizar agrupamento de dados. O algoritmo de Propagação de Afinidade é um algoritmo de agrupamento que não requer o número de clusters a ser pré-definido, sendo capaz de determinar automaticamente o número de clusters com base nos dados de entrada.",
+      "description": "Neste laboratório, você aprenderá a usar o algoritmo de propagação de afinidade para agrupar um conjunto de dados. Esse algoritmo não exige que a quantidade de clusters seja definida previamente e consegue determiná-la automaticamente com base nos dados de entrada.",
       "meta": {
-        "title": "Dominando o Agrupamento por Propagação de Afinidade",
-        "description": "Aprenda a utilizar o algoritmo de Propagação de Afinidade para agrupamento eficaz de dados sem a necessidade de definir previamente o número de clusters.",
-        "keywords": "machine learning, aprendizado não supervisionado, agrupamento, scikit-learn, scikit-learn playground, análise de dados, propagação de afinidade, algoritmos de agrupamento, clustering"
+        "title": "Dominando o agrupamento por propagação de afinidade",
+        "description": "Aprenda a usar o algoritmo de propagação de afinidade para agrupar dados com eficiência, sem definir previamente a quantidade de clusters.",
+        "keywords": "aprendizado de máquina, aprendizado não supervisionado, agrupamento, scikit-learn, scikit-learn playground, análise de dados, propagação de afinidade"
       },
       "details": {
         "steps": [

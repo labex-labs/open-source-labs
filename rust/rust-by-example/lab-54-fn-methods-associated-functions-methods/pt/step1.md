@@ -1,6 +1,6 @@
-# Associated functions & Methods
+# Funções associadas e métodos
 
-Some functions are connected to a particular type. These come in two forms: associated functions, and methods. Associated functions are functions that are defined on a type generally, while methods are associated functions that are called on a particular instance of a type.
+Algumas funções estão associadas a um tipo específico. Elas aparecem em duas formas: funções associadas e métodos. As funções associadas são definidas para um tipo em geral, enquanto os métodos são funções associadas chamadas em uma instância específica de um tipo.
 
 ```rust
 struct Point {

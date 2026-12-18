@@ -1,13 +1,13 @@
 # Plotar o resultado
 
-Vamos plotar os clusters resultantes usando a biblioteca `matplotlib`. Irá percorrer cada cluster e plotar os pontos pertencentes a esse cluster, juntamente com o centro do cluster e as linhas conectando o centro a cada ponto no cluster.
+Nesta etapa, você plotará os clusters resultantes usando a biblioteca `matplotlib`. Percorreremos cada cluster e plotaremos os pontos que pertencem a ele, junto com o centro do cluster e as linhas que conectam o centro a cada ponto.
 
 ```python
 plt.close("all")
 plt.figure(1)
 plt.clf()
 
-colors = plt.cycler("color", plt.cm.viridis(np.linspace(0, 1, 4)))
+colors = plt.cycler("color", plt.cm.viridis(np.linspace(0, 1, n_clusters_)))
 
 for k, col in zip(range(n_clusters_), colors):
     class_members = labels == k
@@ -23,6 +23,6 @@ for k, col in zip(range(n_clusters_), colors):
             [cluster_center[0], x[0]], [cluster_center[1], x[1]], color=col["color"]
         )
 
-plt.title("Número estimado de clusters: %d" % n_clusters_)
+plt.title("Estimated number of clusters: %d" % n_clusters_)
 plt.show()
 ```

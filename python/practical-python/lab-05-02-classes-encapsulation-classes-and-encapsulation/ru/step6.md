@@ -9,11 +9,11 @@ class Stock:
         self.set_shares(shares)
         self.price = price
 
-    # Функция, которая слоирует операцию "получения"
+    # Function that layers the "get" operation
     def get_shares(self):
         return self._shares
 
-    # Функция, которая слоирует операцию "установки"
+    # Function that layers the "set" operation
     def set_shares(self, value):
         if not isinstance(value, int):
             raise TypeError('Expected an int')

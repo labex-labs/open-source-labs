@@ -1,6 +1,6 @@
-# Importation des bibliothèques nécessaires
+# Importer les bibliothèques nécessaires
 
-Nous allons commencer par importer les bibliothèques nécessaires pour effectuer le regroupement et générer des données d'échantillonnage.
+Dans cette étape, vous allez importer les bibliothèques nécessaires pour effectuer le regroupement et générer des données d'exemple.
 
 ```python
 import numpy as np

@@ -1,3 +1,3 @@
 # Resumen
 
-¡Felicidades! Has completado el laboratorio de Tipos de Claves Alternativas/Personalizadas. Puedes practicar más laboratorios en LabEx para mejorar tus habilidades.
+¡Enhorabuena! Has completado el laboratorio sobre tipos de claves alternativos y personalizados. Puedes practicar más laboratorios en LabEx para seguir mejorando tus habilidades.

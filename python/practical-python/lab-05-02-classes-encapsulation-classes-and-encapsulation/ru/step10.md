@@ -7,7 +7,7 @@ class Stock:
     __slots__ = ('name','_shares','price')
     def __init__(self, name, shares, price):
         self.name = name
-     ...
+        ...
 ```
 
 Для других атрибутов будет возбуждена ошибка.
@@ -16,7 +16,7 @@ class Stock:
 >>> s.price = 385.15
 >>> s.prices = 410.2
 Traceback (most recent call last):
-File "<stdin>", line 1, in?
+File "<stdin>", line 1, in ?
 AttributeError: 'Stock' object has no attribute 'prices'
 ```
 

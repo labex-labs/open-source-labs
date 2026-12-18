@@ -1,3 +1,3 @@
-# Sumário
+# Resumo
 
-Parabéns! Concluiu o laboratório de Funções Associadas e Métodos. Pode praticar mais laboratórios no LabEx para melhorar as suas competências.
+Parabéns! Você concluiu o laboratório Funções associadas e métodos. Você pode praticar outros laboratórios no LabEx para aprimorar suas habilidades.

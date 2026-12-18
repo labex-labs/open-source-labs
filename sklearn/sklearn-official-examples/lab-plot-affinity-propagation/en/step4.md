@@ -1,13 +1,13 @@
 # Plot the result
 
-We will plot the resulting clusters using the `matplotlib` library. We will loop through each cluster and plot the points belonging to that cluster, along with the cluster center and the lines connecting the center to each point in the cluster.
+In this step, you will plot the resulting clusters using the `matplotlib` library. We will loop through each cluster and plot the points belonging to that cluster, along with the cluster center and the lines connecting the center to each point in the cluster.
 
 ```python
 plt.close("all")
 plt.figure(1)
 plt.clf()
 
-colors = plt.cycler("color", plt.cm.viridis(np.linspace(0, 1, 4)))
+colors = plt.cycler("color", plt.cm.viridis(np.linspace(0, 1, n_clusters_)))
 
 for k, col in zip(range(n_clusters_), colors):
     class_members = labels == k

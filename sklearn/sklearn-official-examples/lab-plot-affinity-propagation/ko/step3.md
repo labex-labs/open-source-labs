@@ -1,6 +1,6 @@
 # Affinity Propagation 계산
 
-`sklearn.cluster` 모듈의 `AffinityPropagation` 클래스를 사용하여 데이터셋에 대한 클러스터링을 수행합니다. `preference` 매개변수를 -50 으로 설정하여 생성될 클러스터의 수를 제어합니다. `preference` 값이 낮을수록 더 많은 클러스터가 생성됩니다. 그런 다음 클러스터링의 품질을 평가하기 위해 몇 가지 지표를 출력합니다.
+이 단계에서는 `sklearn.cluster`의 `AffinityPropagation`을 데이터에 맞추고, 클러스터링 품질을 나타내는 여러 지표를 출력합니다. `preference`를 `-50`으로 설정합니다. 이 매개변수는 각 점이 클러스터 중심이 될 가능성에 영향을 줍니다. 일반적으로 `preference`가 높을수록 중심이 더 많이 선택되는 경향이 있지만, 정확한 클러스터 수를 지정하지는 않습니다. 수렴 경고가 나타나면 레이블을 해석하기 전에 모델 적합 결과를 확인하세요.
 
 ```python
 af = AffinityPropagation(preference=-50, random_state=0).fit(X)

@@ -1,76 +1,56 @@
-# Alternativer/benutzerdefinierter Schlüsseltypen
+# Alternative und benutzerdefinierte Schlüsseltypen
 
-Jeder Typ, der die `Eq`- und `Hash`-Traits implementiert, kann ein Schlüssel in einer `HashMap` sein. Dies umfasst:
+In diesem Schritt verwendest du zwei Felder, um ein Buch in einem Bibliothekskatalog zu identifizieren. Ein Schlüssel in einer standardmäßigen `HashMap` muss sowohl `Eq` als auch `Hash` implementieren.
 
-- `bool` (wenngleich nicht sehr nützlich, da es nur zwei mögliche Schlüssel gibt)
-- `int`, `uint` und alle davon abgeleiteten Variationen
-- `String` und `&str` (Tipp: Sie können eine `HashMap` mit `String` als Schlüssel haben und `.get()` mit einem `&str` aufrufen)
+- Ein `bool` hat nur zwei mögliche Werte.
+- Integer-Typen wie `i32` und `u64` unterstützen beide Traits.
+- Eine Map mit `String`-Schlüsseln kann bei einem Aufruf von `&str` in `.get()` einen geliehenen Wert entgegennehmen.
 
-Beachten Sie, dass `f32` und `f64` `Hash` nicht implementieren, wahrscheinlich weil Gleitkomma-Präzisionsfehler dazu führen würden, sie als Hashtabellenschlüssel zu verwenden, was zu schwerwiegenden Fehlern führen würde.
+Die Fließkommatypen `f32` und `f64` implementieren keinen der beiden Traits. Ein NaN-Wert ist beispielsweise nicht gleich sich selbst. `Vec<T>` implementiert beide Traits, sofern `T` sie implementiert. Prüfe jedoch jeden Sammlungstyp einzeln.
 
-Alle Sammlungsklassen implementieren `Eq` und `Hash`, wenn auch der von ihnen enthaltene Typ `Eq` und `Hash` implementiert. Beispielsweise wird `Vec<T>` `Hash` implementieren, wenn `T` `Hash` implementiert.
-
-Sie können `Eq` und `Hash` für einen benutzerdefinierten Typ mit nur einer Zeile leicht implementieren: `#[derive(PartialEq, Eq, Hash)]`
-
-Der Compiler wird den Rest erledigen. Wenn Sie mehr Kontrolle über die Details möchten, können Sie `Eq` und/oder `Hash` selbst implementieren. In dieser Anleitung werden die Details der Implementierung von `Hash` nicht behandelt.
-
-Um mit der Verwendung einer `struct` in einer `HashMap` zu experimentieren, versuchen wir, ein sehr einfaches Benutzeranmeldesystem zu implementieren:
+Speichere dieses Beispiel als `main.rs`. Das Attribut `#[derive(PartialEq, Eq, Hash)]` erzeugt Gleichheits- und Hash-Implementierungen, die beide Felder von `BookKey` verwenden. Gleiche Schlüssel müssen denselben Hashwert haben.
 
 ```rust
 use std::collections::HashMap;
 
-// Eq erfordert, dass Sie PartialEq für den Typ ableiten.
 #[derive(PartialEq, Eq, Hash)]
-struct Account<'a>{
-    username: &'a str,
-    password: &'a str,
+struct BookKey {
+    series: String,
+    volume: u32,
 }
 
-struct AccountInfo<'a>{
-    name: &'a str,
-    email: &'a str,
-}
-
-type Accounts<'a> = HashMap<Account<'a>, AccountInfo<'a>>;
-
-fn try_logon<'a>(accounts: &Accounts<'a>,
-        username: &'a str, password: &'a str){
-    println!("Username: {}", username);
-    println!("Password: {}", password);
-    println!("Versuche Anmeldung...");
-
-    let logon = Account {
-        username,
-        password,
+fn main() {
+    let mut catalog = HashMap::new();
+    let key = BookKey {
+        series: String::from("Rust"),
+        volume: 1,
     };
+    catalog.insert(key, "Shelf A");
 
-    match accounts.get(&logon) {
-        Some(account_info) => {
-            println!("Erfolgreiche Anmeldung!");
-            println!("Name: {}", account_info.name);
-            println!("Email: {}", account_info.email);
-        },
-        _ => println!("Anmeldung fehlgeschlagen!"),
+    for volume in [1, 2] {
+        let query = BookKey {
+            series: String::from("Rust"),
+            volume,
+        };
+        match catalog.get(&query) {
+            Some(shelf) => println!("Volume {}: {}", volume, shelf),
+            None => println!("Volume {}: not found", volume),
+        }
     }
 }
-
-fn main(){
-    let mut accounts: Accounts = HashMap::new();
-
-    let account = Account {
-        username: "j.everyman",
-        password: "password123",
-    };
-
-    let account_info = AccountInfo {
-        name: "John Everyman",
-        email: "j.everyman@email.com",
-    };
-
-    accounts.insert(account, account_info);
-
-    try_logon(&accounts, "j.everyman", "psasword123");
-
-    try_logon(&accounts, "j.everyman", "password123");
-}
 ```
+
+Kompiliere die Datei und führe sie aus.
+
+```bash
+rustc main.rs && ./main
+```
+
+Erwartete Ausgabe:
+
+```text
+Volume 1: Shelf A
+Volume 2: not found
+```
+
+Die erste Abfrage verwendet einen neuen Wert mit denselben Feldern wie der gespeicherte Schlüssel. Bei der zweiten Abfrage wird nur `volume` geändert, daher gibt `.get()` den Wert `None` zurück.

@@ -1,76 +1,56 @@
-# Tipos de claves alternativas/personalizadas
+# Tipos de claves alternativos/personalizados
 
-Cualquier tipo que implemente los tratos `Eq` y `Hash` puede ser una clave en `HashMap`. Esto incluye:
+En este paso usarás dos campos para identificar un libro en el catálogo de una biblioteca. Una clave de un `HashMap` estándar debe implementar tanto `Eq` como `Hash`.
 
-- `bool` (aunque no es muy útil ya que solo hay dos claves posibles)
-- `int`, `uint` y todas sus variaciones
-- `String` y `&str` (consejo: puede tener un `HashMap` con claves de tipo `String` y llamar a `.get()` con un `&str`)
+- Un `bool` solo puede tener dos valores posibles.
+- Los tipos enteros, como `i32` y `u64`, implementan ambos traits.
+- Un mapa con claves `String` admite un `&str` prestado al llamar a `.get()`.
 
-Tenga en cuenta que `f32` y `f64` **no** implementan `Hash`, probablemente porque los errores de precisión de punto flotante harían que utilizar los mismos como claves de hashmap fuera terriblemente propenso a errores.
+Los tipos de punto flotante `f32` y `f64` no implementan ninguno de los dos traits. Por ejemplo, un valor NaN no es igual a sí mismo. `Vec<T>` implementa ambos traits cuando los implementa `T`, pero debes comprobar cada tipo de colección por separado.
 
-Todas las clases de colección implementan `Eq` y `Hash` si su tipo contenido también implementa respectivamente `Eq` y `Hash`. Por ejemplo, `Vec<T>` implementará `Hash` si `T` implementa `Hash`.
-
-Puede implementar fácilmente `Eq` y `Hash` para un tipo personalizado con solo una línea: `#[derive(PartialEq, Eq, Hash)]`
-
-El compilador se encargará del resto. Si desea tener más control sobre los detalles, puede implementar `Eq` y/o `Hash` usted mismo. Esta guía no cubrirá los detalles de la implementación de `Hash`.
-
-Para experimentar con el uso de una `struct` en `HashMap`, intentemos crear un sistema de inicio de sesión de usuario muy simple:
+Guarda este ejemplo como `main.rs`. El atributo `#[derive(PartialEq, Eq, Hash)]` genera implementaciones de igualdad y hash que usan ambos campos de `BookKey`. Las claves iguales deben tener el mismo hash.
 
 ```rust
 use std::collections::HashMap;
 
-// Eq requiere que derive PartialEq en el tipo.
 #[derive(PartialEq, Eq, Hash)]
-struct Account<'a>{
-    username: &'a str,
-    password: &'a str,
+struct BookKey {
+    series: String,
+    volume: u32,
 }
 
-struct AccountInfo<'a>{
-    name: &'a str,
-    email: &'a str,
-}
-
-type Accounts<'a> = HashMap<Account<'a>, AccountInfo<'a>>;
-
-fn try_logon<'a>(accounts: &Accounts<'a>,
-        username: &'a str, password: &'a str){
-    println!("Username: {}", username);
-    println!("Password: {}", password);
-    println!("Attempting logon...");
-
-    let logon = Account {
-        username,
-        password,
+fn main() {
+    let mut catalog = HashMap::new();
+    let key = BookKey {
+        series: String::from("Rust"),
+        volume: 1,
     };
+    catalog.insert(key, "Shelf A");
 
-    match accounts.get(&logon) {
-        Some(account_info) => {
-            println!("Successful logon!");
-            println!("Name: {}", account_info.name);
-            println!("Email: {}", account_info.email);
-        },
-        _ => println!("Login failed!"),
+    for volume in [1, 2] {
+        let query = BookKey {
+            series: String::from("Rust"),
+            volume,
+        };
+        match catalog.get(&query) {
+            Some(shelf) => println!("Volume {}: {}", volume, shelf),
+            None => println!("Volume {}: not found", volume),
+        }
     }
 }
-
-fn main(){
-    let mut accounts: Accounts = HashMap::new();
-
-    let account = Account {
-        username: "j.everyman",
-        password: "password123",
-    };
-
-    let account_info = AccountInfo {
-        name: "John Everyman",
-        email: "j.everyman@email.com",
-    };
-
-    accounts.insert(account, account_info);
-
-    try_logon(&accounts, "j.everyman", "psasword123");
-
-    try_logon(&accounts, "j.everyman", "password123");
-}
 ```
+
+Compila y ejecuta el archivo.
+
+```bash
+rustc main.rs && ./main
+```
+
+Salida esperada:
+
+```text
+Volume 1: Shelf A
+Volume 2: not found
+```
+
+La primera consulta usa un valor nuevo con los mismos campos que la clave almacenada. La segunda solo cambia `volume`, por lo que `.get()` devuelve `None`.

@@ -1,13 +1,13 @@
 # Graficar el resultado
 
-Graficaremos los clusters resultantes utilizando la librería `matplotlib`. Recorreremos cada cluster y graficaremos los puntos que pertenecen a ese cluster, junto con el centro del cluster y las líneas que conectan el centro con cada punto del cluster.
+En este paso representarás los grupos obtenidos con la biblioteca `matplotlib`. Recorrerás cada grupo y dibujarás sus puntos, el centro del grupo y las líneas que conectan ese centro con cada uno de sus puntos.
 
 ```python
 plt.close("all")
 plt.figure(1)
 plt.clf()
 
-colors = plt.cycler("color", plt.cm.viridis(np.linspace(0, 1, 4)))
+colors = plt.cycler("color", plt.cm.viridis(np.linspace(0, 1, n_clusters_)))
 
 for k, col in zip(range(n_clusters_), colors):
     class_members = labels == k

@@ -1,6 +1,6 @@
 # Introdução
 
-Neste laboratório, exploraremos dois modelos probabilísticos - PCA Probabilístico e Análise Fatorial - e compararemos sua eficácia na seleção de modelos e na estimativa de covariância. Realizaremos validação cruzada em dados de baixa ordem corrompidos com ruído homocedástico ou heterocedástico. Além disso, compararemos a verossimilhança do modelo com as verossimilhanças obtidas a partir de estimadores de covariância de encolhimento.
+Neste laboratório, exploraremos dois modelos probabilísticos - PCA Probabilístico e Análise Fatorial - e compararemos sua eficácia na seleção de modelos e na estimativa de covariância. Realizaremos validação cruzada em dados de baixo posto corrompidos com ruído homocedástico ou heterocedástico. Além disso, compararemos a verossimilhança do modelo com as verossimilhanças obtidas a partir de estimadores de covariância de encolhimento.
 
 ## Dicas da Máquina Virtual
 

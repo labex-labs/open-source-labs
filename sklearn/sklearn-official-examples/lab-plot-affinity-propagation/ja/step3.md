@@ -1,6 +1,6 @@
 # Affinity Propagation を計算する
 
-データセットにクラスタリングを行うために、`sklearn.cluster` モジュールの `AffinityPropagation` クラスを使います。クラスタ数を制御する `preference` パラメータを -50 に設定します。`preference` の値が低いほど、生成されるクラスタ数が多くなります。その後、クラスタリングの品質を評価するためのいくつかの指標を表示します。
+このステップでは、`sklearn.cluster` の `AffinityPropagation` をデータに適合させ、クラスタリング品質を示す複数の指標を出力します。`preference` を `-50` に設定します。このパラメーターは、各点がクラスタ中心になる可能性に影響します。`preference` の値を大きくすると、一般にクラスタ中心が多くなる傾向がありますが、クラスタ数が特定の値になることを保証するものではありません。収束に関する警告が表示された場合は、ラベルを解釈する前に適合処理の結果を確認してください。
 
 ```python
 af = AffinityPropagation(preference=-50, random_state=0).fit(X)

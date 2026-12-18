@@ -1,6 +1,6 @@
-# Создание подграфиков безConstrained Layout
+# Создание подграфиков без constrained layout
 
-Мы создаем фигуру с 2x2 подграфиками без использования _constrained layout_. В результате метки на осях перекрываются.
+Создадим фигуру с четырьмя подграфиками (2 × 2), не используя _constrained layout_. В результате подписи осей будут перекрываться.
 
 ```python
 fig, axs = plt.subplots(nrows=2, ncols=2, layout=None)

@@ -1,3 +1,3 @@
 # Zusammenfassung
 
-In diesem Lab haben wir gelernt, wie man den Affinitätsfortpflanzungsalgorithmus verwendet, um eine Clusteranalyse auf einem Datensatz durchzuführen. Wir haben einen Beispiel-Datensatz generiert, die Clusteranalyse mit dem Affinitätsfortpflanzungsalgorithmus durchgeführt und die resultierenden Cluster geplottet. Wir haben auch die Qualität der Clusterbildung mit verschiedenen Metriken bewertet.
+In diesem Lab hast du gelernt, wie du den Affinity-Propagation-Algorithmus zum Clustern eines Datensatzes verwendest. Du hast Beispieldaten erzeugt, das Clustering mit dem Algorithmus durchgeführt und die resultierenden Cluster dargestellt. Außerdem hast du die Qualität des Clusterings anhand verschiedener Metriken bewertet.

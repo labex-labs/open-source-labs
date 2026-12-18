@@ -1,3 +1,3 @@
-# Summary
+# Resumo
 
-Congratulations! You have completed the Alternate/Custom Key Types lab. You can practice more labs in LabEx to improve your skills.
+Parabéns! Você concluiu o laboratório Tipos de Chave Alternativos/Personalizados. Você pode praticar outros laboratórios no LabEx para aprimorar suas habilidades.

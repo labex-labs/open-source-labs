@@ -72,7 +72,9 @@
               {
                 "name": "此步骤目前没有验证",
                 "file": "verify1-1.sh",
-                "hint": "此步骤目前没有验证"
+                "hint": "此步骤目前没有验证",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           }
@@ -105,7 +107,9 @@
               {
                 "name": "Este paso no tiene verificación en este momento",
                 "file": "verify1-1.sh",
-                "hint": "Este paso no tiene verificación en este momento"
+                "hint": "Este paso no tiene verificación en este momento",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           }
@@ -138,7 +142,9 @@
               {
                 "name": "Cette étape n'a pas de vérification pour le moment",
                 "file": "verify1-1.sh",
-                "hint": "Cette étape n'a pas de vérification pour le moment"
+                "hint": "Cette étape n'a pas de vérification pour le moment",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           }
@@ -171,7 +177,9 @@
               {
                 "name": "Dieser Schritt hat momentan keine Verifizierung",
                 "file": "verify1-1.sh",
-                "hint": "Dieser Schritt hat momentan keine Verifizierung"
+                "hint": "Dieser Schritt hat momentan keine Verifizierung",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           }
@@ -204,7 +212,9 @@
               {
                 "name": "このステップには現在検証はありません",
                 "file": "verify1-1.sh",
-                "hint": "このステップには現在検証はありません"
+                "hint": "このステップには現在検証はありません",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           }
@@ -237,7 +247,9 @@
               {
                 "name": "На данный момент эта стадия не имеет проверки",
                 "file": "verify1-1.sh",
-                "hint": "На данный момент эта стадия не имеет проверки"
+                "hint": "На данный момент эта стадия не имеет проверки",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           }
@@ -255,22 +267,24 @@
     {
       "lang": "ko",
       "title": "연관 함수 및 메서드",
-      "description": "이 실습에서는 Point 구조체에 연관 함수 origin() 과 new() 를, Rectangle 구조체에 area(), perimeter(), translate() 메서드를 정의합니다. 또한 Pair 구조체에 destroy() 메서드를 소개합니다. 이러한 함수와 메서드를 사용하는 방법을 보여주기 위해 구조체의 인스턴스를 생성하고 해당 함수 및 메서드를 호출합니다.",
+      "description": "Rust의 연관 함수와 메서드를 익힙니다. Point와 Rectangle 구조체의 함수를 정의하고 호출하며, Pair의 메서드가 인스턴스의 소유권을 소비하는 방식도 살펴봅니다.",
       "meta": {
-        "title": "러스트 마스터하기: 연관 함수와 메서드",
-        "description": "러스트의 연관 함수와 메서드의 힘을 탐구하고 Point, Rectangle, Pair 구조체를 생성하고 사용하는 방법을 배워보세요.",
-        "keywords": "러스트 연습, 러스트 온라인 컴파일러, 러스트 튜터, 러스트 명령어, 러스트 구조체, 러스트 연습, 러스트 온라인 플레이그라운드, 러스트 온라인, 메서드, 연관 함수, 러스트 실습, 러스트 코딩"
+        "title": "Rust 연관 함수와 메서드 익히기",
+        "description": "Rust에서 연관 함수와 메서드를 정의하고 사용하는 방법을 Point, Rectangle, Pair 구조체 예제로 알아봅니다.",
+        "keywords": "Rust, 메서드, 연관 함수, Rust 구조체, 소유권, 가변 빌림, Rust 실습"
       },
       "details": {
         "steps": [
           {
-            "title": "연관 함수 및 메서드",
+            "title": "연관 함수와 메서드",
             "text": "ko/step1.md",
             "verify": [
               {
-                "name": "현재 이 단계에는 검증이 없습니다.",
+                "name": "현재 이 단계에는 검증이 없습니다",
                 "file": "verify1-1.sh",
-                "hint": "현재 이 단계에는 검증이 없습니다."
+                "hint": "현재 이 단계에는 검증이 없습니다",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           }
@@ -287,23 +301,25 @@
     },
     {
       "lang": "pt",
-      "title": "Funções e Métodos Associados",
-      "description": "Neste laboratório, definimos uma estrutura Ponto com funções associadas origin() e new(), e uma estrutura Retângulo com métodos area(), perimeter() e translate(). Também introduzimos uma estrutura Par com um método destroy(). Demonstramos como usar estas funções e métodos criando instâncias das estruturas e invocando as funções e métodos correspondentes nelas.",
+      "title": "Funções associadas e métodos",
+      "description": "Neste laboratório, definimos as funções associadas origin() e new() para Point, além dos métodos area(), perimeter() e translate() para Rectangle e do método destroy() para Pair. Você aprenderá a criar instâncias dessas estruturas e chamar as funções e os métodos correspondentes.",
       "meta": {
-        "title": "Dominando Rust: Funções e Métodos Associados",
-        "description": "Explore o poder das funções e métodos associados do Rust, aprenda a criar e usar estruturas Ponto, Retângulo e Par.",
+        "title": "Dominando funções associadas e métodos em Rust",
+        "description": "Aprenda a criar e usar funções associadas e métodos em Rust com as estruturas Point, Rectangle e Pair.",
         "keywords": "playground rust, métodos, funções associadas, compilador online rust, tutor rust, comandos rust, estruturas, prática rust, playground online rust, playground online rust"
       },
       "details": {
         "steps": [
           {
-            "title": "Funções e Métodos Associados",
+            "title": "Funções associadas e métodos",
             "text": "pt/step1.md",
             "verify": [
               {
                 "name": "Este passo não possui verificação no momento",
                 "file": "verify1-1.sh",
-                "hint": "Este passo não possui verificação no momento"
+                "hint": "Este passo não possui verificação no momento",
+                "timeout": 0,
+                "showstderr": true
               }
             ]
           }

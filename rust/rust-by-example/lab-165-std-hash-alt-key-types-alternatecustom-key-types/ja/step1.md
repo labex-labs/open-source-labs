@@ -1,76 +1,56 @@
-# 代替/カスタム キー型
+# 代替／カスタムキー型
 
-`Eq` と `Hash` トレイトを実装する任意の型は、`HashMap` のキーとなることができます。これには以下が含まれます。
+このステップでは、図書目録で本を識別するために2つのフィールドを使います。標準の `HashMap` のキーは `Eq` と `Hash` の両方を実装する必要があります。
 
-- `bool`（ただし、キーが 2 つしかないためあまり役に立たない）
-- `int`、`uint` およびそのすべてのバリエーション
-- `String` と `&str`（ヒント：`String` でキー付きの `HashMap` を持ち、`&str` で `.get()` を呼び出すことができます）
+- `bool` が取り得る値は2種類だけです。
+- `i32` や `u64` などの整数型は、どちらのトレイトも実装しています。
+- キーが `String` のマップでは、`.get()` の呼び出しに借用した `&str` を渡せます。
 
-`f32` と `f64` は `Hash` を実装していません。おそらく、浮動小数点数の精度エラーのため、ハッシュマップのキーとして使用すると非常にエラーが発生しやすくなるためです。
+浮動小数点型の `f32` と `f64` は、どちらのトレイトも実装していません。たとえば、NaN値は自分自身と等しくなりません。`Vec<T>` は `T` が両方のトレイトを実装している場合に、その両方を実装します。ただし、コレクション型ごとに個別に確認してください。
 
-すべてのコレクション クラスは、その中に含まれる型がそれぞれ `Eq` と `Hash` を実装している場合、`Eq` と `Hash` を実装します。たとえば、`T` が `Hash` を実装している場合、`Vec<T>` は `Hash` を実装します。
-
-カスタム型に対して `Eq` と `Hash` を簡単に実装することができます。ただ 1 行で済みます。`#[derive(PartialEq, Eq, Hash)]`
-
-コンパイラが残りの作業を行います。詳細についてもっとコントロールしたい場合は、自分で `Eq` と/または `Hash` を実装することができます。このガイドでは、`Hash` を実装する詳細については説明しません。
-
-`HashMap` で `struct` を使用して遊んでみましょう。非常に単純なユーザーログオン システムを作成してみましょう。
+この例を `main.rs` として保存します。属性 `#[derive(PartialEq, Eq, Hash)]` は、`BookKey` の両方のフィールドを使って等価性とハッシュの実装を生成します。等しいキーは同じハッシュ値になる必要があります。
 
 ```rust
 use std::collections::HashMap;
 
-// Eq は、型に対して PartialEq を派生する必要があります。
 #[derive(PartialEq, Eq, Hash)]
-struct Account<'a>{
-    username: &'a str,
-    password: &'a str,
+struct BookKey {
+    series: String,
+    volume: u32,
 }
 
-struct AccountInfo<'a>{
-    name: &'a str,
-    email: &'a str,
-}
-
-type Accounts<'a> = HashMap<Account<'a>, AccountInfo<'a>>;
-
-fn try_logon<'a>(accounts: &Accounts<'a>,
-        username: &'a str, password: &'a str){
-    println!("Username: {}", username);
-    println!("Password: {}", password);
-    println!("Attempting logon...");
-
-    let logon = Account {
-        username,
-        password,
+fn main() {
+    let mut catalog = HashMap::new();
+    let key = BookKey {
+        series: String::from("Rust"),
+        volume: 1,
     };
+    catalog.insert(key, "Shelf A");
 
-    match accounts.get(&logon) {
-        Some(account_info) => {
-            println!("Successful logon!");
-            println!("Name: {}", account_info.name);
-            println!("Email: {}", account_info.email);
-        },
-        _ => println!("Login failed!"),
+    for volume in [1, 2] {
+        let query = BookKey {
+            series: String::from("Rust"),
+            volume,
+        };
+        match catalog.get(&query) {
+            Some(shelf) => println!("Volume {}: {}", volume, shelf),
+            None => println!("Volume {}: not found", volume),
+        }
     }
 }
-
-fn main(){
-    let mut accounts: Accounts = HashMap::new();
-
-    let account = Account {
-        username: "j.everyman",
-        password: "password123",
-    };
-
-    let account_info = AccountInfo {
-        name: "John Everyman",
-        email: "j.everyman@email.com",
-    };
-
-    accounts.insert(account, account_info);
-
-    try_logon(&accounts, "j.everyman", "psasword123");
-
-    try_logon(&accounts, "j.everyman", "password123");
-}
 ```
+
+ファイルをコンパイルして実行します。
+
+```bash
+rustc main.rs && ./main
+```
+
+期待される出力：
+
+```text
+Volume 1: Shelf A
+Volume 2: not found
+```
+
+最初の検索では、保存済みのキーと同じフィールド値を持つ新しい値を使います。2回目の検索では `volume` だけが異なるため、`.get()` は `None` を返します。検索を成功させるには、`series` と `volume` の両方が一致する必要があります。

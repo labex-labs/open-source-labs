@@ -1,6 +1,6 @@
-# Generieren von Beispiel-Daten
+# Beispieldaten generieren
 
-Wir werden ein Beispiel-Datensatz mit der Funktion `make_blobs` aus dem Modul `sklearn.datasets` generieren. Die Funktion `make_blobs` erzeugt einen Datensatz von Punkten im n-dimensionalen Raum, wobei jeder Punkt zu einem der k Cluster gehört. Wir werden einen Datensatz mit 300 Punkten im 2-dimensionalen Raum generieren, mit 3 Clustern und einer Standardabweichung von 0,5.
+In diesem Schritt erzeugst du mit der Funktion `make_blobs` aus dem Modul `sklearn.datasets` einen Beispieldatensatz. `make_blobs` erstellt Punkte in einem n-dimensionalen Raum, wobei jeder Punkt zu einem von k Clustern gehört. Wir erzeugen einen Datensatz mit 300 Punkten in einem zweidimensionalen Raum, drei Clustern und einer Standardabweichung von 0.5.
 
 ```python
 centers = [[1, 1], [-1, -1], [1, -1]]

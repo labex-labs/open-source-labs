@@ -1,3 +1,3 @@
 # Zusammenfassung
 
-Herzlichen Glückwunsch! Sie haben das Lab zu Alternativen/Benutzerdefinierten Schlüsseltypen abgeschlossen. Sie können in LabEx weitere Labs absolvieren, um Ihre Fähigkeiten zu verbessern.
+Glückwunsch! Du hast das Lab zu alternativen und benutzerdefinierten Schlüsseltypen abgeschlossen. In LabEx findest du weitere Labs, mit denen du deine Fähigkeiten ausbauen kannst.

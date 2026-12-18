@@ -1,13 +1,13 @@
-# Zeichnen des Ergebnisses
+# Ergebnis darstellen
 
-Wir werden die resultierenden Cluster mit der Bibliothek `matplotlib` zeichnen. Wir werden durch jeden Cluster iterieren und die zu diesem Cluster gehörenden Punkte zeichnen, zusammen mit dem Clusterzentrum und den Linien, die das Zentrum mit jedem Punkt im Cluster verbinden.
+In diesem Schritt stellst du die entstandenen Cluster mit der Bibliothek `matplotlib` dar. Dazu durchläufst du jedes Cluster und zeichnest die zugehörigen Punkte, das Clusterzentrum sowie Linien vom Zentrum zu jedem Punkt des Clusters.
 
 ```python
 plt.close("all")
 plt.figure(1)
 plt.clf()
 
-colors = plt.cycler("color", plt.cm.viridis(np.linspace(0, 1, 4)))
+colors = plt.cycler("color", plt.cm.viridis(np.linspace(0, 1, n_clusters_)))
 
 for k, col in zip(range(n_clusters_), colors):
     class_members = labels == k
@@ -23,6 +23,6 @@ for k, col in zip(range(n_clusters_), colors):
             [cluster_center[0], x[0]], [cluster_center[1], x[1]], color=col["color"]
         )
 
-plt.title("Geschätzte Anzahl der Cluster: %d" % n_clusters_)
+plt.title("Estimated number of clusters: %d" % n_clusters_)
 plt.show()
 ```

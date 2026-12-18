@@ -1,76 +1,56 @@
 # Alternate/custom key types
 
-Any type that implements the `Eq` and `Hash` traits can be a key in `HashMap`. This includes:
+In this step, you will use two fields to identify a book in a library catalog. A key in a standard `HashMap` needs to implement both `Eq` and `Hash`.
 
-- `bool` (though not very useful since there is only two possible keys)
-- `int`, `uint`, and all variations thereof
-- `String` and `&str` (protip: you can have a `HashMap` keyed by `String` and call `.get()` with an `&str`)
+- A `bool` has only two possible values.
+- Integer types such as `i32` and `u64` support both traits.
+- A map with `String` keys can accept a borrowed `&str` in a call to `.get()`.
 
-Note that `f32` and `f64` do _not_ implement `Hash`, likely because floating-point precision errors would make using them as hashmap keys horribly error-prone.
+The floating-point types `f32` and `f64` implement neither trait. For example, a NaN value does not compare equal to itself. A `Vec<T>` implements both traits when `T` does, but you should check each collection type separately.
 
-All collection classes implement `Eq` and `Hash` if their contained type also respectively implements `Eq` and `Hash`. For example, `Vec<T>` will implement `Hash` if `T` implements `Hash`.
-
-You can easily implement `Eq` and `Hash` for a custom type with just one line: `#[derive(PartialEq, Eq, Hash)]`
-
-The compiler will do the rest. If you want more control over the details, you can implement `Eq` and/or `Hash` yourself. This guide will not cover the specifics of implementing `Hash`.
-
-To play around with using a `struct` in `HashMap`, let's try making a very simple user logon system:
+Save this example as `main.rs`. The attribute `#[derive(PartialEq, Eq, Hash)]` generates equality and hashing implementations that use both fields of `BookKey`. Equal keys must have the same hash.
 
 ```rust
 use std::collections::HashMap;
 
-// Eq requires that you derive PartialEq on the type.
 #[derive(PartialEq, Eq, Hash)]
-struct Account<'a>{
-    username: &'a str,
-    password: &'a str,
+struct BookKey {
+    series: String,
+    volume: u32,
 }
 
-struct AccountInfo<'a>{
-    name: &'a str,
-    email: &'a str,
-}
-
-type Accounts<'a> = HashMap<Account<'a>, AccountInfo<'a>>;
-
-fn try_logon<'a>(accounts: &Accounts<'a>,
-        username: &'a str, password: &'a str){
-    println!("Username: {}", username);
-    println!("Password: {}", password);
-    println!("Attempting logon...");
-
-    let logon = Account {
-        username,
-        password,
+fn main() {
+    let mut catalog = HashMap::new();
+    let key = BookKey {
+        series: String::from("Rust"),
+        volume: 1,
     };
+    catalog.insert(key, "Shelf A");
 
-    match accounts.get(&logon) {
-        Some(account_info) => {
-            println!("Successful logon!");
-            println!("Name: {}", account_info.name);
-            println!("Email: {}", account_info.email);
-        },
-        _ => println!("Login failed!"),
+    for volume in [1, 2] {
+        let query = BookKey {
+            series: String::from("Rust"),
+            volume,
+        };
+        match catalog.get(&query) {
+            Some(shelf) => println!("Volume {}: {}", volume, shelf),
+            None => println!("Volume {}: not found", volume),
+        }
     }
 }
-
-fn main(){
-    let mut accounts: Accounts = HashMap::new();
-
-    let account = Account {
-        username: "j.everyman",
-        password: "password123",
-    };
-
-    let account_info = AccountInfo {
-        name: "John Everyman",
-        email: "j.everyman@email.com",
-    };
-
-    accounts.insert(account, account_info);
-
-    try_logon(&accounts, "j.everyman", "psasword123");
-
-    try_logon(&accounts, "j.everyman", "password123");
-}
 ```
+
+Compile and run the file.
+
+```bash
+rustc main.rs && ./main
+```
+
+Expected output:
+
+```text
+Volume 1: Shelf A
+Volume 2: not found
+```
+
+The first query uses a new value with the same fields as the stored key. The second changes only `volume`, so `.get()` returns `None`.

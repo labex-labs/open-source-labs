@@ -1,13 +1,13 @@
 # 結果をプロットする
 
-`matplotlib` ライブラリを使って、結果として得られたクラスタをプロットします。各クラスタをループして、そのクラスタに属する点と、クラスタ中心と、クラスタ内の各点と中心を結ぶ線をプロットします。
+このステップでは、`matplotlib` ライブラリを使ってクラスタリング結果をプロットします。各クラスタについて、そのクラスタに属する点、クラスタ中心、中心と各点を結ぶ線を描画します。色の数は `n_clusters_` に基づいて決まります。
 
 ```python
 plt.close("all")
 plt.figure(1)
 plt.clf()
 
-colors = plt.cycler("color", plt.cm.viridis(np.linspace(0, 1, 4)))
+colors = plt.cycler("color", plt.cm.viridis(np.linspace(0, 1, n_clusters_)))
 
 for k, col in zip(range(n_clusters_), colors):
     class_members = labels == k

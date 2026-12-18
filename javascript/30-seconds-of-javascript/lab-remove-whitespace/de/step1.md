@@ -1,39 +1,39 @@
-# Funktion zum Entfernen von Leerzeichen
+# Leerzeichen entfernen
 
-Um Leerzeichen aus einer Zeichenkette zu entfernen, verwenden Sie die folgende Funktion.
+Um alle Whitespace-Zeichen aus einer Zeichenkette zu entfernen, können Sie die folgende Funktion verwenden.
 
-- Verwenden Sie `String.prototype.replace()` mit einem regulären Ausdruck, um alle Vorkommen von Leerzeichen durch eine leere Zeichenkette zu ersetzen.
+- Verwenden Sie `String.prototype.replace()` mit einem regulären Ausdruck, um alle Vorkommen von Whitespace-Zeichen durch eine leere Zeichenkette zu ersetzen.
 
 ```js
 const removeWhitespace = (str) => str.replace(/\s+/g, "");
 ```
 
-## Erklärung des regulären Ausdrucks
+## Regulären Ausdruck verstehen
 
-- `/\s+/g` zerlegt sich wie folgt:
-  - `\s`: Matches any whitespace character (spaces, tabs, line breaks)
-  - `+`: Matches one or more occurrences of the previous character
-  - `/g`: Global flag - matches all occurrences in the string, not just the first one
+- `/\s+/g` setzt sich so zusammen:
+  - `\s`: Entspricht jedem Whitespace-Zeichen, etwa Leerzeichen, Tabulatoren und Zeilenumbrüchen.
+  - `+`: Entspricht einem oder mehreren Vorkommen des vorherigen Zeichens.
+  - `/g`: Globales Flag; erfasst alle Vorkommen in der Zeichenkette, nicht nur das erste.
 
-## Schnelle Regex-Referenz
+## Kurzübersicht zu regulären Ausdrücken
 
-Häufige Leerzeichenmuster:
+Häufige Muster für Whitespace-Zeichen:
 
-- `\s` - matches any whitespace (space, tab, newline)
-- `\t` - matches tab characters
-- `\n` - matches newline characters
-- `\r` - matches carriage returns
-- `` (space) - matches only space characters
+- `\s` – entspricht jedem Whitespace-Zeichen (Leerzeichen, Tabulator, Zeilenumbruch)
+- `\t` – entspricht Tabulatorzeichen
+- `\n` – entspricht Zeilenumbruchzeichen
+- `\r` – entspricht Wagenrücklaufzeichen
+- `` (Leerzeichen) – entspricht nur Leerzeichen
 
-Beispielsweise:
+Zum Beispiel:
 
 ```js
 removeWhitespace("Lorem ipsum.\n Dolor sit amet. ");
 // 'Loremipsum.Dolorsitamet.'
 
-// Weitere Beispiele:
+// More examples:
 removeWhitespace("Hello    World"); // "HelloWorld"
 removeWhitespace("Tab\there\nNew line"); // "TabhereNewline"
 ```
 
-Um mit der Programmierung zu beginnen, öffnen Sie das Terminal/SSH und geben Sie `node` ein.
+Öffnen Sie zum Programmieren das Terminal oder eine SSH-Sitzung und geben Sie `node` ein.

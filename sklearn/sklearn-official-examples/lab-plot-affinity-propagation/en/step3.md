@@ -1,6 +1,6 @@
 # Compute Affinity Propagation
 
-We will use the `AffinityPropagation` class from the `sklearn.cluster` module to perform clustering on the dataset. We will set the `preference` parameter to -50, which controls the number of clusters that will be generated. A lower value of `preference` will result in more clusters being generated. We will then print out some metrics to evaluate the quality of the clustering.
+In this step, you will fit `AffinityPropagation` from `sklearn.cluster` and print several measures of clustering quality. Set `preference` to `-50`. This parameter influences how likely a point is to become a cluster center. Higher values of `preference` generally favor more centers. The parameter does not prescribe an exact cluster count. If a convergence warning appears, check the fit before interpreting the labels.
 
 ```python
 af = AffinityPropagation(preference=-50, random_state=0).fit(X)

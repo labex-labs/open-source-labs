@@ -1,6 +1,6 @@
 # Import necessary libraries
 
-We will start by importing the necessary libraries to perform the clustering and generate sample data.
+In this step, you will import the necessary libraries to perform the clustering and generate sample data.
 
 ```python
 import numpy as np

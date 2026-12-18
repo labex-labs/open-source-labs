@@ -1,6 +1,6 @@
-# Importieren der erforderlichen Bibliotheken
+# Erforderliche Bibliotheken importieren
 
-Wir beginnen mit dem Importieren der erforderlichen Bibliotheken, um die Clusteranalyse durchzuführen und Beispiel-Daten zu generieren.
+In diesem Schritt importierst du die benötigten Bibliotheken, um das Clustering durchzuführen und Beispieldaten zu erzeugen.
 
 ```python
 import numpy as np

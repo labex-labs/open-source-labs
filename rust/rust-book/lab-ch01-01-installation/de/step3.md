@@ -3,7 +3,7 @@
 Um zu überprüfen, ob Rust korrekt installiert ist, öffne eine **neue Shell** und gib diese Zeile ein:
 
 ```bash
-# Öffne zunächst ein neues Terminal!
+# Open a new terminal first!
 rustc --version
 ```
 

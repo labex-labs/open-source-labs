@@ -1,12 +1,12 @@
 # Теоретические границы (продолжение)
 
-Второй график показывает, что увеличение допустимой искажения `eps` позволяет уменьшить минимальное число размерностей `n_components` для заданного числа выборок `n_samples`.
+На втором графике видно, что увеличение допустимого искажения `eps` позволяет уменьшить минимальное число размерностей `n_components` при заданном числе выборок `n_samples`.
 
 ```python
-# диапазон допустимых искажений
+# range of admissible distortions
 eps_range = np.linspace(0.01, 0.99, 100)
 
-# диапазон числа выборок (наблюдений) для встраивания
+# range of number of samples (observation) to embed
 n_samples_range = np.logspace(2, 6, 5)
 colors = plt.cm.Blues(np.linspace(0.3, 1.0, len(n_samples_range)))
 
@@ -16,8 +16,8 @@ for n_samples, color in zip(n_samples_range, colors):
     plt.semilogy(eps_range, min_n_components, color=color)
 
 plt.legend([f"n_samples = {n}" for n in n_samples_range], loc="upper right")
-plt.xlabel("Искажение eps")
-plt.ylabel("Минимальное число размерностей")
-plt.title("Границы Джонсона-Линденштрасса:\nn_components vs eps")
+plt.xlabel("Distortion eps")
+plt.ylabel("Minimum number of dimensions")
+plt.title("Johnson-Lindenstrauss bounds:\nn_components vs eps")
 plt.show()
 ```

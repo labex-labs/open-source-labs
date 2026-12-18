@@ -1,3 +1,3 @@
 # Résumé
 
-Félicitations ! Vous avez terminé le laboratoire sur les Types de clés alternatifs/ personnalisés. Vous pouvez pratiquer d'autres laboratoires dans LabEx pour améliorer vos compétences.
+Félicitations ! Vous avez terminé le laboratoire sur les types de clés alternatifs et personnalisés. Vous pouvez poursuivre votre entraînement avec d'autres laboratoires LabEx pour développer vos compétences.

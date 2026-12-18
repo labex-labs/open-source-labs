@@ -1,6 +1,6 @@
-# Calcular la Propagación de Afinidad
+# Calcular la propagación de afinidad
 
-Utilizaremos la clase `AffinityPropagation` del módulo `sklearn.cluster` para realizar el agrupamiento en el conjunto de datos. Estableceremos el parámetro `preference` en -50, que controla el número de clusters que se generarán. Un valor más bajo de `preference` resultará en la generación de más clusters. Luego, imprimiremos algunas métricas para evaluar la calidad del agrupamiento.
+En este paso ajustarás `AffinityPropagation` de `sklearn.cluster` e imprimirás varias medidas de calidad del agrupamiento. Establece `preference` en `-50`. Este parámetro influye en la probabilidad de que un punto se convierta en centro de un grupo. Los valores más altos de `preference` suelen favorecer un mayor número de centros, pero el parámetro no determina una cantidad exacta de grupos. Si aparece una advertencia de que el algoritmo no ha convergido, comprueba el ajuste antes de interpretar las etiquetas.
 
 ```python
 af = AffinityPropagation(preference=-50, random_state=0).fit(X)

@@ -8,4 +8,4 @@ Die folgenden Schritte installieren die neueste stabile Version des Rust-Compile
 
 > **Befehlszeilennotation**
 >
-> In diesem Kapitel und throughout the book, we'll show some commands used in the terminal. Lines that you should enter in a terminal all start with `$`. You don't need to type the `$` character; it's the command line prompt shown to indicate the start of each command. Lines that don't start with `$` typically show the output of the previous command. Additionally, PowerShell-specific examples will use `>` rather than `$`.
+> In diesem Kapitel und im gesamten Buch zeigen wir Befehle, die du im Terminal verwendest. Zeilen, die du im Terminal eingeben sollst, beginnen mit `$`. Das Zeichen `$` musst du nicht eintippen; es ist die Eingabeaufforderung, die den Beginn eines Befehls kennzeichnet. Zeilen, die nicht mit `$` beginnen, zeigen normalerweise die Ausgabe des vorherigen Befehls. Beispiele speziell für PowerShell verwenden außerdem `>` statt `$`.

@@ -8,7 +8,7 @@ from sklearn.decomposition import PCA, FactorAnalysis
 from sklearn.covariance import ShrunkCovariance, LedoitWolf
 from sklearn.model_selection import cross_val_score, GridSearchCV
 
-n_components = np.arange(0, n_features, 5)  # opções para n_components
+n_components = np.arange(0, n_features, 5)  # options for n_components
 
 def compute_scores(X):
     pca = PCA(svd_solver="full")
@@ -31,7 +31,7 @@ def shrunk_cov_score(X):
 def lw_score(X):
     return np.mean(cross_val_score(LedoitWolf(), X))
 
-for X, title in [(X_homo, "Ruído Homocedástico"), (X_hetero, "Ruído Heterocedástico")]:
+for X, title in [(X_homo, "Homoscedastic Noise"), (X_hetero, "Heteroscedastic Noise")]:
     pca_scores, fa_scores = compute_scores(X)
     n_components_pca = n_components[np.argmax(pca_scores)]
     n_components_fa = n_components[np.argmax(fa_scores)]
@@ -40,14 +40,14 @@ for X, title in [(X_homo, "Ruído Homocedástico"), (X_hetero, "Ruído Heteroced
     pca.fit(X)
     n_components_pca_mle = pca.n_components_
 
-    print("melhor n_components por PCA CV = %d" % n_components_pca)
-    print("melhor n_components por AnáliseFatorial CV = %d" % n_components_fa)
-    print("melhor n_components por PCA MLE = %d" % n_components_pca_mle)
+    print("best n_components by PCA CV = %d" % n_components_pca)
+    print("best n_components by FactorAnalysis CV = %d" % n_components_fa)
+    print("best n_components by PCA MLE = %d" % n_components_pca_mle)
 
     plt.figure()
-    plt.plot(n_components, pca_scores, "b", label="Pontuações PCA")
-    plt.plot(n_components, fa_scores, "r", label="Pontuações AF")
-    plt.axvline(rank, color="g", label="VERDADE: %d" % rank, linestyle="-")
+    plt.plot(n_components, pca_scores, "b", label="PCA scores")
+    plt.plot(n_components, fa_scores, "r", label="FA scores")
+    plt.axvline(rank, color="g", label="TRUTH: %d" % rank, linestyle="-")
     plt.axvline(
         n_components_pca,
         color="b",
@@ -57,7 +57,7 @@ for X, title in [(X_homo, "Ruído Homocedástico"), (X_hetero, "Ruído Heteroced
     plt.axvline(
         n_components_fa,
         color="r",
-        label="AnáliseFatorial CV: %d" % n_components_fa,
+        label="FactorAnalysis CV: %d" % n_components_fa,
         linestyle="--",
     )
     plt.axvline(
@@ -67,23 +67,23 @@ for X, title in [(X_homo, "Ruído Homocedástico"), (X_hetero, "Ruído Heteroced
         linestyle="--",
     )
 
-    # comparar com outros estimadores de covariância
+    # compare with other covariance estimators
     plt.axhline(
         shrunk_cov_score(X),
         color="violet",
-        label="Covariância Encolhida MLE",
+        label="Shrunk Covariance MLE",
         linestyle="-.",
     )
     plt.axhline(
         lw_score(X),
         color="orange",
-        label="LedoitWolf MLE",
+        label="LedoitWolf MLE" % n_components_pca_mle,
         linestyle="-.",
     )
 
-    plt.xlabel("número de componentes")
-    plt.ylabel("Pontuações CV")
-    plt.legend(loc="inferior direita")
+    plt.xlabel("nb of components")
+    plt.ylabel("CV scores")
+    plt.legend(loc="lower right")
     plt.title(title)
 
 plt.show()

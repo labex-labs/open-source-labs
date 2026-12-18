@@ -1,76 +1,56 @@
 # 대체/사용자 지정 키 유형
 
-`HashMap`에서 키로 사용할 수 있는 유형은 `Eq` 및 `Hash` 트레이트를 구현하는 모든 유형입니다. 이에 포함되는 유형은 다음과 같습니다.
+이 단계에서는 도서관 목록에서 책을 식별하기 위해 두 필드를 사용합니다. 표준 `HashMap`의 키는 `Eq`와 `Hash`를 모두 구현해야 합니다.
 
-- `bool` (두 개의 가능한 키만 있으므로 유용하지 않음)
-- `int`, `uint` 및 그 모든 변형
-- `String` 및 `&str` (팁: `String`으로 키가 지정된 `HashMap`을 가지고 `&str`로 `.get()`를 호출할 수 있음)
+- `bool`에는 가능한 값이 두 개뿐입니다.
+- `i32`, `u64`와 같은 정수 타입은 두 트레이트를 모두 지원합니다.
+- `String` 키를 사용하는 맵은 `.get()` 호출에서 빌린 `&str`을 받을 수 있습니다.
 
-`f32` 및 `f64`는 해시를 구현하지 않습니다. 부동 소수점 정밀도 오류로 인해 해시맵 키로 사용하면 오류가 발생할 가능성이 높기 때문입니다.
+부동 소수점 타입인 `f32`와 `f64`는 두 트레이트를 모두 구현하지 않습니다. 예를 들어 `NaN` 값은 자기 자신과도 같다고 비교되지 않습니다. `Vec<T>`는 `T`가 두 트레이트를 구현할 때 두 트레이트를 구현하지만, 컬렉션 타입마다 지원 여부를 따로 확인해야 합니다.
 
-모든 컬렉션 클래스는 포함된 유형이 각각 `Eq` 및 `Hash`를 구현하는 경우 `Eq` 및 `Hash`를 구현합니다. 예를 들어, `Vec<T>`는 `T`가 `Hash`를 구현하는 경우 `Hash`를 구현합니다.
-
-단 한 줄로 사용자 지정 유형에 `Eq` 및 `Hash`를 쉽게 구현할 수 있습니다. `#[derive(PartialEq, Eq, Hash)]`
-
-컴파일러가 나머지 작업을 수행합니다. 자세한 내용을 제어하려면 `Eq` 및/또는 `Hash`를 직접 구현할 수 있습니다. 이 가이드에서는 `Hash` 구현의 세부 사항을 다루지 않습니다.
-
-`HashMap`에서 `struct`를 사용하는 방법을 연습하기 위해 매우 간단한 사용자 로그인 시스템을 만들어 보겠습니다.
+이 예제를 `main.rs`로 저장하세요. `#[derive(PartialEq, Eq, Hash)]` 속성은 `BookKey`의 두 필드를 모두 사용해 동등성 및 해싱 구현을 생성합니다. 서로 같은 키는 동일한 해시를 가져야 합니다.
 
 ```rust
 use std::collections::HashMap;
 
-// Eq 는 유형에 PartialEq 를 파생해야 합니다.
 #[derive(PartialEq, Eq, Hash)]
-struct Account<'a>{
-    username: &'a str,
-    password: &'a str,
+struct BookKey {
+    series: String,
+    volume: u32,
 }
 
-struct AccountInfo<'a>{
-    name: &'a str,
-    email: &'a str,
-}
-
-type Accounts<'a> = HashMap<Account<'a>, AccountInfo<'a>>;
-
-fn try_logon<'a>(accounts: &Accounts<'a>,
-        username: &'a str, password: &'a str){
-    println!("Username: {}", username);
-    println!("Password: {}", password);
-    println!("Attempting logon...");
-
-    let logon = Account {
-        username,
-        password,
+fn main() {
+    let mut catalog = HashMap::new();
+    let key = BookKey {
+        series: String::from("Rust"),
+        volume: 1,
     };
+    catalog.insert(key, "Shelf A");
 
-    match accounts.get(&logon) {
-        Some(account_info) => {
-            println!("Successful logon!");
-            println!("Name: {}", account_info.name);
-            println!("Email: {}", account_info.email);
-        },
-        _ => println!("Login failed!"),
+    for volume in [1, 2] {
+        let query = BookKey {
+            series: String::from("Rust"),
+            volume,
+        };
+        match catalog.get(&query) {
+            Some(shelf) => println!("Volume {}: {}", volume, shelf),
+            None => println!("Volume {}: not found", volume),
+        }
     }
 }
-
-fn main(){
-    let mut accounts: Accounts = HashMap::new();
-
-    let account = Account {
-        username: "j.everyman",
-        password: "password123",
-    };
-
-    let account_info = AccountInfo {
-        name: "John Everyman",
-        email: "j.everyman@email.com",
-    };
-
-    accounts.insert(account, account_info);
-
-    try_logon(&accounts, "j.everyman", "psasword123");
-
-    try_logon(&accounts, "j.everyman", "password123");
-}
 ```
+
+파일을 컴파일하고 실행하세요.
+
+```bash
+rustc main.rs && ./main
+```
+
+예상 출력:
+
+```text
+Volume 1: Shelf A
+Volume 2: not found
+```
+
+첫 번째 조회는 저장된 키와 필드가 같은 새 값을 사용합니다. 두 번째 조회에서는 `volume`만 다르므로 `.get()`이 `None`을 반환합니다.

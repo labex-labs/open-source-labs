@@ -1,11 +1,11 @@
 # Introduction
 
-Dans ce laboratoire, nous allons apprendre à utiliser l'algorithme d'affinité de propagation pour effectuer un regroupement sur un ensemble de données. L'algorithme d'affinité de propagation est un algorithme de regroupement qui ne nécessite pas que le nombre de groupes soit prédéfini et qui est capable de déterminer automatiquement le nombre de groupes en fonction des données d'entrée.
+Dans ce laboratoire, nous allons apprendre à utiliser l'algorithme de propagation d'affinités pour effectuer un regroupement sur un ensemble de données. Cet algorithme n'exige pas que le nombre de groupes soit défini à l'avance : il peut le déterminer automatiquement à partir des données d'entrée.
 
-## Conseils sur la machine virtuelle
+## Conseils pour la machine virtuelle
 
-Une fois le démarrage de la machine virtuelle terminé, cliquez dans le coin supérieur gauche pour basculer vers l'onglet **Carnet de notes** pour accéder à Jupyter Notebook pour la pratique.
+Une fois la machine virtuelle démarrée, cliquez dans le coin supérieur gauche pour passer à l'onglet **Notebook** et accéder à [Jupyter Notebook](https://support.labex.io/en/labex-vm/jupyter) afin de pratiquer.
 
-Parfois, vous devrez peut-être attendre quelques secondes pour que Jupyter Notebook ait fini de charger. La validation des opérations ne peut pas être automatisée en raison des limites de Jupyter Notebook.
+Il peut être nécessaire d'attendre quelques secondes que Jupyter Notebook ait fini de se charger. En raison des limites de Jupyter Notebook, les opérations ne peuvent pas être validées automatiquement.
 
-Si vous rencontrez des problèmes pendant l'apprentissage, n'hésitez pas à demander à Labby. Donnez des commentaires après la session et nous résoudrons rapidement le problème pour vous.
+Si vous rencontrez des difficultés pendant le laboratoire, vous pouvez demander de l'aide à Labby. Envoyez vos commentaires après la session afin que nous puissions résoudre rapidement le problème.

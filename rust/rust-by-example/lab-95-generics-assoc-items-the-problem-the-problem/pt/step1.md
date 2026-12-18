@@ -1,10 +1,10 @@
-# The Problem
+# O Problema
 
-A `trait` that is generic over its container type has type specification requirements - users of the `trait` _must_ specify all of its generic types.
+Um `trait` genérico quanto ao tipo do contêiner impõe requisitos de especificação de tipos: os usuários do `trait` _devem_ especificar todos os seus tipos genéricos.
 
-In the example below, the `Contains` `trait` allows the use of the generic types `A` and `B`. The trait is then implemented for the `Container` type, specifying `i32` for `A` and `B` so that it can be used with `fn difference()`.
+No exemplo a seguir, o `Contains` `trait` permite usar os tipos genéricos `A` e `B`. O trait é então implementado para o tipo `Container`, especificando `i32` para `A` e `B`, de modo que possa ser usado com `fn difference()`.
 
-Because `Contains` is generic, we are forced to explicitly state _all_ of the generic types for `fn difference()`. In practice, we want a way to express that `A` and `B` are determined by the _input_ `C`. As you will see in the next section, associated types provide exactly that capability.
+Como `Contains` é genérico, somos obrigados a declarar explicitamente _todos_ os tipos genéricos de `fn difference()`. Na prática, queremos uma forma de expressar que `A` e `B` são determinados pela entrada `C`. Como veremos na próxima seção, os tipos associados oferecem exatamente essa capacidade.
 
 ```rust
 struct Container(i32, i32);

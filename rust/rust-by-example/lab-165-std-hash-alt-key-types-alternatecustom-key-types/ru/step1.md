@@ -1,76 +1,56 @@
-# Альтернативные/настраиваемые типы ключей
+# Альтернативные и пользовательские типы ключей
 
-Любой тип, реализующий трейты `Eq` и `Hash`, может быть ключом в `HashMap`. Это включает в себя:
+На этом шаге вы будете использовать два поля, чтобы идентифицировать книгу в библиотечном каталоге. Ключ стандартного `HashMap` должен реализовывать оба трейта: `Eq` и `Hash`.
 
-- `bool` (хотя это не очень полезно, так как есть только два возможных ключа)
-- `int`, `uint` и все их вариации
-- `String` и `&str` (хитрость: вы можете иметь `HashMap`, ключи которого типа `String`, и вызывать `.get()` с `&str`)
+- У `bool` всего два возможных значения.
+- Целочисленные типы, например `i32` и `u64`, реализуют оба трейта.
+- Если в `HashMap` используются ключи типа `String`, при вызове `.get()` можно передать заимствованный `&str`.
 
-Обратите внимание, что `f32` и `f64` не реализуют `Hash`, вероятно, потому что ошибки точности с плавающей запятой сделают использование их в качестве ключей в хэш-мапе крайне ошибочным.
+Типы с плавающей точкой `f32` и `f64` не реализуют ни один из этих трейтов. Например, значение NaN не равно самому себе. Тип `Vec<T>` реализует оба трейта, если их реализует `T`, однако для каждого типа коллекции это нужно проверять отдельно.
 
-Все классы коллекций реализуют `Eq` и `Hash`, если их содержащий тип также соответственно реализует `Eq` и `Hash`. Например, `Vec<T>` реализует `Hash`, если `T` реализует `Hash`.
-
-Вы можете легко реализовать `Eq` и `Hash` для пользовательского типа всего за одну строку: `#[derive(PartialEq, Eq, Hash)]`
-
-Компилятор сделает остальное. Если вы хотите более тщательно контролировать детали, вы можете реализовать `Eq` и/или `Hash` самостоятельно. В этом руководстве не будут рассмотрены детали реализации `Hash`.
-
-Для эксперимента с использованием `struct` в `HashMap` давайте попробуем сделать очень простую систему входа пользователя:
+Сохраните этот пример в файле `main.rs`. Атрибут `#[derive(PartialEq, Eq, Hash)]` создаёт реализации сравнения и хеширования, учитывающие оба поля `BookKey`. Равные ключи должны иметь одинаковый хеш.
 
 ```rust
 use std::collections::HashMap;
 
-// Eq требует, чтобы вы выводили PartialEq для типа.
 #[derive(PartialEq, Eq, Hash)]
-struct Account<'a>{
-    username: &'a str,
-    password: &'a str,
+struct BookKey {
+    series: String,
+    volume: u32,
 }
 
-struct AccountInfo<'a>{
-    name: &'a str,
-    email: &'a str,
-}
-
-type Accounts<'a> = HashMap<Account<'a>, AccountInfo<'a>>;
-
-fn try_logon<'a>(accounts: &Accounts<'a>,
-        username: &'a str, password: &'a str){
-    println!("Username: {}", username);
-    println!("Password: {}", password);
-    println!("Attempting logon...");
-
-    let logon = Account {
-        username,
-        password,
+fn main() {
+    let mut catalog = HashMap::new();
+    let key = BookKey {
+        series: String::from("Rust"),
+        volume: 1,
     };
+    catalog.insert(key, "Shelf A");
 
-    match accounts.get(&logon) {
-        Some(account_info) => {
-            println!("Successful logon!");
-            println!("Name: {}", account_info.name);
-            println!("Email: {}", account_info.email);
-        },
-        _ => println!("Login failed!"),
+    for volume in [1, 2] {
+        let query = BookKey {
+            series: String::from("Rust"),
+            volume,
+        };
+        match catalog.get(&query) {
+            Some(shelf) => println!("Volume {}: {}", volume, shelf),
+            None => println!("Volume {}: not found", volume),
+        }
     }
 }
-
-fn main(){
-    let mut accounts: Accounts = HashMap::new();
-
-    let account = Account {
-        username: "j.everyman",
-        password: "password123",
-    };
-
-    let account_info = AccountInfo {
-        name: "John Everyman",
-        email: "j.everyman@email.com",
-    };
-
-    accounts.insert(account, account_info);
-
-    try_logon(&accounts, "j.everyman", "psasword123");
-
-    try_logon(&accounts, "j.everyman", "password123");
-}
 ```
+
+Скомпилируйте и запустите файл.
+
+```bash
+rustc main.rs && ./main
+```
+
+Ожидаемый вывод:
+
+```text
+Volume 1: Shelf A
+Volume 2: not found
+```
+
+В первом запросе используется новое значение с теми же полями, что и у сохранённого ключа. Во втором меняется только `volume`, поэтому `.get()` возвращает `None`.

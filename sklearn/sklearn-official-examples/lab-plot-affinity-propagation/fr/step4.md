@@ -1,13 +1,13 @@
 # Tracer le résultat
 
-Nous allons tracer les groupes résultants à l'aide de la bibliothèque `matplotlib`. Nous allons parcourir chaque groupe et tracer les points appartenant à ce groupe, ainsi que le centre du groupe et les lignes reliant le centre à chaque point du groupe.
+Dans cette étape, vous allez tracer les groupes obtenus à l'aide de la bibliothèque `matplotlib`. Nous allons parcourir chaque groupe et tracer les points qui lui appartiennent, son centre, ainsi que les segments reliant ce centre à chacun de ses points.
 
 ```python
 plt.close("all")
 plt.figure(1)
 plt.clf()
 
-colors = plt.cycler("color", plt.cm.viridis(np.linspace(0, 1, 4)))
+colors = plt.cycler("color", plt.cm.viridis(np.linspace(0, 1, n_clusters_)))
 
 for k, col in zip(range(n_clusters_), colors):
     class_members = labels == k
@@ -23,6 +23,6 @@ for k, col in zip(range(n_clusters_), colors):
             [cluster_center[0], x[0]], [cluster_center[1], x[1]], color=col["color"]
         )
 
-plt.title("Nombre estimé de groupes : %d" % n_clusters_)
+plt.title("Estimated number of clusters: %d" % n_clusters_)
 plt.show()
 ```

@@ -10,6 +10,6 @@
 >>> s.shares = 'a lot'
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
-TypeError: ожидается целое число
+TypeError: expected an integer
 >>>
 ```

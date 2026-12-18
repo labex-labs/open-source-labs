@@ -1,13 +1,13 @@
-# Plot the result
+# 결과 플롯
 
-We will plot the resulting clusters using the `matplotlib` library. We will loop through each cluster and plot the points belonging to that cluster, along with the cluster center and the lines connecting the center to each point in the cluster.
+`matplotlib` 라이브러리로 결과 클러스터를 표시합니다. 각 클러스터를 순회하면서 해당 클러스터의 점과 중심을 그린 뒤, 중심에서 클러스터 내 각 점까지 선을 연결합니다.
 
 ```python
 plt.close("all")
 plt.figure(1)
 plt.clf()
 
-colors = plt.cycler("color", plt.cm.viridis(np.linspace(0, 1, 4)))
+colors = plt.cycler("color", plt.cm.viridis(np.linspace(0, 1, n_clusters_)))
 
 for k, col in zip(range(n_clusters_), colors):
     class_members = labels == k

@@ -1,13 +1,13 @@
 # 绘制结果
 
-我们将使用 `matplotlib` 库绘制聚类结果。我们将遍历每个聚类，并绘制属于该聚类的点，以及聚类中心和连接中心与聚类中每个点的线条。
+在本步骤中，你将使用 `matplotlib` 库绘制生成的聚类。我们会遍历每个聚类，绘制属于该聚类的点、聚类中心，以及连接中心和该聚类中各点的线段。
 
 ```python
 plt.close("all")
 plt.figure(1)
 plt.clf()
 
-colors = plt.cycler("color", plt.cm.viridis(np.linspace(0, 1, 4)))
+colors = plt.cycler("color", plt.cm.viridis(np.linspace(0, 1, n_clusters_)))
 
 for k, col in zip(range(n_clusters_), colors):
     class_members = labels == k

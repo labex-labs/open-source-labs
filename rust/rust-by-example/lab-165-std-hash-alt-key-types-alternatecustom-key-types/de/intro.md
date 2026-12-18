@@ -1,5 +1,5 @@
 # Einführung
 
-In diesem Lab untersuchen wir die Verwendung alternativer/benutzerdefinierter Schlüsseltypen in Rusts `HashMap`, die Typen umfassen können, die die `Eq`- und `Hash`-Traits implementieren, wie `bool`, `int`, `uint`, `String` und `&str`. Darüber hinaus können wir diese Traits für benutzerdefinierte Typen mithilfe des `#[derive(PartialEq, Eq, Hash)]`-Attributs implementieren, was es ihnen ermöglicht, als Schlüssel in einer `HashMap` zu verwendet werden.
+In diesem Lab verwendest du einen benutzerdefinierten Typ als Schlüssel in Rusts `HashMap`. Du leitest `PartialEq`, `Eq` und `Hash` für eine Struktur her und prüfst, welche Felder übereinstimmen müssen, damit eine Abfrage erfolgreich ist.
 
-> **Hinweis:** Wenn das Lab keinen Dateinamen angibt, können Sie einen beliebigen Dateinamen verwenden. Beispielsweise können Sie `main.rs` verwenden und es mit `rustc main.rs &&./main` kompilieren und ausführen.
+> **Hinweis:** Wenn im Lab kein Dateiname angegeben ist, kannst du einen beliebigen Namen verwenden. Zum Beispiel kannst du `main.rs` verwenden und die Datei mit `rustc main.rs && ./main` kompilieren und ausführen.

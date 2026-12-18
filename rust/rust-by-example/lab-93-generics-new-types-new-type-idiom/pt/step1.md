@@ -1,8 +1,8 @@
-# New Type Idiom
+# Padrão newtype
 
-The `newtype` idiom gives compile time guarantees that the right type of value is supplied to a program.
+O padrão `newtype` oferece garantias em tempo de compilação de que o tipo de valor correto será fornecido a um programa.
 
-For example, an age verification function that checks age in years, _must_ be given a value of type `Years`.
+Por exemplo, uma função que verifica se a idade está dentro da faixa permitida, expressa em anos, _deve_ receber um valor do tipo `Years`.
 
 ```rust
 struct Years(i64);
@@ -36,9 +36,9 @@ fn main() {
 }
 ```
 
-Uncomment the last print statement to observe that the type supplied must be `Years`.
+Descomente a última instrução de impressão para observar que o valor fornecido precisa ser do tipo `Years`.
 
-To obtain the `newtype`'s value as the base type, you may use the tuple or destructuring syntax like so:
+Para obter o valor do `newtype` como tipo base, você pode usar a sintaxe de tupla ou de desestruturação, como neste exemplo:
 
 ```rust
 struct Years(i64);

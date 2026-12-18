@@ -1,6 +1,8 @@
-# Associated functions & Methods
+# 연관 함수와 메서드
 
-Some functions are connected to a particular type. These come in two forms: associated functions, and methods. Associated functions are functions that are defined on a type generally, while methods are associated functions that are called on a particular instance of a type.
+일부 함수는 특정 타입과 연결됩니다. 여기에는 연관 함수와 메서드, 두 종류가 있습니다. 연관 함수는 일반적으로 타입에 정의되는 함수이며, 메서드는 특정 타입의 인스턴스에서 호출하는 연관 함수입니다.
+
+`Point::origin()`과 `Point::new()`처럼 연관 함수는 인스턴스 없이 타입에 대해 정의되며 보통 생성자처럼 사용됩니다. 메서드는 인스턴스를 대상으로 호출합니다. 예를 들어 `&self`는 호출 객체를 불변으로 빌려오고, `&mut self`는 변경 가능한 빌림을 요구합니다. 반면 값으로 받는 `self`는 호출 객체의 소유권을 가져가므로 해당 값을 소비합니다.
 
 ```rust
 struct Point {

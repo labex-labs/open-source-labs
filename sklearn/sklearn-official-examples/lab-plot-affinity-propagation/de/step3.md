@@ -1,6 +1,6 @@
-# Berechnung der Affinitätsfortpflanzung
+# Affinity Propagation berechnen
 
-Wir werden die Klasse `AffinityPropagation` aus dem Modul `sklearn.cluster` verwenden, um die Clusteranalyse auf dem Datensatz durchzuführen. Wir werden den Parameter `preference` auf -50 setzen, der die Anzahl der zu erzeugenden Cluster steuert. Ein niedrigerer Wert von `preference` führt zu mehr erzeugten Clustern. Anschließend werden wir einige Metriken ausgeben, um die Qualität der Clusterbildung zu bewerten.
+In diesem Schritt passt du `AffinityPropagation` aus `sklearn.cluster` an die Daten an und gibst mehrere Qualitätsmaße für das Clustering aus. Setze `preference` auf `-50`. Dieser Parameter beeinflusst, wie wahrscheinlich ein Punkt zum Clusterzentrum wird. Höhere Werte von `preference` begünstigen im Allgemeinen mehr Clusterzentren. Der Parameter legt keine exakte Anzahl von Clustern fest. Falls eine Konvergenzwarnung erscheint, prüfe das Ergebnis des Fits, bevor du die Labels interpretierst.
 
 ```python
 af = AffinityPropagation(preference=-50, random_state=0).fit(X)
@@ -9,17 +9,17 @@ labels = af.labels_
 
 n_clusters_ = len(cluster_centers_indices)
 
-print("Geschätzte Anzahl der Cluster: %d" % n_clusters_)
-print("Homogenität: %0.3f" % metrics.homogeneity_score(labels_true, labels))
-print("Vollständigkeit: %0.3f" % metrics.completeness_score(labels_true, labels))
-print("V-Maß: %0.3f" % metrics.v_measure_score(labels_true, labels))
-print("Angepasster Rand-Index: %0.3f" % metrics.adjusted_rand_score(labels_true, labels))
+print("Estimated number of clusters: %d" % n_clusters_)
+print("Homogeneity: %0.3f" % metrics.homogeneity_score(labels_true, labels))
+print("Completeness: %0.3f" % metrics.completeness_score(labels_true, labels))
+print("V-measure: %0.3f" % metrics.v_measure_score(labels_true, labels))
+print("Adjusted Rand Index: %0.3f" % metrics.adjusted_rand_score(labels_true, labels))
 print(
-    "Angepasste gegenseitige Information: %0.3f"
+    "Adjusted Mutual Information: %0.3f"
     % metrics.adjusted_mutual_info_score(labels_true, labels)
 )
 print(
-    "Silhouettenkoeffizient: %0.3f"
+    "Silhouette Coefficient: %0.3f"
     % metrics.silhouette_score(X, labels, metric="sqeuclidean")
 )
 ```

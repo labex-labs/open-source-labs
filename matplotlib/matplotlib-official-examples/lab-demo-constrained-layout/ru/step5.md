@@ -1,6 +1,6 @@
-# Создание вложенных GridSpec сConstrained Layout
+# Создание вложенных сеток GridSpec с constrained layout
 
-Мы создаем более сложный пример, используя вложенные GridSpec с _constrained layout_. Это позволяет нам иметь больше контроля над макетом подграфиков.
+Рассмотрим более сложный пример: используем вложенные сетки GridSpec вместе с _constrained layout_. Это позволит точнее управлять расположением подграфиков.
 
 ```python
 fig = plt.figure(layout='constrained')
