@@ -1,4 +1,4 @@
-# Comprobando si un flujo es duplex
+# Comprobar si un flujo es dúplex
 
 Para comprobar si un flujo es duplex (leíble y escribible), abre la Terminal/SSH y escribe `node` para comenzar a practicar la codificación. Luego, sigue estos pasos:
 
