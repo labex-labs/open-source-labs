@@ -1,8 +1,12 @@
 #!/bin/bash
-if grep -q "__import__" ~/project/structly/tableformat/formatter.py && ! grep -q "from .formats.text import" ~/project/structly/tableformat/formatter.py; then
-  echo "Dynamic imports have been implemented correctly"
-  exit 0
-else
-  echo "Please implement dynamic imports and remove the static imports"
-  exit 1
-fi
+set -eu
+cd /home/labex/project/structly
+python3 - <<'PYTHON'
+from tableformat.formatter import TableFormatter, create_formatter
+assert not TableFormatter._formats
+for name in ('text','html','csv'):
+    instance = create_formatter(name)
+    assert isinstance(instance,TableFormatter._formats[name])
+    if name == 'text':
+        assert set(TableFormatter._formats) == {'text'}
+PYTHON

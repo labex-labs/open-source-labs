@@ -1,6 +1,6 @@
 # Understanding Package Import Complexity
 
-When you start working with Python packages, you'll quickly realize that importing modules can get quite complicated and wordy. This complexity can make your code harder to read and write. In this lab, we'll take a close look at this issue and learn how to simplify the import process.
+In this step, you will inspect the supplied `structly` package in the WebIDE. When you start working with Python packages, you'll quickly realize that importing modules can get quite complicated and wordy. This complexity can make your code harder to read and write. In this lab, we'll take a close look at this issue and learn how to simplify the import process.
 
 ## Current Import Structure
 

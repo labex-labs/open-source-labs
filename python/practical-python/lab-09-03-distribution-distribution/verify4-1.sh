@@ -1,2 +1,4 @@
 #!/bin/bash
-cat ~/.zsh_history | grep -v grep | grep ".tar.gz"
+set -eu
+cd /home/labex/project
+porty-env/bin/python -c "from importlib.metadata import version; assert version('porty') == '0.0.1'"

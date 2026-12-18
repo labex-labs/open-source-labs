@@ -1,17 +1,16 @@
 # Step 3 Solution
 
+Keep the three formatter imports immediately after this updated base class.
+
 ```python
-# formatter.py
-
-...
-
 class TableFormatter(ABC):
-    _formats = { }
+    _formats = {}
 
-    @classmethod
     def __init_subclass__(cls):
+        super().__init_subclass__()
         name = cls.__module__.split('.')[-1]
-        TableFormatter._formats[name] = cls
+        if cls.__module__.startswith(f'{__package__}.formats.'):
+            TableFormatter._formats[name] = cls
 
     @abstractmethod
     def headings(self, headers):
@@ -20,9 +19,11 @@ class TableFormatter(ABC):
     @abstractmethod
     def row(self, rowdata):
         pass
+```
 
-...
+Keep both mixins and replace the factory with the registry lookup.
 
+```python
 def create_formatter(name, column_formats=None, upper_headers=False):
     formatter_cls = TableFormatter._formats.get(name)
     if not formatter_cls:
@@ -30,7 +31,7 @@ def create_formatter(name, column_formats=None, upper_headers=False):
 
     if column_formats:
         class formatter_cls(ColumnFormatMixin, formatter_cls):
-              formats = column_formats
+            formats = column_formats
 
     if upper_headers:
         class formatter_cls(UpperHeadersMixin, formatter_cls):

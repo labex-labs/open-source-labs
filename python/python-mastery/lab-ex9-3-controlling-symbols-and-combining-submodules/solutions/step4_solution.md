@@ -1,93 +1,121 @@
 # Step 4 Solution
 
-There are a few parts to this. First, the individual files in `tableformat/formats` are going to look like this:
+Keep the base class, printing function and factory in `structly/tableformat/formatter.py`. The factory imports the selected implementation when called.
 
 ```python
-# tableformat/formats/text.py
+# Base TableFormatter class and utility functions
+
+__all__ = ['TableFormatter', 'print_table', 'create_formatter']
+
+class TableFormatter:
+    def headings(self, headers):
+        '''
+        Emit table headings.
+        '''
+        raise NotImplementedError()
+
+    def row(self, rowdata):
+        '''
+        Emit a single row of table data.
+        '''
+        raise NotImplementedError()
+
+def print_table(objects, columns, formatter):
+    '''
+    Make a nicely formatted table from a list of objects and attribute names.
+    '''
+    formatter.headings(columns)
+    for obj in objects:
+        rowdata = [getattr(obj, name) for name in columns]
+        formatter.row(rowdata)
+
+def create_formatter(fmt):
+    '''
+    Create an appropriate formatter given an output format name.
+    '''
+    if fmt == 'text':
+        from .formats.text import TextTableFormatter
+        return TextTableFormatter()
+    elif fmt == 'csv':
+        from .formats.csv import CSVTableFormatter
+        return CSVTableFormatter()
+    elif fmt == 'html':
+        from .formats.html import HTMLTableFormatter
+        return HTMLTableFormatter()
+    else:
+        raise ValueError(f'Unknown format {fmt}')
+```
+
+Save the three subclasses in `structly/tableformat/formats/text.py`, `structly/tableformat/formats/csv.py` and `structly/tableformat/formats/html.py`, respectively.
+
+```python
+# Text formatter implementation
+
+__all__ = ['TextTableFormatter']
+
 from ..formatter import TableFormatter
 
 class TextTableFormatter(TableFormatter):
-    ...
+    '''
+    Emit a table in plain-text format
+    '''
+    def headings(self, headers):
+        print(' '.join('%10s' % h for h in headers))
+        print(('-'*10 + ' ')*len(headers))
 
+    def row(self, rowdata):
+        print(' '.join('%10s' % d for d in rowdata))
+```
 
-# tableformat/formats/csv.py
+```python
+# CSV formatter implementation
+
+__all__ = ['CSVTableFormatter']
+
 from ..formatter import TableFormatter
+
 class CSVTableFormatter(TableFormatter):
-    ...
+    '''
+    Output data in CSV format.
+    '''
+    def headings(self, headers):
+        print(','.join(headers))
 
+    def row(self, rowdata):
+        print(','.join(str(d) for d in rowdata))
+```
 
-# tableformat/formats/html.py
+```python
+# HTML formatter implementation
+
+__all__ = ['HTMLTableFormatter']
+
 from ..formatter import TableFormatter
+
 class HTMLTableFormatter(TableFormatter):
-    ...
+    '''
+    Output data in HTML format.
+    '''
+    def headings(self, headers):
+        print('<tr>', end='')
+        for h in headers:
+            print(f'<th>{h}</th>', end='')
+        print('</tr>')
+
+    def row(self, rowdata):
+        print('<tr>', end='')
+        for d in rowdata:
+            print(f'<td>{d}</td>', end='')
+        print('</tr>')
 ```
 
-The `formatter.py` file will look like this:
+Create `structly/tableformat/formats/__init__.py` and expose the public functions from `structly/tableformat/__init__.py`.
 
 ```python
-# tableformat/formatter.py
+# Re-export the original symbols from tableformat.py
+from .formatter import create_formatter, print_table
 
-from abc import ABC, abstractmethod
-
-def print_table(records, fields, formatter):
-    if not isinstance(formatter, TableFormatter):
-        raise RuntimeError('Expected a TableFormatter')
-
-    formatter.headings(fields)
-    for r in records:
-        rowdata = [getattr(r, fieldname) for fieldname in fields]
-        formatter.row(rowdata)
-
-class TableFormatter(ABC):
-    @abstractmethod
-    def headings(self, headers):
-        pass
-
-    @abstractmethod
-    def row(self, rowdata):
-        pass
-
-from .formats.text import TextTableFormatter
-from .formats.csv import CSVTableFormatter
-from .formats.html import HTMLTableFormatter
-
-class ColumnFormatMixin:
-    formats = []
-    def row(self, rowdata):
-        rowdata = [ (fmt % item) for fmt, item in zip(self.formats, rowdata)]
-        super().row(rowdata)
-
-class UpperHeadersMixin:
-    def headings(self, headers):
-        super().headings([h.upper() for h in headers])
-
-def create_formatter(name, column_formats=None, upper_headers=False):
-    if name == 'text':
-        formatter_cls = TextTableFormatter
-    elif name == 'csv':
-        formatter_cls = CSVTableFormatter
-    elif name == 'html':
-        formatter_cls = HTMLTableFormatter
-    else:
-        raise RuntimeError('Unknown format %s' % name)
-
-    if column_formats:
-        class formatter_cls(ColumnFormatMixin, formatter_cls):
-              formats = column_formats
-
-    if upper_headers:
-        class formatter_cls(UpperHeadersMixin, formatter_cls):
-            pass
-
-    return formatter_cls()
+__all__ = ['create_formatter', 'print_table']
 ```
 
-Finally, you need to have a `tableformat/__init__.py` file like this:
-
-```python
-# tableformat/__init__.py
-
-from .formatter import print_table, create_formatter
-
-__all__ = [ 'print_table', 'create_formatter' ]
-```
+From `~/project`, run `python3 test_tableformat.py` and compare the three representations of the same data.

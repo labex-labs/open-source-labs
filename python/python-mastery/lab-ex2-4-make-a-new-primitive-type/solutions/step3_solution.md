@@ -1,9 +1,9 @@
 # Step 3 Solution
 
-Write the following program to `muint.py`:
+Write the following program to `mutint.py`:
 
 ```python
-# mint.py
+# mutint.py
 
 class MutInt:
     __slots__ = ["value"]

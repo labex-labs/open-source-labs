@@ -7,7 +7,7 @@
   "description": "Understand package import complexity, control exported symbols with `__all__`, export everything from the package, and split modules for better code organization in Python.",
   "meta": {
     "title": "Controlling Symbols and Combining Submodules",
-    "description": "Understand package import complexity, control exported symbols with `__all__`, export everything from the package, and split modules for better code organization in Python.",
+    "description": "Control Python package exports with __all__, test explicit and wildcard imports, and split a formatting module into a package.",
     "keywords": "Python, symbols control, submodules combination, __all__, module splitting"
   },
   "difficulty": "Intermediate",
@@ -23,17 +23,20 @@
         "text": "en/step1.md",
         "verify": [
           {
-            "name": "Verify directory navigation",
+            "name": "Check the supplied modules",
             "file": "verify1-1.sh",
             "hint": "Make sure you've viewed the structly package contents",
             "timeout": 0,
             "showstderr": true
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/modules_imports",
+          "python/packages"
+        ]
       },
       {
-        "title": "Controlling Exported Symbols with __all__",
+        "title": "Controlling Exported Symbols with `__all__`",
         "text": "en/step2.md",
         "verify": [
           {
@@ -45,7 +48,8 @@
           }
         ],
         "skills_v2": [
-          "python/modules_imports"
+          "python/modules_imports",
+          "python/packages"
         ],
         "solutions": [
           "step2_solution.md"
@@ -63,7 +67,10 @@
             "showstderr": true
           }
         ],
-        "skills_v2": [],
+        "skills_v2": [
+          "python/modules_imports",
+          "python/packages"
+        ],
         "solutions": [
           "step3_solution.md"
         ]
@@ -80,7 +87,11 @@
             "showstderr": true
           }
         ],
-        "skills_v2": [],
+        "skills_v2": [
+          "python/packages",
+          "python/modules_imports",
+          "python/inheritance"
+        ],
         "solutions": [
           "step4_solution.md"
         ]

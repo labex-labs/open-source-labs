@@ -7,7 +7,7 @@
   "description": "Understand the import problem, explore circular imports, implement subclass registration, and use dynamic imports in Python for circular and dynamic module imports.",
   "meta": {
     "title": "Circular and Dynamic Module Imports",
-    "description": "Understand the import problem, explore circular imports, implement subclass registration, and use dynamic imports in Python for circular and dynamic module imports.",
+    "description": "Reproduce a circular import in Python, register formatter subclasses, and use dynamic imports to load the requested format on demand.",
     "keywords": "Python, circular imports, dynamic imports, import problem, subclass registration"
   },
   "difficulty": "Beginner",
@@ -30,7 +30,10 @@
             "showstderr": true
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/modules_imports",
+          "python/packages"
+        ]
       },
       {
         "title": "Exploring Circular Imports",
@@ -44,7 +47,10 @@
             "showstderr": true
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/modules_imports",
+          "python/exceptions"
+        ]
       },
       {
         "title": "Implementing Subclass Registration",
@@ -58,7 +64,11 @@
             "showstderr": true
           }
         ],
-        "skills_v2": [],
+        "skills_v2": [
+          "python/inheritance",
+          "python/dictionaries",
+          "python/attributes_methods"
+        ],
         "solutions": [
           "step3_solution.md"
         ]
@@ -70,13 +80,15 @@
           {
             "name": "Verify dynamic imports implementation",
             "file": "verify4-1.sh",
-            "hint": "Make sure you've added the __import__ statement to the create_formatter function",
+            "hint": "Remove the static formatter imports and load each requested format inside create_formatter.",
             "timeout": 0,
             "showstderr": true
           }
         ],
         "skills_v2": [
-          "python/modules_imports"
+          "python/modules_imports",
+          "python/packages",
+          "python/dictionaries"
         ],
         "solutions": [
           "step4_solution.md"

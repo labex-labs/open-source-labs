@@ -1,3 +1,10 @@
 # Commentary
 
-The steps above describe the absolute most minimal basics of creating a package of Python code that you can give to another person. In reality, it can be much more complicated depending on third-party dependencies, whether or not your application includes foreign code (i.e., C/C++), and so forth. Covering that is outside the scope of this course. We've only taken a tiny first step.
+In this step, you will check the installed copy from outside the source tree. Otherwise, Python might find the local folder first.
+
+```bash
+cd ~/project
+~/project/porty-env/bin/python -c "import porty.stock; print(porty.stock.__file__)"
+```
+
+Look for a path under `porty-env` ending in `porty/stock.py`. This example uses pure Python. Extra dependencies and compiled extensions can require additional build tools.

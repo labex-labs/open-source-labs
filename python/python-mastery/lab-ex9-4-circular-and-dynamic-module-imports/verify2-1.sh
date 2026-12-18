@@ -1,8 +1,7 @@
 #!/bin/bash
-if grep -A 2 "def row" ~/project/structly/tableformat/formatter.py | grep -q "from \.formats"; then
-  echo "Imports are correctly positioned after the TableFormatter class"
-  exit 0
-else
-  echo "Please ensure the imports are placed after the TableFormatter class definition"
-  exit 1
-fi
+set -eu
+cd /home/labex/project/structly
+python3 - <<'PYTHON'
+from tableformat import create_formatter
+assert type(create_formatter('text')).__name__ == 'TextTableFormatter'
+PYTHON

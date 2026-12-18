@@ -22,56 +22,66 @@
         "text": "en/step1.md",
         "verify": [
           {
-            "name": "Verify Presence of setuptools Import in setup.py",
+            "name": "Check package metadata",
             "file": "verify1-1.sh",
-            "hint": "Please follow the instructions to complete the steps.",
+            "hint": "Save setup.py beside the porty folder.",
             "timeout": 0,
             "showstderr": true
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/packages",
+          "python/package_management"
+        ]
       },
       {
         "title": "Creating MANIFEST.in",
         "text": "en/step2.md",
         "verify": [
           {
-            "name": "Verify Presence of MANIFEST.in File",
+            "name": "Check the CSV inclusion rule",
             "file": "verify2-1.sh",
-            "hint": "Please follow the instructions to complete the steps.",
+            "hint": "Place MANIFEST.in beside setup.py and include the CSV files.",
             "timeout": 0,
             "showstderr": true
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/package_management",
+          "python/csv_files"
+        ]
       },
       {
         "title": "Creating a source distribution",
         "text": "en/step3.md",
         "verify": [
           {
-            "name": "Verify Bash History for 'sdist' Command",
+            "name": "Inspect the source archive",
             "file": "verify3-1.sh",
-            "hint": "Please follow the instructions to complete the steps.",
+            "hint": "Rebuild the archive with both CSV files and the stock module.",
             "timeout": 0,
             "showstderr": true
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/package_management",
+          "python/packages"
+        ]
       },
       {
         "title": "Installing your code",
         "text": "en/step4.md",
         "verify": [
           {
-            "name": "Verify Bash History for Compressed Archives",
+            "name": "Check the installed distribution",
             "file": "verify4-1.sh",
-            "hint": "Please follow the instructions to complete the steps.",
+            "hint": "Install the local archive using the porty-env interpreter.",
             "timeout": 0,
             "showstderr": true
           }
         ],
         "skills_v2": [
+          "python/virtual_environments",
           "python/package_management"
         ]
       },
@@ -80,28 +90,34 @@
         "text": "en/step5.md",
         "verify": [
           {
-            "name": "This step has no verification at the moment",
+            "name": "Check the installed module path",
             "file": "verify5-1.sh",
-            "hint": "This step has no verification at the moment",
+            "hint": "Check the import from outside the source directory.",
             "timeout": 0,
             "showstderr": true
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/modules_imports",
+          "python/virtual_environments"
+        ]
       },
       {
         "title": "Exercise 9.5: Make a package",
         "text": "en/step6.md",
         "verify": [
           {
-            "name": "Verify Existence of Porty Application Directory",
+            "name": "Check the package layout",
             "file": "verify6-1.sh",
-            "hint": "Please follow the instructions to complete the steps.",
+            "hint": "Check setup.py, MANIFEST.in and the package directory.",
             "timeout": 0,
             "showstderr": true
           }
         ],
-        "skills_v2": [],
+        "skills_v2": [
+          "python/packages",
+          "python/package_management"
+        ],
         "solutions": [
           "result_9.5.md"
         ]

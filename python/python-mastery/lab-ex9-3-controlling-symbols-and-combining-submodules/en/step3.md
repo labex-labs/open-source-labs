@@ -1,5 +1,7 @@
 # Exporting Everything from the Package
 
+In this step, you will specify which names a wildcard import from `structly` provides.
+
 In Python, package organization is crucial for managing code effectively. Now, we're going to take our package organization a step further. We'll define which symbols should be exported at the package level. Exporting symbols means making certain functions, classes, or variables available to other parts of your code or to other developers who might use your package.
 
 ## Adding `__all__` to the Package
@@ -23,7 +25,7 @@ from .tableformat import *
 
 # Define what symbols are exported when using "from structly import *"
 __all__ = ['Structure',  # from structure
-           'read_csv_as_instances', 'read_csv_as_dicts', 'read_csv_as_columns',  # from reader
+           'read_csv_as_instances', 'read_csv_as_dicts',  # from reader
            'create_formatter', 'print_table']  # from tableformat
 ```
 
@@ -33,9 +35,9 @@ After adding the code, save the file and exit the editor.
 
 The `from module import *` pattern is generally not recommended in most Python code. There are several reasons for this:
 
-1. It can pollute your namespace with unexpected symbols. This means that you might end up with variables or functions in your current namespace that you didn't expect, which can lead to naming conflicts.
-2. It makes it unclear where particular symbols come from. When you use `import *`, it's hard to tell which module a symbol is coming from, which can make your code harder to understand and maintain.
-3. It can lead to shadowing issues. Shadowing occurs when a local variable or function has the same name as a variable or function from another module, which can cause unexpected behavior.
+- It can pollute your namespace with unexpected symbols. This means that you might end up with variables or functions in your current namespace that you didn't expect, which can lead to naming conflicts.
+- It makes it unclear where particular symbols come from. When you use `import *`, it's hard to tell which module a symbol is coming from, which can make your code harder to understand and maintain.
+- It can lead to shadowing issues. Shadowing occurs when a local variable or function has the same name as a variable or function from another module, which can cause unexpected behavior.
 
 However, there are specific cases where using `import *` is appropriate:
 
@@ -71,7 +73,7 @@ Save the file and exit the editor. Now, let's run the test. First, navigate to t
 
 ```bash
 cd ~/project
-python test_import_all.py
+python3 test_import_all.py
 ```
 
 If everything is set up correctly, you should see confirmation that all symbols were successfully imported.

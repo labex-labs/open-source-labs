@@ -1,8 +1,9 @@
 # Creating MANIFEST.in
 
-If there are additional files associated with your project, specify them with a `MANIFEST.in` file. For example:
+In this step, you will include two CSV files in the source archive. Create `MANIFEST.in` beside `setup.py` in `~/project/porty-app` and save this line.
 
-    # MANIFEST.in
-    include *.csv
+```text
+include *.csv
+```
 
-Put the `MANIFEST.in` file in the same directory as `setup.py`.
+This pattern includes the CSV files at the project root in the source distribution. It does not install them as importable Python modules.

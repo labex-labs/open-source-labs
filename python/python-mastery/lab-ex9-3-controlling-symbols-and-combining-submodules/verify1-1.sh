@@ -1,6 +1,5 @@
 #!/bin/bash
-if grep -q "cd ~/project" ~/.zsh_history || grep -q "ls -la structly" ~/.zsh_history; then
-  exit 0
-else
-  exit 1
-fi
+set -eu
+cd /home/labex/project
+test -f structly/__init__.py
+python3 -c "from structly.structure import Structure; from structly.reader import read_csv_as_instances; from structly.tableformat import create_formatter, print_table"

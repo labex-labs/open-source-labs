@@ -1,6 +1,6 @@
 # Step 4 Solution
 
-Write the following program to `muint.py`:
+Write the following program to `mutint.py`:
 
 ```python
 # mutint.py

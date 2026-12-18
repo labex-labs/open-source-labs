@@ -1,8 +1,8 @@
 #!/bin/bash
-if grep -q "_formats" ~/project/structly/tableformat/formatter.py && grep -q "__init_subclass__" ~/project/structly/tableformat/formatter.py; then
-  echo "TableFormatter class has been updated correctly"
-  exit 0
-else
-  echo "Please implement the registration mechanism in TableFormatter class"
-  exit 1
-fi
+set -eu
+cd /home/labex/project/structly
+python3 - <<'PYTHON'
+from tableformat.formatter import TableFormatter, create_formatter
+assert set(TableFormatter._formats) == {'text','csv','html'}
+assert isinstance(create_formatter('text'),TableFormatter._formats['text'])
+PYTHON

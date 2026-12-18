@@ -1,5 +1,7 @@
 # Module Splitting for Better Code Organization
 
+In this step, you will turn the formatting module into a package while keeping the caller’s import path stable.
+
 As your Python projects grow, you might find that a single module file becomes quite large and contains multiple related but distinct components. When this happens, it's a good practice to split the module into a package with submodules. This approach makes your code more organized, easier to maintain, and more scalable.
 
 ## Understanding the Current Structure
@@ -13,16 +15,14 @@ The `tableformat.py` module is a good example of a large module. It contains sev
 
 We'll reorganize this module into a package structure with separate files for each formatter type. This will make the code more modular and easier to manage.
 
-## Step 1: Clean Up Cache Files
+## Step 1: Inspect the Module
 
-Before we start reorganizing the code, it's a good idea to clean up any Python cache files. These files are created by Python to speed up the execution of your code, but they can sometimes cause issues when you're making changes to your code.
+Use a fresh Python process for each test so previously imported modules are not reused.
 
 ```bash
 cd ~/project/structly
-rm -rf __pycache__
+ls tableformat.py
 ```
-
-In the above commands, `cd ~/project/structly` changes the current directory to the `structly` directory in your project. `rm -rf __pycache__` deletes the `__pycache__` directory and all its contents. The `-r` option stands for recursive, which means it will delete all the files and subdirectories inside the `__pycache__` directory. The `-f` option stands for force, which means it will delete the files without asking for confirmation.
 
 ## Step 2: Create the New Package Structure
 
@@ -50,13 +50,7 @@ Now we need to create files for each formatter and move the relevant code into t
 
 ### 1. Create the base formatter file
 
-```bash
-touch tableformat/formatter.py
-```
-
-The `touch` command is used to create an empty file. In this case, we're creating a file named `formatter.py` in the `tableformat` directory.
-
-We'll keep the `TableFormatter` base class and any general utility functions like `print_table` and `create_formatter` in this file. The file should look something like:
+Open the moved file `tableformat/formatter.py`. Replace its entire contents with the following compact implementation for this exercise. It covers the three simple output formats in the test and omits the original optional formatting arguments.
 
 ```python
 # Base TableFormatter class and utility functions
@@ -227,10 +221,12 @@ Add this content to the file:
 
 ```python
 # Re-export the original symbols from tableformat.py
-from .formatter import *
+from .formatter import create_formatter, print_table
+
+__all__ = ['create_formatter', 'print_table']
 ```
 
-This statement imports all the symbols from the `formatter.py` file and makes them available when you import the `tableformat` package.
+These declarations expose `create_formatter` and `print_table` at the package level. The concrete classes stay in their own modules.
 
 Save and exit the file after making these changes.
 
@@ -304,7 +300,9 @@ This test code imports the necessary functions and classes from the `structly` p
 Save and exit the file after making these changes. Now run the test:
 
 ```bash
-python test_tableformat.py
+python3 test_tableformat.py
 ```
 
 You should see the same data formatted in three different ways (text, CSV, and HTML). If you see the expected output, it means that your code reorganization was successful.
+
+These simple examples use fixed sample values. For arbitrary text, use a CSV writer to handle quoting and escape values before rendering them in HTML.

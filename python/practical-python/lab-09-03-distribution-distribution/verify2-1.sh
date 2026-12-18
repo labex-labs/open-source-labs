@@ -1,2 +1,4 @@
 #!/bin/bash
-ls /home/labex/project | grep "MANIFEST.in"
+set -eu
+cd /home/labex/project/porty-app
+grep -Fx 'include *.csv' MANIFEST.in

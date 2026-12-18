@@ -1,24 +1,18 @@
 # Step 3 Solution
 
+Keep the relative imports in `structly/__init__.py` and declare the five names the package should export.
+
 ```python
-# stock.py
+# structly/__init__.py
 
-from structly import *
+from .structure import *
+from .reader import *
+from .tableformat import *
 
-class Stock(Structure):
-    name = String()
-    shares = PositiveInteger()
-    price = PositiveFloat()
-
-    @property
-    def cost(self):
-        return self.shares * self.price
-
-    def sell(self, nshares: PositiveInteger):
-        self.shares -= nshares
-
-if __name__ == '__main__':
-    portfolio = read_csv_as_instances('portfolio.csv', Stock)
-    formatter = create_formatter('text')
-    print_table(portfolio, ['name','shares','price'], formatter)
+# Define what symbols are exported when using "from structly import *"
+__all__ = ['Structure',  # from structure
+           'read_csv_as_instances', 'read_csv_as_dicts',  # from reader
+           'create_formatter', 'print_table']  # from tableformat
 ```
+
+Run `python3 test_import_all.py` in `~/project`. Each of the four symbol checks should print `True`.
