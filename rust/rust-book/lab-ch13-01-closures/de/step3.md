@@ -1,4 +1,4 @@
-# Closure-Typenschlussfolgerung und -Annotation
+# Closure-Typinferenz und -Annotation
 
 Es gibt weitere Unterschiede zwischen Funktionen und Closures. Closures erfordern normalerweise nicht, dass Sie die Typen der Parameter oder des Rückgabewerts wie `fn`-Funktionen annotieren. Typenannotationen sind bei Funktionen erforderlich, weil die Typen Teil einer expliziten Schnittstelle sind, die Ihren Benutzern präsentiert wird. Die strikte Definition dieser Schnittstelle ist wichtig, um sicherzustellen, dass alle übereinstimmen, welche Typen von Werten eine Funktion verwendet und zurückgibt. Closures hingegen werden nicht in einer so offenen Schnittstelle verwendet: Sie werden in Variablen gespeichert und ohne Namensgebung und Offenlegung an die Benutzer unserer Bibliothek verwendet.
 
@@ -55,4 +55,4 @@ error[E0308]: mismatched types
   |                             expected struct `String`, found integer
 ```
 
-Als erstes Mal rufen wir `example_closure` mit dem `String`-Wert auf. Der Compiler leitet dann den Typ von `x` und den Rückgabetyp des Closures als `String` ab. Diese Typen werden dann im Closure in `example_closure festgelegt, und wir erhalten einen Typfehler, wenn wir dann versuchen, einen anderen Typ mit demselben Closure zu verwenden.
+Beim ersten Aufruf von `example_closure` mit dem Wert vom Typ `String` leitet der Compiler den Typ von `x` und den Rückgabetyp des Closures als `String` ab. Diese Typen sind anschließend für den Closure in `example_closure` festgelegt. Ein späterer Aufruf desselben Closures mit einem anderen Typ führt daher zu einem Typfehler.
