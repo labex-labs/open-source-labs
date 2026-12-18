@@ -4,7 +4,7 @@ Wenn eine Klasse keine Elternklasse hat, sieht man manchmal `object` als Basis v
 
 ```python
 class Shape(object):
-...
+    ...
 ```
 
 `object` ist die Elternklasse aller Objekte in Python.

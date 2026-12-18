@@ -113,7 +113,7 @@ Deberías ver la tabla con las columnas formateadas (nuevamente, sujeto al manej
        CAT        150      83.44
       MSFT        200      51.23
         GE         95      40.37
-      MSFT         50       65.10
+      MSFT         50      65.10
        IBM        100      70.44
 --------------------------------------------------------------------
 ```
@@ -184,7 +184,7 @@ Esto debería mostrar una tabla con columnas formateadas y encabezados en mayús
        CAT        150      83.44
       MSFT        200      51.23
         GE         95      40.37
-      MSFT         50       65.10
+      MSFT         50      65.10
        IBM        100      70.44
 ------------------------------------------------------------------
 ```

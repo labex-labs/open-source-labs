@@ -1,6 +1,6 @@
 # Generar un conjunto de datos sintético
 
-Creamos una variable objetivo que es una función no lineal de la característica de entrada. Se agrega ruido que sigue una distribución uniforme estándar.
+En este paso sustituirás los datos anteriores por una función no lineal de una variable y añadirás ruido gaussiano con desviación estándar de 1,35. Los puntos adicionales de 10 a 10,4 extienden la curva más allá del intervalo de entrenamiento.
 
 ```python
 from sklearn.pipeline import make_pipeline
@@ -9,14 +9,14 @@ from sklearn.preprocessing import PolynomialFeatures, StandardScaler
 rng = np.random.RandomState(0)
 n_samples = 110
 
-# ordenar los datos para facilitar la representación posterior
+# sort the data to make plotting easier later
 X = np.sort(-10 * rng.rand(n_samples) + 10)
 noise = rng.normal(0, 1, n_samples) * 1.35
 y = np.sqrt(X) * np.sin(X) + noise
-full_data = pd.DataFrame({"característica de entrada": X, "variable objetivo": y})
+full_data = pd.DataFrame({"input_feature": X, "target": y})
 X = X.reshape((-1, 1))
 
-# extrapolación
+# extrapolation
 X_plot = np.linspace(10, 10.4, 10)
 y_plot = np.sqrt(X_plot) * np.sin(X_plot)
 X_plot = np.concatenate((X, X_plot.reshape((-1, 1))))

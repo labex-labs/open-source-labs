@@ -1,6 +1,6 @@
 # Ajuster les régresseurs
 
-Nous essayons un polynôme de degré 10 pour risquer de surajuster, bien que les modèles linéaires bayésiens régularisent la taille des coefficients du polynôme. Comme `fit_intercept=True` par défaut pour ARDRegression et BayesianRidge, alors PolynomialFeatures ne devrait pas introduire une fonction de biais supplémentaire. En définissant `return_std=True`, les régresseurs bayésiens renvoient l'écart-type de la distribution postérieure pour les paramètres du modèle.
+Dans cette étape, vous allez ajuster deux modèles utilisant des variables polynomiales de degré dix. Par défaut, les régresseurs ajustent une constante ; l'expansion ne comprend donc pas de colonne constante. L'option `return_std=True` renvoie l'écart-type de la distribution prédictive à chaque point de requête.
 
 ```python
 ard_poly = make_pipeline(

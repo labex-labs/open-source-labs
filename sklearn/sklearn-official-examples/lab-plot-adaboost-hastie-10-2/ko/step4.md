@@ -1,10 +1,10 @@
-# 결과 플롯
+# 결과 그래프
 
-마지막으로, 기본 모델과 이산 및 실제 AdaBoost 분류기의 학습 및 테스트 오류를 플롯합니다.
+이 단계에서는 네 가지 오류 곡선을 결정 스텀프 하나와 더 깊은 트리의 테스트 오류와 비교합니다. 같은 약한 학습자 수에서 테스트 곡선을 비교하세요. 학습 오류가 더 낮더라도 테스트 오류가 더 낮다는 보장은 없습니다.
 
 ```python
 import matplotlib.pyplot as plt
-import seaborn as sns
+from matplotlib import colormaps
 
 fig = plt.figure()
 ax = fig.add_subplot(111)
@@ -12,7 +12,7 @@ ax = fig.add_subplot(111)
 ax.plot([1, n_estimators], [dt_stump_err] * 2, "k-", label="Decision Stump Error")
 ax.plot([1, n_estimators], [dt_err] * 2, "k--", label="Decision Tree Error")
 
-colors = sns.color_palette("colorblind")
+colors = colormaps["tab10"].colors
 
 ax.plot(
     np.arange(n_estimators) + 1,
@@ -40,8 +40,8 @@ ax.plot(
 )
 
 ax.set_ylim((0.0, 0.5))
-ax.set_xlabel("약한 학습자의 수")
-ax.set_ylabel("오류율")
+ax.set_xlabel("Number of weak learners")
+ax.set_ylabel("error rate")
 
 leg = ax.legend(loc="upper right", fancybox=True)
 leg.get_frame().set_alpha(0.7)

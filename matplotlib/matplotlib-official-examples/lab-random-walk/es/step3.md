@@ -5,7 +5,7 @@ Definimos una función que actualiza el gráfico para cada fotograma de la anima
 ```python
 def update_lines(num, walks, lines):
     for line, walk in zip(lines, walks):
-        # NOTE: there is no.set_data() for 3 dim data...
+        # NOTE: there is no .set_data() for 3 dim data...
         line.set_data(walk[:num, :2].T)
         line.set_3d_properties(walk[:num, 2])
     return lines

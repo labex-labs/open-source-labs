@@ -1,10 +1,10 @@
 # 結果をプロットする
 
-最後に、ベースラインと離散的な Adaboost 分類器および実際の Adaboost 分類器の訓練エラーとテストエラーをプロットします。
+このステップでは、4本の誤差曲線を、単一の深さ1の決定木（決定株）とより深い決定木のテスト誤差と比較します。弱学習器の数が同じ時点でテスト曲線を比較してください。学習誤差が小さくても、テスト誤差が小さいとは限りません。
 
 ```python
 import matplotlib.pyplot as plt
-import seaborn as sns
+from matplotlib import colormaps
 
 fig = plt.figure()
 ax = fig.add_subplot(111)
@@ -12,7 +12,7 @@ ax = fig.add_subplot(111)
 ax.plot([1, n_estimators], [dt_stump_err] * 2, "k-", label="Decision Stump Error")
 ax.plot([1, n_estimators], [dt_err] * 2, "k--", label="Decision Tree Error")
 
-colors = sns.color_palette("colorblind")
+colors = colormaps["tab10"].colors
 
 ax.plot(
     np.arange(n_estimators) + 1,

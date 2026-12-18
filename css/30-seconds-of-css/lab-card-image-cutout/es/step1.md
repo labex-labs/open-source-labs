@@ -73,7 +73,7 @@ Y aquí está el código CSS correspondiente:
   object-fit: cover;
 }
 
-.card.content {
+.card .content {
   margin: 2rem;
   text-align: center;
   line-height: 1.5;

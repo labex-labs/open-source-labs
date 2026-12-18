@@ -76,9 +76,9 @@ Im selben Terminal führen Sie `ps -ef` aus, um die laufenden Prozesse zu unters
 ```bash
 root@b3ad2a23fab3:/# ps -ef
 UID PID PPID C STIME TTY TIME CMD
-root 1 0 0 20:34? 00:00:00 top
-root 17 0 0 21:06? 00:00:00 bash
-root 27 17 0 21:14? 00:00:00 ps -ef
+root 1 0 0 20:34 ? 00:00:00 top
+root 17 0 0 21:06 ? 00:00:00 bash
+root 27 17 0 21:14 ? 00:00:00 ps -ef
 ```
 
 Sie sollten nur den `top`-Prozess, den `bash`-Prozess und unseren `ps`-Prozess sehen.

@@ -1,11 +1,11 @@
 # Einführung
 
-In diesem Lab führen wir Sie durch ein Beispiel der Verwendung von One-Class SVM zur Neuerungsdetektion. One-Class SVM ist ein unüberwachtes Verfahren, das eine Entscheidungsfunktion zur Neuerungsdetektion lernt: neue Daten werden als ähnlich oder unterschiedlich zum Trainingsset klassifiziert.
+In diesem Lab lernen Sie anhand eines Beispiels, wie eine One-Class-SVM zur Erkennung neuartiger Daten eingesetzt wird. Die One-Class-SVM ist ein unüberwachter Algorithmus, der eine Entscheidungsfunktion lernt. Mit ihr werden neue Daten als ähnlich oder unterschiedlich zur Trainingsmenge eingestuft.
 
-## Tipps für die VM
+## Hinweise zur VM
 
-Nachdem der VM-Start abgeschlossen ist, klicken Sie in der oberen linken Ecke, um zur Registerkarte **Notebook** zu wechseln und Jupyter Notebook für die Übung zu nutzen.
+Sobald die VM gestartet ist, klicken Sie oben links auf die Registerkarte **Notebook**, um zum Üben [Jupyter Notebook](https://support.labex.io/en/labex-vm/jupyter) zu öffnen.
 
-Manchmal müssen Sie einige Sekunden warten, bis Jupyter Notebook vollständig geladen ist. Die Validierung von Vorgängen kann aufgrund von Einschränkungen in Jupyter Notebook nicht automatisiert werden.
+Manchmal dauert es einige Sekunden, bis Jupyter Notebook vollständig geladen ist. Aufgrund der Einschränkungen von Jupyter Notebook lässt sich die Ausführung der Vorgänge nicht automatisiert überprüfen.
 
-Wenn Sie bei der Lernphase Probleme haben, können Sie Labby gerne fragen. Geben Sie nach der Sitzung Feedback, und wir werden das Problem für Sie prompt beheben.
+Wenn beim Lernen Probleme auftreten, können Sie Labby fragen. Geben Sie nach der Sitzung Feedback; wir kümmern uns zeitnah um das Problem.

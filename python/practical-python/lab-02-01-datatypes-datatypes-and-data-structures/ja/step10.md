@@ -15,7 +15,7 @@ s[2]
 >>> f = open('portfolio.csv')
 >>> rows = csv.reader(f)
 >>> next(rows)
-['name','shares', 'price']
+['name', 'shares', 'price']
 >>> row = next(rows)
 >>> row
 ['AA', '100', '32.20']
@@ -29,7 +29,7 @@ s[2]
 >>> cost = row[1] * row[2]
 Traceback (most recent call last):
     File "<stdin>", line 1, in <module>
-TypeError: can't multiply sequence by non-int of type'str'
+TypeError: can't multiply sequence by non-int of type 'str'
 >>>
 ```
 

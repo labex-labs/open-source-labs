@@ -18,7 +18,7 @@ Dans cet exemple, `filename`, `portfolio`, `line`, `fields` et `s` sont des vari
 >>> stocks = read_portfolio('portfolio.csv')
 >>> fields
 Traceback (most recent call last):
-File "<stdin>", line 1, in?
+File "<stdin>", line 1, in ?
 NameError: name 'fields' is not defined
 >>>
 ```

@@ -1,16 +1,16 @@
 # Visualizar os resultados
 
-Finalmente, visualizaremos os resultados do modelo SVM de uma classe. Iremos plotar a fronteira de decisão, os dados de treino, as observações regulares e novas, e as observações novas anormais.
+Nesta etapa, você visualizará os pontos de treinamento, os pontos regulares de teste e as anomalias simuladas. A linha vermelho-escura representa uma pontuação de decisão igual a zero. Observe de que lado dessa linha ficam os pontos dourados e confira as contagens de erros abaixo do gráfico.
 
 ```python
-# Visualizar os resultados
+# Visualize the results
 xx, yy = np.meshgrid(np.linspace(-5, 5, 500), np.linspace(-5, 5, 500))
 Z = clf.decision_function(np.c_[xx.ravel(), yy.ravel()])
 Z = Z.reshape(xx.shape)
 
-plt.title("Detecção de Novidades")
+plt.title("Novelty Detection")
 plt.contourf(xx, yy, Z, levels=np.linspace(Z.min(), 0, 7), cmap=plt.cm.PuBu)
-a = plt.contour(xx, yy, Z, levels=[0], linewidths=2, colors="darkred")
+plt.contour(xx, yy, Z, levels=[0], linewidths=2, colors="darkred")
 plt.contourf(xx, yy, Z, levels=[0, Z.max()], colors="palevioletred")
 
 s = 40
@@ -21,18 +21,18 @@ plt.axis("tight")
 plt.xlim((-5, 5))
 plt.ylim((-5, 5))
 plt.legend(
-    [a.collections[0], b1, b2, c],
+    [Line2D([], [], color="darkred", linewidth=2), b1, b2, c],
     [
-        "fronteira aprendida",
-        "observações de treino",
-        "observações regulares novas",
-        "observações anormais novas",
+        "learned frontier",
+        "training observations",
+        "new regular observations",
+        "new abnormal observations",
     ],
     loc="upper left",
-    prop=matplotlib.font_manager.FontProperties(size=11),
+    fontsize=11,
 )
 plt.xlabel(
-    "erro treino: %d/200 ; erros novos regulares: %d/40 ; erros novos anormais: %d/40"
+    "error train: %d/200 ; errors novel regular: %d/40 ; errors novel abnormal: %d/20"
     % (n_error_train, n_error_test, n_error_outliers)
 )
 plt.show()

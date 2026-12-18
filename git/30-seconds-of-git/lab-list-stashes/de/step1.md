@@ -12,7 +12,7 @@ cd git-playground
 
 ```
 echo "hello,world" > test.txt
-git add.
+git add .
 ```
 
 3. Verwenden Sie den folgenden Befehl, um Ihre Änderungen einzusparen:
@@ -25,7 +25,7 @@ git stash save "Added test.txt"
 
 ```
 echo "hello,labex" > test2.txt
-git add.
+git add .
 ```
 
 5. Verwenden Sie den folgenden Befehl, um Ihre Änderungen einzusparen:

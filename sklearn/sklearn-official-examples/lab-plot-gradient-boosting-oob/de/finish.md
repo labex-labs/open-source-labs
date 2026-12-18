@@ -1,3 +1,3 @@
 # Zusammenfassung
 
-In diesem Lab haben wir gelernt, wie man einen Gradient Boosting Classifier mit Out-of-Bag-Schätzungen implementiert und den besten Iterationszähler mithilfe der Kreuzvalidierung abschätzt. Wir haben auch die besten Iterationszahlen für die Testdaten berechnet und die Ergebnisse grafisch dargestellt, um die Leistung des Modells für verschiedene Iterationszahlen zu visualisieren.
+Sie haben den OOB-Verlust und die Kreuzvalidierung über die Boosting-Stufen hinweg verglichen. Die Anzahl der Stufen haben Sie ausschließlich anhand der Trainingsdaten ausgewählt und das resultierende Modell anschließend auf einem separaten Testsatz bewertet.

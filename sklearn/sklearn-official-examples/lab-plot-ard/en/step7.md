@@ -1,8 +1,9 @@
-# Plotting Polynomial Regressions with Standard Errors of the Scores
+# Plot Polynomial Predictions and Uncertainty
 
-The error bars represent one standard deviation of the predicted gaussian distribution of the query points. Notice that the ARD regression captures the ground truth the best when using the default parameters in both models, but further reducing the `lambda_init` hyperparameter of the Bayesian Ridge can reduce its bias. Finally, due to the intrinsic limitations of a polynomial regression, both models fail when extrapolating.
+In this step, you will shade one predictive standard deviation above and below each mean. Compare both curves with the underlying function, particularly beyond the largest training input. Even a close fit within the observed range can extrapolate poorly.
 
 ```python
+plt.figure()
 ax = sns.scatterplot(
     data=full_data, x="input_feature", y="target", color="black", alpha=0.75
 )
@@ -25,4 +26,5 @@ ax.fill_between(
 )
 ax.legend()
 _ = ax.set_title("Polynomial fit of a non-linear feature")
+plt.show()
 ```

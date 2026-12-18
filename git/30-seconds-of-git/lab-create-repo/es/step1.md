@@ -20,7 +20,7 @@ ls -a my_repo
 Deberías ver los siguientes archivos y directorios:
 
 ```plaintext
-. .. .git
+.  ..  .git
 ```
 
 Los directorios `.` y `..` son directorios especiales que representan el directorio actual y el directorio padre, respectivamente.
@@ -36,7 +36,7 @@ ls -a my_repo/.git
 Deberías ver los siguientes archivos y directorios:
 
 ```plaintext
-. ..  branches  config  description  HEAD  hooks  info  objects  ref
+.  ..  branches  config  description  HEAD  hooks  info  objects  ref
 ```
 
 - El directorio `branches` contiene referencias a las ramas del repositorio.

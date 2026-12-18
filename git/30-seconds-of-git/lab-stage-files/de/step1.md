@@ -40,7 +40,7 @@ git status
 6. Sie können auch alle Änderungen in den Staging-Bereich hinzufügen:
 
 ```shell
-git add.
+git add .
 ```
 
 7. Zeigen Sie erneut den Status des aktuellen Arbeitsverzeichnisses und des Staging-Bereichs an:

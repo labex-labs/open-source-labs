@@ -18,7 +18,7 @@ git config --global user.email "your-email"
 ```shell
 git checkout -b one-branch
 echo "hello,world" > hello.txt
-git add.
+git add .
 git commit -m "add hello.txt"
 ```
 

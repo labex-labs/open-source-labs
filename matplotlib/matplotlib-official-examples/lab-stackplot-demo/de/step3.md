@@ -12,7 +12,7 @@ def gaussian_mixture(x, n=5):
     def add_random_gaussian(a):
         amplitude = 1 / (.1 + np.random.random())
         dx = x[-1] - x[0]
-        x0 = (2 * np.random.random() -.5) * dx
+        x0 = (2 * np.random.random() - .5) * dx
         z = 10 / (.1 + np.random.random()) / dx
         a += amplitude * np.exp(-(z * (x - x0))**2)
     a = np.zeros_like(x)

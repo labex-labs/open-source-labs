@@ -1,3 +1,3 @@
 # Summary
 
-In this lab, we learned how to implement a Gradient Boosting Classifier with out-of-bag estimates and estimate the best number of iterations using cross-validation. We also computed the best number of iterations for the test data and plotted the results to visualize the performance of the model for different numbers of iterations.
+You compared OOB loss and cross-validation across boosting stages. You selected the number of stages using only the training set and evaluated the resulting model on a separate test set.

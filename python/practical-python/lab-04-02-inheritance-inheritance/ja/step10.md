@@ -4,7 +4,7 @@
 
 ```python
 class Shape(object):
-...
+    ...
 ```
 
 `object` は Python のすべてのオブジェクトの親です。

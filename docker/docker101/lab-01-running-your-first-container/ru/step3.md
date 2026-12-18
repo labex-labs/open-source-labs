@@ -47,7 +47,7 @@ docker container run --detach --publish 8081:27017 --name mongo mongo:4.4
 ```bash
 $ docker container ls
 CONTAINER ID IMAGE COMMAND CREATED STATUS PORTS NAMES
-d6777df89fea nginx "nginx -g 'daemon..." Less than a second ago Up 2 seconds 0.0.0.0:8080- nginx > 80/tcp
+d6777df89fea nginx "nginx -g 'daemon ..." Less than a second ago Up 2 seconds 0.0.0.0:8080- nginx > 80/tcp
 ead80a0db505 mongo "docker-entrypoint..." 17 seconds ago Up 19 seconds 0.0.0.0:8081- mongo > 27017/tcp
 af549dccd5cf ubuntu "top" 5 minutes ago Up 5 minutes priceless_kepler
 ```

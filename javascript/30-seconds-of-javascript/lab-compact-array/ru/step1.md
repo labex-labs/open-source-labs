@@ -12,7 +12,7 @@ const compact = (arr) => arr.filter(Boolean);
 
 ```js
 compact([0, 1, false, 2, "", 3, "a", "e" * 23, NaN, "s", 34]);
-// Output: [ 1, 2, 3, 'a','s', 34 ]
+// Output: [ 1, 2, 3, 'a', 's', 34 ]
 ```
 
 Таким образом, используя `Array.prototype.filter()`, вы можете легко создать компактный массив, содержащий только истинные значения.

@@ -27,7 +27,7 @@ Sortie :
 3. Supprime toutes les branches fusionnées :
 
 ```shell
-git branch --merged master | awk '!/^[ *]*$/ &&!/master/ {print $1}' | xargs git branch -d
+git branch --merged master | awk '!/^[ *]*$/ && !/master/ {print $1}' | xargs git branch -d
 ```
 
 4. Liste à nouveau toutes les branches :

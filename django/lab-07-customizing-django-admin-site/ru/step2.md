@@ -9,9 +9,9 @@
 ```python
 from django.contrib import admin
 
-from.models import Choice, Question
+from .models import Choice, Question
 
-#...
+# ...
 admin.site.register(Choice)
 ```
 
@@ -30,7 +30,7 @@ admin.site.register(Choice)
 ```python
 from django.contrib import admin
 
-from.models import Choice, Question
+from .models import Choice, Question
 
 
 class ChoiceInline(admin.StackedInline):
@@ -65,7 +65,7 @@ admin.site.register(Question, QuestionAdmin)
 
 ```python
 class ChoiceInline(admin.TabularInline):
-  ...
+    ...
 ```
 
 При использовании `TabularInline` (вместо `StackedInline`) связанные объекты отображаются в более компактном, табличном формате:

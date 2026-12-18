@@ -18,7 +18,7 @@ Guarda el archivo y vuelve a tu ventana de terminal en el directorio `~/project/
 
 ```bash
 $ rustc main.rs
-$./main
+$ ./main
 Hello, world!
 ```
 

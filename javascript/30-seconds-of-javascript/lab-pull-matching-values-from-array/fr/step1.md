@@ -28,5 +28,5 @@ Vous pouvez utiliser cette fonction pour supprimer des valeurs spécifiques d'un
 ```js
 let myArray = ["a", "b", "c", "d"];
 let pulled = pullAtValue(myArray, ["b", "d"]);
-// myArray = [ 'a', 'c' ], pulled = [ 'b', 'd' ]
+// myArray = [ 'a', 'c' ] , pulled = [ 'b', 'd' ]
 ```

@@ -1,6 +1,6 @@
 # 绘制特征重要性
 
-我们绘制基于树的特征重要性和排列重要性。排列重要性图显示，对某个特征进行排列最多会使准确率下降 `0.012`，这表明没有一个特征是重要的。这与上面计算出的高测试准确率相矛盾：肯定有一些特征是重要的。排列重要性是在训练集上计算的，以显示模型在训练期间对每个特征的依赖程度。
+在本步骤中，你将比较基于树的特征重要性与在训练集上计算的排列重要性。箱线图展示打乱单个特征后模型得分的变化。即使测试准确率很高，得分下降幅度也可能很小，因为其他特征可能包含相似的信息。
 
 ```python
 result = permutation_importance(clf, X_train, y_train, n_repeats=10, random_state=42)
@@ -17,7 +17,7 @@ ax1.set_ylim((0, len(clf.feature_importances_)))
 ax2.boxplot(
     result.importances[perm_sorted_idx].T,
     vert=False,
-    labels=data.feature_names[perm_sorted_idx],
+    tick_labels=data.feature_names[perm_sorted_idx],
 )
 fig.tight_layout()
 plt.show()

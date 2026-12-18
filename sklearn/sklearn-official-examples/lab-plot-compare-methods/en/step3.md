@@ -1,6 +1,6 @@
 # Isomap Embedding
 
-Isomap seeks a lower-dimensional embedding that maintains geodesic distances between all points.
+In this step, you will run Isomap. It estimates distances along the manifold using paths through a neighborhood graph. The value `p=1` selects Manhattan distance for the local metric.
 
 ```python
 isomap = manifold.Isomap(n_neighbors=n_neighbors, n_components=n_components, p=1)

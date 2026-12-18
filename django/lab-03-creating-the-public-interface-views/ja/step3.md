@@ -13,7 +13,7 @@ Django が望むのは、その `~django.http.HttpResponse` だけです。ま�
 ```python
 from django.http import HttpResponse
 
-from.models import Question
+from .models import Question
 
 
 def index(request):
@@ -63,7 +63,7 @@ def index(request):
 from django.http import HttpResponse
 from django.template import loader
 
-from.models import Question
+from .models import Question
 
 
 def index(request):
@@ -94,7 +94,7 @@ python manage.py runserver 0.0.0.0:8080
 ```python
 from django.shortcuts import render
 
-from.models import Question
+from .models import Question
 
 
 def index(request):

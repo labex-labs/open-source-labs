@@ -14,7 +14,7 @@
 あっ！これは望んだ結果ではありません。修正して、`symbols` 変数に `'AAPL,IBM,MSFT,YHOO,SCO,GOOG'` の値が入るようにしてください。
 
 ```python
->>> symbols =?
+>>> symbols = ?
 >>> symbols
 'AAPL,IBM,MSFT,YHOO,SCO,GOOG'
 >>>
@@ -23,7 +23,7 @@
 文字列の先頭に `'HPQ'` を追加します。
 
 ```python
->>> symbols =?
+>>> symbols = ?
 >>> symbols
 'HPQ,AAPL,IBM,MSFT,YHOO,SCO,GOOG'
 >>>

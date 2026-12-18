@@ -8,7 +8,7 @@ Ein Wörterbuch enthält die Instanzdaten, `__dict__`.
 >>> from stock import Stock
 >>> s = Stock('GOOG', 100, 490.1)
 >>> s.__dict__
-{'name' : 'GOOG','shares' : 100, 'price': 490.1 }
+{'name' : 'GOOG', 'shares' : 100, 'price': 490.1 }
 ```
 
 Sie füllen dieses Dict (und die Instanz) bei der Zuweisung an `self`.
@@ -26,7 +26,7 @@ Die Instanzdaten, `self.__dict__`, sehen so aus:
 ```python
 {
     'name': 'GOOG',
-   'shares': 100,
+    'shares': 100,
     'price': 490.1
 }
 ```

@@ -5,7 +5,7 @@ La deuxième propriété de police que nous allons explorer est l'option de styl
 ```python
 # Show style options
 styles = ['normal', 'italic', 'oblique']
-fig.text(0.3, 0.9,'style', fontproperties=heading_font, **alignment)
+fig.text(0.3, 0.9, 'style', fontproperties=heading_font, **alignment)
 for k, style in enumerate(styles):
     font = FontProperties()
     font.set_family('sans-serif')

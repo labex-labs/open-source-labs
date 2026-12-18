@@ -14,7 +14,7 @@ Angenommen, Sie haben ein Git-Repository namens `my-project` und möchten eine S
 ```shell
 git init my-project
 cd my-project
-git submodule add https://github.com/labex-labs/git-playground.git./git-playground
+git submodule add https://github.com/labex-labs/git-playground.git ./git-playground
 ```
 
 Dies ist das Ergebnis nach Abschluss des Labs:

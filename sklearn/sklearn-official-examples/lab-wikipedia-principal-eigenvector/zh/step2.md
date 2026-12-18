@@ -24,7 +24,7 @@ def get_redirects(redirects_filename):
     print("Parsing the NT redirect file")
     for l, line in enumerate(BZ2File(redirects_filename)):
         split = line.split()
-        if len(split)!= 4:
+        if len(split) != 4:
             print("ignoring malformed line: " + line)
             continue
         redirects[short_name(split[0])] = short_name(split[2])

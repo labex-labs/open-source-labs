@@ -12,7 +12,7 @@ Luego, puedes usar la función `compact` para crear un array compacto pasando un
 
 ```js
 compact([0, 1, false, 2, "", 3, "a", "e" * 23, NaN, "s", 34]);
-// Output: [ 1, 2, 3, 'a','s', 34 ]
+// Output: [ 1, 2, 3, 'a', 's', 34 ]
 ```
 
 Al usar `Array.prototype.filter()` de esta manera, puedes crear fácilmente un array compacto que solo contiene valores truthy.

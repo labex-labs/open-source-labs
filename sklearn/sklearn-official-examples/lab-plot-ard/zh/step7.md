@@ -1,8 +1,9 @@
-# 绘制带有分数标准误差的多项式回归
+# 绘制多项式预测和不确定性
 
-误差线表示查询点预测高斯分布的一个标准差。请注意，在两个模型中使用默认参数时，ARD 回归最能捕捉到真实情况，但进一步减小贝叶斯岭的`lambda_init`超参数可以减少其偏差。最后，由于多项式回归的固有局限性，两个模型在外推时都会失败。
+在本步骤中，你将为每个预测均值绘制上下各一个预测标准差的阴影范围。将两条预测曲线与底层函数进行比较，尤其要观察超出最大训练输入值的部分。模型即使在观测范围内拟合得很好，外推结果也可能很差。
 
 ```python
+plt.figure()
 ax = sns.scatterplot(
     data=full_data, x="input_feature", y="target", color="black", alpha=0.75
 )
@@ -25,4 +26,5 @@ ax.fill_between(
 )
 ax.legend()
 _ = ax.set_title("Polynomial fit of a non-linear feature")
+plt.show()
 ```

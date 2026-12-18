@@ -1,13 +1,22 @@
 # 使用交叉验证估计最佳迭代次数
 
-我们可以使用交叉验证来估计最佳迭代次数。我们将使用五折交叉验证，并计算每个迭代次数的负对数损失。
+在本步骤中，你将对训练集使用五折分层交叉验证。每个模型都会在每个阶段产生概率。计算各阶段的平均验证对数损失，并选择损失最低的阶段。数组索引需要加 1，才能得到树的数量。
 
 ```python
-from sklearn.model_selection import cross_val_score
+from sklearn.metrics import log_loss
+from sklearn.model_selection import StratifiedKFold
 
-cv_scores = []
-for i in range(1, params['n_estimators'] + 1):
-    clf.set_params(n_estimators=i)
-    scores = -1 * cross_val_score(clf, X, y, cv=5, scoring='neg_log_loss')
-    cv_scores.append(scores.mean())
+folds = StratifiedKFold(n_splits=5, shuffle=True, random_state=1)
+losses = []
+for train, valid in folds.split(X_train, y_train):
+    model = GradientBoostingClassifier(**params)
+    model.fit(X_train[train], y_train[train])
+    losses.append([
+        log_loss(y_train[valid], probabilities)
+        for probabilities in model.staged_predict_proba(X_train[valid])
+    ])
+
+cv_scores = np.mean(losses, axis=0)
+best_n_estimators = int(np.argmin(cv_scores)) + 1
+print("Selected stages:", best_n_estimators)
 ```

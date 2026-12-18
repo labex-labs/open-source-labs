@@ -1,17 +1,18 @@
-# 주변 로그 - 가능도 시각화
+# 주변 로그 가능도 그래프
 
-두 모델의 주변 로그 - 가능도를 시각화합니다.
+이 단계에서는 모델 적합 중 기록한 주변 로그 가능도 추정값을 그래프로 나타냅니다. 추정기가 반복 한도에 도달하기 전에 멈출 수 있으므로 두 곡선의 길이가 다를 수 있습니다.
 
 ```python
 import numpy as np
 
-ard_scores = -np.array(ard.scores_)
-brr_scores = -np.array(brr.scores_)
+plt.figure()
+ard_scores = np.array(ard.scores_)
+brr_scores = np.array(brr.scores_)
 plt.plot(ard_scores, color="navy", label="ARD")
 plt.plot(brr_scores, color="red", label="BayesianRidge")
-plt.ylabel("로그 - 가능도")
-plt.xlabel("반복 횟수")
-plt.xlim(1, 30)
+plt.ylabel("Log-likelihood")
+plt.xlabel("Iterations")
+plt.xlim(left=0)
 plt.legend()
-_ = plt.title("모델 로그 - 가능도")
+_ = plt.title("Models log-likelihood")
 ```

@@ -11,6 +11,6 @@ iris = datasets.load_iris()
 X = iris.data
 y = iris.target
 
-X = X[y!= 0, :2]
-y = y[y!= 0]
+X = X[y != 0, :2]
+y = y[y != 0]
 ```

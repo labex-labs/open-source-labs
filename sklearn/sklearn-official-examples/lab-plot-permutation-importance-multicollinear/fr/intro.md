@@ -1,11 +1,11 @@
 # Introduction
 
-Ce laboratoire montre comment utiliser l'importance de permutation sur l'ensemble de données du cancer du sein du Wisconsin à l'aide de la fonction `permutation_importance` de `sklearn.inspection`. Le classifieur Random Forest est utilisé pour classifier les données et calculer sa précision sur un ensemble de test. Nous montrerons également comment gérer la multicolinéarité dans les fonctionnalités en utilisant l'agrégation hiérarchique.
+Ce laboratoire montre comment utiliser la fonction `permutation_importance` de `sklearn.inspection` sur le jeu de données du cancer du sein du Wisconsin. Un classifieur Random Forest sert à classer les données et à mesurer son exactitude sur un jeu de test. Nous verrons également comment traiter la multicolinéarité entre les variables à l'aide du clustering hiérarchique.
 
 ## Conseils sur la machine virtuelle
 
-Une fois le démarrage de la machine virtuelle terminé, cliquez dans le coin supérieur gauche pour basculer vers l'onglet **Carnet de notes** pour accéder au carnet Jupyter pour pratiquer.
+Une fois la machine virtuelle démarrée, cliquez dans le coin supérieur gauche pour passer à l'onglet **Notebook** et accéder à [Jupyter Notebook](https://support.labex.io/en/labex-vm/jupyter) pour effectuer les exercices.
 
-Parfois, vous devrez attendre quelques secondes pour que le carnet Jupyter ait fini de charger. La validation des opérations ne peut pas être automatisée en raison des limitations du carnet Jupyter.
+Le chargement de Jupyter Notebook peut parfois prendre quelques secondes. En raison des limites de Jupyter Notebook, les opérations ne peuvent pas être validées automatiquement.
 
-Si vous rencontrez des problèmes pendant l'apprentissage, n'hésitez pas à demander à Labby. Donnez votre feedback après la session, et nous résoudrons rapidement le problème pour vous.
+Si vous rencontrez des difficultés pendant l'exercice, vous pouvez demander de l'aide à Labby. Envoyez-nous vos commentaires après la session et nous nous occuperons rapidement du problème.

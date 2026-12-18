@@ -20,7 +20,7 @@ ls -a my_repo
 你应该会看到以下文件和目录：
 
 ```plaintext
-. .. .git
+.  ..  .git
 ```
 
 `.` 和 `..` 目录是特殊目录，分别表示当前目录和父目录。
@@ -36,7 +36,7 @@ ls -a my_repo/.git
 你应该会看到以下文件和目录：
 
 ```plaintext
-. ..  branches  config  description  HEAD  hooks  info  objects  ref
+.  ..  branches  config  description  HEAD  hooks  info  objects  ref
 ```
 
 - `branches` 目录包含对仓库中分支的引用。

@@ -37,7 +37,7 @@ Para la última parte, tendrás que comprobar que se lance una excepción. Una f
 
 ```python
 class TestStock(unittest.TestCase):
-  ...
+    ...
     def test_bad_shares(self):
          s = stock.Stock('GOOG', 100, 490.1)
          with self.assertRaises(TypeError):

@@ -165,7 +165,7 @@ A baby dog is called a puppy
 一般的に、完全修飾構文は以下のように定義されます。
 
 ```rust
-<Type as Trait>::function(receiver_if_method, next_arg,...);
+<Type as Trait>::function(receiver_if_method, next_arg, ...);
 ```
 
 メソッドではない関連関数の場合、`receiver`はありません。他の引数のリストのみがあります。関数またはメソッドを呼び出すすべての場所で完全修飾構文を使用することができます。ただし、Rust がプログラムの他の情報から把握できる構文の任意の部分を省略することが許されています。同じ名前を使用する複数の実装があり、Rust がどの実装を呼び出したいのかを特定するのに助けが必要な場合にのみ、このより冗長な構文を使用する必要があります。

@@ -48,7 +48,7 @@ Dockerfile перечисляет инструкции, необходимые �
 Передайте `-t`, чтобы присвоить имени вашему образу `python-hello-world`.
 
 ```bash
-docker image build -t python-hello-world.
+docker image build -t python-hello-world .
 ```
 
 Проверьте, что ваш образ появился в списке ваших образов.

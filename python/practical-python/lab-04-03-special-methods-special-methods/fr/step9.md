@@ -5,7 +5,7 @@
 ```python
 >>> import stock
 >>> s = stock.Stock('GOOG', 100, 490.1)
->>> columns = ['name','shares']
+>>> columns = ['name', 'shares']
 >>> for colname in columns:
         print(colname, '=', getattr(s, colname))
 
@@ -34,7 +34,7 @@ Dans le fichier `tableformat.py`, prenez cette idée et développez-la en une fo
       MSFT         50
        IBM        100
 
->>> print_table(portfolio, ['name','shares', 'price'], formatter)
+>>> print_table(portfolio, ['name','shares','price'], formatter)
       name     shares      price
 ---------- ---------- ----------
         AA        100       32.2

@@ -1,69 +1,65 @@
 # En tant que paramètres d'entrée
 
-Alors que Rust choisit généralement comment capturer les variables dynamiquement sans annotation de type, cette ambiguïté n'est pas autorisée lorsqu'on écrit des fonctions. Lorsqu'on prend une closure en tant que paramètre d'entrée, le type complet de la closure doit être annoté à l'aide d'un des `traits`, et ils sont déterminés par ce que la closure fait avec la valeur capturée. Dans l'ordre décroissant de restriction, ils sont :
+Dans cette étape, vous allez associer trois closures aux fonctions qui les appellent. Un paramètre générique `F` peut représenter de nombreux types de closures différents. La contrainte de trait indique comment la fonction peut appeler la closure.
 
-- `Fn` : la closure utilise la valeur capturée par référence (`&T`)
-- `FnMut` : la closure utilise la valeur capturée par référence mutable (`&mut T`)
-- `FnOnce` : la closure utilise la valeur capturée par valeur (`T`)
+- `Fn` autorise les appels par référence partagée. La première closure possède une chaîne et se contente de la lire ; l'appelant peut donc l'invoquer plusieurs fois.
+- `FnMut` autorise les appels par référence mutable. La deuxième closure incrémente un compteur capturé. L'appelant doit pouvoir modifier la closure.
+- `FnOnce` autorise un appel qui consomme la closure. La troisième closure déplace la chaîne qu'elle a capturée en la transmettant à `drop`.
 
-Sur une base variable par variable, le compilateur capturera les variables de la manière la moins restrictive possible.
+Toutes les closures implémentent `FnOnce`. Une closure qui implémente `Fn` implémente aussi `FnMut`. Choisissez une contrainte qui autorise les appels nécessaires. Si une fonction n'appelle son argument qu'une seule fois, `FnOnce` accepte le plus grand éventail de closures.
 
-Par exemple, considérez un paramètre annoté comme `FnOnce`. Cela spécifie que la closure _peut_ capturer par `&T`, `&mut T` ou `T`, mais le compilateur choisira finalement en fonction de la manière dont les variables capturées sont utilisées dans la closure.
-
-Cela est dû au fait que si un déplacement est possible, alors n'importe quel type d'emprunt devrait également être possible. Notez que l'inverse n'est pas vrai. Si le paramètre est annoté comme `Fn`, alors la capture de variables par `&mut T` ou `T` n'est pas autorisée. Cependant, `&T` est autorisée.
-
-Dans l'exemple suivant, essayez d'échanger l'utilisation de `Fn`, `FnMut` et `FnOnce` pour voir ce qui se passe :
+Enregistrez le programme suivant dans `main.rs`.
 
 ```rust
-// Une fonction qui prend une closure en argument et l'appelle.
-// <F> indique que F est un "paramètre de type générique"
-fn apply<F>(f: F) where
-    // La closure prend aucune entrée et ne renvoie rien.
-    F: FnOnce() {
-    // ^ TODO: Essayez de changer ceci en `Fn` ou `FnMut`.
-
-    f();
-}
-
-// Une fonction qui prend une closure et renvoie un `i32`.
-fn apply_to_3<F>(f: F) -> i32 where
-    // La closure prend un `i32` et renvoie un `i32`.
-    F: Fn(i32) -> i32 {
-
+fn apply_to_3<F: Fn(i32) -> i32>(f: &F) -> i32 {
     f(3)
 }
 
+fn call_twice<F: FnMut()>(mut f: F) {
+    f();
+    f();
+}
+
+fn call_once<F: FnOnce()>(f: F) {
+    f();
+}
+
 fn main() {
-    use std::mem;
-
-    let greeting = "hello";
-    // Un type non copiable.
-    // `to_owned` crée des données propriétaires à partir d'un emprunt
-    let mut farewell = "goodbye".to_owned();
-
-    // Capture 2 variables : `greeting` par référence et
-    // `farewell` par valeur.
-    let diary = || {
-        // `greeting` est par référence : nécessite `Fn`.
-        println!("I said {}.", greeting);
-
-        // La mutation force `farewell` à être capturé par
-        // référence mutable. Maintenant nécessite `FnMut`.
-        farewell.push_str("!!!");
-        println!("Then I screamed {}.", farewell);
-        println!("Now I can sleep. zzzzz");
-
-        // Appel manuel de drop force `farewell` à
-        // être capturé par valeur. Maintenant nécessite `FnOnce`.
-        mem::drop(farewell);
+    let label = String::from("Input");
+    let double = move |x| {
+        println!("{}: {}", label, x);
+        2 * x
     };
+    println!("Result: {}", apply_to_3(&double));
+    println!("Again: {}", apply_to_3(&double));
 
-    // Appelez la fonction qui applique la closure.
-    apply(diary);
+    let mut count = 0;
+    call_twice(|| count += 1);
+    println!("Count: {}", count);
 
-    // `double` satisfait la contrainte de trait de `apply_to_3`
-    let double = |x| 2 * x;
-
-    println!("3 doubled: {}", apply_to_3(double));
+    let farewell = String::from("Goodbye");
+    call_once(|| {
+        println!("{}", farewell);
+        drop(farewell);
+    });
 }
 ```
+
+Compilez et exécutez le fichier.
+
+```bash
+rustc main.rs && ./main
+```
+
+Sortie attendue :
+
+```text
+Input: 3
+Result: 6
+Input: 3
+Again: 6
+Count: 2
+Goodbye
+```
+
+Notez que `move` transfère la propriété de `label` à `double` au moment de la création de la closure. Chaque appel emprunte ensuite cette chaîne pour l'afficher ; la closure implémente donc toujours `Fn`. La dernière closure consomme `farewell` lors de son appel et ne peut donc pas être rappelée.

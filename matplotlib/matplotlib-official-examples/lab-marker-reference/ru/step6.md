@@ -3,7 +3,7 @@
 Маркеры можно модифицировать путём передачи преобразования в конструктор MarkerStyle. Следующий пример показывает, как применяется заданная вращение к нескольким формам маркеров.
 
 ```python
-common_style = {k: v for k, v in filled_marker_style.items() if k!= 'marker'}
+common_style = {k: v for k, v in filled_marker_style.items() if k != 'marker'}
 angles = [0, 10, 20, 30, 45, 60, 90]
 
 fig, ax = plt.subplots()

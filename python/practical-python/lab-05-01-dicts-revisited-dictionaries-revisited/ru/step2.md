@@ -7,10 +7,10 @@
 
 x = 42
 def bar():
- ...
+    ...
 
 def spam():
- ...
+    ...
 ```
 
 Если вы просмотрите `foo.__dict__` или `globals()`, то увидите словарь.
@@ -19,6 +19,6 @@ def spam():
 {
     'x' : 42,
     'bar' : <function bar>,
-   'spam' : <function spam>
+    'spam' : <function spam>
 }
 ```

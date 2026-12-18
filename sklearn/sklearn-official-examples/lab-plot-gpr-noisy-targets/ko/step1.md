@@ -1,6 +1,6 @@
-# Dataset Generation
+# 데이터셋 생성
 
-We will generate a synthetic dataset. The true generative process is defined as f(x) = x sin(x).
+합성 데이터 세트를 생성합니다. 실제 데이터를 만들어 내는 참 생성 과정은 f(x) = x sin(x)로 정의됩니다.
 
 ```python
 import numpy as np

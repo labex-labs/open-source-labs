@@ -37,7 +37,7 @@ def read_portfolio(filename):
             record = dict(zip(headers, row))
             stock = {
                 'name' : record['name'],
-               'shares' : int(record['shares']),
+                'shares' : int(record['shares']),
                 'price' : float(record['price'])
             }
             portfolio.append(stock)
@@ -54,7 +54,7 @@ def read_portfolio(filename):
 
 headers = ('Name', 'Shares', 'Price', 'Change')
 print('%10s %10s %10s %10s'  % headers)
-print(('-' * 10 +'') * len(headers))
+print(('-' * 10 + ' ') * len(headers))
 for row in report:
     print('%10s %10d %10.2f %10.2f' % row)
 ...

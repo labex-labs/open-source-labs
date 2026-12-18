@@ -13,7 +13,7 @@ const shallowClone = (obj) => Object.assign({}, obj);
 
 ```js
 const a = { x: true, y: 1 };
-const b = shallowClone(a); // a!== b
+const b = shallowClone(a); // a !== b
 ```
 
 In diesem Beispiel sind `a` und `b` zwei verschiedene Objekte, aber sie haben die gleichen Werte.

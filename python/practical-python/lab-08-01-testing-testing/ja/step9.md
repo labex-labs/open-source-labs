@@ -37,7 +37,7 @@ Ran 1 tests in 0.000s
 
 ```python
 class TestStock(unittest.TestCase):
-  ...
+    ...
     def test_bad_shares(self):
          s = stock.Stock('GOOG', 100, 490.1)
          with self.assertRaises(TypeError):

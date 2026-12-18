@@ -1,6 +1,6 @@
-# 실제 계수와 추정 계수 시각화
+# 실제 계수와 추정 계수 그래프로 비교
 
-각 모델의 계수를 실제 생성 모델의 가중치와 비교합니다.
+이 단계에서는 실제 가중치와 모델이 추정한 가중치를 그래프로 나타냅니다. 히트맵의 각 행에서 정보를 제공하는 특징이 소수에 불과한 모습을 비교해 보세요.
 
 ```python
 import matplotlib.pyplot as plt
@@ -11,11 +11,11 @@ plt.figure(figsize=(10, 6))
 ax = sns.heatmap(
     df.T,
     norm=SymLogNorm(linthresh=10e-4, vmin=-80, vmax=80),
-    cbar_kws={"label": "계수 값"},
+    cbar_kws={"label": "coefficients' values"},
     cmap="seismic_r",
 )
-plt.ylabel("선형 모델")
-plt.xlabel("계수")
+plt.ylabel("linear model")
+plt.xlabel("coefficients")
 plt.tight_layout(rect=(0, 0, 1, 0.95))
-_ = plt.title("모델 계수")
+_ = plt.title("Models' coefficients")
 ```

@@ -1,15 +1,6 @@
-# Isomap Embedding
+# 다차원 척도법
 
-Isomap 은 모든 점 사이의 지오데식 거리를 유지하는 저차원 임베딩을 찾습니다.
-
-```python
-isomap = manifold.Isomap(n_neighbors=n_neighbors, n_components=n_components, p=1)
-S_isomap = isomap.fit_transform(S_points)
-```
-
-# 다차원 스케일링
-
-다차원 스케일링 (MDS) 은 원래 고차원 공간의 거리를 잘 반영하는 저차원 데이터 표현을 찾습니다.
+이 단계에서는 다차원 척도법(MDS)을 실행합니다. MDS는 점 사이의 쌍별 거리를 보존하려고 합니다. 반복 횟수 제한에 도달하면 수렴하기 전에 계산이 멈출 수 있습니다.
 
 ```python
 md_scaling = manifold.MDS(

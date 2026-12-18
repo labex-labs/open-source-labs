@@ -1,6 +1,6 @@
-# Plot number of features vs. cross-validation scores
+# Gráfico do número de recursos vs. pontuações de validação cruzada
 
-We will plot the number of features selected against the cross-validation scores. We will use matplotlib to create the plot.
+Vamos representar o número de recursos selecionados em relação às pontuações de validação cruzada. Usaremos o matplotlib para criar o gráfico.
 
 ```python
 import matplotlib.pyplot as plt

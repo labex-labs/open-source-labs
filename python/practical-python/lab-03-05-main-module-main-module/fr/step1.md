@@ -5,7 +5,7 @@ Dans de nombreux langages de programmation, il existe le concept d'une fonction 
 ```c
 // c / c++
 int main(int argc, char *argv[]) {
-  ...
+    ...
 }
 ```
 
@@ -13,7 +13,7 @@ int main(int argc, char *argv[]) {
 // java
 class myprog {
     public static void main(String args[]) {
-      ...
+        ...
     }
 }
 ```

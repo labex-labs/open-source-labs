@@ -5,7 +5,7 @@ Un dictionnaire est une association de clés à des valeurs. On l'appelle parfoi
 ```python
 s = {
     'name': 'GOOG',
-  'shares': 100,
+    'shares': 100,
     'price': 490.1
 }
 ```

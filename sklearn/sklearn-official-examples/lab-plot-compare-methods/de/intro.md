@@ -1,13 +1,13 @@
 # Einführung
 
-In diesem Lab werden wir verschiedene Manifold Learning-Algorithmen vergleichen, um die nichtlineare Dimensionsreduzierung durchzuführen. Der Zweck hiervon ist es, die Dimension der Datensatzes zu reduzieren, während die wesentlichen Merkmale der ursprünglichen Daten beibehalten werden.
+In diesem Lab vergleichen wir verschiedene Algorithmen des Mannigfaltigkeitslernens zur nichtlinearen Dimensionsreduktion. Dabei soll die Zahl der Dimensionen verringert werden, während die wesentlichen Eigenschaften der ursprünglichen Daten erhalten bleiben.
 
-Wir werden den S-curve-Datensatz verwenden, der ein häufig verwendeter Datensatz zur Dimensionsreduzierung ist. Wir werden Algorithmen wie Locally Linear Embeddings, Isomap Embedding, Multidimensional Scaling, Spectral Embedding und T-distributed Stochastic Neighbor Embedding verwenden.
+Dazu verwenden wir den S-Kurven-Datensatz, ein häufig genutztes Beispiel für Dimensionsreduktion. Wir betrachten unter anderem Locally Linear Embeddings, Isomap, multidimensionale Skalierung, spektrale Einbettung und die t-verteilte stochastische Nachbarschaftseinbettung.
 
-## VM-Tipps
+## Hinweise zur VM
 
-Nachdem die VM gestartet ist, klicken Sie in der oberen linken Ecke, um zur Registerkarte **Notebook** zu wechseln und Jupyter Notebook für die Übung zu nutzen.
+Klicken Sie nach dem Start der VM oben links auf die Registerkarte **Notebook**, um für die Übungen [Jupyter Notebook](https://support.labex.io/en/labex-vm/jupyter) zu öffnen.
 
-Manchmal müssen Sie einige Sekunden warten, bis Jupyter Notebook vollständig geladen ist. Die Validierung von Vorgängen kann aufgrund der Einschränkungen in Jupyter Notebook nicht automatisiert werden.
+Es kann einige Sekunden dauern, bis Jupyter Notebook geladen ist. Aufgrund der Einschränkungen von Jupyter Notebook lässt sich die Ausführung der Vorgänge nicht automatisiert überprüfen.
 
-Wenn Sie bei der Lernphase Probleme haben, können Sie Labby gerne fragen. Geben Sie nach der Sitzung Feedback, und wir werden das Problem für Sie prompt beheben.
+Wenn beim Lernen Probleme auftreten, können Sie Labby fragen. Geben Sie nach der Sitzung Feedback; wir kümmern uns zeitnah um das Problem.

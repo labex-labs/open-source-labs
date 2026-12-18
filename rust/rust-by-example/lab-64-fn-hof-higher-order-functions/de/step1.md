@@ -14,7 +14,7 @@ fn main() {
     // Imperative approach
     // Declare accumulator variable
     let mut acc = 0;
-    // Iterate: 0, 1, 2,... to infinity
+    // Iterate: 0, 1, 2, ... to infinity
     for n in 0.. {
         // Square the number
         let n_squared = n * n;
@@ -32,9 +32,9 @@ fn main() {
     // Functional approach
     let sum_of_squared_odd_numbers: u32 =
         (0..).map(|n| n * n)                             // All natural numbers squared
-            .take_while(|&n_squared| n_squared < upper) // Below upper limit
-            .filter(|&n_squared| is_odd(n_squared))     // That are odd
-            .sum();                                     // Sum them
+             .take_while(|&n_squared| n_squared < upper) // Below upper limit
+             .filter(|&n_squared| is_odd(n_squared))     // That are odd
+             .sum();                                     // Sum them
     println!("functional style: {}", sum_of_squared_odd_numbers);
 }
 ```

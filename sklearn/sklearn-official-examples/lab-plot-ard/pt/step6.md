@@ -1,6 +1,6 @@
 # Ajustar os Regressores
 
-Experimentamos um polinómio de grau 10 para potencialmente sobreajustar, embora os modelos lineares bayesianos regularizem o tamanho dos coeficientes polinomiais. Como `fit_intercept=True` por defeito para ARDRegression e BayesianRidge, então PolynomialFeatures não deve introduzir um recurso de viés adicional. Ao definir `return_std=True`, os regressores bayesianos retornam o desvio padrão da distribuição posterior para os parâmetros do modelo.
+Nesta etapa, você ajustará dois modelos com características polinomiais de grau 10. Por padrão, os regressores ajustam um intercepto; por isso, a expansão não inclui uma coluna constante. Definir `return_std=True` retorna o desvio padrão da distribuição preditiva em cada ponto consultado.
 
 ```python
 ard_poly = make_pipeline(

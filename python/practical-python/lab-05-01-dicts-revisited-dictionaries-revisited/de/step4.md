@@ -21,7 +21,7 @@ Das Wörterbuch befindet sich in `Stock.__dict__`.
 ```python
 {
     'cost': <function>,
-   'sell': <function>,
+    'sell': <function>,
     '__init__': <function>
 }
 ```

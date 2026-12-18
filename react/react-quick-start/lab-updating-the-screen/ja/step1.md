@@ -21,7 +21,7 @@ import { useState } from "react";
 ```js
 function MyButton() {
   const [count, setCount] = useState(0);
-  //...
+  // ...
 ```
 
 `useState` からは 2 つのものが得られます。現在の状態 (`count`) と、それを更新するための関数 (`setCount`) です。名前は何でも良いですが、慣例として `[何か, set何か]` と書きます。

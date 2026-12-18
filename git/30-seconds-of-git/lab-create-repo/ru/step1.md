@@ -20,7 +20,7 @@ ls -a my_repo
 Вы должны увидеть следующие файлы и директории:
 
 ```plaintext
-. .. .git
+.  ..  .git
 ```
 
 Директории `.` и `..` - это специальные директории, которые представляют текущую директорию и родительскую директорию соответственно.
@@ -36,7 +36,7 @@ ls -a my_repo/.git
 Вы должны увидеть следующие файлы и директории:
 
 ```plaintext
-. ..  branches  config  description  HEAD  hooks  info  objects  ref
+.  ..  branches  config  description  HEAD  hooks  info  objects  ref
 ```
 
 - Директория `branches` содержит ссылки на ветки в репозитории.

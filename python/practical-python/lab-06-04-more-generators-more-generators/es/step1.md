@@ -51,7 +51,7 @@ El principal uso de las expresiones generadoras es en código que realiza algún
 f = open('somefile.txt')
 lines = (line for line in f if not line.startswith('#'))
 for line in lines:
-  ...
+    ...
 f.close()
 ```
 

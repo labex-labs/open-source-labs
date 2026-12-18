@@ -1,15 +1,11 @@
-# テストデータの最適な反復回数を計算する
+# 選択したモデルをテストセットで評価する
 
-テストデータの最適な反復回数も計算することができます。テストデータに対する各反復回数について負のログ損失を計算します。
+このステップでは、選択した段階数とすべての学習データを使って、新しいモデルを学習させます。取り分けておいたテストデータで一度だけ評価します。このスコアはモデルの選択過程とは分けて扱います。
 
 ```python
-from sklearn.metrics import log_loss
-import matplotlib.pyplot as plt
-
-test_scores = []
-for i, y_pred in enumerate(clf.staged_predict_proba(X)):
-    score = log_loss(y, y_pred)
-    test_scores.append(score)
-
-best_n_estimators = np.argmin(test_scores) + 1
+selected = dict(params, n_estimators=best_n_estimators)
+final_model = GradientBoostingClassifier(**selected)
+final_model.fit(X_train, y_train)
+test_loss = log_loss(y_test, final_model.predict_proba(X_test))
+print("Test log loss:", round(test_loss, 3))
 ```

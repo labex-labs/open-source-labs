@@ -4,11 +4,11 @@ Souvenez-vous de la manière dont la fonction `dict()` peut facilement créer un
 
 ```python
 >>> headers
-['name','shares', 'price']
+['name', 'shares', 'price']
 >>> converted
 ['AA', 100, 32.2]
 >>> dict(zip(headers, converted))
-{'price': 32.2, 'name': 'AA','shares': 100}
+{'price': 32.2, 'name': 'AA', 'shares': 100}
 >>>
 ```
 
@@ -16,6 +16,6 @@ Bien sûr, si vous maîtrisez les compréhensions de liste, vous pouvez effectue
 
 ```python
 >>> { name: func(val) for name, func, val in zip(headers, types, row) }
-{'price': 32.2, 'name': 'AA','shares': 100}
+{'price': 32.2, 'name': 'AA', 'shares': 100}
 >>>
 ```

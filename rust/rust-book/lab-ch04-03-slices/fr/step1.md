@@ -7,7 +7,7 @@ Voici un petit problème de programmation : écrire une fonction qui prend une c
 Examillons comment écrire la signature de cette fonction sans utiliser de tranches, pour comprendre le problème que les tranches résoudront :
 
 ```rust
-fn first_word(s: &String) ->?
+fn first_word(s: &String) -> ?
 ```
 
 La fonction `first_word` a un paramètre `&String`. Nous ne voulons pas la propriété, donc c'est correct. Mais que devrions-nous renvoyer? Nous n'avons pas vraiment de moyen de parler d'_une partie_ d'une chaîne. Cependant, nous pourrions renvoyer l'index de la fin du mot, indiqué par un espace. Essayons cela, comme montré dans la Liste 4-7.

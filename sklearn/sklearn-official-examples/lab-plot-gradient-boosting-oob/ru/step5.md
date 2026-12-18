@@ -1,14 +1,17 @@
 # Построение графиков результатов
 
-Наконец, мы можем построить графики результатов, чтобы визуализировать производительность модели для различных чисел итераций. Мы построим график, где по оси y будет отрицательный логарифмический лосс, а по оси x - число итераций.
+На этом шаге сравните кривую проверки при кросс-валидации с потерями OOB, записанными первой моделью. Чем меньше значение log loss, тем лучше. Кривая OOB может колебаться, потому что на каждом этапе для оценки используется другая подвыборка. Пунктирная линия показывает этап, выбранный кросс-валидацией.
 
 ```python
+import matplotlib.pyplot as plt
+
+stages = np.arange(1, params["n_estimators"] + 1)
 plt.figure(figsize=(10, 5))
-plt.plot(range(1, params['n_estimators'] + 1), cv_scores, label='CV')
-plt.plot(range(1, params['n_estimators'] + 1), test_scores, label='Test')
-plt.axvline(x=best_n_estimators, color='red', linestyle='--')
-plt.xlabel('Number of iterations')
-plt.ylabel('Negative log-loss')
+plt.plot(stages, cv_scores, label="Five-fold CV")
+plt.plot(stages, clf.oob_scores_, label="OOB")
+plt.axvline(best_n_estimators, color="red", linestyle="--", label="CV choice")
+plt.xlabel("Number of iterations")
+plt.ylabel("Log loss")
 plt.legend()
 plt.show()
 ```

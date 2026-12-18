@@ -8,7 +8,7 @@ from scipy.sparse import csr_matrix
 
 # Creating a sparse matrix with scipy
 arr = np.random.random(size=(1000, 5))
-arr[arr <.9] = 0
+arr[arr < .9] = 0
 sp_arr = csr_matrix(arr)
 
 # Creating a DataFrame from the sparse matrix

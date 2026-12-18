@@ -1,17 +1,11 @@
-# Introduction
+# 소개
 
-This lab will guide you through implementing a Gradient Boosting Classifier with out-of-bag (OOB) estimates using the scikit-learn library in Python. OOB estimates are an alternative to cross-validation estimates and can be computed on-the-fly without the need for repeated model fitting. This lab will cover the following steps:
+이 실습에서는 scikit-learn으로 그래디언트 부스팅 분류기를 학습하고 두 가지 예측 오류 추정 방법을 비교합니다. Out-of-bag(OOB) 추정은 각 부스팅 단계에서 학습에 포함되지 않은 관측값을 사용합니다. 교차 검증은 별도의 폴드로 단계 수를 선택합니다. 최종 모델을 평가하기 전까지 테스트 세트는 사용하지 않습니다.
 
-1. Generate data
-2. Fit classifier with OOB estimates
-3. Estimate best number of iterations using cross-validation
-4. Compute best number of iterations for test data
-5. Plot the results
+## VM 팁
 
-## VM Tips
+VM 시작이 완료되면 왼쪽 위 모서리를 클릭해 **Notebook** 탭으로 전환한 다음, [Jupyter Notebook](https://support.labex.io/en/labex-vm/jupyter)에서 실습을 진행합니다.
 
-After the VM startup is done, click the top left corner to switch to the **Notebook** tab to access [Jupyter Notebook](https://support.labex.io/en/labex-vm/jupyter) for practice.
+Jupyter Notebook이 완전히 로드될 때까지 몇 초 정도 기다려야 할 수 있습니다. Jupyter Notebook의 제한으로 인해 작업 검증은 자동화할 수 없습니다.
 
-Sometimes, you may need to wait a few seconds for Jupyter Notebook to finish loading. The validation of operations cannot be automated because of limitations in Jupyter Notebook.
-
-If you face issues during learning, feel free to ask Labby. Provide feedback after the session, and we will promptly resolve the problem for you.
+학습 중 문제가 생기면 Labby에게 문의해 주세요. 세션이 끝난 뒤 피드백을 보내 주시면 문제를 신속하게 해결하겠습니다.

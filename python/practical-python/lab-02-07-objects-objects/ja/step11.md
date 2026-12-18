@@ -48,7 +48,7 @@ Python ではすべてが _一等公民_ であるため、このようなリス
 >>> row[1] * row[2]
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
-TypeError: can't multiply sequence by non-int of type'str'
+TypeError: can't multiply sequence by non-int of type 'str'
 >>>
 ```
 
@@ -91,7 +91,7 @@ TypeError: can't multiply sequence by non-int of type'str'
 ```python
 >>> r = list(zip(types, row))
 >>> r
-[(<type'str'>, 'AA'), (<type 'int'>, '100'), (<type 'float'>,'32.20')]
+[(<type 'str'>, 'AA'), (<type 'int'>, '100'), (<type 'float'>,'32.20')]
 >>>
 ```
 

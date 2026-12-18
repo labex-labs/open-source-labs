@@ -16,7 +16,7 @@ n_bins = 100
 xx = np.linspace(xmin, xmax, n_bins)
 yy = np.linspace(ymin, ymax, n_bins)
 
-# Generate the blobs. The range of the values is roughly -.0002 to.0002
+# Generate the blobs. The range of the values is roughly -.0002 to .0002
 means_high = [20, 50]
 means_low = [50, 60]
 var = [150, 200]

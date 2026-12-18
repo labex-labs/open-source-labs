@@ -21,7 +21,7 @@ while len(stack) > 0:
 
     # If the left and right child of a node is not the same we have a split
     # node
-    is_split_node = children_left[node_id]!= children_right[node_id]
+    is_split_node = children_left[node_id] != children_right[node_id]
     # If a split node, append left and right children and depth to `stack`
     # so we can loop through them
     if is_split_node:

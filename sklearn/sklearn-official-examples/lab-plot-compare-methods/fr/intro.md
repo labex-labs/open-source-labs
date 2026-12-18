@@ -1,13 +1,13 @@
 # Introduction
 
-Dans ce laboratoire, nous allons comparer différents algorithmes de Manifold Learning pour effectuer une réduction de dimensionnalité non linéaire. Le but de ceci est de réduire la dimensionnalité de l'ensemble de données tout en conservant les caractéristiques essentielles des données originales.
+Dans ce laboratoire, nous comparerons plusieurs algorithmes d'apprentissage sur variété pour réduire la dimension de données de façon non linéaire, tout en préservant leurs caractéristiques essentielles.
 
-Nous utiliserons l'ensemble de données S-curve, qui est un ensemble de données couramment utilisé pour la réduction de dimensionnalité. Nous utiliserons des algorithmes tels que les Embeddings Linéaires Locaux, l'Embeding Isomap, l'Echelle Multidimensionnelle, l'Embeding Spectral et l'Embeding T-distribué de Voisins Stochastiques.
+Nous utiliserons le jeu de données en forme de S, souvent employé pour la réduction de dimension. Nous comparerons notamment les plongements linéaires locaux, Isomap, le positionnement multidimensionnel, le plongement spectral et t-SNE (plongement de voisinage stochastique à distribution t).
 
-## Conseils sur la VM
+## Conseils sur la machine virtuelle
 
-Une fois le démarrage de la VM terminé, cliquez dans le coin supérieur gauche pour basculer vers l'onglet **Notebook** pour accéder à Jupyter Notebook pour la pratique.
+Une fois la machine virtuelle démarrée, cliquez dans le coin supérieur gauche pour passer à l'onglet **Notebook** et accéder à [Jupyter Notebook](https://support.labex.io/en/labex-vm/jupyter) pour effectuer les exercices.
 
-Parfois, vous devrez peut-être attendre quelques secondes pour que Jupyter Notebook ait fini de charger. La validation des opérations ne peut pas être automatisée en raison des limites de Jupyter Notebook.
+Le chargement de Jupyter Notebook peut parfois prendre quelques secondes. En raison des limites de Jupyter Notebook, les opérations ne peuvent pas être validées automatiquement.
 
-Si vous rencontrez des problèmes pendant l'apprentissage, n'hésitez pas à demander à Labby. Donnez des commentaires après la session, et nous résoudrons rapidement le problème pour vous.
+Si vous rencontrez des difficultés pendant l'exercice, vous pouvez demander de l'aide à Labby. Envoyez-nous vos commentaires après la session et nous nous occuperons rapidement du problème.

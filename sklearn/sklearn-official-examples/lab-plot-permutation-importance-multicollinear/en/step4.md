@@ -1,9 +1,9 @@
 # Pick a Threshold to Group Features into Clusters
 
-We manually pick a threshold by visual inspection of the dendrogram to group our features into clusters and choose a feature from each cluster to keep, select those features from our dataset, and train a new random forest. The test accuracy of the new random forest did not change much compared to the random forest trained on the complete dataset.
+In this step, you will cut the dendrogram at distance `0.2` and keep the first feature in each cluster. Fit a fresh random forest using those columns. Compare the printed accuracy with the full model on the same test split. A similar score on this split does not guarantee the same result on new data.
 
 ```python
-cluster_ids = hierarchy.fcluster(dist_linkage, 1, criterion="distance")
+cluster_ids = hierarchy.fcluster(dist_linkage, 0.2, criterion="distance")
 cluster_id_to_feature_ids = defaultdict(list)
 for idx, cluster_id in enumerate(cluster_ids):
     cluster_id_to_feature_ids[cluster_id].append(idx)

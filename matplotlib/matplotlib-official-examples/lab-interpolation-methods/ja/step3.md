@@ -3,7 +3,7 @@
 画像を表示する際に使用したい補間方法のリストを定義します。
 
 ```python
-methods = [None, 'none', 'nearest', 'bilinear', 'bicubic','spline16',
+methods = [None, 'none', 'nearest', 'bilinear', 'bicubic', 'spline16',
            'spline36', 'hanning', 'hamming', 'hermite', 'kaiser', 'quadric',
-           'catrom', 'gaussian', 'bessel','mitchell','sinc', 'lanczos']
+           'catrom', 'gaussian', 'bessel', 'mitchell', 'sinc', 'lanczos']
 ```

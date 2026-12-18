@@ -26,7 +26,7 @@ echo "hello,world" >> file1.txt
 4. Nachdem du die Änderungen vorgenommen hast, stagiere sie mit dem Befehl `git add`:
 
 ```shell
-git add.
+git add .
 ```
 
 5. Bestätige die Änderungen mit dem Befehl `git commit`:

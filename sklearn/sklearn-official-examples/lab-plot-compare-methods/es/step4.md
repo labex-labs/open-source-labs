@@ -1,6 +1,6 @@
-# Estandarización Multidimensional
+# Escalamiento multidimensional
 
-La Estandarización Multidimensional (MDS) busca una representación de baja dimensión de los datos en la que las distancias respeten adecuadamente las distancias en el espacio de alta dimensión original.
+En este paso ejecutarás el escalamiento multidimensional (MDS), que intenta conservar las distancias entre pares de puntos. El límite de iteraciones acota el cálculo y puede detenerlo antes de que converja.
 
 ```python
 md_scaling = manifold.MDS(

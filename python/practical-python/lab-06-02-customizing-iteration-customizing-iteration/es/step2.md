@@ -69,7 +69,7 @@ Cuando el generador finalmente devuelve, la iteración lanza un error.
 1
 >>> x.__next__()
 Traceback (most recent call last):
-File "<stdin>", line 1, in? StopIteration
+File "<stdin>", line 1, in ? StopIteration
 >>>
 ```
 

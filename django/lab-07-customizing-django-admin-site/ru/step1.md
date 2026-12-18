@@ -9,7 +9,7 @@
 ```python
 from django.contrib import admin
 
-from.models import Question
+from .models import Question
 
 
 class QuestionAdmin(admin.ModelAdmin):
@@ -41,7 +41,7 @@ python manage.py runserver
 ```python
 from django.contrib import admin
 
-from.models import Question
+from .models import Question
 
 
 class QuestionAdmin(admin.ModelAdmin):

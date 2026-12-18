@@ -28,7 +28,7 @@ git checkout -b feature-branch
 
 ```shell
 echo "This is a new line." >> README.md
-git add.
+git add .
 git commit -am "Add new line to README.md"
 ```
 

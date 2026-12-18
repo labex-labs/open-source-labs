@@ -1,11 +1,14 @@
-# Import necessary libraries and generate data
+# Importar bibliotecas necessárias e gerar dados
 
-The first step is to import the necessary libraries and generate data. We will use numpy and matplotlib for generating and visualizing data, and scikit-learn for building the one-class SVM model.
+Nesta etapa, você gerará com NumPy dois agrupamentos de pontos de treinamento. Execute as células em ordem, em um único notebook. Os pontos regulares de teste vêm da mesma distribuição. Os pontos amostrados uniformemente simulam anomalias, embora alguns possam cair dentro dos agrupamentos.
 
 ```python
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn import svm
+from matplotlib.lines import Line2D
+
+np.random.seed(42)
 
 # Generate train data
 X = 0.3 * np.random.randn(100, 2)

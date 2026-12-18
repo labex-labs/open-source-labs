@@ -1,6 +1,6 @@
-# Calculer l'erreur sur le test
+# Calculer l'erreur sur le jeu de test
 
-Maintenant, calculons l'erreur sur le test des classifieurs AdaBoost discret et réel pour chaque nouveau arbre simple ajouté à l'ensemble dans `n_estimators`.
+Dans cette étape, vous allez utiliser les prédictions par étape pour calculer l'erreur d'entraînement et l'erreur de test après l'ajout de chaque arbre à l'ensemble. La perte zéro-un correspond ici à la proportion d'échantillons mal classés.
 
 ```python
 import numpy as np

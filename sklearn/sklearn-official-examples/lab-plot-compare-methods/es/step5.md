@@ -1,10 +1,10 @@
-# Embedding Espectral para Reducción de Dimensionalidad No Lineal
+# Embedding espectral para la reducción dimensional no lineal
 
-Esta implementación utiliza Mapas Eigen Laplacianos, que encuentra una representación de baja dimensión de los datos utilizando una descomposición espectral del Laplaciano del grafo.
+En este paso usarás embedding espectral, que representa los puntos en dos dimensiones mediante los vectores propios del laplaciano de un grafo.
 
 ```python
 spectral = manifold.SpectralEmbedding(
-    n_components=n_components, n_neighbors=n_neighbors
+    n_components=n_components, n_neighbors=n_neighbors, random_state=0
 )
 S_spectral = spectral.fit_transform(S_points)
 ```

@@ -10,7 +10,7 @@ y = 10. * np.sin(2 * np.pi * 4 * t) + 5. * np.sin(2 * np.pi * 4.25 * t)
 y = y + np.random.randn(*t.shape)
 
 fig, axs = plt.subplot_mosaic([
-    ['signal','signal','signal'],
+    ['signal', 'signal', 'signal'],
     ['zero padding', 'block size', 'overlap'],
 ], layout='constrained')
 
@@ -36,7 +36,7 @@ axs['overlap'].set_ylabel('')
 axs['overlap'].set_title('overlap')
 
 for title, ax in axs.items():
-    if title =='signal':
+    if title == 'signal':
         continue
 
     ax.set_title(title)

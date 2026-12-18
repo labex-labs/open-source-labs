@@ -9,7 +9,7 @@ Python обращается к списку путей (`sys.path`), когда 
   '',
   '/usr/local/lib/python36/python36.zip',
   '/usr/local/lib/python36',
-...
+  ...
 ]
 ```
 

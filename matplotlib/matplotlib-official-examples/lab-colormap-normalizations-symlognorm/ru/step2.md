@@ -13,7 +13,7 @@ Z1 = rbf(X + 0.5, Y + 0.5)
 Z2 = rbf(X - 0.5, Y - 0.5)
 Z = gain * Z1 - Z2
 
-shadeopts = {'cmap': 'PRGn','shading': 'gouraud'}
+shadeopts = {'cmap': 'PRGn', 'shading': 'gouraud'}
 colormap = 'PRGn'
 lnrwidth = 0.5
 ```

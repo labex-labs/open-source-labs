@@ -65,7 +65,7 @@ Une fois que vous lisez les lignes d'un fichier, vous pouvez commencer à effect
 >>> f = open('portfolio.csv', 'rt')
 >>> headers = next(f).split(',')
 >>> headers
-['name','shares', 'price\n']
+['name', 'shares', 'price\n']
 >>> for line in f:
     row = line.split(',')
     print(row)

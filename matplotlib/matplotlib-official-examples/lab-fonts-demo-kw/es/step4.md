@@ -4,7 +4,7 @@ A continuación, mostraremos las diferentes variantes de fuente disponibles en M
 
 ```python
 fig.text(0.5, 0.9, 'variant', **alignment)
-variants = ['normal','small-caps']
+variants = ['normal', 'small-caps']
 for k, variant in enumerate(variants):
     fig.text(0.5, yp[k], variant, family='serif', variant=variant, **alignment)
 ```

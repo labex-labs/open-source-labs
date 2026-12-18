@@ -6,7 +6,7 @@
 lock = Lock()
 with lock:
     # lock acquired
-  ...
+    ...
 # lock released
 ```
 
@@ -15,7 +15,7 @@ with lock:
 ```python
 with open(filename) as f:
     # Use the file
-  ...
+    ...
 # File closed
 ```
 

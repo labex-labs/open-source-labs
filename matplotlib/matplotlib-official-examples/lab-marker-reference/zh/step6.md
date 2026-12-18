@@ -3,7 +3,7 @@
 可以通过将一个变换传递给 `MarkerStyle` 构造函数来修改标记。以下示例展示了如何将给定的旋转应用于几种标记形状。
 
 ```python
-common_style = {k: v for k, v in filled_marker_style.items() if k!= 'marker'}
+common_style = {k: v for k, v in filled_marker_style.items() if k != 'marker'}
 angles = [0, 10, 20, 30, 45, 60, 90]
 
 fig, ax = plt.subplots()

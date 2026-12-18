@@ -3,7 +3,7 @@
 La función `zip` toma múltiples secuencias y crea un iterador que las combina.
 
 ```python
-columns = ['name','shares', 'price']
+columns = ['name', 'shares', 'price']
 values = ['GOOG', 100, 490.1 ]
 pairs = zip(columns, values)
 # ('name','GOOG'), ('shares',100), ('price',490.1)
@@ -13,7 +13,7 @@ Para obtener el resultado, debes iterar. Puedes usar múltiples variables para d
 
 ```python
 for column, value in pairs:
- ...
+    ...
 ```
 
 Un uso común de `zip` es crear pares clave/valor para construir diccionarios.

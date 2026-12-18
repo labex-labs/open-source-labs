@@ -1,13 +1,13 @@
-# Ajustar el modelo de one-class SVM
+# Ajustar el modelo SVM de una clase
 
-A continuación, ajustaremos el modelo de one-class SVM a los datos generados.
+En este paso ajustarás `OneClassSVM` usando únicamente los puntos de entrenamiento. Utiliza el modelo ajustado para predecir las etiquetas de los tres arrays. La etiqueta `1` indica un punto interno (inlier) y `-1` indica un valor atípico (outlier).
 
 ```python
-# Ajustar el modelo
+# Fit the model
 clf = svm.OneClassSVM(nu=0.1, kernel="rbf", gamma=0.1)
 clf.fit(X_train)
 
-# Predecir las etiquetas para los datos de entrenamiento, las observaciones novedosas regulares y las observaciones novedosas anormales
+# Predict the labels for the training data, regular novel observations, and abnormal novel observations
 y_pred_train = clf.predict(X_train)
 y_pred_test = clf.predict(X_test)
 y_pred_outliers = clf.predict(X_outliers)

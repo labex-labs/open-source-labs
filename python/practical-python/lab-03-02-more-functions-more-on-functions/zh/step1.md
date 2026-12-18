@@ -4,7 +4,7 @@
 
 ```python
 def read_prices(filename, debug):
- ...
+    ...
 ```
 
 你可以使用位置参数调用该函数：

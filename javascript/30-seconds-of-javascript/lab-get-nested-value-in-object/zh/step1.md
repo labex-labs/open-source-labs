@@ -34,7 +34,7 @@ const data = {
 然后，使用 JSON 对象和所需的键调用 `dig` 函数：
 
 ```js
-dig(data, "level3"); //'some data'
+dig(data, "level3"); // 'some data'
 dig(data, "level4"); // undefined
 ```
 

@@ -9,8 +9,8 @@ from matplotlib.patches import Rectangle
 fig, ax = plt.subplots()
 
 # Build a rectangle in axes coords
-left, width =.25,.5
-bottom, height =.25,.5
+left, width = .25, .5
+bottom, height = .25, .5
 right = left + width
 top = bottom + height
 p = Rectangle((left, bottom), width, height, fill=False)

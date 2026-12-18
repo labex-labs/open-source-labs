@@ -3,7 +3,7 @@
 `~.axes.Axes.ticklabel_format`を使ったさまざまな設定を示すために、3 つのグラフ用のデータを生成します。
 
 ```python
-x = np.arange(0, 1,.01)
+x = np.arange(0, 1, .01)
 
 # Plot 1
 plot1_x = x * 1e5 + 1e10

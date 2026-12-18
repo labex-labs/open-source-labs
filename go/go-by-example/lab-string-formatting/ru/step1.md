@@ -17,7 +17,7 @@ type: main.point
 bool: true
 int: 123
 bin: 1110
-char:!
+char: !
 hex: 1c8
 float1: 78.900000
 float2: 1.234000e+08

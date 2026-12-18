@@ -6,7 +6,7 @@
 def funcname(args):
   statement
   statement
-...
+  ...
   return result
 ```
 

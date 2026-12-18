@@ -7,6 +7,6 @@ class AnnotatedCursor(Cursor):
     """
     A crosshair cursor like `~matplotlib.widgets.Cursor` with a text showing \
     the current coordinates.
-   ...
+    ...
     """
 ```

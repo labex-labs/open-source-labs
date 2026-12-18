@@ -1,6 +1,6 @@
-# Synthetisches Dataset generieren
+# Synthetischen Datensatz erzeugen
 
-Wir generieren ein synthetisches Dataset, in dem `X` und `y` linear verknüpft sind. Zehn der Features von `X` werden verwendet, um `y` zu generieren. Die anderen Features sind bei der Vorhersage von `y` nicht nützlich. Darüber hinaus generieren wir ein Dataset, bei dem `n_samples == n_features`. Ein solcher Einstellung ist für ein OLS-Modell herausfordernd und kann möglicherweise zu beliebig großen Gewichten führen. Ein Vorwissen über die Gewichte und eine Strafe mildern das Problem. Schließlich wird gaussian Rauschen hinzugefügt.
+In diesem Schritt erzeugen Sie 100 Stichproben mit jeweils 100 Merkmalen. Nur zehn Merkmale tragen zum Zielwert bei, bevor gaußsches Rauschen hinzugefügt wird. Führen Sie alle Zellen der Reihe nach mit scikit-learn 1.3 oder höher sowie pandas, NumPy, Matplotlib und seaborn aus. Da die Zahl der Merkmale im Verhältnis zur Stichprobenzahl hoch ist, können die Kleinste-Quadrate-Schätzungen instabil sein.
 
 ```python
 from sklearn.datasets import make_regression

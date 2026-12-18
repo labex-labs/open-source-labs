@@ -14,7 +14,7 @@ Versuchen Sie die folgende Anweisung, die ein neues Symbol "GOOG" am Ende von `s
 Ups! Das war nicht das, was Sie wollten. Beheben Sie es, so dass die Variable `symbols` den Wert `'AAPL,IBM,MSFT,YHOO,SCO,GOOG'` enthält.
 
 ```python
->>> symbols =?
+>>> symbols = ?
 >>> symbols
 'AAPL,IBM,MSFT,YHOO,SCO,GOOG'
 >>>
@@ -23,7 +23,7 @@ Ups! Das war nicht das, was Sie wollten. Beheben Sie es, so dass die Variable `s
 Fügen Sie `'HPQ'` am Anfang der Zeichenkette hinzu:
 
 ```python
->>> symbols =?
+>>> symbols = ?
 >>> symbols
 'HPQ,AAPL,IBM,MSFT,YHOO,SCO,GOOG'
 >>>

@@ -1,6 +1,6 @@
-# Lokale lineare Einbettungen
+# Lokal lineare Einbettungen
 
-Lokale lineare Einbettung (LLE) ist eine Reihe lokaler Hauptkomponentenanalysen, die global verglichen werden, um die beste nichtlineare Einbettung zu finden. Wir werden vier verschiedene Methoden der LLE verwenden, nämlich Standard, Lokale Tangentialraumausrichtung, Hessische Eigenkarte und Modifizierte lokale lineare Einbettung.
+In diesem Schritt führen Sie vier Varianten der lokal linearen Einbettung (LLE) aus. Jede nutzt benachbarte Punkte, um eine Darstellung in niedrigerer Dimension zu lernen. Vergleichen Sie im abschließenden Diagramm die Standardvariante sowie die Ausrichtung lokaler Tangentialräume (LTSA), die Hessian- und die modifizierte Variante.
 
 ```python
 params = {

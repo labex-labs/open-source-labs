@@ -20,7 +20,7 @@ ls -a my_repo
 Sie sollten die folgenden Dateien und Verzeichnisse sehen:
 
 ```plaintext
-. .. .git
+.  ..  .git
 ```
 
 Das Verzeichnis `.` und `..` sind spezielle Verzeichnisse, die das aktuelle Verzeichnis und das übergeordnete Verzeichnis darstellen.
@@ -36,7 +36,7 @@ ls -a my_repo/.git
 Sie sollten die folgenden Dateien und Verzeichnisse sehen:
 
 ```plaintext
-. ..  branches  config  description  HEAD  hooks  info  objects  ref
+.  ..  branches  config  description  HEAD  hooks  info  objects  ref
 ```
 
 - Das Verzeichnis `branches` enthält Verweise auf die Branches im Repository.

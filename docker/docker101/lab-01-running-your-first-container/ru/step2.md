@@ -76,9 +76,9 @@ root@b3ad2a23fab3:/#
 ```bash
 root@b3ad2a23fab3:/# ps -ef
 UID PID PPID C STIME TTY TIME CMD
-root 1 0 0 20:34? 00:00:00 top
-root 17 0 0 21:06? 00:00:00 bash
-root 27 17 0 21:14? 00:00:00 ps -ef
+root 1 0 0 20:34 ? 00:00:00 top
+root 17 0 0 21:06 ? 00:00:00 bash
+root 27 17 0 21:14 ? 00:00:00 ps -ef
 ```
 
 Вы должны увидеть только процесс `top`, процесс `bash` и наш процесс `ps`.

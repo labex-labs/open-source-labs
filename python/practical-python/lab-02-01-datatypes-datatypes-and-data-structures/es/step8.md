@@ -5,7 +5,7 @@ Un diccionario es una asignación de claves a valores. A veces también se le ll
 ```python
 s = {
     'name': 'GOOG',
-   'shares': 100,
+    'shares': 100,
     'price': 490.1
 }
 ```

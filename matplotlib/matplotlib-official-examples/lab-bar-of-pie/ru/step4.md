@@ -5,7 +5,7 @@
 ```python
 # bar chart parameters
 bottom = 1
-width =.2
+width = .2
 
 # Adding from the top matches the legend.
 for j, (height, label) in enumerate(reversed([*zip(age_ratios, age_labels)])):

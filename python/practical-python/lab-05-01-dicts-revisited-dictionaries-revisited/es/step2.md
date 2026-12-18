@@ -7,10 +7,10 @@ Dentro de un módulo, un diccionario contiene todas las variables y funciones gl
 
 x = 42
 def bar():
-  ...
+    ...
 
 def spam():
-  ...
+    ...
 ```
 
 Si inspeccionas `foo.__dict__` o `globals()`, verás el diccionario.
@@ -19,6 +19,6 @@ Si inspeccionas `foo.__dict__` o `globals()`, verás el diccionario.
 {
     'x' : 42,
     'bar' : <function bar>,
-   'spam' : <function spam>
+    'spam' : <function spam>
 }
 ```

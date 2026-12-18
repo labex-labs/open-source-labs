@@ -16,7 +16,7 @@ Para eliminar el submódulo `sha1collisiondetection` del repositorio, sigue esto
    ```
 3. Ejecuta el siguiente comando para eliminar el directorio del submódulo `sha1collisiondetection`:
    ```
-   rm -rf.git/modules/sha1collisiondetection
+   rm -rf .git/modules/sha1collisiondetection
    ```
 4. Ejecuta el siguiente comando para eliminar el árbol de trabajo del submódulo `sha1collisiondetection`:
    ```

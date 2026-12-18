@@ -44,13 +44,13 @@ where
 
         if percentage_of_max >= 1.0 {
             self.messenger
-             .send("Error: You are over your quota!");
+                .send("Error: You are over your quota!");
         } else if percentage_of_max >= 0.9 {
             self.messenger
-             .send("Urgent: You're at 90% of your quota!");
+                .send("Urgent: You're at 90% of your quota!");
         } else if percentage_of_max >= 0.75 {
             self.messenger
-             .send("Warning: You're at 75% of your quota!");
+                .send("Warning: You're at 75% of your quota!");
         }
     }
 }
@@ -151,8 +151,8 @@ mod tests {
     impl Messenger for MockMessenger {
         fn send(&self, message: &str) {
             self.sent_messages
-              3.borrow_mut()
-               .push(String::from(message));
+              3 .borrow_mut()
+                .push(String::from(message));
         }
     }
 

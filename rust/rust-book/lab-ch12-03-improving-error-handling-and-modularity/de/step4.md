@@ -18,7 +18,7 @@ fn main() {
     println!("In file {}", 3 config.file_path);
 
     let contents = fs::read_to_string(4 config.file_path)
-       .expect("Should have been able to read the file");
+        .expect("Should have been able to read the file");
 
     --snip--
 }

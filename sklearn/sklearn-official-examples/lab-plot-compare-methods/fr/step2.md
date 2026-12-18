@@ -1,6 +1,6 @@
-# Embeddings Linéaires Locaux
+# Plongements linéaires locaux
 
-L'Embedding Linéaire Local (Locally Linear Embedding - LLE) est une série d'Analyses en Composantes Principales locales qui sont comparées globalement pour trouver la meilleure non-linéaire embedding. Nous utiliserons quatre méthodes différentes de LLE, soit la Standard, l'Ajustement de l'espace tangent local, la Carte d'eigenvaleur de Hessian et l'Embedding Linéaire Local Modifié.
+Dans cette étape, vous allez exécuter quatre variantes du plongement linéaire local (LLE). Chacune utilise les points voisins pour apprendre une représentation de dimension inférieure. Comparez les variantes standard, l'alignement de l'espace tangent local, de Hessian et modifiée dans le graphique final.
 
 ```python
 params = {

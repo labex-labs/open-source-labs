@@ -1,6 +1,6 @@
 # Calcular o erro de teste
 
-Agora, vamos calcular o erro de teste dos classificadores AdaBoost discretos e reais para cada novo "stump" em `n_estimators` adicionado ao conjunto.
+Nesta etapa, você usará previsões por estágio para calcular os erros de treinamento e teste após a adição de cada árvore rasa ao conjunto. A perda zero-um corresponde à proporção de amostras classificadas incorretamente.
 
 ```python
 import numpy as np

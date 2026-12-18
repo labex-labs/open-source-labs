@@ -17,9 +17,9 @@ class MenuItem(artist.Artist):
         self.props = props if props is not None else ItemProperties()
         self.hoverprops = (
             hoverprops if hoverprops is not None else ItemProperties())
-        if self.props.fontsize!= self.hoverprops.fontsize:
+        if self.props.fontsize != self.hoverprops.fontsize:
             raise NotImplementedError(
-               'support for different font sizes not implemented')
+                'support for different font sizes not implemented')
 
         self.on_select = on_select
 
@@ -62,7 +62,7 @@ class MenuItem(artist.Artist):
         Update the hover status of event and return whether it was changed.
         """
         b, _ = self.rect.contains(event)
-        changed = (b!= self.hover)
+        changed = (b != self.hover)
         if changed:
             self.set_hover_props(b)
         self.hover = b

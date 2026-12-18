@@ -1,6 +1,6 @@
 # Calculate the number of errors
 
-We will calculate the number of errors made by the model on the training data, regular novel observations, and abnormal novel observations.
+In this step, you will count rejected training points, rejected regular test points and simulated anomalies classified as inliers. Compare each count with the size of its own dataset.
 
 ```python
 # Count the number of errors

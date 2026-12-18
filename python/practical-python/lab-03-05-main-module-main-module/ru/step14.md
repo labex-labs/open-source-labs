@@ -3,7 +3,7 @@
 Измените программы `report.py` и `pcost.py` так, чтобы они могли выполняться как скрипты в командной строке:
 
 ```bash
-$./report.py portfolio.csv prices.csv
+$ ./report.py portfolio.csv prices.csv
 Name Shares Price Change
 ---------- ---------- ---------- ----------
 AA 100 9.22 -22.98
@@ -14,6 +14,6 @@ GE 95 13.48 -26.89
 MSFT 50 20.89 -44.21
 IBM 100 106.28 35.84
 
-$./pcost.py portfolio.csv
+$ ./pcost.py portfolio.csv
 Total cost: 44671.15
 ```

@@ -32,7 +32,7 @@ Et voici le code CSS :
   font-family: sans-serif;
 }
 
-.input-box.prefix {
+.input-box .prefix {
   font-weight: 300;
   font-size: 14px;
   color: #999;

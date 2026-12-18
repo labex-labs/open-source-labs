@@ -6,10 +6,10 @@ Maintenant, abordons la vue de détail des questions - la page qui affiche le te
 from django.http import Http404
 from django.shortcuts import render
 
-from.models import Question
+from .models import Question
 
 
-#...
+# ...
 def detail(request, question_id):
     try:
         question = Question.objects.get(pk=question_id)
@@ -35,10 +35,10 @@ Il est très courant d'utiliser `~django.db.models.query.QuerySet.get` et de lev
 ```python
 from django.shortcuts import get_object_or_404, render
 
-from.models import Question
+from .models import Question
 
 
-#...
+# ...
 def detail(request, question_id):
     question = get_object_or_404(Question, pk=question_id)
     return render(request, "polls/detail.html", {"question": question})

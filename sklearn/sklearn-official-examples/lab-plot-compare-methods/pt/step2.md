@@ -1,6 +1,6 @@
-# Locally Linear Embeddings
+# Incorporações localmente lineares
 
-O embedding localmente linear (LLE) é uma série de Análises de Componentes Principais locais que são globalmente comparadas para encontrar o melhor embedding não linear. Usaremos quatro métodos diferentes de LLE, ou seja, Padrão, alinhamento de espaço tangente local, eigenmap hessiano e embedding localmente linear modificado.
+Nesta etapa, você executará quatro variantes de incorporação localmente linear (LLE). Cada uma usa pontos vizinhos para aprender uma representação de baixa dimensão. Compare as versões padrão, de alinhamento do espaço tangente local, de Hessiana e modificada no gráfico final.
 
 ```python
 params = {

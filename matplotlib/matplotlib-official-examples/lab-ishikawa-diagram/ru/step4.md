@@ -84,7 +84,7 @@ def draw_body(data: dict):
     for index, problem in enumerate(data.values()):
         top_row = True
         cause_arrow_y = 1.7
-        if index % 2!= 0:
+        if index % 2 != 0:
             top_row = False
             y_prob_angle = -16
             cause_arrow_y = -1.7

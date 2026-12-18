@@ -1,20 +1,23 @@
-# Importez les bibliothèques nécessaires et générez des données
+# Importer les bibliothèques nécessaires et générer des données
 
-La première étape consiste à importer les bibliothèques nécessaires et à générer des données. Nous utiliserons numpy et matplotlib pour générer et visualiser les données, et scikit-learn pour construire le modèle de SVM à une classe.
+Dans cette étape, vous allez générer deux groupes de points d'entraînement avec NumPy. Exécutez les cellules dans l'ordre, dans un même notebook. Les points de test réguliers proviennent de la même distribution. Les points échantillonnés uniformément simulent des anomalies, même si certains peuvent se trouver à l'intérieur des groupes.
 
 ```python
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn import svm
+from matplotlib.lines import Line2D
 
-# Générez les données d'entraînement
+np.random.seed(42)
+
+# Generate train data
 X = 0.3 * np.random.randn(100, 2)
 X_train = np.r_[X + 2, X - 2]
 
-# Générez quelques observations nouvelles régulières
+# Generate some regular novel observations
 X = 0.3 * np.random.randn(20, 2)
 X_test = np.r_[X + 2, X - 2]
 
-# Générez quelques observations nouvelles anormales
+# Generate some abnormal novel observations
 X_outliers = np.random.uniform(low=-4, high=4, size=(20, 2))
 ```

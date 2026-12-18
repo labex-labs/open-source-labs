@@ -1,19 +1,19 @@
-# Multikollineare Features behandeln
+# Multikollineare Merkmale behandeln
 
-Wenn Features kollinear sind, hat das Permutieren eines Features nur wenig Auswirkung auf die Modellleistung, da es die gleiche Information aus einem korrelierten Feature erhalten kann. Ein Möglichkeit, um multikollineare Features zu behandeln, besteht darin, eine hierarchische Clusteranalyse auf den Spearman-Rangkorrelationen durchzuführen, einen Schwellenwert auszuwählen und aus jeder Cluster nur ein einziges Feature zu behalten. Zunächst plotten wir eine Heatmap der korrelierten Features.
+In diesem Schritt gruppieren Sie Merkmale anhand der absoluten Spearman-Rangkorrelationen, die für die Trainingsdaten berechnet werden. Sowohl starke positive als auch starke negative Korrelationen führen zu kleinen Abständen. Vergleichen Sie das Dendrogramm mit der Heatmap, die die vorzeichenbehafteten Korrelationen in derselben Reihenfolge zeigt.
 
 ```python
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 8))
-corr = spearmanr(X).correlation
+corr = spearmanr(X_train).correlation
 
-# Stellen Sie sicher, dass die Korrelationsmatrix symmetrisch ist
+# Ensure the correlation matrix is symmetric
 corr = (corr + corr.T) / 2
 np.fill_diagonal(corr, 1)
 
-# Bevor wir die hierarchische Clusteranalyse mit Ward-Verknüpfung durchführen,
-# konvertieren wir die Korrelationsmatrix in eine Distanzmatrix.
+# We convert the correlation matrix to a distance matrix before performing
+# hierarchical clustering with average linkage.
 distance_matrix = 1 - np.abs(corr)
-dist_linkage = hierarchy.ward(squareform(distance_matrix))
+dist_linkage = hierarchy.average(squareform(distance_matrix))
 dendro = hierarchy.dendrogram(
     dist_linkage, labels=data.feature_names.tolist(), ax=ax1, leaf_rotation=90
 )

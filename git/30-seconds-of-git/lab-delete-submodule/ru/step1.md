@@ -16,7 +16,7 @@
    ```
 3. Выполните следующую команду, чтобы удалить директорию подмодуля `sha1collisiondetection`:
    ```
-   rm -rf.git/modules/sha1collisiondetection
+   rm -rf .git/modules/sha1collisiondetection
    ```
 4. Выполните следующую команду, чтобы удалить рабочую дерево подмодуля `sha1collisiondetection`:
    ```

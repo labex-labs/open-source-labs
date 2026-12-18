@@ -11,7 +11,7 @@ for line in file:
         shares = int(fields[1])
     except ValueError:
         print("Couldn't parse", line)
-  ...
+    ...
 ```
 
 Le nom `ValueError` doit correspondre au type d'erreur que vous essayez de capturer.

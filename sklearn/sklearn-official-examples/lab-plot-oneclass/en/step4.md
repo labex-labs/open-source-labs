@@ -1,6 +1,6 @@
 # Visualize the results
 
-Finally, we will visualize the results of the one-class SVM model. We will plot the decision boundary, the training data, regular novel observations, and abnormal novel observations.
+In this step, you will visualize the training points, regular test points and simulated anomalies. The dark red line marks a decision score of zero. Check where the gold points fall relative to that line and read the error counts below the plot.
 
 ```python
 # Visualize the results
@@ -10,7 +10,7 @@ Z = Z.reshape(xx.shape)
 
 plt.title("Novelty Detection")
 plt.contourf(xx, yy, Z, levels=np.linspace(Z.min(), 0, 7), cmap=plt.cm.PuBu)
-a = plt.contour(xx, yy, Z, levels=[0], linewidths=2, colors="darkred")
+plt.contour(xx, yy, Z, levels=[0], linewidths=2, colors="darkred")
 plt.contourf(xx, yy, Z, levels=[0, Z.max()], colors="palevioletred")
 
 s = 40
@@ -21,7 +21,7 @@ plt.axis("tight")
 plt.xlim((-5, 5))
 plt.ylim((-5, 5))
 plt.legend(
-    [a.collections[0], b1, b2, c],
+    [Line2D([], [], color="darkred", linewidth=2), b1, b2, c],
     [
         "learned frontier",
         "training observations",
@@ -29,10 +29,10 @@ plt.legend(
         "new abnormal observations",
     ],
     loc="upper left",
-    prop=matplotlib.font_manager.FontProperties(size=11),
+    fontsize=11,
 )
 plt.xlabel(
-    "error train: %d/200 ; errors novel regular: %d/40 ; errors novel abnormal: %d/40"
+    "error train: %d/200 ; errors novel regular: %d/40 ; errors novel abnormal: %d/20"
     % (n_error_train, n_error_test, n_error_outliers)
 )
 plt.show()

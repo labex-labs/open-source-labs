@@ -1,6 +1,6 @@
 # Compute the test error
 
-Now, let's compute the test error of the discrete and real AdaBoost classifiers for each new stump in `n_estimators` added to the ensemble.
+In this step, you will use staged predictions to compute the training and test error after each stump is added to the ensemble. The zero-one loss here is the proportion of misclassified samples.
 
 ```python
 import numpy as np

@@ -1,6 +1,6 @@
-# Générer un ensemble de données synthétiques
+# Générer un jeu de données synthétiques
 
-Nous créons une variable cible qui est une fonction non linéaire des caractéristiques d'entrée. Du bruit suivant une distribution uniforme standard est ajouté.
+Dans cette étape, vous allez remplacer les données précédentes par une fonction non linéaire d'une variable et ajouter un bruit gaussien d'écart-type 1.35. Les points supplémentaires de 10 à 10.4 prolongent la courbe au-delà de l'intervalle des données d'entraînement.
 
 ```python
 from sklearn.pipeline import make_pipeline
@@ -9,7 +9,7 @@ from sklearn.preprocessing import PolynomialFeatures, StandardScaler
 rng = np.random.RandomState(0)
 n_samples = 110
 
-# trier les données pour faciliter la tracé plus tard
+# sort the data to make plotting easier later
 X = np.sort(-10 * rng.rand(n_samples) + 10)
 noise = rng.normal(0, 1, n_samples) * 1.35
 y = np.sqrt(X) * np.sin(X) + noise

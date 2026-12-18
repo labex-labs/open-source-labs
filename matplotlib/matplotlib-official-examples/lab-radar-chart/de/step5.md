@@ -25,7 +25,7 @@ class RadarAxes(PolarAxes):
             spine = Spine(axes=self,
                           spine_type='circle',
                           path=Path.unit_regular_polygon(num_vars))
-            spine.set_transform(Affine2D().scale(.5).translate(.5,.5)
+            spine.set_transform(Affine2D().scale(.5).translate(.5, .5)
                                 + self.transAxes)
             return {'polar': spine}
         else:

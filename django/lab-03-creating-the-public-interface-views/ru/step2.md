@@ -23,7 +23,7 @@ def vote(request, question_id):
 ```python
 from django.urls import path
 
-from. import views
+from . import views
 
 urlpatterns = [
     # ex: /polls/

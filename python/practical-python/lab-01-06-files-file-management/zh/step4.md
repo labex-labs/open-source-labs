@@ -65,7 +65,7 @@ name,shares,price
 >>> f = open('portfolio.csv', 'rt')
 >>> headers = next(f).split(',')
 >>> headers
-['name','shares', 'price\n']
+['name', 'shares', 'price\n']
 >>> for line in f:
     row = line.split(',')
     print(row)

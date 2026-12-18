@@ -24,6 +24,6 @@ path("<int:question_id>/", views.detail, name="detail"),
 > テンプレート自体をまったく変更する必要はありません。
 
 ```python
-# added the word'specifics'
+# added the word 'specifics'
 path("specifics/<int:question_id>/", views.detail, name="detail"),
 ```

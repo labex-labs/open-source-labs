@@ -4,7 +4,7 @@ La classe SkewXAxes gère l'enregistrement des axes en diagonale comme une proje
 
 ```python
 class SkewXAxes(Axes):
-    name ='skewx'
+    name = 'skewx'
 
     def _init_axis(self):
         super()._init_axis()

@@ -9,7 +9,7 @@ history = deque(maxlen=N)
 with open(filename) as f:
     for line in f:
         history.append(line)
-     ...
+        ...
 ```
 
 `collections` モジュールは、集計やインデックス付けなどの特殊な目的のデータ処理問題を扱う際に最も便利なライブラリモジュールの 1 つかもしれません。

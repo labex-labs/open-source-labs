@@ -18,7 +18,7 @@ fn main() {
 
 ```bash
 $ rustc main.rs
-$./main
+$ ./main
 Hello, world!
 ```
 

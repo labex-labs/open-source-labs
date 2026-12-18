@@ -1,9 +1,9 @@
-# Einen Schwellenwert auswählen, um Features in Cluster zu gruppieren
+# Schwellenwert für die Gruppierung von Merkmalen in Cluster auswählen
 
-Wir wählen manuell einen Schwellenwert aus, indem wir das Dendrogramm visuell untersuchen, um unsere Features in Cluster zu gruppieren und aus jedem Cluster ein Feature auszuwählen, um zu behalten. Wir wählen diese Features aus unserem Datensatz und trainieren einen neuen Random Forest. Die Testgenauigkeit des neuen Random Forests hat im Vergleich zum auf dem vollständigen Datensatz trainierten Random Forest nicht viel geändert.
+In diesem Schritt schneiden Sie das Dendrogramm bei einem Abstand von `0.2` und behalten jeweils das erste Merkmal jedes Clusters bei. Trainieren Sie mit diesen Spalten einen neuen Random Forest. Vergleichen Sie die ausgegebene Genauigkeit mit der des vollständigen Modells auf derselben Testaufteilung. Ein ähnlicher Score auf dieser Aufteilung garantiert nicht dasselbe Ergebnis für neue Daten.
 
 ```python
-cluster_ids = hierarchy.fcluster(dist_linkage, 1, criterion="distance")
+cluster_ids = hierarchy.fcluster(dist_linkage, 0.2, criterion="distance")
 cluster_id_to_feature_ids = defaultdict(list)
 for idx, cluster_id in enumerate(cluster_ids):
     cluster_id_to_feature_ids[cluster_id].append(idx)

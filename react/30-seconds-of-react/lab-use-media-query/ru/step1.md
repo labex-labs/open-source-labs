@@ -34,7 +34,7 @@ const useMediaQuery = (query, whenTrue, whenFalse) => {
 ```jsx
 const ResponsiveText = () => {
   const text = useMediaQuery(
-    "(max - width: 400px)",
+    "(max-width: 400px)",
     "Less than 400px wide",
     "More than 400px wide"
   );

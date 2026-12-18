@@ -1,10 +1,10 @@
 # Tracer les résultats
 
-Enfin, nous traçons les erreurs sur l'entraînement et le test de nos modèles de base et des classifieurs AdaBoost discret et réel.
+Dans cette étape, vous allez comparer les quatre courbes d'erreur aux erreurs de test d'un arbre de décision de profondeur 1 (une seule séparation et deux nœuds fils) et d'un arbre plus profond. Comparez les courbes de test pour un même nombre de modèles faibles. Une erreur d'entraînement plus faible ne garantit pas une erreur de test plus faible.
 
 ```python
 import matplotlib.pyplot as plt
-import seaborn as sns
+from matplotlib import colormaps
 
 fig = plt.figure()
 ax = fig.add_subplot(111)
@@ -12,7 +12,7 @@ ax = fig.add_subplot(111)
 ax.plot([1, n_estimators], [dt_stump_err] * 2, "k-", label="Decision Stump Error")
 ax.plot([1, n_estimators], [dt_err] * 2, "k--", label="Decision Tree Error")
 
-colors = sns.color_palette("colorblind")
+colors = colormaps["tab10"].colors
 
 ax.plot(
     np.arange(n_estimators) + 1,

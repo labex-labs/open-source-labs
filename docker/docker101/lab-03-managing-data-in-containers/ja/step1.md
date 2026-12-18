@@ -114,8 +114,8 @@ f4dbf9ee7513   busybox                               "sh"                     2 
 $ docker run --rm -it --name busybox2 --volumes-from busybox1 busybox sh
 / # ls -al /data
 total 12
-drwxr-xr-x 2 root root 4096 Jan 23 07:20.
-drwxr-xr-x 1 root root 4096 Jan 23 07:24..
+drwxr-xr-x 2 root root 4096 Jan 23 07:20 .
+drwxr-xr-x 1 root root 4096 Jan 23 07:24 ..
 -rw-r--r-- 1 root root 20 Jan 23 07:20 hi.log
 / # cat /data/hi.log
 hello from busybox1
@@ -182,9 +182,9 @@ labex:~/ $ docker run --rm -it --name busybox -v my-couchdb-data-volume:/myvolum
 / #
 / # ls -al /myvolume
 total 40
-drwxr-xr-x 4 5984 5984 4096 Jan 23 07:30.
-drwxr-xr-x 1 root root 4096 Jan 23 07:31..
-drwxr-xr-x 2 5984 5984 4096 Jan 23 07:29.delete
+drwxr-xr-x 4 5984 5984 4096 Jan 23 07:30 .
+drwxr-xr-x 1 root root 4096 Jan 23 07:31 ..
+drwxr-xr-x 2 5984 5984 4096 Jan 23 07:29 .delete
 -rw-r--r-- 1 5984 5984 8388 Jan 23 07:30 _dbs.couch
 -rw-r--r-- 1 5984 5984 8385 Jan 23 07:29 _nodes.couch
 drwxr-xr-x 4 5984 5984 4096 Jan 23 07:30 shards
@@ -231,8 +231,8 @@ docker run -d -p 5984:5984 --name my-couchdb -v $(pwd)/data:/opt/couchdb/data -e
 ```bash
 $ ls -al
 total 20
-drwxrwxr-x 3 labex labex 4096 Aug 29 14:14.
-drwxr-x--- 25 labex labex 4096 Aug 29 14:14..
+drwxrwxr-x 3 labex labex 4096 Aug 29 14:14 .
+drwxr-x--- 25 labex labex 4096 Aug 29 14:14 ..
 drwxr-xr-x 3 5984 5984 4096 Aug 29 14:14 data
 ```
 
@@ -241,10 +241,10 @@ drwxr-xr-x 3 5984 5984 4096 Aug 29 14:14 data
 ```bash
 $ ls -al data
 total 32
-drwxr-xr-x 3 5984 5984 4096 Aug 29 14:14.
-drwxrwxr-x 3 labex labex 4096 Aug 29 14:14..
+drwxr-xr-x 3 5984 5984 4096 Aug 29 14:14 .
+drwxrwxr-x 3 labex labex 4096 Aug 29 14:14 ..
 -rw-r--r-- 1 5984 5984 4257 Aug 29 14:14 _dbs.couch
-drwxr-xr-x 2 5984 5984 4096 Aug 29 14:14.delete
+drwxr-xr-x 2 5984 5984 4096 Aug 29 14:14 .delete
 -rw-r--r-- 1 5984 5984 8385 Aug 29 14:14 _nodes.couch
 ```
 
@@ -278,10 +278,10 @@ CouchDB が`shards`フォルダを作成したことに注意してください�
 ```bash
 $ ls -al data
 total 40
-drwxr-xr-x 4 5984 5984 4096 Aug 29 14:15.
-drwxrwxr-x 3 labex labex 4096 Aug 29 14:14..
+drwxr-xr-x 4 5984 5984 4096 Aug 29 14:15 .
+drwxrwxr-x 3 labex labex 4096 Aug 29 14:14 ..
 -rw-r--r-- 1 5984 5984 8388 Aug 29 14:15 _dbs.couch
-drwxr-xr-x 2 5984 5984 4096 Aug 29 14:14.delete
+drwxr-xr-x 2 5984 5984 4096 Aug 29 14:14 .delete
 -rw-r--r-- 1 5984 5984 8385 Aug 29 14:14 _nodes.couch
 drwxr-xr-x 4 5984 5984 4096 Aug 29 14:15 shards
 ```
@@ -291,8 +291,8 @@ drwxr-xr-x 4 5984 5984 4096 Aug 29 14:15 shards
 ```bash
 $ ls -al data/shards
 total 16
-drwxr-xr-x 4 5984 5984 4096 Aug 29 14:15.
-drwxr-xr-x 4 5984 5984 4096 Aug 29 14:15..
+drwxr-xr-x 4 5984 5984 4096 Aug 29 14:15 .
+drwxr-xr-x 4 5984 5984 4096 Aug 29 14:15 ..
 drwxr-xr-x 2 5984 5984 4096 Aug 29 14:15 00000000-7fffffff
 drwxr-xr-x 2 5984 5984 4096 Aug 29 14:15 80000000-ffffffff
 ```
@@ -302,8 +302,8 @@ drwxr-xr-x 2 5984 5984 4096 Aug 29 14:15 80000000-ffffffff
 ```bash
 $ ls -al data/shards/00000000-7fffffff/
 total 20
-drwxr-xr-x 2 5984 5984 4096 Aug 29 14:15.
-drwxr-xr-x 4 5984 5984 4096 Aug 29 14:15..
+drwxr-xr-x 2 5984 5984 4096 Aug 29 14:15 .
+drwxr-xr-x 4 5984 5984 4096 Aug 29 14:15 ..
 -rw-r--r-- 1 5984 5984 8346 Aug 29 14:15 mydb.1693289721.couch
 ```
 

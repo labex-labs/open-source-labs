@@ -1,6 +1,6 @@
 # Fit the one-class SVM model
 
-Next, we will fit the one-class SVM model on the generated data.
+In this step, you will fit `OneClassSVM` using only the training points. Use the fitted model to predict labels for the three arrays. A label of `1` means an inlier and `-1` means an outlier.
 
 ```python
 # Fit the model

@@ -12,8 +12,8 @@ for i, method in enumerate(methods):
         manifold.LocallyLinearEmbedding(
             n_neighbors=n_neighbors, n_components=2, method=method
         )
-     .fit_transform(sphere_data)
-     .T
+        .fit_transform(sphere_data)
+        .T
     )
     t1 = time()
     print("%s: %.2g sec" % (methods[i], t1 - t0))

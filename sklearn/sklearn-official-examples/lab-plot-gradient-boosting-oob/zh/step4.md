@@ -1,15 +1,11 @@
-# 计算测试数据的最佳迭代次数
+# 在测试集上评估选定的模型
 
-我们还可以计算测试数据的最佳迭代次数。我们将计算测试数据上每个迭代次数的负对数损失。
+在本步骤中，你将使用选定的阶段数和全部训练数据重新拟合一个新模型，并在保留的测试数据上评估一次。请将此分数与模型选择过程分开。
 
 ```python
-from sklearn.metrics import log_loss
-import matplotlib.pyplot as plt
-
-test_scores = []
-for i, y_pred in enumerate(clf.staged_predict_proba(X)):
-    score = log_loss(y, y_pred)
-    test_scores.append(score)
-
-best_n_estimators = np.argmin(test_scores) + 1
+selected = dict(params, n_estimators=best_n_estimators)
+final_model = GradientBoostingClassifier(**selected)
+final_model.fit(X_train, y_train)
+test_loss = log_loss(y_test, final_model.predict_proba(X_test))
+print("Test log loss:", round(test_loss, 3))
 ```

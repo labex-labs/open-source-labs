@@ -4,7 +4,7 @@
 
 ```python
 >>> list(d)
-['name','shares', 'price', 'date', 'account']
+['name', 'shares', 'price', 'date', 'account']
 >>>
 ```
 
@@ -41,7 +41,7 @@ account = 12345
 ```python
 >>> keys = d.keys()
 >>> keys
-dict_keys(['name','shares', 'price', 'date', 'account'])
+dict_keys(['name', 'shares', 'price', 'date', 'account'])
 >>>
 ```
 
@@ -52,7 +52,7 @@ dict_keys(['name','shares', 'price', 'date', 'account'])
 ```python
 >>> del d['account']
 >>> keys
-dict_keys(['name','shares', 'price', 'date'])
+dict_keys(['name', 'shares', 'price', 'date'])
 >>>
 ```
 
@@ -81,6 +81,6 @@ date = (6, 11, 2007)
 dict_items([('name', 'AA'), ('shares', 75), ('price', 32.2), ('date', (6, 11, 2007))])
 >>> d = dict(items)
 >>> d
-{'name': 'AA','shares': 75, 'price':32.2, 'date': (6, 11, 2007)}
+{'name': 'AA', 'shares': 75, 'price':32.2, 'date': (6, 11, 2007)}
 >>>
 ```

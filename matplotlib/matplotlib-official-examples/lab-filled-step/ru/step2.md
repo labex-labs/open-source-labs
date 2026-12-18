@@ -47,7 +47,7 @@ def filled_hist(ax, edges, values, bottoms=None, orientation='v', **kwargs):
     kwargs.setdefault('alpha', 0.7)
     edges = np.asarray(edges)
     values = np.asarray(values)
-    if len(edges) - 1!= len(values):
+    if len(edges) - 1 != len(values):
         raise ValueError(f'Must provide one more bin edge than value not: {len(edges)=} {len(values)=}')
 
     if bottoms is None:

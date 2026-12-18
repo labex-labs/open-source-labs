@@ -8,7 +8,7 @@ Un diccionario contiene los datos de instancia, `__dict__`.
 >>> from stock import Stock
 >>> s = Stock('GOOG', 100, 490.1)
 >>> s.__dict__
-{'name' : 'GOOG','shares' : 100, 'price': 490.1 }
+{'name' : 'GOOG', 'shares' : 100, 'price': 490.1 }
 ```
 
 Se llena este diccionario (y la instancia) al asignar a `self`.
@@ -26,7 +26,7 @@ Los datos de instancia, `self.__dict__`, se ven así:
 ```python
 {
     'name': 'GOOG',
-   'shares': 100,
+    'shares': 100,
     'price': 490.1
 }
 ```

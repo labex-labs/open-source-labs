@@ -4,7 +4,7 @@ Si una clase no tiene un padre, a veces se ve que se utiliza `object` como base.
 
 ```python
 class Shape(object):
-...
+    ...
 ```
 
 `object` es el padre de todos los objetos en Python.

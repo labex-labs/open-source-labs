@@ -37,9 +37,9 @@ fn main() {
 ```rust
 let list_of_numbers = vec![1, 2, 3];
 let list_of_strings: Vec<String> = list_of_numbers
- .iter()
- .map(|i| i.to_string())
- .collect();
+    .iter()
+    .map(|i| i.to_string())
+    .collect();
 ```
 
 或者我们可以将一个命名函数作为 `map` 的参数，而不是闭包，如下所示：
@@ -47,9 +47,9 @@ let list_of_strings: Vec<String> = list_of_numbers
 ```rust
 let list_of_numbers = vec![1, 2, 3];
 let list_of_strings: Vec<String> = list_of_numbers
- .iter()
- .map(ToString::to_string)
- .collect();
+    .iter()
+    .map(ToString::to_string)
+    .collect();
 ```
 
 请注意，我们必须使用在“高级 trait”中讨论过的完全限定语法，因为有多个名为 `to_string` 的函数可用。
@@ -65,8 +65,8 @@ enum Status {
 }
 
 let list_of_statuses: Vec<Status> = (0u32..20)
- .map(Status::Value)
- .collect();
+    .map(Status::Value)
+    .collect();
 ```
 
 在这里，我们通过使用 `Status::Value` 的初始化函数，为 `map` 调用的范围内的每个 `u32` 值创建 `Status::Value` 实例。有些人喜欢这种风格，有些人喜欢使用闭包。它们编译成相同的代码，所以使用对你来说更清晰的任何一种风格。

@@ -4,7 +4,7 @@ Ensuite, nous définissons une fonction appelée on_press qui ajustera les limit
 
 ```python
 def on_press(event):
-    if event.button!= 1:
+    if event.button != 1:
         return
     x, y = event.xdata, event.ydata
     axzoom.set_xlim(x - 0.1, x + 0.1)

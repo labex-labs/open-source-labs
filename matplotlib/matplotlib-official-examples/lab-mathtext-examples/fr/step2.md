@@ -24,7 +24,7 @@ mathtext_demos = {
         r"$\sqrt{2},\ \sqrt[3]{x},\ \ldots$",
 
     "Fonts":
-        r"$\mathrm{Roman}\, \ \mathit{Italic}\, \ \mathtt{Typewriter} \ "
+        r"$\mathrm{Roman}\ , \ \mathit{Italic}\ , \ \mathtt{Typewriter} \ "
         r"\mathrm{or}\ \mathcal{CALLIGRAPHY}$",
 
     "Accents":

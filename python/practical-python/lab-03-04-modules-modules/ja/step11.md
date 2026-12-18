@@ -15,7 +15,7 @@ Python 3.6.0 (default, Feb 3 2017, 05:53:21)
 [GCC 4.2.1 Compatible Apple LLVM 8.0.0 (clang-800.0.38)]
 >>> import sys
 >>> sys.path
-['','/project/foo/pyfiles',...]
+['','/project/foo/pyfiles', ...]
 ```
 
 一般的なルールとして、モジュール検索パスを手動で調整する必要はありません。ただし、通常の場所にない、または現在の作業ディレクトリから簡単にアクセスできない Python コードをインポートしようとしている場合には、このようなことが発生することがあります。

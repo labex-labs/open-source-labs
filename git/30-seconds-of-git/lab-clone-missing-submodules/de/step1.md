@@ -21,7 +21,7 @@ Führen Sie die folgenden Schritte aus, um die fehlenden Submodule zu klonen und
    Hier ist das Endresultat:
 
 ```shell
-Submodule'sha1collisiondetection' (https://github.com/cr-marcstevens/sha1collisiondetection.git) registered for path'sha1collisiondetection'
+Submodule 'sha1collisiondetection' (https://github.com/cr-marcstevens/sha1collisiondetection.git) registered for path 'sha1collisiondetection'
 Cloning into '/home/labex/project/git/sha1collisiondetection'...
-Submodule path'sha1collisiondetection': checked out '855827c583bc30645ba427885caa40c5b81764d2'
+Submodule path 'sha1collisiondetection': checked out '855827c583bc30645ba427885caa40c5b81764d2'
 ```

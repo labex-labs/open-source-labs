@@ -9,7 +9,7 @@ Bearbeiten Sie die Datei `~/project/mysite/polls/admin.py`, so dass sie wie folg
 ```python
 from django.contrib import admin
 
-from.models import Question
+from .models import Question
 
 
 class QuestionAdmin(admin.ModelAdmin):
@@ -41,7 +41,7 @@ Und wenn es um Formulare mit mehreren Dutzend Feldern geht, möchten Sie viellei
 ```python
 from django.contrib import admin
 
-from.models import Question
+from .models import Question
 
 
 class QuestionAdmin(admin.ModelAdmin):

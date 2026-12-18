@@ -55,11 +55,11 @@ A continuación, se muestra un ejemplo de código HTML y CSS:
   background: linear-gradient(160deg, #0093e9 0%, #80d0c7 100%);
 }
 
-.card:hover.card-side.front {
+.card:hover .card-side.front {
   transform: rotateY(180deg);
 }
 
-.card:hover.card-side.back {
+.card:hover .card-side.back {
   transform: rotateY(0deg);
 }
 ```

@@ -7,7 +7,7 @@ Escribe una función llamada `is_odd` que tome un solo entero como argumento y d
 
 ```python
 def is_odd(num):
-  return num % 2!= 0
+  return num % 2 != 0
 ```
 
 ```python

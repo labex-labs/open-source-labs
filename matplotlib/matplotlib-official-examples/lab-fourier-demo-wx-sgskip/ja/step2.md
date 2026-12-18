@@ -31,7 +31,7 @@ class Param:
     def __init__(self, initialValue=None, minimum=0., maximum=1.):
         self.minimum = minimum
         self.maximum = maximum
-        if initialValue!= self.constrain(initialValue):
+        if initialValue != self.constrain(initialValue):
             raise ValueError('illegal initial value')
         self.value = initialValue
         self.knobs = []
@@ -43,7 +43,7 @@ class Param:
         self.value = value
         self.value = self.constrain(value)
         for feedbackKnob in self.knobs:
-            if feedbackKnob!= knob:
+            if feedbackKnob != knob:
                 feedbackKnob.setKnob(self.value)
         return self.value
 

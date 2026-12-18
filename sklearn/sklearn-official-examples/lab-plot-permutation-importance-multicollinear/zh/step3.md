@@ -1,19 +1,19 @@
 # 处理多重共线性特征
 
-当特征存在共线性时，对一个特征进行排列对模型性能的影响很小，因为它可以从相关特征中获取相同的信息。处理多重共线性特征的一种方法是对斯皮尔曼等级相关性进行层次聚类，选择一个阈值，并从每个聚类中保留一个特征。首先，我们绘制相关特征的热图。
+在本步骤中，你将使用训练集计算 Spearman 等级相关系数的绝对值，并据此对特征分组。强正相关和强负相关都会对应较小的距离。请将树状图与热图进行比较；热图按相同顺序显示带符号的相关系数。
 
 ```python
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 8))
-corr = spearmanr(X).correlation
+corr = spearmanr(X_train).correlation
 
 # Ensure the correlation matrix is symmetric
 corr = (corr + corr.T) / 2
 np.fill_diagonal(corr, 1)
 
 # We convert the correlation matrix to a distance matrix before performing
-# hierarchical clustering using Ward's linkage.
+# hierarchical clustering with average linkage.
 distance_matrix = 1 - np.abs(corr)
-dist_linkage = hierarchy.ward(squareform(distance_matrix))
+dist_linkage = hierarchy.average(squareform(distance_matrix))
 dendro = hierarchy.dendrogram(
     dist_linkage, labels=data.feature_names.tolist(), ax=ax1, leaf_rotation=90
 )

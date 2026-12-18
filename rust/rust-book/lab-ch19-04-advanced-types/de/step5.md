@@ -34,7 +34,7 @@ fn generic<T: Sized>(t: T) {
 Standardmäßig funktionieren generische Funktionen nur mit Typen, deren Größe zur Compilezeit bekannt ist. Sie können jedoch die folgende spezielle Syntax verwenden, um diese Einschränkung zu lockern:
 
 ```rust
-fn generic<T:?Sized>(t: &T) {
+fn generic<T: ?Sized>(t: &T) {
     --snip--
 }
 ```

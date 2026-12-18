@@ -4,7 +4,7 @@ Recuerda que incluimos la funcionalidad de entrada/salida de la librería están
 
 ```rust
 io::stdin()
- .read_line(&mut guess)
+    .read_line(&mut guess)
 ```
 
 Si no hubiéramos importado la librería `io` con `use std::io;` al principio del programa, todavía podríamos usar la función escribiendo esta llamada a la función como `std::io::stdin`. La función `stdin` devuelve una instancia de `std::io::Stdin`, que es un tipo que representa un controlador de la entrada estándar de tu terminal.

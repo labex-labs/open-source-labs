@@ -11,7 +11,7 @@ $ cargo build
 Dieser Befehl erstellt eine ausführbare Datei in `target/debug/hello_cargo` statt im aktuellen Verzeichnis. Da der Standardaufbau ein Debug-Aufbau ist, legt Cargo die Binärdatei in einem Verzeichnis namens `debug` ab. Sie können die ausführbare Datei mit diesem Befehl ausführen:
 
 ```bash
-$./target/debug/hello_cargo
+$ ./target/debug/hello_cargo
 Hello, world!
 ```
 

@@ -20,7 +20,7 @@ ls -a my_repo
 以下のファイルとディレクトリが表示されるはずです。
 
 ```plaintext
-. .. .git
+.  ..  .git
 ```
 
 `.` と `..` のディレクトリは、それぞれ現在のディレクトリと親ディレクトリを表す特殊なディレクトリです。
@@ -36,7 +36,7 @@ ls -a my_repo/.git
 以下のファイルとディレクトリが表示されるはずです。
 
 ```plaintext
-. ..  branches  config  description  HEAD  hooks  info  objects  ref
+.  ..  branches  config  description  HEAD  hooks  info  objects  ref
 ```
 
 - `branches` ディレクトリには、リポジトリ内のブランチへの参照が含まれています。

@@ -4,7 +4,7 @@ La clase SkewXAxes maneja el registro de los ejes x inclinados como una proyecci
 
 ```python
 class SkewXAxes(Axes):
-    name ='skewx'
+    name = 'skewx'
 
     def _init_axis(self):
         super()._init_axis()

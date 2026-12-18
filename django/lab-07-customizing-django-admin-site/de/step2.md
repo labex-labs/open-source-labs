@@ -9,9 +9,9 @@ Es gibt zwei Möglichkeiten, dieses Problem zu lösen. Die erste besteht darin, 
 ```python
 from django.contrib import admin
 
-from.models import Choice, Question
+from .models import Choice, Question
 
-#...
+# ...
 admin.site.register(Choice)
 ```
 
@@ -30,7 +30,7 @@ Entfernen Sie den `register()`-Aufruf für das `Wahlmöglichkeit`-Modell. Anschl
 ```python
 from django.contrib import admin
 
-from.models import Choice, Question
+from .models import Choice, Question
 
 
 class ChoiceInline(admin.StackedInline):
@@ -65,7 +65,7 @@ Es gibt jedoch ein kleines Problem. Es benötigt viel Bildschirmplatz, um alle F
 
 ```python
 class ChoiceInline(admin.TabularInline):
- ...
+    ...
 ```
 
 Mit dieser `TabularInline` (anstelle von `StackedInline`) werden die verknüpften Objekte in einem kompakteren, tabellenbasierten Format angezeigt:

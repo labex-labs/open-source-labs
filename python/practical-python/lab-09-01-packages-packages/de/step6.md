@@ -3,7 +3,7 @@
 Anstatt direkt den Paketnamen zu verwenden, können Sie `.` verwenden, um auf das aktuelle Paket zu verweisen.
 
 ```python
-from. import fileparse
+from . import fileparse
 
 def read_portfolio(filename):
     return fileparse.parse_csv(...)
@@ -12,7 +12,7 @@ def read_portfolio(filename):
 Syntax:
 
 ```python
-from. import modname
+from . import modname
 ```
 
 Dies macht es einfach, das Paket umzubenennen.

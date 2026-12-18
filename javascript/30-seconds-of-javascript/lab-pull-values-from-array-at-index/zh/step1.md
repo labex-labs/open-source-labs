@@ -25,5 +25,5 @@ const pullAtIndex = (arr, pullArr) => {
 
 let myArray = ["a", "b", "c", "d"];
 let pulled = pullAtIndex(myArray, [1, 3]);
-// myArray = [ 'a', 'c' ], pulled = [ 'b', 'd' ]
+// myArray = [ 'a', 'c' ] , pulled = [ 'b', 'd' ]
 ```

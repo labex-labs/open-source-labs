@@ -1,69 +1,65 @@
 # Als Eingabeparameter
 
-Während Rust in der Regel die Art der Variablenfassung ohne Typangabe auf dem Laufenden bestimmt, ist diese Mehrdeutigkeit bei der Schreibung von Funktionen nicht erlaubt. Wenn eine Closure als Eingabeparameter verwendet wird, muss der vollständige Typ der Closure mithilfe eines der folgenden `Traits` annotiert werden. Diese werden durch die Art der Verwendung des eingefangenen Werts in der Closure bestimmt. In abnehmender Reihenfolge der Einschränkung sind dies:
+In diesem Schritt ordnen Sie drei Closures den Funktionen zu, die sie aufrufen. Ein generischer Parameter `F` kann für viele verschiedene Closure-Typen stehen. Seine Trait-Bedingung legt fest, wie die Funktion die Closure aufrufen darf.
 
-- `Fn`: Die Closure verwendet den eingefangenen Wert per Referenz (`&T`)
-- `FnMut`: Die Closure verwendet den eingefangenen Wert per mutabler Referenz (`&mut T`)
-- `FnOnce`: Die Closure verwendet den eingefangenen Wert per Wert (`T`)
+- `Fn` erlaubt Aufrufe über eine gemeinsame Referenz. Die erste Closure besitzt einen String und liest ihn nur, daher kann der Aufrufer sie wiederholt aufrufen.
+- `FnMut` erlaubt Aufrufe über eine veränderliche Referenz. Die zweite Closure erhöht einen erfassten Zähler. Der Aufrufer benötigt daher veränderlichen Zugriff auf die Closure.
+- `FnOnce` erlaubt einen Aufruf, bei dem die Closure verbraucht wird. Die dritte Closure verschiebt ihren erfassten String nach außen, indem sie ihn an `drop` übergibt.
 
-Variablenweise wird der Compiler die Variablen in der am wenigsten restriktiven Weise fassen.
+Alle Closures implementieren `FnOnce`. Eine Closure, die `Fn` implementiert, implementiert auch `FnMut`. Wählen Sie die Trait-Bedingung passend zu den benötigten Aufrufen. Wenn eine Funktion ihr Argument nur einmal aufruft, akzeptiert `FnOnce` die größte Auswahl an Closures.
 
-Betrachten Sie beispielsweise einen Parameter, der als `FnOnce` annotiert ist. Dies besagt, dass die Closure den Wert möglicherweise per `&T`, `&mut T` oder `T` fangen kann, aber der Compiler wählt letztendlich basierend auf der Verwendung der eingefangenen Variablen in der Closure.
-
-Dies liegt daran, dass wenn eine Verschiebung möglich ist, auch jede Art von Verweis möglich sein sollte. Beachten Sie, dass die Umkehrung nicht zutrifft. Wenn der Parameter als `Fn` annotiert ist, ist es nicht möglich, Variablen per `&mut T` oder `T` zu fangen. Allerdings ist `&T` möglich.
-
-Im folgenden Beispiel können Sie versuchen, die Verwendung von `Fn`, `FnMut` und `FnOnce` zu tauschen, um zu sehen, was passiert:
+Speichern Sie das folgende Programm als `main.rs`.
 
 ```rust
-// Eine Funktion, die eine Closure als Argument nimmt und aufruft.
-// <F> bedeutet, dass F ein "Generischer Typparameter" ist
-fn apply<F>(f: F) where
-    // Die Closure nimmt keine Eingabe und gibt nichts zurück.
-    F: FnOnce() {
-    // ^ TODO: Versuchen Sie, dies in `Fn` oder `FnMut` zu ändern.
-
-    f();
-}
-
-// Eine Funktion, die eine Closure nimmt und einen `i32` zurückgibt.
-fn apply_to_3<F>(f: F) -> i32 where
-    // Die Closure nimmt einen `i32` und gibt einen `i32` zurück.
-    F: Fn(i32) -> i32 {
-
+fn apply_to_3<F: Fn(i32) -> i32>(f: &F) -> i32 {
     f(3)
 }
 
+fn call_twice<F: FnMut()>(mut f: F) {
+    f();
+    f();
+}
+
+fn call_once<F: FnOnce()>(f: F) {
+    f();
+}
+
 fn main() {
-    use std::mem;
-
-    let greeting = "hello";
-    // Ein nicht kopierbarer Typ.
-    // `to_owned` erstellt von einem referenzierten Datum ein eigenes
-    let mut farewell = "goodbye".to_owned();
-
-    // Fang 2 Variablen ein: `greeting` per Referenz und
-    // `farewell` per Wert.
-    let diary = || {
-        // `greeting` ist per Referenz: erfordert `Fn`.
-        println!("Ich sagte {}.", greeting);
-
-        // Die Mutation zwingt `farewell`, per mutabler
-        // Referenz eingefangen zu werden. Jetzt erfordert es `FnMut`.
-        farewell.push_str("!!!");
-        println!("Dann schrie ich {}.", farewell);
-        println!("Jetzt kann ich schlafen. zzzzz");
-
-        // Manuelles Aufrufen von drop zwingt `farewell`,
-        // per Wert eingefangen zu werden. Jetzt erfordert es `FnOnce`.
-        mem::drop(farewell);
+    let label = String::from("Input");
+    let double = move |x| {
+        println!("{}: {}", label, x);
+        2 * x
     };
+    println!("Result: {}", apply_to_3(&double));
+    println!("Again: {}", apply_to_3(&double));
 
-    // Rufe die Funktion auf, die die Closure anwendet.
-    apply(diary);
+    let mut count = 0;
+    call_twice(|| count += 1);
+    println!("Count: {}", count);
 
-    // `double` erfüllt die Trait-Bedingung von `apply_to_3`
-    let double = |x| 2 * x;
-
-    println!("3 verdoppelt: {}", apply_to_3(double));
+    let farewell = String::from("Goodbye");
+    call_once(|| {
+        println!("{}", farewell);
+        drop(farewell);
+    });
 }
 ```
+
+Kompilieren und starten Sie die Datei.
+
+```bash
+rustc main.rs && ./main
+```
+
+Erwartete Ausgabe:
+
+```text
+Input: 3
+Result: 6
+Input: 3
+Again: 6
+Count: 2
+Goodbye
+```
+
+Beachten Sie: `move` überträgt den Besitz von `label` beim Erstellen der Closure `double` in diese Closure. Bei jedem Aufruf wird der String zum Ausgeben nur ausgeliehen. Die Closure implementiert weiterhin `Fn`. Die letzte Closure verbraucht `farewell` während ihres Aufrufs und kann daher nicht erneut aufgerufen werden.

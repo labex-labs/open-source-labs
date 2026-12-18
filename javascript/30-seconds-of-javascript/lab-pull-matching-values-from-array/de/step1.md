@@ -28,5 +28,5 @@ Sie können diese Funktion verwenden, um bestimmte Werte aus einem Array zu entf
 ```js
 let myArray = ["a", "b", "c", "d"];
 let pulled = pullAtValue(myArray, ["b", "d"]);
-// myArray = [ 'a', 'c' ], pulled = [ 'b', 'd' ]
+// myArray = [ 'a', 'c' ] , pulled = [ 'b', 'd' ]
 ```

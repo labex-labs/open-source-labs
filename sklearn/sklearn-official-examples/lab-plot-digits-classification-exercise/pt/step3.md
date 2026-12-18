@@ -1,4 +1,4 @@
-# Dividir o conjunto de dados em conjuntos de treino e teste
+# Dividir o conjunto de dados em conjuntos de treinamento e teste
 
 Em seguida, dividiremos o conjunto de dados em conjuntos de treino e teste usando a função `train_test_split` do scikit-learn. Usaremos 90% dos dados para treino e 10% para teste.
 

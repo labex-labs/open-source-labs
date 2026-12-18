@@ -1,6 +1,6 @@
 # Generate Synthetic Dataset
 
-We create a target that is a non-linear function of the input feature. Noise following a standard uniform distribution is added.
+In this step, you will replace the previous data with a nonlinear function of one variable and add Gaussian noise with standard deviation 1.35. The extra points from 10 to 10.4 extend the curve beyond the training range.
 
 ```python
 from sklearn.pipeline import make_pipeline

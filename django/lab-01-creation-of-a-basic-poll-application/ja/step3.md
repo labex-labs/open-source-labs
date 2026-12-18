@@ -16,7 +16,7 @@ System check identified no issues (0 silenced).
 
 You have unapplied migrations; your app may not work properly until they are applied. Run 'python manage.py migrate' to apply them.
 
-- 15:50:53 Django version, using settings'mysite.settings' Starting development server at <http://127.0.0.1:8000/> Quit the server with CONTROL-C.
+- 15:50:53 Django version , using settings 'mysite.settings' Starting development server at <http://127.0.0.1:8000/> Quit the server with CONTROL-C.
 ```
 
 まだ適用されていないデータベースマイグレーションに関する警告は今は無視してください。すぐ後でデータベースについて対処します。

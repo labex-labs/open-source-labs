@@ -4,7 +4,7 @@ Eine Funktion kann auch eine beliebige Anzahl von Schlüsselwortargumenten akzep
 
 ```python
 def f(x, y, **kwargs):
-...
+    ...
 ```
 
 Funktionsaufruf:
@@ -19,5 +19,5 @@ Die zusätzlichen Schlüsselwörter werden in einem Wörterbuch übergeben.
 def f(x, y, **kwargs):
     # x -> 2
     # y -> 3
-    # kwargs -> { 'flag': True,'mode': 'fast', 'header': 'debug' }
+    # kwargs -> { 'flag': True, 'mode': 'fast', 'header': 'debug' }
 ```

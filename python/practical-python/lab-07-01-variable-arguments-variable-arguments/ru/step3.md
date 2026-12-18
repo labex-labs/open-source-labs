@@ -4,7 +4,7 @@
 
 ```python
 def f(*args, **kwargs):
-...
+    ...
 ```
 
 Вызов функции.
@@ -18,8 +18,8 @@ f(2, 3, flag=True, mode='fast', header='debug')
 ```python
 def f(*args, **kwargs):
     # args = (2, 3)
-    # kwargs -> { 'flag': True,'mode': 'fast', 'header': 'debug' }
-  ...
+    # kwargs -> { 'flag': True, 'mode': 'fast', 'header': 'debug' }
+    ...
 ```
 
 Эта функция принимает любую комбинацию позиционных или ключевых аргументов. Она иногда используется при написании оберток или когда вы хотите передать аргументы в другую функцию.

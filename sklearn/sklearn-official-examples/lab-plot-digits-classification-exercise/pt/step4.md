@@ -1,6 +1,6 @@
 # Treinar e testar o classificador K-Vizinhos Mais Próximos
 
-Agora, treinaremos um classificador K-Vizinhos Mais Próximos (KNN) usando a função `KNeighborsClassifier` do scikit-learn e testaremos-o no conjunto de teste. Em seguida, imprimiremos a pontuação de precisão do classificador.
+Agora, treinaremos um classificador K-Vizinhos Mais Próximos (KNN) usando a função `KNeighborsClassifier` do scikit-learn e testaremos-o no conjunto de teste. Em seguida, imprimiremos a acurácia do classificador.
 
 ```python
 from sklearn.neighbors import KNeighborsClassifier

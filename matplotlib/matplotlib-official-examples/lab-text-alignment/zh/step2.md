@@ -41,7 +41,7 @@ ax.text(left, 0.5 * (bottom + top), 'left center',
         rotation='vertical',
         transform=ax.transAxes)
 
-ax.text(0.5 * (left + right), 0.5 * (bottom + top),'middle',
+ax.text(0.5 * (left + right), 0.5 * (bottom + top), 'middle',
         horizontalalignment='center',
         verticalalignment='center',
         transform=ax.transAxes)

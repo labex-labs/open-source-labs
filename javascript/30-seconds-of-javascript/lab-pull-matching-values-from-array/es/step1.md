@@ -28,5 +28,5 @@ Puede usar esta función para eliminar valores específicos de una matriz y devo
 ```js
 let myArray = ["a", "b", "c", "d"];
 let pulled = pullAtValue(myArray, ["b", "d"]);
-// myArray = [ 'a', 'c' ], pulled = [ 'b', 'd' ]
+// myArray = [ 'a', 'c' ] , pulled = [ 'b', 'd' ]
 ```

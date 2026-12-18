@@ -1,6 +1,6 @@
-# Compute the test error
+# 테스트 오류 계산
 
-Now, let's compute the test error of the discrete and real AdaBoost classifiers for each new stump in `n_estimators` added to the ensemble.
+이 단계에서는 스텀프를 앙상블에 하나씩 추가할 때마다 단계별 예측을 사용해 학습 오류와 테스트 오류를 계산합니다. 여기서 0-1 손실은 잘못 분류된 샘플의 비율입니다.
 
 ```python
 import numpy as np

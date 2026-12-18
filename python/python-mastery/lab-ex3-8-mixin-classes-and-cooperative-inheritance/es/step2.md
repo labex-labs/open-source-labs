@@ -89,11 +89,11 @@ Cuando ejecutes este código, idealmente deberías ver una salida bien formatead
       name     shares      price
 ---------- ---------- ----------
         AA        100      32.20
-       IBM         50       91.10
+       IBM         50      91.10
        CAT        150      83.44
       MSFT        200      51.23
         GE         95      40.37
-      MSFT         50       65.10
+      MSFT         50      65.10
        IBM        100      70.44
 -----------------------------------------------
 ```
@@ -173,11 +173,11 @@ Si esto se ejecuta sin errores de tipo, nos dará encabezados en mayúsculas y n
       NAME     SHARES      PRICE
 ---------- ---------- ----------
         AA        100      32.20
-       IBM         50       91.10
+       IBM         50      91.10
        CAT        150      83.44
       MSFT        200      51.23
         GE         95      40.37
-      MSFT         50       65.10
+      MSFT         50      65.10
        IBM        100      70.44
 -------------------------------------------
 ```

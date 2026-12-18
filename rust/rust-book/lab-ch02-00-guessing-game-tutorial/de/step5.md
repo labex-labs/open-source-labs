@@ -4,7 +4,7 @@ Denken Sie daran, dass wir die Eingabe/Ausgabe-Funktionalität aus der Standardb
 
 ```rust
 io::stdin()
- .read_line(&mut guess)
+    .read_line(&mut guess)
 ```
 
 Wenn wir die `io`-Bibliothek am Anfang des Programms nicht mit `use std::io;` importiert hätten, könnten wir die Funktion auch weiterhin verwenden, indem wir diesen Funktionsaufruf als `std::io::stdin` schreiben. Die `stdin`-Funktion gibt eine Instanz von `std::io::Stdin` zurück, die ein Typ ist, der einen Zugangspunkt für die Standardeingabe Ihres Terminals darstellt.

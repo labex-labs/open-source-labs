@@ -1,6 +1,6 @@
 # Multidimensional Scaling
 
-Multidimensional scaling (MDS) seeks a low-dimensional representation of the data in which the distances respect well the distances in the original high-dimensional space.
+In this step, you will run multidimensional scaling (MDS). It tries to preserve pairwise distances between points. The iteration limit bounds the computation and may stop it before convergence.
 
 ```python
 md_scaling = manifold.MDS(

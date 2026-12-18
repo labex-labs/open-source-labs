@@ -1,6 +1,6 @@
-# Подгонка классификатора с OOB-оценками
+# Обучение классификатора с оценками OOB
 
-Далее мы создадим классификатор градиентного бустинга с OOB-оценками с использованием класса `GradientBoostingClassifier` из модуля `sklearn.ensemble`. Мы установим количество оценщиков равным 100 и скорость обучения равной 0,1.
+На этом шаге обучите `GradientBoostingClassifier` на обучающей выборке. При `subsample=0.7` на каждом этапе используется 70% обучающих строк. Для оценки потерь out-of-bag (OOB) на этом этапе берутся остальные строки. Состав подвыборок меняется от этапа к этапу.
 
 ```python
 from sklearn.ensemble import GradientBoostingClassifier
@@ -8,13 +8,13 @@ from sklearn.ensemble import GradientBoostingClassifier
 params = {
     "n_estimators": 100,
     "learning_rate": 0.1,
-    "subsample": 1.0,
+    "subsample": 0.7,
     "max_depth": 3,
     "min_samples_leaf": 1,
-    "random_state": 1,
-    "oob_score": True
+    "random_state": 1
 }
 
 clf = GradientBoostingClassifier(**params)
-clf.fit(X, y)
+clf.fit(X_train, y_train)
+print(len(clf.oob_scores_))
 ```

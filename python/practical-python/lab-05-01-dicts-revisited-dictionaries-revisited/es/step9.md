@@ -4,7 +4,7 @@ Las clases pueden heredar de otras clases.
 
 ```python
 class A(B, C):
- ...
+    ...
 ```
 
 Las clases base se almacenan en una tupla en cada clase.

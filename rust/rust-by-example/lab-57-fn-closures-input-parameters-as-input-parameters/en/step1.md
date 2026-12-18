@@ -1,69 +1,65 @@
 # As input parameters
 
-While Rust chooses how to capture variables on the fly mostly without type annotation, this ambiguity is not allowed when writing functions. When taking a closure as an input parameter, the closure's complete type must be annotated using one of a few `traits`, and they're determined by what the closure does with captured value. In order of decreasing restriction, they are:
+In this step, you will match three closures to the functions that call them. A generic parameter `F` can stand for many different closure types. Its trait bound says how the function can call it.
 
-- `Fn`: the closure uses the captured value by reference (`&T`)
-- `FnMut`: the closure uses the captured value by mutable reference (`&mut T`)
-- `FnOnce`: the closure uses the captured value by value (`T`)
+- `Fn` allows calls through a shared reference. The first closure owns a string and only reads it, so the caller can invoke it repeatedly.
+- `FnMut` allows calls through a mutable reference. The second closure increments a captured counter. The caller needs mutable access to the closure.
+- `FnOnce` permits a call that consumes the closure. The third closure moves its captured string out by passing it to `drop`.
 
-On a variable-by-variable basis, the compiler will capture variables in the least restrictive manner possible.
+All closures implement `FnOnce`. A closure implementing `Fn` also implements `FnMut`. Choose a bound that allows the calls you need. For a function that calls its argument only once, `FnOnce` accepts the widest range of closures.
 
-For instance, consider a parameter annotated as `FnOnce`. This specifies that the closure _may_ capture by `&T`, `&mut T`, or `T`, but the compiler will ultimately choose based on how the captured variables are used in the closure.
-
-This is because if a move is possible, then any type of borrow should also be possible. Note that the reverse is not true. If the parameter is annotated as `Fn`, then capturing variables by `&mut T` or `T` are not allowed. However, `&T` is allowed.
-
-In the following example, try swapping the usage of `Fn`, `FnMut`, and `FnOnce` to see what happens:
+Save the following program as `main.rs`.
 
 ```rust
-// A function which takes a closure as an argument and calls it.
-// <F> denotes that F is a "Generic type parameter"
-fn apply<F>(f: F) where
-    // The closure takes no input and returns nothing.
-    F: FnOnce() {
-    // ^ TODO: Try changing this to `Fn` or `FnMut`.
-
-    f();
-}
-
-// A function which takes a closure and returns an `i32`.
-fn apply_to_3<F>(f: F) -> i32 where
-    // The closure takes an `i32` and returns an `i32`.
-    F: Fn(i32) -> i32 {
-
+fn apply_to_3<F: Fn(i32) -> i32>(f: &F) -> i32 {
     f(3)
 }
 
+fn call_twice<F: FnMut()>(mut f: F) {
+    f();
+    f();
+}
+
+fn call_once<F: FnOnce()>(f: F) {
+    f();
+}
+
 fn main() {
-    use std::mem;
-
-    let greeting = "hello";
-    // A non-copy type.
-    // `to_owned` creates owned data from borrowed one
-    let mut farewell = "goodbye".to_owned();
-
-    // Capture 2 variables: `greeting` by reference and
-    // `farewell` by value.
-    let diary = || {
-        // `greeting` is by reference: requires `Fn`.
-        println!("I said {}.", greeting);
-
-        // Mutation forces `farewell` to be captured by
-        // mutable reference. Now requires `FnMut`.
-        farewell.push_str("!!!");
-        println!("Then I screamed {}.", farewell);
-        println!("Now I can sleep. zzzzz");
-
-        // Manually calling drop forces `farewell` to
-        // be captured by value. Now requires `FnOnce`.
-        mem::drop(farewell);
+    let label = String::from("Input");
+    let double = move |x| {
+        println!("{}: {}", label, x);
+        2 * x
     };
+    println!("Result: {}", apply_to_3(&double));
+    println!("Again: {}", apply_to_3(&double));
 
-    // Call the function which applies the closure.
-    apply(diary);
+    let mut count = 0;
+    call_twice(|| count += 1);
+    println!("Count: {}", count);
 
-    // `double` satisfies `apply_to_3`'s trait bound
-    let double = |x| 2 * x;
-
-    println!("3 doubled: {}", apply_to_3(double));
+    let farewell = String::from("Goodbye");
+    call_once(|| {
+        println!("{}", farewell);
+        drop(farewell);
+    });
 }
 ```
+
+Compile and run the file.
+
+```bash
+rustc main.rs && ./main
+```
+
+Expected output:
+
+```text
+Input: 3
+Result: 6
+Input: 3
+Again: 6
+Count: 2
+Goodbye
+```
+
+Notice that `move` transfers ownership of `label` into `double` when the closure is created. Each call borrows that string for printing. The closure still implements `Fn`. The last closure consumes `farewell` during its call, so it cannot be called again.

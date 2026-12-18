@@ -9,7 +9,7 @@ history = deque(maxlen=N)
 with open(filename) as f:
     for line in f:
         history.append(line)
-     ...
+        ...
 ```
 
 Le module `collections` est peut-être l'un des modules de bibliothèque les plus utiles pour traiter des problèmes de manipulation de données à usage spécifique tels que le tabulation et l'indexation.

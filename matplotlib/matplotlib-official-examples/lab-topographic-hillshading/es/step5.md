@@ -8,7 +8,7 @@ plt.setp(axs.flat, xticks=[], yticks=[])
 
 for col, ve in zip(axs.T, [0.1, 1, 10]):
     col[0].imshow(ls.hillshade(z, vert_exag=ve, dx=dx, dy=dy), cmap='gray')
-    for ax, mode in zip(col[1:], ['hsv', 'overlay','soft']):
+    for ax, mode in zip(col[1:], ['hsv', 'overlay', 'soft']):
         rgb = ls.shade(z, cmap=cmap, blend_mode=mode,
                        vert_exag=ve, dx=dx, dy=dy)
         ax.imshow(rgb)

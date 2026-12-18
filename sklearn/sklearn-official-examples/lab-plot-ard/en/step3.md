@@ -1,6 +1,6 @@
 # Plot the True and Estimated Coefficients
 
-We compare the coefficients of each model with the weights of the true generative model.
+In this step, you will plot the true and estimated weights. Compare how each row of the heatmap represents the small number of informative features.
 
 ```python
 import matplotlib.pyplot as plt

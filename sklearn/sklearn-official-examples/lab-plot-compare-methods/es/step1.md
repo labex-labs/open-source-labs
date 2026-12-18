@@ -1,6 +1,6 @@
 # Preparación del conjunto de datos
 
-Comenzamos generando el conjunto de datos de la curva S.
+En este paso generarás una curva S de 500 puntos en tres dimensiones. Ejecuta cada celda en el mismo notebook con scikit-learn 1.5 o posterior. La dimensión de destino es dos. Los métodos basados en vecindarios usarán doce vecinos.
 
 ```python
 import matplotlib.pyplot as plt
@@ -11,7 +11,9 @@ import mpl_toolkits.mplot3d  # noqa: F401
 
 from sklearn import manifold, datasets
 
-n_samples = 1500
+n_samples = 500
+n_neighbors = 12
+n_components = 2
 S_points, S_color = datasets.make_s_curve(n_samples, random_state=0)
 
 ```

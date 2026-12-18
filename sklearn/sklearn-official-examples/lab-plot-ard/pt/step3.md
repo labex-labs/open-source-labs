@@ -1,6 +1,6 @@
 # Plotar os Coeficientes Verdadeiros e Estimados
 
-Comparamos os coeficientes de cada modelo com os pesos do modelo gerador verdadeiro.
+Nesta etapa, você plotará os pesos verdadeiros e estimados. Compare as linhas do mapa de calor para ver como cada uma representa o pequeno número de características informativas.
 
 ```python
 import matplotlib.pyplot as plt
@@ -11,11 +11,11 @@ plt.figure(figsize=(10, 6))
 ax = sns.heatmap(
     df.T,
     norm=SymLogNorm(linthresh=10e-4, vmin=-80, vmax=80),
-    cbar_kws={"label": "valores dos coeficientes"},
+    cbar_kws={"label": "coefficients' values"},
     cmap="seismic_r",
 )
-plt.ylabel("modelo linear")
-plt.xlabel("coeficientes")
+plt.ylabel("linear model")
+plt.xlabel("coefficients")
 plt.tight_layout(rect=(0, 0, 1, 0.95))
-_ = plt.title("Coeficientes dos Modelos")
+_ = plt.title("Models' coefficients")
 ```

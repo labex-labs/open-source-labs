@@ -5,7 +5,7 @@ Utilisez l'option `-i` pour maintenir Python actif lors de l'exécution d'un scr
 ```bash
 $ python3 -i blah.py
 Traceback (most recent call last):
-  File "blah.py", line 13, in?
+  File "blah.py", line 13, in ?
     foo()
   File "blah.py", line 10, in foo
     bar()

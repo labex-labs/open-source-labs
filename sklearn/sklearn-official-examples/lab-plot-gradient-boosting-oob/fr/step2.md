@@ -1,6 +1,6 @@
-# Ajuster le classifieur avec des estimations OOB
+# Ajuster le classifieur avec les estimations OOB
 
-Ensuite, nous allons créer un classifieur Gradient Boosting avec des estimations OOB à l'aide de la classe `GradientBoostingClassifier` du module `sklearn.ensemble`. Nous définirons le nombre d'estimateurs sur 100 et le taux d'apprentissage sur 0,1.
+Dans cette étape, vous allez ajuster `GradientBoostingClassifier` sur le jeu d'entraînement. Avec `subsample=0.7`, chaque étape utilise 70 % des lignes d'entraînement. Les autres lignes de cette étape servent à estimer la perte hors sac (OOB). Les sous-ensembles varient d'une étape à l'autre.
 
 ```python
 from sklearn.ensemble import GradientBoostingClassifier
@@ -8,13 +8,13 @@ from sklearn.ensemble import GradientBoostingClassifier
 params = {
     "n_estimators": 100,
     "learning_rate": 0.1,
-    "subsample": 1.0,
+    "subsample": 0.7,
     "max_depth": 3,
     "min_samples_leaf": 1,
-    "random_state": 1,
-    "oob_score": True
+    "random_state": 1
 }
 
 clf = GradientBoostingClassifier(**params)
-clf.fit(X, y)
+clf.fit(X_train, y_train)
+print(len(clf.oob_scores_))
 ```

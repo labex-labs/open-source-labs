@@ -48,7 +48,7 @@
   box-shadow: 0 0 5px -2px rgba(0, 0, 0, 0.1);
 }
 
-.shifting-card.content {
+.shifting-card .content {
   text-align: center;
   margin: 2rem;
   line-height: 1.5;

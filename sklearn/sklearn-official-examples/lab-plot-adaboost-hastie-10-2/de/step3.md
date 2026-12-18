@@ -1,6 +1,6 @@
 # Testfehler berechnen
 
-Lassen Sie uns jetzt den Testfehler der diskreten und realen AdaBoost-Klassifizierer für jeden neuen Stumpf berechnen, der in `n_estimators` hinzugefügt wird, um das Ensemble zu bilden.
+In diesem Schritt berechnen Sie mithilfe von stufenweisen Vorhersagen den Trainings- und Testfehler nach dem Hinzufügen jedes Entscheidungsstumpfs zum Ensemble. Der hier verwendete Zero-One-Verlust entspricht dem Anteil der falsch klassifizierten Stichproben.
 
 ```python
 import numpy as np

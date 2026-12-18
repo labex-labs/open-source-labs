@@ -12,13 +12,13 @@ portfolio_report('/home/labex/project/portfolio.csv', '/home/labex/project/price
 
 ```python
 >>> portfolio_report('/home/labex/project/portfolio2.csv', '/home/labex/project/prices.csv')
-... look at the output...
+... look at the output ...
 >>> files = ['/home/labex/project/portfolio.csv', '/home/labex/project/portfolio2.csv']
 >>> for name in files:
         print(f'{name:-^43s}')
         portfolio_report(name, '/home/labex/project/prices.csv')
         print()
 
-... look at the output...
+... look at the output ...
 >>>
 ```

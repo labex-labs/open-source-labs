@@ -1,6 +1,6 @@
 # Graficar los coeficientes reales y estimados
 
-Comparamos los coeficientes de cada modelo con los pesos del modelo generativo real.
+En este paso representarás los pesos reales y los estimados. Compara cómo cada fila del mapa de calor muestra el pequeño número de características informativas.
 
 ```python
 import matplotlib.pyplot as plt
@@ -11,11 +11,11 @@ plt.figure(figsize=(10, 6))
 ax = sns.heatmap(
     df.T,
     norm=SymLogNorm(linthresh=10e-4, vmin=-80, vmax=80),
-    cbar_kws={"label": "valores de los coeficientes"},
+    cbar_kws={"label": "coefficients' values"},
     cmap="seismic_r",
 )
-plt.ylabel("modelo lineal")
-plt.xlabel("coeficientes")
+plt.ylabel("linear model")
+plt.xlabel("coefficients")
 plt.tight_layout(rect=(0, 0, 1, 0.95))
-_ = plt.title("Coeficientes de los modelos")
+_ = plt.title("Models' coefficients")
 ```

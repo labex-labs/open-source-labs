@@ -23,7 +23,7 @@ git checkout -b one-branch
 
 ```shell
 echo "hello,world" >> README.md
-git add.
+git add .
 git commit -am "Added some changes to README.md"
 ```
 

@@ -81,13 +81,13 @@ func main() {
 	// *target*. It returns an error if the target cannot
 	// be made relative to base.
 	rel, err := filepath.Rel("a/b", "a/b/t/file")
-	if err!= nil {
+	if err != nil {
 		panic(err)
 	}
 	fmt.Println(rel)
 
 	rel, err = filepath.Rel("a/b", "a/c/t/file")
-	if err!= nil {
+	if err != nil {
 		panic(err)
 	}
 	fmt.Println(rel)

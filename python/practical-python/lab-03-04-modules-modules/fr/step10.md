@@ -9,7 +9,7 @@ Python consulte une liste de chemins (`sys.path`) lorsqu'il recherche des module
   '',
   '/usr/local/lib/python36/python36.zip',
   '/usr/local/lib/python36',
-...
+  ...
 ]
 ```
 

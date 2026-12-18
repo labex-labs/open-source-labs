@@ -37,7 +37,7 @@ Für den letzten Teil müssen Sie überprüfen, dass eine Ausnahme ausgelöst wi
 
 ```python
 class TestStock(unittest.TestCase):
- ...
+    ...
     def test_bad_shares(self):
          s = stock.Stock('GOOG', 100, 490.1)
          with self.assertRaises(TypeError):

@@ -15,11 +15,11 @@
 ```python
 >>> s = 'hello'
 >>> dir(s)
-['__add__', '__class__', '__contains__',..., 'find', 'format',
+['__add__', '__class__', '__contains__', ..., 'find', 'format',
 'index', 'isalnum', 'isalpha', 'isdigit', 'islower', 'isspace',
 'istitle', 'isupper', 'join', 'ljust', 'lower', 'lstrip', 'partition',
 'replace', 'rfind', 'rindex', 'rjust', 'rpartition', 'rsplit',
-'rstrip','split','splitlines','startswith','strip','swapcase',
+'rstrip', 'split', 'splitlines', 'startswith', 'strip', 'swapcase',
 'title', 'translate', 'upper', 'zfill']
 >>>
 ```

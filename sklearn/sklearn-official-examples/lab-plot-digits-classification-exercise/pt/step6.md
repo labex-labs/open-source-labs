@@ -1,6 +1,6 @@
-# Compare the accuracy of both classifiers
+# Comparar a acurácia dos dois classificadores
 
-Finally, we will compare the accuracy of both classifiers by printing the accuracy scores of both classifiers.
+Por fim, compararemos a acurácia dos dois classificadores imprimindo as pontuações de ambos.
 
 ```python
 print("KNN score: %f" % knn_score)

@@ -5,7 +5,7 @@ En muchos lenguajes de programación, existe el concepto de una función o méto
 ```c
 // c / c++
 int main(int argc, char *argv[]) {
-  ...
+    ...
 }
 ```
 
@@ -13,7 +13,7 @@ int main(int argc, char *argv[]) {
 // java
 class myprog {
     public static void main(String args[]) {
-      ...
+        ...
     }
 }
 ```

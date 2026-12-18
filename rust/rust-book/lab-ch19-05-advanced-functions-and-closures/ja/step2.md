@@ -37,9 +37,9 @@ fn main() {
 ```rust
 let list_of_numbers = vec![1, 2, 3];
 let list_of_strings: Vec<String> = list_of_numbers
- .iter()
- .map(|i| i.to_string())
- .collect();
+    .iter()
+    .map(|i| i.to_string())
+    .collect();
 ```
 
 あるいは、クロージャの代わりに名前付き関数を `map` の引数として指定することもできます。
@@ -47,9 +47,9 @@ let list_of_strings: Vec<String> = list_of_numbers
 ```rust
 let list_of_numbers = vec![1, 2, 3];
 let list_of_strings: Vec<String> = list_of_numbers
- .iter()
- .map(ToString::to_string)
- .collect();
+    .iter()
+    .map(ToString::to_string)
+    .collect();
 ```
 
 `to_string` という名前の関数が複数あるため、「高度なトレイト」で説明した完全修飾構文を使う必要があることに注意してください。
@@ -65,8 +65,8 @@ enum Status {
 }
 
 let list_of_statuses: Vec<Status> = (0u32..20)
- .map(Status::Value)
- .collect();
+    .map(Status::Value)
+    .collect();
 ```
 
 ここでは、`map` が呼び出される範囲内の各 `u32` 値を使って、`Status::Value` の初期化関数を使って `Status::Value` インスタンスを作成しています。このスタイルが好きな人もいれば、クロージャを使う人もいます。どちらのコードも同じコードにコンパイルされるので、どちらのスタイルが分かりやすいか使ってください。

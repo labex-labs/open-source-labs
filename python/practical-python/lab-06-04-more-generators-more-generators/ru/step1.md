@@ -51,7 +51,7 @@ sum(x*x for x in a)
 f = open('somefile.txt')
 lines = (line for line in f if not line.startswith('#'))
 for line in lines:
-  ...
+    ...
 f.close()
 ```
 

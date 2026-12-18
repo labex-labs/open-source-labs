@@ -12,7 +12,7 @@ if __name__ == "__main__":
     # and plot types gallery. These are excluded here.
     style_list = ['default', 'classic'] + sorted(
         style for style in plt.style.available
-        if style!= 'classic' and not style.startswith('_'))
+        if style != 'classic' and not style.startswith('_'))
 
     # Plot a demonstration figure for every available style sheet.
     for style_label in style_list:

@@ -5,8 +5,8 @@ Enfin, nous allons mettre à jour les images pour qu'elles répondent aux change
 ```python
 def update(changed_image):
     for im in images:
-        if (changed_image.get_cmap()!= im.get_cmap()
-                or changed_image.get_clim()!= im.get_clim()):
+        if (changed_image.get_cmap() != im.get_cmap()
+                or changed_image.get_clim() != im.get_clim()):
             im.set_cmap(changed_image.get_cmap())
             im.set_clim(changed_image.get_clim())
 

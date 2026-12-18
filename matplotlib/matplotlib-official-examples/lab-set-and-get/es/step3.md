@@ -16,7 +16,7 @@ plt.setp(line, 'linestyle')
 Esto devolverá la siguiente salida:
 
 ```
-linestyle: {'-', '--', '-.', ':', '', (offset, on-off-seq),...}
+linestyle: {'-', '--', '-.', ':', '', (offset, on-off-seq), ...}
 ```
 
 Si queremos ver todas las propiedades que se pueden establecer, y sus posibles valores, podemos usar el siguiente código:

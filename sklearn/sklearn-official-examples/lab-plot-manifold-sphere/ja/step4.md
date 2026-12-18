@@ -6,8 +6,8 @@
 t0 = time()
 trans_data = (
     manifold.Isomap(n_neighbors=n_neighbors, n_components=2)
-  .fit_transform(sphere_data)
-  .T
+    .fit_transform(sphere_data)
+    .T
 )
 t1 = time()
 print("%s: %.2g sec" % ("ISO", t1 - t0))

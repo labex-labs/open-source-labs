@@ -7,7 +7,7 @@
 ```bash
 $ docker container ls
 CONTAINER ID IMAGE COMMAND CREATED STATUS PORTS NAMES
-d6777df89fea nginx "nginx -g 'daemon..." 3 minutes ago Up 3 minutes 0.0.0.0:8080- nginx > 80/tcp
+d6777df89fea nginx "nginx -g 'daemon ..." 3 minutes ago Up 3 minutes 0.0.0.0:8080- nginx > 80/tcp
 ead80a0db505 mongo "docker-entrypoint..." 3 minutes ago Up 3 minutes 0.0.0.0:8081- mongo > 27017/tcp
 af549dccd5cf ubuntu "top" 8 minutes ago Up 8 minutes priceless_kepler
 ```

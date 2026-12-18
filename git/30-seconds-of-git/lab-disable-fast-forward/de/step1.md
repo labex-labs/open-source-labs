@@ -18,7 +18,7 @@ git config --global user.email "your-email"
 ```shell
 git checkout -b my-branch
 echo "hello,world" > hello.txt
-git add.
+git add .
 git commit -m "Added hello.txt"
 ```
 
@@ -49,5 +49,5 @@ Merge: ec5ea6d 6d7de91
 Author: xiaoshengyunan <@users.noreply.github.com>
 Date:   Mon Jul 17 13:30:44 2023 +0800
 
-    Merge branch'my-branch'
+    Merge branch 'my-branch'
 ```

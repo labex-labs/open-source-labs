@@ -32,7 +32,7 @@ for i_dataset, X in enumerate(datasets):
             y_pred = algorithm.fit(X).predict(X)
 
         # plot the levels lines and the points
-        if name!= "Local Outlier Factor":  # LOF does not implement predict
+        if name != "Local Outlier Factor":  # LOF does not implement predict
             Z = algorithm.predict(np.c_[xx.ravel(), yy.ravel()])
             Z = Z.reshape(xx.shape)
             plt.contour(xx, yy, Z, levels=[0], linewidths=2, colors="black")

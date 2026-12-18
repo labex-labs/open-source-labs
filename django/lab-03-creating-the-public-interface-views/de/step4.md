@@ -6,10 +6,10 @@ Nun wollen wir uns der Frage-Detail-Ansicht widmen - der Seite, die den Frage-Te
 from django.http import Http404
 from django.shortcuts import render
 
-from.models import Question
+from .models import Question
 
 
-#...
+# ...
 def detail(request, question_id):
     try:
         question = Question.objects.get(pk=question_id)
@@ -35,10 +35,10 @@ Es ist eine sehr häufige Vorgehensweise, `~django.db.models.query.QuerySet.get`
 ```python
 from django.shortcuts import get_object_or_404, render
 
-from.models import Question
+from .models import Question
 
 
-#...
+# ...
 def detail(request, question_id):
     question = get_object_or_404(Question, pk=question_id)
     return render(request, "polls/detail.html", {"question": question})

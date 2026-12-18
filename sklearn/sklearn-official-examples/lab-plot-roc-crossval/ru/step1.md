@@ -9,7 +9,7 @@ from sklearn.datasets import load_iris
 iris = load_iris()
 target_names = iris.target_names
 X, y = iris.data, iris.target
-X, y = X[y!= 2], y[y!= 2]
+X, y = X[y != 2], y[y != 2]
 n_samples, n_features = X.shape
 
 # add noisy features

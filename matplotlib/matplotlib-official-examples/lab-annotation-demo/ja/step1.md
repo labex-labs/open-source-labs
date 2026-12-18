@@ -43,7 +43,7 @@ ax.annotate('figure points',
             xy=(107, 110), xycoords='figure points',
             fontsize=12)
 ax.annotate('figure fraction',
-            xy=(.025,.975), xycoords='figure fraction',
+            xy=(.025, .975), xycoords='figure fraction',
             horizontalalignment='left', verticalalignment='top',
             fontsize=20)
 

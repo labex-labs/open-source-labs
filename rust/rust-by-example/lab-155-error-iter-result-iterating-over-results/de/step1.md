@@ -6,9 +6,9 @@ Eine `Iter::map`-Operation kann fehlschlagen, z.B.:
 fn main() {
     let strings = vec!["tofu", "93", "18"];
     let numbers: Vec<_> = strings
-     .into_iter()
-     .map(|s| s.parse::<i32>())
-     .collect();
+        .into_iter()
+        .map(|s| s.parse::<i32>())
+        .collect();
     println!("Results: {:?}", numbers);
 }
 ```
@@ -23,9 +23,9 @@ Schauen wir uns die Strategien an, um dies zu behandeln.
 fn main() {
     let strings = vec!["tofu", "93", "18"];
     let numbers: Vec<_> = strings
-     .into_iter()
-     .filter_map(|s| s.parse::<i32>().ok())
-     .collect();
+        .into_iter()
+        .filter_map(|s| s.parse::<i32>().ok())
+        .collect();
     println!("Results: {:?}", numbers);
 }
 ```
@@ -39,10 +39,10 @@ fn main() {
     let strings = vec!["42", "tofu", "93", "999", "18"];
     let mut errors = vec![];
     let numbers: Vec<_> = strings
-     .into_iter()
-     .map(|s| s.parse::<u8>())
-     .filter_map(|r| r.map_err(|e| errors.push(e)).ok())
-     .collect();
+        .into_iter()
+        .map(|s| s.parse::<u8>())
+        .filter_map(|r| r.map_err(|e| errors.push(e)).ok())
+        .collect();
     println!("Numbers: {:?}", numbers);
     println!("Errors: {:?}", errors);
 }
@@ -56,9 +56,9 @@ fn main() {
 fn main() {
     let strings = vec!["tofu", "93", "18"];
     let numbers: Result<Vec<_>, _> = strings
-     .into_iter()
-     .map(|s| s.parse::<i32>())
-     .collect();
+        .into_iter()
+        .map(|s| s.parse::<i32>())
+        .collect();
     println!("Results: {:?}", numbers);
 }
 ```
@@ -71,9 +71,9 @@ Dieselbe Technik kann mit `Option` verwendet werden.
 fn main() {
     let strings = vec!["tofu", "93", "18"];
     let (numbers, errors): (Vec<_>, Vec<_>) = strings
-     .into_iter()
-     .map(|s| s.parse::<i32>())
-     .partition(Result::is_ok);
+        .into_iter()
+        .map(|s| s.parse::<i32>())
+        .partition(Result::is_ok);
     println!("Numbers: {:?}", numbers);
     println!("Errors: {:?}", errors);
 }
@@ -85,9 +85,9 @@ Wenn Sie sich die Ergebnisse ansehen, werden Sie feststellen, dass alles immer n
 fn main() {
     let strings = vec!["tofu", "93", "18"];
     let (numbers, errors): (Vec<_>, Vec<_>) = strings
-     .into_iter()
-     .map(|s| s.parse::<i32>())
-     .partition(Result::is_ok);
+        .into_iter()
+        .map(|s| s.parse::<i32>())
+        .partition(Result::is_ok);
     let numbers: Vec<_> = numbers.into_iter().map(Result::unwrap).collect();
     let errors: Vec<_> = errors.into_iter().map(Result::unwrap_err).collect();
     println!("Numbers: {:?}", numbers);

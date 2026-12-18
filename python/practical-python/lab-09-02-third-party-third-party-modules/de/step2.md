@@ -5,7 +5,7 @@ Module aus Python's Standardbibliothek stammen normalerweise aus einem Ort wie `
 ```python
 >>> import re
 >>> re
-<module're' from '/usr/local/lib/python3.6/re.py'>
+<module 're' from '/usr/local/lib/python3.6/re.py'>
 >>>
 ```
 

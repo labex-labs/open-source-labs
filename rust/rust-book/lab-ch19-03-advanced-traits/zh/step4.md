@@ -165,7 +165,7 @@ A baby dog is called a puppy
 一般来说，完全限定语法定义如下：
 
 ```rust
-<Type as Trait>::function(receiver_if_method, next_arg,...);
+<Type as Trait>::function(receiver_if_method, next_arg, ...);
 ```
 
 对于不是方法的关联函数，不会有 `receiver`：只会有其他参数列表。你可以在调用函数或方法的任何地方使用完全限定语法。然而，如果 Rust 可以从程序中的其他信息推断出，你可以省略此语法的任何部分。只有在有多个使用相同名称的实现且 Rust 需要帮助来确定你想要调用哪个实现的情况下，才需要使用这种更冗长的语法。

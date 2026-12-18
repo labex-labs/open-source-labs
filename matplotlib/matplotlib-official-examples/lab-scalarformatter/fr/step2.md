@@ -3,7 +3,7 @@
 Nous allons générer des données pour trois graphiques pour démontrer les différentes configurations possibles avec `~.axes.Axes.ticklabel_format`.
 
 ```python
-x = np.arange(0, 1,.01)
+x = np.arange(0, 1, .01)
 
 # Plot 1
 plot1_x = x * 1e5 + 1e10

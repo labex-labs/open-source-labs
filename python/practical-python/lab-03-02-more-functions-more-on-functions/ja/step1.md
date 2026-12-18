@@ -4,7 +4,7 @@
 
 ```python
 def read_prices(filename, debug):
-  ...
+    ...
 ```
 
 位置引数を使って関数を呼び出すことができます。

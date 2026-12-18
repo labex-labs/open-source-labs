@@ -18,7 +18,7 @@ Speichere die Datei und kehre zum Terminalfenster im Verzeichnis `~/project/hell
 
 ```bash
 $ rustc main.rs
-$./main
+$ ./main
 Hello, world!
 ```
 

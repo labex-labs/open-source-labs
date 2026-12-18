@@ -1,3 +1,3 @@
 # Resumen
 
-En este laboratorio, aprendimos cómo implementar un clasificador de Gradient Boosting con estimaciones out-of-bag y estimar el mejor número de iteraciones utilizando validación cruzada. También calculamos el mejor número de iteraciones para los datos de prueba y graficamos los resultados para visualizar el rendimiento del modelo para diferentes números de iteraciones.
+Comparaste la pérdida OOB y la validación cruzada a lo largo de las etapas de boosting. Seleccionaste el número de etapas usando solo el conjunto de entrenamiento y evaluaste el modelo resultante en un conjunto de prueba separado.

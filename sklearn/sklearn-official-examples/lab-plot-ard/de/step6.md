@@ -1,6 +1,6 @@
-# Die Regressoren anpassen
+# Regressionsmodelle anpassen
 
-Wir versuchen ein Polynom vom Grad 10, um möglicherweise zu überanpassen, obwohl die bayes'schen linearen Modelle die Größe der Polynomkoeffizienten regulieren. Da `fit_intercept=True` standardmäßig für ARDRegression und BayesianRidge gesetzt ist, sollte PolynomialFeatures keine zusätzliche Bias-Feature einführen. Indem `return_std=True` gesetzt wird, geben die bayes'schen Regressoren die Standardabweichung der posterioren Verteilung für die Modellparameter zurück.
+In diesem Schritt passen Sie zwei Modelle mit polynomialen Merkmalen vom Grad zehn an. Da die Regressoren standardmäßig einen Achsenabschnitt anpassen, lässt die Entwicklung die konstante Spalte weg. Mit `return_std=True` gibt die Vorhersage für jeden Abfragepunkt die Standardabweichung der prädiktiven Verteilung zurück.
 
 ```python
 ard_poly = make_pipeline(

@@ -14,7 +14,7 @@ struct Point {
 let origin = Point { x: 0, y: 0, z: 0 };
 
 match origin {
-    Point { x,.. } => println!("x is {x}"),
+    Point { x, .. } => println!("x is {x}"),
 }
 ```
 
@@ -31,7 +31,7 @@ fn main() {
     let numbers = (2, 4, 8, 16, 32);
 
     match numbers {
-        (first,.., last) => {
+        (first, .., last) => {
             println!("Some numbers: {first}, {last}");
         }
     }
@@ -51,7 +51,7 @@ fn main() {
     let numbers = (2, 4, 8, 16, 32);
 
     match numbers {
-        (.., second,..) => {
+        (.., second, ..) => {
             println!("Some numbers: {second}");
         },
     }
@@ -66,7 +66,7 @@ fn main() {
 error: `..` can only be used once per tuple pattern
  --> src/main.rs:5:22
   |
-5 |         (.., second,..) => {
+5 |         (.., second, ..) => {
   |          --          ^^ can only be used once per tuple pattern
   |          |
   |          previously used here

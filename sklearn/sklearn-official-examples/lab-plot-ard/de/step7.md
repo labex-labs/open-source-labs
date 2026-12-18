@@ -1,8 +1,9 @@
-# Plotten von Polynomregressionen mit Standardfehlern der Scores
+# Polynomiale Vorhersagen und Unsicherheit darstellen
 
-Die Fehlerbalken repräsentieren eine Standardabweichung der vorhergesagten gaussianischen Verteilung der Abfragepunkte. Beachten Sie, dass die ARD-Regression die tatsächliche Situation am besten erfasst, wenn die Standardparameter in beiden Modellen verwendet werden, aber die weitere Reduzierung des Hyperparameters `lambda_init` der Bayesian Ridge ihre Bias reduzieren kann. Schließlich scheitern beide Modelle bei der Extrapolation aufgrund der intrinsischen Limitationen einer Polynomregression.
+In diesem Schritt schattieren Sie für jeden Mittelwert den Bereich von einer prädiktiven Standardabweichung darüber bis zu einer darunter. Vergleichen Sie beide Kurven mit der zugrunde liegenden Funktion, insbesondere jenseits des größten Trainingswerts. Selbst eine gute Anpassung innerhalb des beobachteten Bereichs kann außerhalb davon schlecht extrapolieren.
 
 ```python
+plt.figure()
 ax = sns.scatterplot(
     data=full_data, x="input_feature", y="target", color="black", alpha=0.75
 )
@@ -25,4 +26,5 @@ ax.fill_between(
 )
 ax.legend()
 _ = ax.set_title("Polynomial fit of a non-linear feature")
+plt.show()
 ```

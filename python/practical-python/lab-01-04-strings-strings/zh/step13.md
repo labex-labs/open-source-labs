@@ -14,7 +14,7 @@
 哎呀！这不是你想要的。修正它，使 `symbols` 变量的值为 `'AAPL,IBM,MSFT,YHOO,SCO,GOOG'`。
 
 ```python
->>> symbols =?
+>>> symbols = ?
 >>> symbols
 'AAPL,IBM,MSFT,YHOO,SCO,GOOG'
 >>>
@@ -23,7 +23,7 @@
 在字符串开头添加 `'HPQ'`：
 
 ```python
->>> symbols =?
+>>> symbols = ?
 >>> symbols
 'HPQ,AAPL,IBM,MSFT,YHOO,SCO,GOOG'
 >>>

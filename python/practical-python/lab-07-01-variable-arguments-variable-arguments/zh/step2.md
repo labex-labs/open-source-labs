@@ -4,7 +4,7 @@
 
 ```python
 def f(x, y, **kwargs):
-...
+    ...
 ```
 
 函数调用：
@@ -19,5 +19,5 @@ f(2, 3, flag=True, mode='fast', header='debug')
 def f(x, y, **kwargs):
     # x -> 2
     # y -> 3
-    # kwargs -> { 'flag': True,'mode': 'fast', 'header': 'debug' }
+    # kwargs -> { 'flag': True, 'mode': 'fast', 'header': 'debug' }
 ```

@@ -1,11 +1,11 @@
 # Introducción
 
-Esta práctica utiliza un conjunto de datos sintético para comparar dos regresores bayesianos diferentes: Determinación de Relevancia Automática y Regresión de Cresta Bayesiana. La primera parte de la práctica compara los coeficientes de los modelos con respecto a los coeficientes reales utilizando un modelo de Mínimos Cuadrados Ordinarios (OLS) como línea base. En la última sección, la práctica traza las predicciones y las incertidumbres para las regresiones ARD y de Cresta Bayesiana utilizando una expansión de características polinómicas para ajustar una relación no lineal entre `X` e `y`.
+En este laboratorio compararás dos regresores bayesianos, la regresión Ridge bayesiana y la regresión ARD (determinación automática de relevancia), usando un conjunto de datos sintético. En la primera parte compararás sus coeficientes con los pesos reales y usarás mínimos cuadrados ordinarios (OLS) como referencia. En la última sección, ampliarás las características con polinomios para ajustar una relación no lineal entre `X` e `y` y representar las predicciones y su incertidumbre.
 
-## Consejos sobre la VM
+## Consejos para la VM
 
-Una vez finalizada la inicialización de la VM, haga clic en la esquina superior izquierda para cambiar a la pestaña **Cuaderno** y acceder a Jupyter Notebook para practicar.
+Cuando la VM termine de iniciarse, haz clic en la esquina superior izquierda para cambiar a la pestaña **Notebook** y acceder a [Jupyter Notebook](https://support.labex.io/en/labex-vm/jupyter) para practicar.
 
-A veces, es posible que tenga que esperar unos segundos a que Jupyter Notebook termine de cargarse. La validación de las operaciones no se puede automatizar debido a las limitaciones de Jupyter Notebook.
+A veces tendrás que esperar unos segundos a que Jupyter Notebook termine de cargarse. No se puede automatizar la validación de las operaciones debido a las limitaciones de Jupyter Notebook.
 
-Si tiene problemas durante el aprendizaje, no dude en preguntar a Labby. Deje sus comentarios después de la sesión y lo resolveremos rápidamente para usted.
+Si tienes algún problema durante el aprendizaje, puedes pedir ayuda a Labby. Déjanos tus comentarios después de la sesión y resolveremos el problema cuanto antes.

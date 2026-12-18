@@ -1,16 +1,16 @@
-# Visualisez les résultats
+# Visualiser les résultats
 
-Enfin, nous allons visualiser les résultats du modèle de SVM à une classe. Nous allons tracer la frontière de décision, les données d'entraînement, les observations nouvelles régulières et les observations nouvelles anormales.
+Dans cette étape, vous allez visualiser les points d'entraînement, les points de test réguliers et les anomalies simulées. La ligne rouge foncé correspond à un score de décision égal à zéro. Observez où se situent les points dorés par rapport à cette ligne et consultez sous le graphique les décomptes d'erreurs.
 
 ```python
-# Visualisez les résultats
+# Visualize the results
 xx, yy = np.meshgrid(np.linspace(-5, 5, 500), np.linspace(-5, 5, 500))
 Z = clf.decision_function(np.c_[xx.ravel(), yy.ravel()])
 Z = Z.reshape(xx.shape)
 
-plt.title("Détection de nouveautés")
+plt.title("Novelty Detection")
 plt.contourf(xx, yy, Z, levels=np.linspace(Z.min(), 0, 7), cmap=plt.cm.PuBu)
-a = plt.contour(xx, yy, Z, levels=[0], linewidths=2, colors="darkred")
+plt.contour(xx, yy, Z, levels=[0], linewidths=2, colors="darkred")
 plt.contourf(xx, yy, Z, levels=[0, Z.max()], colors="palevioletred")
 
 s = 40
@@ -21,18 +21,18 @@ plt.axis("tight")
 plt.xlim((-5, 5))
 plt.ylim((-5, 5))
 plt.legend(
-    [a.collections[0], b1, b2, c],
+    [Line2D([], [], color="darkred", linewidth=2), b1, b2, c],
     [
-        "frontière apprise",
-        "observations d'entraînement",
-        "nouvelles observations régulières",
-        "nouvelles observations anormales"
+        "learned frontier",
+        "training observations",
+        "new regular observations",
+        "new abnormal observations",
     ],
     loc="upper left",
-    prop=matplotlib.font_manager.FontProperties(size=11)
+    fontsize=11,
 )
 plt.xlabel(
-    "erreur entraînement : %d/200 ; erreurs nouvelles régulières : %d/40 ; erreurs nouvelles anormales : %d/40"
+    "error train: %d/200 ; errors novel regular: %d/40 ; errors novel abnormal: %d/20"
     % (n_error_train, n_error_test, n_error_outliers)
 )
 plt.show()

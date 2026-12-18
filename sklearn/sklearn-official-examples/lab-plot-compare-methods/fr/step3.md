@@ -1,6 +1,6 @@
-# Embeding Isomap
+# Plongement Isomap
 
-Isomap cherche un emmbeding à basse dimension qui conserve les distances géodésiques entre tous les points.
+Dans cette étape, vous allez exécuter Isomap. Cette méthode estime les distances le long de la variété en suivant des chemins dans un graphe de voisinage. La valeur `p=1` choisit la distance de Manhattan comme métrique locale.
 
 ```python
 isomap = manifold.Isomap(n_neighbors=n_neighbors, n_components=n_components, p=1)

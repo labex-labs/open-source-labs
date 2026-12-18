@@ -4,10 +4,10 @@
   "alias": "sklearn-sklearn-official-examples-lab-plot-oneclass-49233",
   "type": "lab",
   "title": "One-Class SVM for Novelty Detection",
-  "description": "This lab will guide you through an example of using one-class SVM for novelty detection. One-class SVM is an unsupervised algorithm that learns a decision function for novelty detection: classifying new data as similar or different to the training set.",
+  "description": "Train a one-class SVM on two clusters, count errors and plot the decision boundary with NumPy, Matplotlib and scikit-learn.",
   "meta": {
     "title": "One-Class SVM for Novelty Detection | Machine Learning Tutorial",
-    "description": "Learn how to use one-class SVM for unsupervised novelty detection in this comprehensive machine learning tutorial.",
+    "description": "Train a one-class SVM on two clusters, count errors and plot the decision boundary with NumPy, Matplotlib and scikit-learn.",
     "keywords": "one-class SVM, novelty detection, unsupervised learning, machine learning, data science"
   },
   "difficulty": "Beginner",
@@ -27,7 +27,10 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/modules_imports",
+          "python/sequence_operations"
+        ]
       },
       {
         "title": "Fit the one-class SVM model",
@@ -40,7 +43,8 @@
           }
         ],
         "skills_v2": [
-          "python/attributes_methods"
+          "python/attributes_methods",
+          "python/keyword_arguments"
         ]
       },
       {
@@ -53,7 +57,10 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/sequence_operations",
+          "python/expressions_operators"
+        ]
       },
       {
         "title": "Visualize the results",
@@ -65,7 +72,10 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/attributes_methods",
+          "python/keyword_arguments"
+        ]
       }
     ],
     "intro": {
@@ -99,14 +109,18 @@
   "i18n": [
     {
       "lang": "zh",
-      "title": "用于异常检测的单类支持向量机",
-      "description": "本实验将指导你完成一个使用单类支持向量机进行异常检测的示例。单类支持向量机是一种无监督算法，它学习用于异常检测的决策函数：将新数据分类为与训练集相似或不同。",
+      "title": "用于新颖性检测的单类 SVM",
+      "description": "使用 NumPy、Matplotlib 和 scikit-learn 在两个数据簇上训练单类 SVM，统计错误数并绘制决策边界。",
       "meta": {
-        "title": "用于异常检测的单类支持向量机 | 机器学习教程",
-        "description": "在这个全面的机器学习教程中学习如何使用单类支持向量机进行无监督异常检测。",
-        "keywords": "单类支持向量机，异常检测，无监督学习，机器学习，数据科学"
+        "title": "用于新颖性检测的单类 SVM | 机器学习教程",
+        "description": "使用 NumPy、Matplotlib 和 scikit-learn 在两个数据簇上训练单类 SVM，统计错误数并绘制决策边界。",
+        "keywords": "单类 SVM, 新颖性检测, 无监督学习, 机器学习, 数据科学"
       },
       "details": {
+        "intro": {
+          "title": "介绍",
+          "text": "zh/intro.md"
+        },
         "steps": [
           {
             "title": "导入必要的库并生成数据",
@@ -120,7 +134,7 @@
             ]
           },
           {
-            "title": "拟合单类支持向量机模型",
+            "title": "拟合单类 SVM 模型",
             "text": "zh/step2.md",
             "verify": [
               {
@@ -153,24 +167,20 @@
             ]
           }
         ],
-        "intro": {
-          "text": "zh/intro.md",
-          "title": "介绍"
-        },
         "finish": {
-          "text": "zh/finish.md",
-          "title": "总结"
+          "title": "总结",
+          "text": "zh/finish.md"
         }
       }
     },
     {
       "lang": "es",
-      "title": "One-Class SVM para la detección de novedades",
-      "description": "Este laboratorio te guiará a través de un ejemplo de uso de one-class SVM para la detección de novedades. One-Class SVM es un algoritmo no supervisado que aprende una función de decisión para la detección de novedades: clasificar nuevos datos como similares o diferentes al conjunto de entrenamiento.",
+      "title": "SVM de una clase para la detección de novedades",
+      "description": "Entrena un SVM de una clase con dos grupos, cuenta los errores y representa el límite de decisión con NumPy, Matplotlib y scikit-learn.",
       "meta": {
-        "title": "One-Class SVM para la detección de novedades | Tutorial de Machine Learning",
-        "description": "Aprende cómo usar one-class SVM para la detección no supervisada de novedades en este completo tutorial de machine learning.",
-        "keywords": "one-class SVM, detección de novedades, aprendizaje no supervisado, machine learning, ciencia de datos"
+        "title": "SVM de una clase para la detección de novedades | Tutorial de aprendizaje automático",
+        "description": "Entrena y evalúa un SVM de una clase para detectar novedades: genera los datos, cuenta errores y visualiza el límite de decisión con NumPy, Matplotlib y scikit-learn.",
+        "keywords": "SVM de una clase, detección de novedades, aprendizaje no supervisado, aprendizaje automático, ciencia de datos"
       },
       "details": {
         "steps": [
@@ -186,7 +196,7 @@
             ]
           },
           {
-            "title": "Ajustar el modelo de one-class SVM",
+            "title": "Ajustar el modelo SVM de una clase",
             "text": "es/step2.md",
             "verify": [
               {
@@ -232,13 +242,17 @@
     {
       "lang": "fr",
       "title": "SVM à une classe pour la détection de nouveautés",
-      "description": "Ce laboratoire vous guidera à travers un exemple d'utilisation du SVM à une classe pour la détection de nouveautés. Le SVM à une classe est un algorithme non supervisé qui apprend une fonction de décision pour la détection de nouveautés : la classification de nouvelles données comme similaires ou différentes de l'ensemble d'entraînement.",
+      "description": "Ce laboratoire vous guide dans un exemple de détection de nouveautés avec un SVM à une classe. Cet algorithme non supervisé apprend une fonction de décision qui distingue les nouvelles données similaires à l'ensemble d'entraînement de celles qui en diffèrent.",
       "meta": {
         "title": "SVM à une classe pour la détection de nouveautés | Tutoriel d'apprentissage automatique",
-        "description": "Apprenez à utiliser le SVM à une classe pour la détection non supervisée de nouveautés dans ce tutoriel d'apprentissage automatique complet.",
+        "description": "Apprenez à entraîner un SVM à une classe sur deux groupes, à compter les erreurs et à tracer sa frontière de décision avec NumPy, Matplotlib et scikit-learn.",
         "keywords": "SVM à une classe, détection de nouveautés, apprentissage non supervisé, apprentissage automatique, science des données"
       },
       "details": {
+        "intro": {
+          "title": "Introduction",
+          "text": "fr/intro.md"
+        },
         "steps": [
           {
             "title": "Importer les bibliothèques nécessaires et générer des données",
@@ -285,90 +299,86 @@
             ]
           }
         ],
-        "intro": {
-          "text": "fr/intro.md",
-          "title": "Introduction"
-        },
         "finish": {
-          "text": "fr/finish.md",
-          "title": "Résumé"
+          "title": "Résumé",
+          "text": "fr/finish.md"
         }
       }
     },
     {
       "lang": "de",
-      "title": "One-Class SVM zur Novelty Detection",
-      "description": "In diesem Lab wird Ihnen ein Beispiel zum Verwenden von One-Class SVM zur Novelty Detection gezeigt. One-Class SVM ist ein unüberwachtes Verfahren, das eine Entscheidungsfunktion zur Novelty Detection lernt: das Klassifizieren von neuen Daten als ähnlich oder unterschiedlich zur Trainingsmenge.",
+      "title": "One-Class-SVM zur Erkennung neuartiger Daten",
+      "description": "Trainiere eine One-Class-SVM mit zwei Clustern, zähle Fehlklassifikationen und visualisiere mit NumPy, Matplotlib und scikit-learn die Entscheidungsgrenze.",
       "meta": {
-        "title": "One-Class SVM zur Novelty Detection | Machine Learning Tutorial",
-        "description": "Lernen Sie in diesem umfassenden Machine Learning Tutorial, wie man One-Class SVM für die unüberwachte Novelty Detection verwendet.",
-        "keywords": "One-Class SVM, Novelty Detection, Unüberwachtes Lernen, Machine Learning, Data Science"
+        "title": "One-Class-SVM zur Erkennung neuartiger Daten | Tutorial zu maschinellem Lernen",
+        "description": "Trainiere eine One-Class-SVM mit zwei Clustern, zähle Fehlklassifikationen und visualisiere mit NumPy, Matplotlib und scikit-learn die Entscheidungsgrenze.",
+        "keywords": "One-Class-SVM, Erkennung neuartiger Daten, unüberwachtes Lernen, maschinelles Lernen, Data Science"
       },
       "details": {
+        "intro": {
+          "title": "Einführung",
+          "text": "de/intro.md"
+        },
         "steps": [
           {
-            "title": "Importiere erforderliche Bibliotheken und generiere Daten",
+            "title": "Bibliotheken importieren und Daten generieren",
             "text": "de/step1.md",
             "verify": [
               {
-                "name": "Dieser Schritt hat momentan keine Verifizierung",
+                "name": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet",
                 "file": "verify1-1.sh",
-                "hint": "Dieser Schritt hat momentan keine Verifizierung"
+                "hint": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet"
               }
             ]
           },
           {
-            "title": "Passe das One-Class SVM-Modell an",
+            "title": "One-Class-SVM-Modell anpassen",
             "text": "de/step2.md",
             "verify": [
               {
-                "name": "Dieser Schritt hat momentan keine Verifizierung",
+                "name": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet",
                 "file": "verify2-1.sh",
-                "hint": "Dieser Schritt hat momentan keine Verifizierung"
+                "hint": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet"
               }
             ]
           },
           {
-            "title": "Berechne die Anzahl der Fehler",
+            "title": "Anzahl der Fehler berechnen",
             "text": "de/step3.md",
             "verify": [
               {
-                "name": "Dieser Schritt hat momentan keine Verifizierung",
+                "name": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet",
                 "file": "verify3-1.sh",
-                "hint": "Dieser Schritt hat momentan keine Verifizierung"
+                "hint": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet"
               }
             ]
           },
           {
-            "title": "Visualisiere die Ergebnisse",
+            "title": "Ergebnisse visualisieren",
             "text": "de/step4.md",
             "verify": [
               {
-                "name": "Dieser Schritt hat momentan keine Verifizierung",
+                "name": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet",
                 "file": "verify4-1.sh",
-                "hint": "Dieser Schritt hat momentan keine Verifizierung"
+                "hint": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet"
               }
             ]
           }
         ],
-        "intro": {
-          "text": "de/intro.md",
-          "title": "Einführung"
-        },
         "finish": {
-          "text": "de/finish.md",
-          "title": "Zusammenfassung"
+          "title": "Zusammenfassung",
+          "text": "de/finish.md"
         }
       }
     },
     {
       "lang": "ja",
-      "title": "新奇検出のための 1 クラス SVM",
-      "description": "この実験では、新奇検出に 1 クラス SVM を使用する例を通じてあなたを案内します。1 クラス SVM は、無監督学習アルゴリズムであり、新奇検出のための決定関数を学習します：新しいデータを学習セットと同じか異なるかに分類します。",
+      "title": "新奇検出のための1クラスSVM",
+      "description": "1クラスSVMを使って新奇検出を行う方法を学びます。学習データから判定関数を学習し、同じ分布のテストデータとシミュレーション用の異常データを分類して、結果を評価、可視化します。",
       "meta": {
-        "title": "新奇検出のための 1 クラス SVM | 機械学習チュートリアル",
-        "description": "この包括的な機械学習チュートリアルで、無監督の新奇検出に 1 クラス SVM をどのように使用するか学びましょう。",
-        "keywords": "1 クラス SVM, 新奇検出，無監督学習，機械学習，データサイエンス"
+        "title": "新奇検出のための1クラスSVM | 機械学習チュートリアル",
+        "description": "教師なし学習による新奇検出を、scikit-learnの1クラスSVMで実践します。学習点、通常のテスト点、シミュレーション用異常データの違いと、各データセットに対するエラー数の読み方を確認します。",
+        "keywords": "1クラスSVM, 新奇検出, 教師なし学習, 機械学習, データサイエンス"
       },
       "details": {
         "steps": [
@@ -377,42 +387,42 @@
             "text": "ja/step1.md",
             "verify": [
               {
-                "name": "このステップでは現在検証はありません",
+                "name": "このステップでは現在、検証はありません",
                 "file": "verify1-1.sh",
-                "hint": "このステップでは現在検証はありません"
+                "hint": "このステップでは現在、検証はありません"
               }
             ]
           },
           {
-            "title": "1 クラス SVM モデルをフィットさせる",
+            "title": "1クラスSVMモデルを学習させる",
             "text": "ja/step2.md",
             "verify": [
               {
-                "name": "このステップでは現在検証はありません",
+                "name": "このステップでは現在、検証はありません",
                 "file": "verify2-1.sh",
-                "hint": "このステップでは現在検証はありません"
+                "hint": "このステップでは現在、検証はありません"
               }
             ]
           },
           {
-            "title": "エラーの数を計算する",
+            "title": "エラー数を計算する",
             "text": "ja/step3.md",
             "verify": [
               {
-                "name": "このステップでは現在検証はありません",
+                "name": "このステップでは現在、検証はありません",
                 "file": "verify3-1.sh",
-                "hint": "このステップでは現在検証はありません"
+                "hint": "このステップでは現在、検証はありません"
               }
             ]
           },
           {
-            "title": "結果を視覚化する",
+            "title": "結果を可視化する",
             "text": "ja/step4.md",
             "verify": [
               {
-                "name": "このステップでは現在検証はありません",
+                "name": "このステップでは現在、検証はありません",
                 "file": "verify4-1.sh",
-                "hint": "このステップでは現在検証はありません"
+                "hint": "このステップでは現在、検証はありません"
               }
             ]
           }
@@ -430,63 +440,63 @@
     {
       "lang": "ru",
       "title": "Одноклассовая SVM для обнаружения новизны",
-      "description": "В этом практическом занятии вы узнаете, как использовать одноклассовую SVM для обнаружения новизны. Одноклассовая SVM - это алгоритм без учителя, который обучает функцию принятия решений для обнаружения новизны: классифицирует новые данные как похожие или отличающиеся от обучающего набора.",
+      "description": "Обучите одноклассовую SVM на двух кластерах, подсчитайте ошибки и постройте границу принятия решений с помощью NumPy, Matplotlib и scikit-learn.",
       "meta": {
         "title": "Одноклассовая SVM для обнаружения новизны | Руководство по машинному обучению",
-        "description": "Изучите, как использовать одноклассовую SVM для обнаружения новизны без учителя в этом полноценном руководстве по машинному обучению.",
-        "keywords": "одноклассовая SVM, обнаружение новизны, обучение без учителя, машинное обучение, наука о данных"
+        "description": "Создайте две группы обучающих точек, обучите одноклассовую SVM, сравните ошибки для обучающих точек, обычных тестовых наблюдений и смоделированных аномалий, а затем визуализируйте границу решений.",
+        "keywords": "одноклассовая SVM, обнаружение новизны, выбросы, обучение без учителя, машинное обучение, анализ данных"
       },
       "details": {
-        "steps": [
-          {
-            "title": "Импортировать необходимые библиотеки и сгенерировать данные",
-            "text": "ru/step1.md",
-            "verify": [
-              {
-                "name": "На данный момент эта стадия не имеет проверки",
-                "file": "verify1-1.sh",
-                "hint": "На данный момент эта стадия не имеет проверки"
-              }
-            ]
-          },
-          {
-            "title": "Настроить модель одноклассовой SVM",
-            "text": "ru/step2.md",
-            "verify": [
-              {
-                "name": "На данный момент эта стадия не имеет проверки",
-                "file": "verify2-1.sh",
-                "hint": "На данный момент эта стадия не имеет проверки"
-              }
-            ]
-          },
-          {
-            "title": "Вычислить количество ошибок",
-            "text": "ru/step3.md",
-            "verify": [
-              {
-                "name": "На данный момент эта стадия не имеет проверки",
-                "file": "verify3-1.sh",
-                "hint": "На данный момент эта стадия не имеет проверки"
-              }
-            ]
-          },
-          {
-            "title": "Визуализировать результаты",
-            "text": "ru/step4.md",
-            "verify": [
-              {
-                "name": "На данный момент эта стадия не имеет проверки",
-                "file": "verify4-1.sh",
-                "hint": "На данный момент эта стадия не имеет проверки"
-              }
-            ]
-          }
-        ],
         "intro": {
           "text": "ru/intro.md",
           "title": "Введение"
         },
+        "steps": [
+          {
+            "title": "Импорт необходимых библиотек и генерация данных",
+            "text": "ru/step1.md",
+            "verify": [
+              {
+                "name": "На данный момент для этого шага нет проверки",
+                "file": "verify1-1.sh",
+                "hint": "На данный момент для этого шага нет проверки"
+              }
+            ]
+          },
+          {
+            "title": "Обучение модели одноклассовой SVM",
+            "text": "ru/step2.md",
+            "verify": [
+              {
+                "name": "На данный момент для этого шага нет проверки",
+                "file": "verify2-1.sh",
+                "hint": "На данный момент для этого шага нет проверки"
+              }
+            ]
+          },
+          {
+            "title": "Подсчёт ошибок",
+            "text": "ru/step3.md",
+            "verify": [
+              {
+                "name": "На данный момент для этого шага нет проверки",
+                "file": "verify3-1.sh",
+                "hint": "На данный момент для этого шага нет проверки"
+              }
+            ]
+          },
+          {
+            "title": "Визуализация результатов",
+            "text": "ru/step4.md",
+            "verify": [
+              {
+                "name": "На данный момент для этого шага нет проверки",
+                "file": "verify4-1.sh",
+                "hint": "На данный момент для этого шага нет проверки"
+              }
+            ]
+          }
+        ],
         "finish": {
           "text": "ru/finish.md",
           "title": "Резюме"
@@ -495,14 +505,18 @@
     },
     {
       "lang": "ko",
-      "title": "새로운 데이터 검출을 위한 일원 SVM",
-      "description": "이 실습에서는 새로운 데이터 검출을 위해 일원 SVM 을 사용하는 방법을 보여줍니다. 일원 SVM 은 비지도 학습 알고리즘으로, 새로운 데이터를 학습 데이터와 유사하거나 다른 것으로 분류하는 새로운 데이터 검출을 위한 결정 함수를 학습합니다.",
+      "title": "신규성 탐지를 위한 원클래스 SVM",
+      "description": "두 개의 군집 데이터로 원클래스 SVM을 학습하고, 분류 오류 개수를 세며 결정 경계를 시각화합니다.",
       "meta": {
-        "title": "새로운 데이터 검출을 위한 일원 SVM | 머신러닝 튜토리얼",
-        "description": "이 포괄적인 머신러닝 튜토리얼에서 비지도 새로운 데이터 검출을 위해 일원 SVM 을 사용하는 방법을 배우세요.",
-        "keywords": "일원 SVM, 새로운 데이터 검출, 비지도 학습, 머신러닝, 데이터 과학, 이상치 탐지"
+        "title": "신규성 탐지를 위한 원클래스 SVM | 머신러닝 튜토리얼",
+        "description": "NumPy, Matplotlib, scikit-learn으로 원클래스 SVM을 학습하고, 일반 테스트 데이터와 모의 이상치를 분류해 결정 경계와 오류 개수를 살펴봅니다.",
+        "keywords": "원클래스 SVM, 신규성 탐지, 비지도 학습, 이상치 탐지, 머신러닝, scikit-learn, NumPy, Matplotlib"
       },
       "details": {
+        "intro": {
+          "text": "ko/intro.md",
+          "title": "소개"
+        },
         "steps": [
           {
             "title": "필요한 라이브러리 가져오기 및 데이터 생성",
@@ -516,7 +530,7 @@
             ]
           },
           {
-            "title": "일원 SVM 모델 학습",
+            "title": "원클래스 SVM 모델 적합",
             "text": "ko/step2.md",
             "verify": [
               {
@@ -549,10 +563,6 @@
             ]
           }
         ],
-        "intro": {
-          "text": "ko/intro.md",
-          "title": "소개"
-        },
         "finish": {
           "text": "ko/finish.md",
           "title": "요약"

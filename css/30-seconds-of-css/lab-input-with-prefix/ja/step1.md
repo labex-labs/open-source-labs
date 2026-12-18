@@ -32,7 +32,7 @@ VM 内には既に`index.html`と`style.css`が用意されています。
   font-family: sans-serif;
 }
 
-.input-box.prefix {
+.input-box .prefix {
   font-weight: 300;
   font-size: 14px;
   color: #999;

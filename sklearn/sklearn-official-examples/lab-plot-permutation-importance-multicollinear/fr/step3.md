@@ -1,19 +1,19 @@
-# Gérer les fonctionnalités multicolinéaires
+# Traiter les variables multicolinéaires
 
-Lorsque les fonctionnalités sont colinéaires, permuter une fonctionnalité aura peu d'effet sur les performances du modèle car il peut obtenir les mêmes informations à partir d'une fonctionnalité corrélée. Une manière de gérer les fonctionnalités multicolinéaires consiste à effectuer une agrégation hiérarchique sur les corrélations de classement de Spearman, à choisir un seuil et à conserver une seule fonctionnalité de chaque groupe. Tout d'abord, nous traçons une carte thermique des fonctionnalités corrélées.
+Dans cette étape, vous allez regrouper les variables à partir des valeurs absolues des corrélations de rang de Spearman calculées sur le jeu d'entraînement. Les corrélations fortement positives comme fortement négatives correspondent toutes deux à de faibles distances. Comparez le dendrogramme à la carte thermique, qui affiche les corrélations avec leur signe, dans le même ordre.
 
 ```python
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 8))
-corr = spearmanr(X).correlation
+corr = spearmanr(X_train).correlation
 
 # Ensure the correlation matrix is symmetric
 corr = (corr + corr.T) / 2
 np.fill_diagonal(corr, 1)
 
 # We convert the correlation matrix to a distance matrix before performing
-# hierarchical clustering using Ward's linkage.
+# hierarchical clustering with average linkage.
 distance_matrix = 1 - np.abs(corr)
-dist_linkage = hierarchy.ward(squareform(distance_matrix))
+dist_linkage = hierarchy.average(squareform(distance_matrix))
 dendro = hierarchy.dendrogram(
     dist_linkage, labels=data.feature_names.tolist(), ax=ax1, leaf_rotation=90
 )

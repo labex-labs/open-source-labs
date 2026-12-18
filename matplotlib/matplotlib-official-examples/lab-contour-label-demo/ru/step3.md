@@ -7,7 +7,7 @@ fig1, ax1 = plt.subplots()
 CS1 = ax1.contour(X, Y, Z)
 
 fmt = {}
-strs = ['first', 'second', 'third', 'fourth', 'fifth','sixth','seventh']
+strs = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh']
 for l, s in zip(CS1.levels, strs):
     fmt[l] = s
 

@@ -4,7 +4,7 @@ La troisième propriété de police que nous allons explorer est l'option de var
 
 ```python
 # Show variant options
-variants = ['normal','small-caps']
+variants = ['normal', 'small-caps']
 fig.text(0.5, 0.9, 'variant', fontproperties=heading_font, **alignment)
 for k, variant in enumerate(variants):
     font = FontProperties()

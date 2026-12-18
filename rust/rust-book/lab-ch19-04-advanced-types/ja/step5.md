@@ -34,7 +34,7 @@ fn generic<T: Sized>(t: T) {
 デフォルトでは、ジェネリック関数はコンパイル時に既知のサイズの型のみで動作します。ただし、次の特殊な構文を使ってこの制約を緩和することができます。
 
 ```rust
-fn generic<T:?Sized>(t: &T) {
+fn generic<T: ?Sized>(t: &T) {
     --snip--
 }
 ```

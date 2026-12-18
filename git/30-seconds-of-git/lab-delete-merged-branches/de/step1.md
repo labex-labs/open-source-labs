@@ -27,7 +27,7 @@ Ausgabe:
 3. Löschen Sie alle gemergten Branches:
 
 ```shell
-git branch --merged master | awk '!/^[ *]*$/ &&!/master/ {print $1}' | xargs git branch -d
+git branch --merged master | awk '!/^[ *]*$/ && !/master/ {print $1}' | xargs git branch -d
 ```
 
 4. Listen Sie alle Branches erneut auf:

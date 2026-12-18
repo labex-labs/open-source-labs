@@ -16,5 +16,5 @@ const splitLines = (str) => str.split(/\r?\n/);
 
 ```js
 splitLines("This\nis a\nmultiline\nstring.\n");
-// ['This', 'is a','multiline','string.', '']
+// ['This', 'is a', 'multiline', 'string.' , '']
 ```

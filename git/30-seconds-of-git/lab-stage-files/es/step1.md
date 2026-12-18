@@ -40,7 +40,7 @@ git status
 6. También puedes agregar todos los cambios al área de preparación:
 
 ```shell
-git add.
+git add .
 ```
 
 7. Ver nuevamente el estado del directorio de trabajo actual y del área de preparación:

@@ -4,7 +4,7 @@ Une fonction peut également accepter un nombre quelconque d'arguments de mot cl
 
 ```python
 def f(x, y, **kwargs):
- ...
+    ...
 ```
 
 Appel de fonction.
@@ -19,5 +19,5 @@ Les mots clés supplémentaires sont passés dans un dictionnaire.
 def f(x, y, **kwargs):
     # x -> 2
     # y -> 3
-    # kwargs -> { 'flag': True,'mode': 'fast', 'header': 'debug' }
+    # kwargs -> { 'flag': True, 'mode': 'fast', 'header': 'debug' }
 ```

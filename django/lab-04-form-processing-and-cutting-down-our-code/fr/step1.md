@@ -37,10 +37,10 @@ from django.http import HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 
-from.models import Choice, Question
+from .models import Choice, Question
 
 
-#...
+# ...
 def vote(request, question_id):
     question = get_object_or_404(Question, pk=question_id)
     try:

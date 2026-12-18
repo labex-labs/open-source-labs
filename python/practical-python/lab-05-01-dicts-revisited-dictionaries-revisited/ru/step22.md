@@ -19,7 +19,7 @@ Yow!
 
 ```python
 >>> NewStock.__bases__
-(<class'stock.Stock'>,)
+(<class 'stock.Stock'>,)
 >>>
 ```
 
@@ -27,7 +27,7 @@ Yow!
 
 ```python
 >>> NewStock.__mro__
-(<class '__main__.NewStock'>, <class'stock.Stock'>, <class 'object'>)
+(<class '__main__.NewStock'>, <class 'stock.Stock'>, <class 'object'>)
 >>>
 ```
 

@@ -165,7 +165,7 @@ A baby dog is called a puppy
 En général, la syntaxe entièrement qualifiée est définie comme suit :
 
 ```rust
-<Type as Trait>::function(receiver_if_method, next_arg,...);
+<Type as Trait>::function(receiver_if_method, next_arg, ...);
 ```
 
 Pour les fonctions associées qui ne sont pas des méthodes, il n'y aurait pas de `receiver` : il n'y aurait que la liste des autres arguments. Vous pouvez utiliser une syntaxe entièrement qualifiée partout où vous appelez des fonctions ou des méthodes. Cependant, vous êtes autorisé à omettre toute partie de cette syntaxe que Rust peut déterminer à partir d'autres informations dans le programme. Vous n'avez besoin d'utiliser cette syntaxe plus verbeuse que dans les cas où il y a plusieurs implémentations qui utilisent le même nom et que Rust a besoin d'aide pour identifier laquelle des implémentations vous voulez appeler.

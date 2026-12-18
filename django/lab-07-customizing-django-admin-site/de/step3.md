@@ -10,7 +10,7 @@ Standardmäßig zeigt Django die `str()` jedes Objekts. Manchmal wäre es jedoch
 
 ```python
 class QuestionAdmin(admin.ModelAdmin):
-    #...
+    # ...
     list_display = ["question_text", "pub_date"]
 ```
 
@@ -18,7 +18,7 @@ Als zusätzliche Verbesserung fügen wir auch die `was_published_recently()`-Met
 
 ```python
 class QuestionAdmin(admin.ModelAdmin):
-    #...
+    # ...
     list_display = ["question_text", "pub_date", "was_published_recently"]
 ```
 
@@ -35,7 +35,7 @@ from django.contrib import admin
 
 
 class Question(models.Model):
-    #...
+    # ...
     @admin.display(
         boolean=True,
         ordering="pub_date",

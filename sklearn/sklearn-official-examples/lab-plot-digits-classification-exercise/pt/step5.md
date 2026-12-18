@@ -1,6 +1,6 @@
 # Treinar e testar o classificador de Regressão Logística
 
-Agora, treinaremos um classificador de Regressão Logística usando a função `LogisticRegression` do scikit-learn e testaremos-o no conjunto de teste. Em seguida, imprimiremos a pontuação de precisão do classificador.
+Agora, treinaremos um classificador de Regressão Logística usando a função `LogisticRegression` do scikit-learn e testaremos-o no conjunto de teste. Em seguida, imprimiremos a acurácia do classificador.
 
 ```python
 from sklearn.linear_model import LogisticRegression

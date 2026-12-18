@@ -1,17 +1,17 @@
-# Die Regressoren anpassen
+# Regressionsmodelle anpassen
 
-Wir passen sowohl die Bayes'schen Modelle als auch das OLS an, um später die Koeffizienten der Modelle zu vergleichen.
+In diesem Schritt passen Sie Ordinary Least Squares (OLS), Bayesian Ridge und Automatic Relevance Determination (ARD) an. Speichern Sie die geschätzten Koeffizienten zusammen mit den tatsächlichen Gewichten. Die beiden Bayes'schen Schätzer speichern während der Anpassung außerdem ihre Scores.
 
 ```python
 import pandas as pd
 from sklearn.linear_model import ARDRegression, LinearRegression, BayesianRidge
 
 olr = LinearRegression().fit(X, y)
-brr = BayesianRidge(compute_score=True, n_iter=30).fit(X, y)
-ard = ARDRegression(compute_score=True, n_iter=30).fit(X, y)
+brr = BayesianRidge(compute_score=True, max_iter=30).fit(X, y)
+ard = ARDRegression(compute_score=True, max_iter=30).fit(X, y)
 df = pd.DataFrame(
     {
-        "Gewichte des wahren generativen Prozesses": true_weights,
+        "Weights of true generative process": true_weights,
         "ARDRegression": ard.coef_,
         "BayesianRidge": brr.coef_,
         "LinearRegression": olr.coef_,

@@ -27,7 +27,7 @@ git branch --merged
 3. 删除所有已合并的分支：
 
 ```shell
-git branch --merged master | awk '!/^[ *]*$/ &&!/master/ {print $1}' | xargs git branch -d
+git branch --merged master | awk '!/^[ *]*$/ && !/master/ {print $1}' | xargs git branch -d
 ```
 
 4. 再次列出所有分支：

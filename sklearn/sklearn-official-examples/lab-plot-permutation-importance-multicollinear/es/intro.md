@@ -1,11 +1,11 @@
 # Introducción
 
-Esta práctica demuestra cómo utilizar la importancia de permutación en el conjunto de datos de cáncer de mama de Wisconsin utilizando la función `permutación_importancia` de `sklearn.inspección`. El clasificador de bosque aleatorio se utiliza para clasificar los datos y calcular su precisión en un conjunto de prueba. También mostraremos cómo manejar la multicolinealidad en las características utilizando el clustering jerárquico.
+Este laboratorio muestra cómo usar la función `permutation_importance` de `sklearn.inspection` con el conjunto de datos de cáncer de mama de Wisconsin. Un clasificador de bosque aleatorio clasifica los datos y calcula su exactitud en un conjunto de prueba. También aprenderás a tratar la multicolinealidad entre características mediante agrupamiento jerárquico.
 
-## Consejos sobre la VM
+## Consejos para la VM
 
-Una vez finalizada la inicialización de la VM, haga clic en la esquina superior izquierda para cambiar a la pestaña **Cuaderno** y acceder a Jupyter Notebook para practicar.
+Cuando la VM termine de iniciarse, haz clic en la esquina superior izquierda para cambiar a la pestaña **Notebook** y acceder a [Jupyter Notebook](https://support.labex.io/en/labex-vm/jupyter) para practicar.
 
-A veces, es posible que tenga que esperar unos segundos a que Jupyter Notebook termine de cargar. La validación de las operaciones no se puede automatizar debido a las limitaciones de Jupyter Notebook.
+A veces tendrás que esperar unos segundos a que Jupyter Notebook termine de cargarse. No se puede automatizar la validación de las operaciones debido a las limitaciones de Jupyter Notebook.
 
-Si tiene problemas durante el aprendizaje, no dude en preguntar a Labby. Deje su retroalimentación después de la sesión y resolveremos el problema para usted de inmediato.
+Si tienes algún problema durante el aprendizaje, puedes pedir ayuda a Labby. Déjanos tus comentarios después de la sesión y resolveremos el problema cuanto antes.

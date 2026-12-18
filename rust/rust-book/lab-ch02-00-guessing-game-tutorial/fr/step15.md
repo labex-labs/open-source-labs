@@ -21,13 +21,13 @@ fn main() {
         let mut guess = String::new();
 
         io::stdin()
-         .read_line(&mut guess)
-         .expect("Failed to read line");
+            .read_line(&mut guess)
+            .expect("Failed to read line");
 
         let guess: u32 = guess
-         .trim()
-         .parse()
-         .expect("Please type a number!");
+            .trim()
+            .parse()
+            .expect("Please type a number!");
 
         println!("You guessed: {guess}");
 
@@ -65,7 +65,7 @@ You guessed: 59
 You win!
 Please input your guess.
 quit
-thread'main' panicked at 'Please type a number!: ParseIntError
+thread 'main' panicked at 'Please type a number!: ParseIntError
 { kind: InvalidDigit }', src/main.rs:28:47
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```

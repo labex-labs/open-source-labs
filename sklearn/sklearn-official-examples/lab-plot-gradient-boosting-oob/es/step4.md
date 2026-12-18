@@ -1,15 +1,11 @@
-# Calcular el mejor número de iteraciones para los datos de prueba
+# Evaluar el modelo seleccionado en el conjunto de prueba
 
-También podemos calcular el mejor número de iteraciones para los datos de prueba. Calcularemos la pérdida logarítmica negativa para cada número de iteraciones en los datos de prueba.
+En este paso ajustarás un modelo nuevo con el número de etapas elegido y todos los datos de entrenamiento. Evalúalo una sola vez con los datos de prueba reservados. Mantén esta puntuación separada del proceso de selección.
 
 ```python
-from sklearn.metrics import log_loss
-import matplotlib.pyplot as plt
-
-test_scores = []
-for i, y_pred in enumerate(clf.staged_predict_proba(X)):
-    score = log_loss(y, y_pred)
-    test_scores.append(score)
-
-best_n_estimators = np.argmin(test_scores) + 1
+selected = dict(params, n_estimators=best_n_estimators)
+final_model = GradientBoostingClassifier(**selected)
+final_model.fit(X_train, y_train)
+test_loss = log_loss(y_test, final_model.predict_proba(X_test))
+print("Test log loss:", round(test_loss, 3))
 ```

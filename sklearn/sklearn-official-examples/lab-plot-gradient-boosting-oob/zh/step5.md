@@ -1,14 +1,17 @@
 # 绘制结果
 
-最后，我们可以绘制结果，以直观展示模型在不同迭代次数下的性能。我们将在 y 轴上绘制负对数损失，在 x 轴上绘制迭代次数。
+在本步骤中，你将比较验证曲线与第一个模型记录的 OOB 损失。对数损失越小越好。由于每个阶段都使用不同的子集进行评估，OOB 曲线可能会有波动。虚线标出通过交叉验证选出的阶段。
 
 ```python
+import matplotlib.pyplot as plt
+
+stages = np.arange(1, params["n_estimators"] + 1)
 plt.figure(figsize=(10, 5))
-plt.plot(range(1, params['n_estimators'] + 1), cv_scores, label='CV')
-plt.plot(range(1, params['n_estimators'] + 1), test_scores, label='Test')
-plt.axvline(x=best_n_estimators, color='red', linestyle='--')
-plt.xlabel('Number of iterations')
-plt.ylabel('Negative log-loss')
+plt.plot(stages, cv_scores, label="Five-fold CV")
+plt.plot(stages, clf.oob_scores_, label="OOB")
+plt.axvline(best_n_estimators, color="red", linestyle="--", label="CV choice")
+plt.xlabel("Number of iterations")
+plt.ylabel("Log loss")
 plt.legend()
 plt.show()
 ```

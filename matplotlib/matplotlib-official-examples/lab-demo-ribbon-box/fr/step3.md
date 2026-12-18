@@ -16,7 +16,7 @@ class RibbonBoxImage(AxesImage):
         stretch_factor = self._bbox.height / self._bbox.width
 
         ny = int(stretch_factor*self._ribbonbox.nx)
-        if self.get_array() is None or self.get_array().shape[0]!= ny:
+        if self.get_array() is None or self.get_array().shape[0] != ny:
             arr = self._ribbonbox.get_stretched_image(stretch_factor)
             self.set_array(arr)
 

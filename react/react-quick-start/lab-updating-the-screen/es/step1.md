@@ -21,7 +21,7 @@ Ahora puede declarar una variable de estado dentro de su componente:
 ```js
 function MyButton() {
   const [count, setCount] = useState(0);
-  //...
+  // ...
 ```
 
 Obtendrás dos cosas de `useState`: el estado actual (`count`), y la función que te permite actualizarlo (`setCount`). Puedes darles cualquier nombre, pero la convención es escribir `[algo, setAlgo]`.

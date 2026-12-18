@@ -31,5 +31,5 @@ Verwenden Sie den folgenden Code, um Ihre Funktion zur tiefen Klonierung zu test
 
 ```js
 const a = { foo: "bar", obj: { a: 1, b: 2 } };
-const b = deepClone(a); // a!== b, a.obj!== b.obj
+const b = deepClone(a); // a !== b, a.obj !== b.obj
 ```

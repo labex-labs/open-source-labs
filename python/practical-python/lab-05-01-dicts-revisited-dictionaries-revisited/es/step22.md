@@ -19,7 +19,7 @@ La herencia se implementa extendiendo el proceso de búsqueda de atributos. El a
 
 ```python
 >>> NewStock.__bases__
-(<class'stock.Stock'>,)
+(<class 'stock.Stock'>,)
 >>>
 ```
 
@@ -27,7 +27,7 @@ El atributo `__mro__` tiene una tupla de todos los padres, en el orden en que se
 
 ```python
 >>> NewStock.__mro__
-(<class '__main__.NewStock'>, <class'stock.Stock'>, <class 'object'>)
+(<class '__main__.NewStock'>, <class 'stock.Stock'>, <class 'object'>)
 >>>
 ```
 

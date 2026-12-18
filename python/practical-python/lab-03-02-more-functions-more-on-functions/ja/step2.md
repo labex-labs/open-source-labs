@@ -4,7 +4,7 @@
 
 ```python
 def read_prices(filename, debug=False):
- ...
+    ...
 ```
 
 デフォルト値が割り当てられている場合、その引数は関数呼び出しで省略可能です。

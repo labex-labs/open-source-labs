@@ -17,11 +17,11 @@ users = {
   'freddy': {
     'name': {
       'first': 'fred',
-      'last':'smith'
+      'last': 'smith'
     },
     'postIds': [1, 2, 3]
   }
 }
-get(users, ['freddy', 'name', 'last']) #'smith'
+get(users, ['freddy', 'name', 'last']) # 'smith'
 get(users, ['freddy', 'postIds', 1]) # 2
 ```

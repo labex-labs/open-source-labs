@@ -68,13 +68,13 @@ Liste 18-28 : Combinaison de plusieurs motifs avec une garde de correspondance
 La condition de correspondance indique que le bras ne correspond que si la valeur de `x` est égale à `4`, `5` ou `6` et si `y` est `true`. Lorsque ce code s'exécute, le motif du premier bras correspond car `x` est `4`, mais la garde de correspondance `if y` est `false`, donc le premier bras n'est pas choisi. Le code passe au second bras, qui correspond effectivement, et ce programme imprimera `no`. La raison est que la condition `if` s'applique au motif entier `4 | 5 | 6`, pas seulement à la dernière valeur `6`. En d'autres termes, la précédence d'une garde de correspondance par rapport à un motif se comporte comme ceci :
 
 ```rust
-(4 | 5 | 6) if y =>...
+(4 | 5 | 6) if y => ...
 ```
 
 plutôt que comme ceci :
 
 ```rust
-4 | 5 | (6 if y) =>...
+4 | 5 | (6 if y) => ...
 ```
 
 Après avoir exécuté le code, le comportement de précédence est évident : si la garde de correspondance était appliquée seulement à la valeur finale de la liste de valeurs spécifiée à l'aide de l'opérateur `|`, le bras aurait correspondu et le programme aurait imprimé `yes`.

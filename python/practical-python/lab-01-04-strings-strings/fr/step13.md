@@ -14,7 +14,7 @@ Essayez l'énoncé suivant qui concatène un nouveau symbole "GOOG" à la fin de
 Oups! Ce n'est pas ce que vous vouliez. Corrigez-le de sorte que la variable `symbols` contienne la valeur `'AAPL,IBM,MSFT,YHOO,SCO,GOOG'`.
 
 ```python
->>> symbols =?
+>>> symbols = ?
 >>> symbols
 'AAPL,IBM,MSFT,YHOO,SCO,GOOG'
 >>>
@@ -23,7 +23,7 @@ Oups! Ce n'est pas ce que vous vouliez. Corrigez-le de sorte que la variable `sy
 Ajoutez `'HPQ'` au début de la chaîne :
 
 ```python
->>> symbols =?
+>>> symbols = ?
 >>> symbols
 'HPQ,AAPL,IBM,MSFT,YHOO,SCO,GOOG'
 >>>

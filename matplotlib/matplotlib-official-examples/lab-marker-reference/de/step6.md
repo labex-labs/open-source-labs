@@ -3,7 +3,7 @@
 Markierungen können durch Übergeben einer Transformation an den MarkerStyle-Konstruktor modifiziert werden. Im folgenden Beispiel wird gezeigt, wie eine vorgegebene Rotation auf mehrere Markerformen angewendet wird.
 
 ```python
-common_style = {k: v for k, v in filled_marker_style.items() if k!= 'marker'}
+common_style = {k: v for k, v in filled_marker_style.items() if k != 'marker'}
 angles = [0, 10, 20, 30, 45, 60, 90]
 
 fig, ax = plt.subplots()

@@ -1,6 +1,6 @@
 # Plotar a Importância das Características
 
-Plotamos a importância das características baseadas em árvores e a importância por permutação. O gráfico de importância por permutação mostra que a permutação de uma característica reduz a precisão no máximo em `0,012`, o que sugeria que nenhuma das características é importante. Isso contradiz a alta precisão de teste calculada acima: alguma característica deve ser importante. A importância por permutação é calculada no conjunto de treinamento para mostrar em que medida o modelo depende de cada característica durante o treinamento.
+Nesta etapa, você comparará a importância das características baseada em árvores com a importância por permutação no conjunto de treinamento. Os diagramas de caixa mostram como a pontuação muda quando uma única característica é embaralhada. Mesmo com alta acurácia no conjunto de teste, podem ocorrer pequenas quedas porque outra característica pode conter informações semelhantes.
 
 ```python
 result = permutation_importance(clf, X_train, y_train, n_repeats=10, random_state=42)
@@ -17,7 +17,7 @@ ax1.set_ylim((0, len(clf.feature_importances_)))
 ax2.boxplot(
     result.importances[perm_sorted_idx].T,
     vert=False,
-    labels=data.feature_names[perm_sorted_idx],
+    tick_labels=data.feature_names[perm_sorted_idx],
 )
 fig.tight_layout()
 plt.show()

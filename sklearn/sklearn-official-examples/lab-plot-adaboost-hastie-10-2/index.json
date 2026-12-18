@@ -4,10 +4,10 @@
   "alias": "sklearn-sklearn-official-examples-lab-plot-adaboost-hastie-10-2-49055",
   "type": "lab",
   "title": "Discrete Versus Real AdaBoost",
-  "description": "This lab demonstrates the difference in performance between the discrete SAMME boosting algorithm and the real SAMME.R boosting algorithm. Both algorithms are evaluated on a binary classification task where the target Y is a non-linear function of 10 input features. The lab is based on Figure 10.2 from Hastie et al 2009.",
+  "description": "Compare discrete and real AdaBoost on the Hastie dataset with scikit-learn 1.5.2 and plot training and test error by stage.",
   "meta": {
     "title": "Discrete Versus Real AdaBoost: Exploring Boosting Algorithms",
-    "description": "Discover the performance differences between discrete SAMME and real SAMME.R boosting algorithms on a binary classification task.",
+    "description": "Compare discrete and real AdaBoost on the Hastie dataset with scikit-learn 1.5.2 and plot training and test error by stage.",
     "keywords": "boosting algorithms, machine learning, samme, samme r, binary classification, scikit-learn, machine learning playground, scikit-learn playground, adaboost"
   },
   "difficulty": "Beginner",
@@ -27,10 +27,14 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/modules_imports",
+          "python/unpacking",
+          "python/attributes_methods"
+        ]
       },
       {
-        "title": "Adaboost with discrete SAMME and real SAMME.R",
+        "title": "AdaBoost with discrete SAMME and real SAMME.R",
         "text": "en/step2.md",
         "verify": [
           {
@@ -40,7 +44,8 @@
           }
         ],
         "skills_v2": [
-          "python/attributes_methods"
+          "python/attributes_methods",
+          "python/keyword_arguments"
         ]
       },
       {
@@ -53,7 +58,11 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/loops",
+          "python/unpacking",
+          "python/attributes_methods"
+        ]
       },
       {
         "title": "Plot the results",
@@ -65,7 +74,10 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/attributes_methods",
+          "python/keyword_arguments"
+        ]
       }
     ],
     "intro": {
@@ -99,14 +111,18 @@
   "i18n": [
     {
       "lang": "zh",
-      "title": "离散与真实 AdaBoost",
-      "description": "本实验展示了离散 SAMME 提升算法和真实 SAMME.R 提升算法在性能上的差异。两种算法均在一个二分类任务上进行评估，其中目标 Y 是 10 个输入特征的非线性函数。本实验基于 Hastie 等人 2009 年的图 10.2。",
+      "title": "离散 AdaBoost 与实数 AdaBoost",
+      "description": "使用 scikit-learn 1.5.2 在 Hastie 数据集上比较离散 AdaBoost 与实数 AdaBoost，并绘制各提升阶段的训练误差和测试误差。",
       "meta": {
-        "title": "离散与真实 AdaBoost：探索提升算法",
-        "description": "发现离散 SAMME 和真实 SAMME.R 提升算法在二分类任务中的性能差异。",
-        "keywords": "提升算法，机器学习，samme, samme r, 二分类，scikit-learn, 机器学习游乐场，scikit-learn 游乐场，adaboost"
+        "title": "离散 AdaBoost 与实数 AdaBoost：探索提升算法",
+        "description": "使用 scikit-learn 1.5.2 在 Hastie 数据集上比较离散 AdaBoost 与实数 AdaBoost，并绘制各提升阶段的训练误差和测试误差。",
+        "keywords": "提升算法, 机器学习, SAMME, SAMME.R, 二元分类, scikit-learn, 机器学习实践, scikit-learn 实践, AdaBoost"
       },
       "details": {
+        "intro": {
+          "title": "介绍",
+          "text": "zh/intro.md"
+        },
         "steps": [
           {
             "title": "准备数据和基线模型",
@@ -120,7 +136,7 @@
             ]
           },
           {
-            "title": "使用离散 SAMME 和真实 SAMME.R 的 AdaBoost",
+            "title": "使用离散 SAMME 和实数 SAMME.R 的 AdaBoost",
             "text": "zh/step2.md",
             "verify": [
               {
@@ -153,46 +169,42 @@
             ]
           }
         ],
-        "intro": {
-          "text": "zh/intro.md",
-          "title": "介绍"
-        },
         "finish": {
-          "text": "zh/finish.md",
-          "title": "总结"
+          "title": "总结",
+          "text": "zh/finish.md"
         }
       }
     },
     {
       "lang": "es",
-      "title": "AdaBoost Discreto vs Real",
-      "description": "Este laboratorio demuestra la diferencia en el rendimiento entre el algoritmo de potenciación SAMME discreto y el algoritmo de potenciación real SAMME.R. Ambos algoritmos se evalúan en una tarea de clasificación binaria donde la variable objetivo Y es una función no lineal de 10 características de entrada. El laboratorio se basa en la Figura 10.2 de Hastie et al 2009.",
+      "title": "AdaBoost discreto frente a real",
+      "description": "Compara el boosting discreto SAMME y el real SAMME.R en el conjunto de Hastie usando scikit-learn 1.5.2, y representa el error de entrenamiento y de prueba por etapa.",
       "meta": {
-        "title": "AdaBoost Discreto vs Real: Explorando Algoritmos de Potenciación",
-        "description": "Descubre las diferencias de rendimiento entre los algoritmos de potenciación SAMME discreto y real SAMME.R en una tarea de clasificación binaria.",
-        "keywords": "algoritmos de potenciación, aprendizaje automático, samme, samme r, clasificación binaria, scikit-learn, playground de aprendizaje automático, playground de scikit-learn, adaboost"
+        "title": "AdaBoost discreto frente a real: comparación de algoritmos de boosting",
+        "description": "Compara los algoritmos de boosting SAMME discreto y SAMME.R real en una tarea de clasificación binaria y observa sus errores por etapa.",
+        "keywords": "algoritmos de boosting, aprendizaje automático, SAMME, SAMME.R, clasificación binaria, scikit-learn, AdaBoost"
       },
       "details": {
         "steps": [
           {
-            "title": "Preparar los datos y los modelos de línea base",
+            "title": "Preparar los datos y los modelos de referencia",
             "text": "es/step1.md",
             "verify": [
               {
-                "name": "Este paso no tiene verificaciones en este momento",
+                "name": "Este paso no tiene verificación en este momento",
                 "file": "verify1-1.sh",
-                "hint": "Este paso no tiene verificaciones en este momento"
+                "hint": "Este paso no tiene verificación en este momento"
               }
             ]
           },
           {
-            "title": "Adaboost con SAMME discreto y SAMME.R real",
+            "title": "AdaBoost con SAMME discreto y SAMME.R real",
             "text": "es/step2.md",
             "verify": [
               {
-                "name": "Este paso no tiene verificaciones en este momento",
+                "name": "Este paso no tiene verificación en este momento",
                 "file": "verify2-1.sh",
-                "hint": "Este paso no tiene verificaciones en este momento"
+                "hint": "Este paso no tiene verificación en este momento"
               }
             ]
           },
@@ -201,20 +213,20 @@
             "text": "es/step3.md",
             "verify": [
               {
-                "name": "Este paso no tiene verificaciones en este momento",
+                "name": "Este paso no tiene verificación en este momento",
                 "file": "verify3-1.sh",
-                "hint": "Este paso no tiene verificaciones en este momento"
+                "hint": "Este paso no tiene verificación en este momento"
               }
             ]
           },
           {
-            "title": "Graficar los resultados",
+            "title": "Representar los resultados",
             "text": "es/step4.md",
             "verify": [
               {
-                "name": "Este paso no tiene verificaciones en este momento",
+                "name": "Este paso no tiene verificación en este momento",
                 "file": "verify4-1.sh",
-                "hint": "Este paso no tiene verificaciones en este momento"
+                "hint": "Este paso no tiene verificación en este momento"
               }
             ]
           }
@@ -231,17 +243,21 @@
     },
     {
       "lang": "fr",
-      "title": "AdaBoost discret vs réel",
-      "description": "Ce laboratoire démontre la différence de performance entre l'algorithme d'amorçage SAMME discret et l'algorithme d'amorçage SAMME.R réel. Les deux algorithmes sont évalués sur une tâche de classification binaire où la variable cible Y est une fonction non linéaire de 10 caractéristiques d'entrée. Le laboratoire est basé sur la Figure 10.2 de Hastie et al 2009.",
+      "title": "AdaBoost discret et AdaBoost réel",
+      "description": "Comparez AdaBoost discret et AdaBoost réel sur le jeu de données de Hastie avec scikit-learn 1.5.2, puis tracez les erreurs d'entraînement et de test à chaque étape.",
       "meta": {
-        "title": "AdaBoost discret vs réel : Exploration des algorithmes d'amorçage",
-        "description": "Découvrez les différences de performance entre les algorithmes d'amorçage SAMME discret et SAMME.R réel sur une tâche de classification binaire.",
-        "keywords": "algorithmes d'amorçage, apprentissage automatique, samme, samme r, classification binaire, scikit-learn, terrain de jeu d'apprentissage automatique, terrain de jeu scikit-learn, adaboost"
+        "title": "AdaBoost discret et réel : comparaison des algorithmes de boosting",
+        "description": "Comparez AdaBoost discret et AdaBoost réel sur le jeu de données de Hastie avec scikit-learn 1.5.2, puis tracez les erreurs d'entraînement et de test à chaque étape.",
+        "keywords": "algorithmes de boosting, apprentissage automatique, SAMME, SAMME.R, classification binaire, scikit-learn, AdaBoost"
       },
       "details": {
+        "intro": {
+          "title": "Introduction",
+          "text": "fr/intro.md"
+        },
         "steps": [
           {
-            "title": "Préparer les données et les modèles de base",
+            "title": "Préparer les données et les modèles de référence",
             "text": "fr/step1.md",
             "verify": [
               {
@@ -252,7 +268,7 @@
             ]
           },
           {
-            "title": "Adaboost avec SAMME discret et SAMME.R réel",
+            "title": "AdaBoost avec SAMME discret et SAMME.R réel",
             "text": "fr/step2.md",
             "verify": [
               {
@@ -263,7 +279,7 @@
             ]
           },
           {
-            "title": "Calculer l'erreur de test",
+            "title": "Calculer l'erreur sur le jeu de test",
             "text": "fr/step3.md",
             "verify": [
               {
@@ -285,46 +301,46 @@
             ]
           }
         ],
-        "intro": {
-          "text": "fr/intro.md",
-          "title": "Introduction"
-        },
         "finish": {
-          "text": "fr/finish.md",
-          "title": "Résumé"
+          "title": "Résumé",
+          "text": "fr/finish.md"
         }
       }
     },
     {
       "lang": "de",
-      "title": "Diskreter vs. reeller AdaBoost",
-      "description": "In diesem Lab wird der Unterschied in der Leistung zwischen dem diskreten SAMME-Boosting-Algorithmus und dem realen SAMME.R-Boosting-Algorithmus demonstriert. Beide Algorithmen werden auf einer binären Klassifizierungsaufgabe ausgewertet, wobei die Zielvariable Y eine nicht-lineare Funktion von 10 Eingabefeatures ist. Das Lab basiert auf Abbildung 10.2 aus Hastie et al 2009.",
+      "title": "Diskretes und reellwertiges AdaBoost vergleichen",
+      "description": "Vergleiche diskretes und reellwertiges AdaBoost auf dem Hastie-Datensatz mit scikit-learn 1.5.2 und stelle Trainings- und Testfehler nach Boosting-Stufe dar.",
       "meta": {
-        "title": "Diskreter vs. reeller AdaBoost: Entdecken von Boosting-Algorithmen",
-        "description": "Entdecken Sie die Leistungunterschiede zwischen den diskreten SAMME- und realen SAMME.R-Boosting-Algorithmen bei einer binären Klassifizierungsaufgabe.",
-        "keywords": "Boosting-Algorithmen, Maschinelles Lernen, samme, samme r, binäre Klassifizierung, scikit-learn, Machine Learning Playground, Scikit-learn Playground, Adaboost"
+        "title": "Diskretes und reellwertiges AdaBoost: Boosting-Algorithmen im Vergleich",
+        "description": "Vergleiche diskretes und reellwertiges AdaBoost auf dem Hastie-Datensatz mit scikit-learn 1.5.2 und stelle Trainings- und Testfehler nach Boosting-Stufe dar.",
+        "keywords": "Boosting-Algorithmen, maschinelles Lernen, SAMME, SAMME.R, binäre Klassifizierung, scikit-learn, AdaBoost"
       },
       "details": {
+        "intro": {
+          "title": "Einführung",
+          "text": "de/intro.md"
+        },
         "steps": [
           {
-            "title": "Daten und Baselinemodelle vorbereiten",
+            "title": "Daten vorbereiten und Basismodelle erstellen",
             "text": "de/step1.md",
             "verify": [
               {
-                "name": "Dieser Schritt hat momentan keine Verifizierung",
+                "name": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet",
                 "file": "verify1-1.sh",
-                "hint": "Dieser Schritt hat momentan keine Verifizierung"
+                "hint": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet"
               }
             ]
           },
           {
-            "title": "Adaboost mit diskreten SAMME und realen SAMME.R",
+            "title": "AdaBoost mit diskretem SAMME und reellwertigem SAMME.R",
             "text": "de/step2.md",
             "verify": [
               {
-                "name": "Dieser Schritt hat momentan keine Verifizierung",
+                "name": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet",
                 "file": "verify2-1.sh",
-                "hint": "Dieser Schritt hat momentan keine Verifizierung"
+                "hint": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet"
               }
             ]
           },
@@ -333,42 +349,38 @@
             "text": "de/step3.md",
             "verify": [
               {
-                "name": "Dieser Schritt hat momentan keine Verifizierung",
+                "name": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet",
                 "file": "verify3-1.sh",
-                "hint": "Dieser Schritt hat momentan keine Verifizierung"
+                "hint": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet"
               }
             ]
           },
           {
-            "title": "Die Ergebnisse grafisch darstellen",
+            "title": "Ergebnisse darstellen",
             "text": "de/step4.md",
             "verify": [
               {
-                "name": "Dieser Schritt hat momentan keine Verifizierung",
+                "name": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet",
                 "file": "verify4-1.sh",
-                "hint": "Dieser Schritt hat momentan keine Verifizierung"
+                "hint": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet"
               }
             ]
           }
         ],
-        "intro": {
-          "text": "de/intro.md",
-          "title": "Einführung"
-        },
         "finish": {
-          "text": "de/finish.md",
-          "title": "Zusammenfassung"
+          "title": "Zusammenfassung",
+          "text": "de/finish.md"
         }
       }
     },
     {
       "lang": "ja",
-      "title": "離散的な Adaboost と実際の Adaboost の比較",
-      "description": "この実験では、離散的な SAMME ブースティングアルゴリズムと実際の SAMME.R ブースティングアルゴリズムの性能の違いを示します。両方のアルゴリズムは、目的変数 Y が 10 個の入力特徴量の非線形関数である二値分類タスクで評価されます。この実験は、Hastie 他 2009 年の図 10.2 に基づいています。",
+      "title": "離散版と実数値版AdaBoostの比較",
+      "description": "Hastieデータセットで離散版SAMMEと実数値版SAMME.Rを比較し、段階ごとの学習誤差とテスト誤差をプロットします。",
       "meta": {
-        "title": "離散的な Adaboost と実際の Adaboost の比較：ブースティングアルゴリズムの探索",
-        "description": "二値分類タスクにおける離散的な SAMME と実際の SAMME.R ブースティングアルゴリズムの性能の違いを見つけましょう。",
-        "keywords": "ブースティングアルゴリズム，機械学習，samme, samme r, 二値分類，scikit-learn, 機械学習の遊び場，scikit-learn の遊び場，adaboost"
+        "title": "離散版と実数値版AdaBoost：ブースティングアルゴリズムを比較",
+        "description": "scikit-learn 1.5.2を使い、Hastieデータセットで離散版SAMMEと実数値版SAMME.RのAdaBoostを比較します。ベースラインとなる決定木とともに、段階ごとの学習誤差とテスト誤差を確認します。",
+        "keywords": "ブースティングアルゴリズム, 機械学習, SAMME, SAMME.R, 二値分類, scikit-learn, 機械学習チュートリアル, AdaBoost"
       },
       "details": {
         "steps": [
@@ -377,31 +389,31 @@
             "text": "ja/step1.md",
             "verify": [
               {
-                "name": "このステップでは現在検証はありません",
+                "name": "このステップには現在、検証はありません",
                 "file": "verify1-1.sh",
-                "hint": "このステップでは現在検証はありません"
+                "hint": "このステップには現在、検証はありません"
               }
             ]
           },
           {
-            "title": "離散的な SAMME と実際の SAMME.R を使った Adaboost",
+            "title": "離散SAMMEと実数値版SAMME.RでAdaBoostを学習する",
             "text": "ja/step2.md",
             "verify": [
               {
-                "name": "このステップでは現在検証はありません",
+                "name": "このステップには現在、検証はありません",
                 "file": "verify2-1.sh",
-                "hint": "このステップでは現在検証はありません"
+                "hint": "このステップには現在、検証はありません"
               }
             ]
           },
           {
-            "title": "テストエラーを計算する",
+            "title": "テスト誤差を計算する",
             "text": "ja/step3.md",
             "verify": [
               {
-                "name": "このステップでは現在検証はありません",
+                "name": "このステップには現在、検証はありません",
                 "file": "verify3-1.sh",
-                "hint": "このステップでは現在検証はありません"
+                "hint": "このステップには現在、検証はありません"
               }
             ]
           },
@@ -410,9 +422,9 @@
             "text": "ja/step4.md",
             "verify": [
               {
-                "name": "このステップでは現在検証はありません",
+                "name": "このステップには現在、検証はありません",
                 "file": "verify4-1.sh",
-                "hint": "このステップでは現在検証はありません"
+                "hint": "このステップには現在、検証はありません"
               }
             ]
           }
@@ -429,64 +441,64 @@
     },
     {
       "lang": "ru",
-      "title": "Дискретный против реального AdaBoost",
-      "description": "В этом практическом занятии демонстрируется разница в производительности между алгоритмом бустинга дискретным SAMME и алгоритмом бустинга реальным SAMME.R. Оба алгоритма оцениваются на задаче бинарной классификации, где целевая переменная Y является нелинейной функцией 10 входных признаков. Практическое занятие основано на рис. 10.2 из Hastie et al 2009.",
+      "title": "Дискретный и вещественный AdaBoost",
+      "description": "Сравните дискретный бустинг SAMME и вещественный SAMME.R на задаче бинарной классификации с нелинейной целевой функцией десяти входных признаков.",
       "meta": {
-        "title": "Дискретный против реального AdaBoost: Исследование алгоритмов бустинга",
-        "description": "Изучите различия в производительности между алгоритмами бустинга дискретным SAMME и реальным SAMME.R на задаче бинарной классификации.",
-        "keywords": "алгоритмы бустинга, машинное обучение, samme, samme r, бинарная классификация, scikit-learn, игровой площадка для машинного обучения, scikit-learn playground, adaboost"
+        "title": "AdaBoost SAMME и SAMME.R: сравнение алгоритмов бустинга",
+        "description": "Воспроизведите историческое сравнение дискретного SAMME и вещественного SAMME.R на данных Hastie 10-2, проследите ошибки по этапам и сравните их с базовыми деревьями.",
+        "keywords": "AdaBoost, SAMME, SAMME.R, дискретный бустинг, вещественный бустинг, бинарная классификация, scikit-learn, Hastie 10-2"
       },
       "details": {
-        "steps": [
-          {
-            "title": "Подготовить данные и базовые модели",
-            "text": "ru/step1.md",
-            "verify": [
-              {
-                "name": "На данный момент эта стадия не имеет проверки",
-                "file": "verify1-1.sh",
-                "hint": "На данный момент эта стадия не имеет проверки"
-              }
-            ]
-          },
-          {
-            "title": "AdaBoost с дискретным SAMME и реальным SAMME.R",
-            "text": "ru/step2.md",
-            "verify": [
-              {
-                "name": "На данный момент эта стадия не имеет проверки",
-                "file": "verify2-1.sh",
-                "hint": "На данный момент эта стадия не имеет проверки"
-              }
-            ]
-          },
-          {
-            "title": "Вычислить ошибку на тестовой выборке",
-            "text": "ru/step3.md",
-            "verify": [
-              {
-                "name": "На данный момент эта стадия не имеет проверки",
-                "file": "verify3-1.sh",
-                "hint": "На данный момент эта стадия не имеет проверки"
-              }
-            ]
-          },
-          {
-            "title": "Построить результаты",
-            "text": "ru/step4.md",
-            "verify": [
-              {
-                "name": "На данный момент эта стадия не имеет проверки",
-                "file": "verify4-1.sh",
-                "hint": "На данный момент эта стадия не имеет проверки"
-              }
-            ]
-          }
-        ],
         "intro": {
           "text": "ru/intro.md",
           "title": "Введение"
         },
+        "steps": [
+          {
+            "title": "Подготовка данных и базовых моделей",
+            "text": "ru/step1.md",
+            "verify": [
+              {
+                "name": "На данный момент для этого шага нет проверки",
+                "file": "verify1-1.sh",
+                "hint": "На данный момент для этого шага нет проверки"
+              }
+            ]
+          },
+          {
+            "title": "AdaBoost с дискретным SAMME и вещественным SAMME.R",
+            "text": "ru/step2.md",
+            "verify": [
+              {
+                "name": "На данный момент для этого шага нет проверки",
+                "file": "verify2-1.sh",
+                "hint": "На данный момент для этого шага нет проверки"
+              }
+            ]
+          },
+          {
+            "title": "Подсчёт ошибки на тестовой выборке",
+            "text": "ru/step3.md",
+            "verify": [
+              {
+                "name": "На данный момент для этого шага нет проверки",
+                "file": "verify3-1.sh",
+                "hint": "На данный момент для этого шага нет проверки"
+              }
+            ]
+          },
+          {
+            "title": "Построение графиков результатов",
+            "text": "ru/step4.md",
+            "verify": [
+              {
+                "name": "На данный момент для этого шага нет проверки",
+                "file": "verify4-1.sh",
+                "hint": "На данный момент для этого шага нет проверки"
+              }
+            ]
+          }
+        ],
         "finish": {
           "text": "ru/finish.md",
           "title": "Резюме"
@@ -495,17 +507,21 @@
     },
     {
       "lang": "ko",
-      "title": "이산 AdaBoost 대 실제 AdaBoost",
-      "description": "이 실험은 이산 SAMME 부스팅 알고리즘과 실제 SAMME.R 부스팅 알고리즘의 성능 차이를 보여줍니다. 두 알고리즘 모두 10 개의 입력 특징에 대한 타겟 Y 가 비선형 함수인 이진 분류 작업에서 평가됩니다. 이 실험은 Hastie 등 (2009) 의 그림 10.2 를 기반으로 합니다.",
+      "title": "이산 AdaBoost와 실수형 AdaBoost 비교",
+      "description": "Hastie 10-2 이진 분류 데이터에서 SAMME와 SAMME.R AdaBoost를 비교하고, 기준 트리와 단계별 학습·테스트 오류를 살펴봅니다.",
       "meta": {
-        "title": "이산 AdaBoost 대 실제 AdaBoost: 부스팅 알고리즘 비교",
-        "description": "이산 SAMME 와 실제 SAMME.R 부스팅 알고리즘의 이진 분류 작업 성능 차이를 알아보세요.",
-        "keywords": "부스팅 알고리즘, 머신러닝, SAMME, SAMME.R, 이진 분류, 사이킷런, 머신러닝 실습, 사이킷런 실습, AdaBoost, AdaBoost 비교, 부스팅 알고리즘 비교"
+        "title": "이산 AdaBoost와 실수형 AdaBoost | 부스팅 알고리즘 비교",
+        "description": "scikit-learn 1.5.2를 사용해 이산 SAMME와 실수형 SAMME.R 부스팅의 단계별 오류를 비교하고, 결정 스텀프 및 깊은 트리 기준 모델과 함께 살펴봅니다.",
+        "keywords": "AdaBoost, SAMME, SAMME.R, 부스팅 알고리즘, 이진 분류, 결정 스텀프, 테스트 오류, 머신러닝, scikit-learn"
       },
       "details": {
+        "intro": {
+          "text": "ko/intro.md",
+          "title": "소개"
+        },
         "steps": [
           {
-            "title": "데이터 준비 및 기본 모델 생성",
+            "title": "데이터 준비 및 기준 모델 생성",
             "text": "ko/step1.md",
             "verify": [
               {
@@ -516,7 +532,7 @@
             ]
           },
           {
-            "title": "이산 SAMME 및 실제 SAMME.R 을 사용한 AdaBoost",
+            "title": "이산 SAMME 및 실수형 SAMME.R을 사용한 AdaBoost",
             "text": "ko/step2.md",
             "verify": [
               {
@@ -538,7 +554,7 @@
             ]
           },
           {
-            "title": "결과 플롯",
+            "title": "결과 그래프",
             "text": "ko/step4.md",
             "verify": [
               {
@@ -549,10 +565,6 @@
             ]
           }
         ],
-        "intro": {
-          "text": "ko/intro.md",
-          "title": "소개"
-        },
         "finish": {
           "text": "ko/finish.md",
           "title": "요약"
@@ -571,7 +583,7 @@
       "details": {
         "steps": [
           {
-            "title": "Prepare os dados e modelos base",
+            "title": "Preparar os dados e modelos base",
             "text": "pt/step1.md",
             "verify": [
               {
@@ -582,7 +594,7 @@
             ]
           },
           {
-            "title": "Adaboost com SAMME Discreto e SAMME.R Real",
+            "title": "Adaboost com SAMME discreto e SAMME.R real",
             "text": "pt/step2.md",
             "verify": [
               {

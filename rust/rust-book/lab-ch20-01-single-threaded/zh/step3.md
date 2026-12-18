@@ -23,10 +23,10 @@ fn main() {
 fn handle_connection(mut stream: TcpStream) {
   3 let buf_reader = BufReader::new(&mut stream);
   4 let http_request: Vec<_> = buf_reader
-      5.lines()
-      6.map(|result| result.unwrap())
-      7.take_while(|line|!line.is_empty())
-       .collect();
+      5 .lines()
+      6 .map(|result| result.unwrap())
+      7 .take_while(|line| !line.is_empty())
+        .collect();
 
   8 println!("Request: {:#?}", http_request);
 }
@@ -67,7 +67,7 @@ text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*
     "Sec-Fetch-Dest: document",
     "Sec-Fetch-Mode: navigate",
     "Sec-Fetch-Site: none",
-    "Sec-Fetch-User:?1",
+    "Sec-Fetch-User: ?1",
     "Cache-Control: max-age=0",
 ]
 ```

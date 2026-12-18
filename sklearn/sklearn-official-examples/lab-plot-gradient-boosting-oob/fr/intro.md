@@ -1,17 +1,11 @@
 # Introduction
 
-Ce laboratoire vous guidera dans la mise en œuvre d'un classifieur Gradient Boosting avec des estimations out-of-bag (OOB) à l'aide de la bibliothèque scikit-learn en Python. Les estimations OOB sont une alternative aux estimations de validation croisée et peuvent être calculées en direct sans avoir besoin de refit de modèle répété. Ce laboratoire couvrira les étapes suivantes :
-
-1. Générer des données
-2. Ajuster le classifieur avec des estimations OOB
-3. Estimer le meilleur nombre d'itérations en utilisant la validation croisée
-4. Calculer le meilleur nombre d'itérations pour les données de test
-5. Tracer les résultats
+Vous allez entraîner un classifieur par gradient boosting sur des données synthétiques et comparer deux estimations de l'erreur de prédiction. Les estimations hors sac (OOB) s'appuient sur les observations d'entraînement omises à chaque étape. La validation croisée utilise des plis distincts pour choisir le nombre d'étapes. Le jeu de test reste intact jusqu'à l'évaluation du modèle sélectionné.
 
 ## Conseils sur la machine virtuelle
 
-Une fois le démarrage de la machine virtuelle terminé, cliquez dans le coin supérieur gauche pour basculer vers l'onglet **Notebook** pour accéder à Jupyter Notebook pour la pratique.
+Une fois la machine virtuelle démarrée, cliquez dans le coin supérieur gauche pour passer à l'onglet **Notebook** et accéder à [Jupyter Notebook](https://support.labex.io/en/labex-vm/jupyter) pour effectuer les exercices.
 
-Parfois, vous devrez peut-être attendre quelques secondes pour que Jupyter Notebook ait fini de charger. La validation des opérations ne peut pas être automatisée en raison des limitations de Jupyter Notebook.
+Le chargement de Jupyter Notebook peut parfois prendre quelques secondes. En raison des limites de Jupyter Notebook, les opérations ne peuvent pas être validées automatiquement.
 
-Si vous rencontrez des problèmes pendant l'apprentissage, n'hésitez pas à demander à Labby. Donnez votre feedback après la session, et nous résoudrons rapidement le problème pour vous.
+Si vous rencontrez des difficultés pendant l'exercice, vous pouvez demander de l'aide à Labby. Envoyez-nous vos commentaires après la session et nous nous occuperons rapidement du problème.

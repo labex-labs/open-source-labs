@@ -5,7 +5,7 @@ Maintenant que nous avons défini le texte, nous pouvons le tracer à l'aide de 
 ```python
 fig = plt.figure(figsize=(8, len(tests) + 2))
 for i, s in enumerate(tests[::-1]):
-    fig.text(0, (i +.5) / len(tests), s, fontsize=32)
+    fig.text(0, (i + .5) / len(tests), s, fontsize=32)
 
 plt.show()
 ```

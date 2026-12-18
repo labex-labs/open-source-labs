@@ -26,7 +26,7 @@ Ahora que tu aplicación está actualizada, debes repetir los pasos anteriores p
 Primero, vuelve a construir, esta vez usa tu nombre de usuario de Docker Hub en el comando de construcción:
 
 ```bash
-docker image build -t $DOCKERHUB_USERNAME/python-hello-world.
+docker image build -t $DOCKERHUB_USERNAME/python-hello-world .
 ```
 
 Observa "Using cache" para los pasos 1-3. Estas capas de la imagen de Docker ya se han construido y `docker image build` usará estas capas de la memoria caché en lugar de reconstruirlas.

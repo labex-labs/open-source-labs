@@ -4,7 +4,7 @@ Klassen können von anderen Klassen erben.
 
 ```python
 class A(B, C):
-  ...
+    ...
 ```
 
 Die Basisklassen werden in einem Tupel in jeder Klasse gespeichert.

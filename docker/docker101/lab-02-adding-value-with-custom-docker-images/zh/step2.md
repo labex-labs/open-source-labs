@@ -48,7 +48,7 @@ COPY app.py /app.py' > Dockerfile
 传入 `-t` 来将你的镜像命名为 `python-hello-world`。
 
 ```bash
-docker image build -t python-hello-world.
+docker image build -t python-hello-world .
 ```
 
 验证你的镜像是否出现在你的镜像列表中。

@@ -4,7 +4,7 @@ Ensuite, nous allons afficher les différentes variantes de police disponibles d
 
 ```python
 fig.text(0.5, 0.9, 'variant', **alignment)
-variants = ['normal','small-caps']
+variants = ['normal', 'small-caps']
 for k, variant in enumerate(variants):
     fig.text(0.5, yp[k], variant, family='serif', variant=variant, **alignment)
 ```

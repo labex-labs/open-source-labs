@@ -1,17 +1,18 @@
-# Die marginale Log-Wahrscheinlichkeit plotten
+# Marginale Log-Likelihood darstellen
 
-Wir plotten die marginale Log-Wahrscheinlichkeit beider Modelle.
+In diesem Schritt stellen Sie die während der Anpassung aufgezeichneten Schätzwerte der marginalen Log-Likelihood dar. Die Kurven können unterschiedlich lang sein, weil die Schätzer vor Erreichen der Iterationsgrenze abbrechen können.
 
 ```python
 import numpy as np
 
-ard_scores = -np.array(ard.scores_)
-brr_scores = -np.array(brr.scores_)
+plt.figure()
+ard_scores = np.array(ard.scores_)
+brr_scores = np.array(brr.scores_)
 plt.plot(ard_scores, color="navy", label="ARD")
 plt.plot(brr_scores, color="red", label="BayesianRidge")
-plt.ylabel("Log-Wahrscheinlichkeit")
-plt.xlabel("Iterationen")
-plt.xlim(1, 30)
+plt.ylabel("Log-likelihood")
+plt.xlabel("Iterations")
+plt.xlim(left=0)
 plt.legend()
-_ = plt.title("Log-Wahrscheinlichkeit der Modelle")
+_ = plt.title("Models log-likelihood")
 ```

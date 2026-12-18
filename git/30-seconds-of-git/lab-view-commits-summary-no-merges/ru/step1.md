@@ -18,7 +18,7 @@ git config --global user.email "your-email"
 ```shell
 git checkout -b feature1
 echo "Feature 1" >> file.txt
-git add.
+git add .
 git commit -m "Add feature 1"
 ```
 

@@ -1,6 +1,6 @@
 # 잡음이 있는 대상
 
-이번에는 대상에 추가적인 잡음을 추가하여 유사한 실험을 반복할 수 있습니다. 이렇게 하면 잡음이 맞춰진 모델에 미치는 영향을 볼 수 있습니다.
+이번에는 대상값에 잡음을 더해 비슷한 실험을 반복합니다. 이를 통해 잡음이 적합된 모델에 미치는 영향을 살펴볼 수 있습니다.
 
 ```python
 noise_std = 0.75
@@ -35,5 +35,5 @@ plt.fill_between(
 plt.legend()
 plt.xlabel("$x$")
 plt.ylabel("$f(x)$")
-_ = plt.title("잡음이 있는 데이터 세트에 대한 가우시안 프로세스 회귀")
+_ = plt.title("Gaussian process regression on a noisy dataset")
 ```

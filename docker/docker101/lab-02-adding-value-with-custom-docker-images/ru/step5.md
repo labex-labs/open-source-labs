@@ -26,7 +26,7 @@ if __name__ == "__main__":
 Сначала пересоберите, на этот раз используйте имя пользователя Docker Hub в команде сборки:
 
 ```bash
-docker image build -t $DOCKERHUB_USERNAME/python-hello-world.
+docker image build -t $DOCKERHUB_USERNAME/python-hello-world .
 ```
 
 Обратите внимание на "Using cache" для шагов 1-3. Эти слои Docker-образа уже были собраны, и `docker image build` будет использовать эти слои из кеша вместо их пересборки.

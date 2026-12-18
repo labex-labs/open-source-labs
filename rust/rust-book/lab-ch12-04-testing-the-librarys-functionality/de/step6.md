@@ -29,7 +29,7 @@ Jetzt sollte die `search`-Funktion nur die Zeilen zurückgeben, die `query` enth
 $ cargo test
 --snip--
 running 1 test
-test tests::one_result... ok
+test tests::one_result ... ok
 
 test result: ok. 1 passed
 0 failed

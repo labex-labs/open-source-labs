@@ -1,18 +1,18 @@
-# Closures
+# Fechamentos
 
-Closures are functions that can capture the enclosing environment. For example, a closure that captures the `x` variable:
+Fechamentos são funções que podem capturar o ambiente ao redor. Por exemplo, um fechamento que captura a variável `x`:
 
 ```rust
 |val| val + x
 ```
 
-The syntax and capabilities of closures make them very convenient for on the fly usage. Calling a closure is exactly like calling a function. However, both input and return types _can_ be inferred and input variable names _must_ be specified.
+A sintaxe e os recursos dos fechamentos os tornam muito convenientes para uso pontual. Chamar um fechamento é igual a chamar uma função. No entanto, tanto os tipos de entrada quanto o tipo de retorno _podem_ ser inferidos, enquanto os nomes das variáveis de entrada _devem_ ser especificados.
 
-Other characteristics of closures include:
+Outras características dos fechamentos incluem:
 
-- using `||` instead of `()` around input variables.
-- optional body delimination (`{}`) for a single expression (mandatory otherwise).
-- the ability to capture the outer environment variables.
+- usar `||` em vez de `()` para delimitar as variáveis de entrada;
+- usar opcionalmente `{}` para delimitar o corpo quando há uma única expressão (caso contrário, as chaves são obrigatórias);
+- poder capturar variáveis do ambiente externo.
 
 ```rust
 fn main() {

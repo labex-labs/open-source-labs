@@ -1,6 +1,6 @@
 # Generar un conjunto de datos sintético
 
-Generamos un conjunto de datos sintético en el que `X` e `y` están relacionados linealmente. Diez de las características de `X` se utilizarán para generar `y`. Las otras características no son útiles para predecir `y`. Además, generamos un conjunto de datos donde `n_samples == n_features`. Esta configuración es desafiante para un modelo OLS y puede conducir a pesos arbitrariamente grandes. Tener una prioridad sobre los pesos y una penalización alivia el problema. Finalmente, se agrega ruido gaussiano.
+En este paso generarás 100 muestras con 100 características. Antes de añadir ruido gaussiano, solo diez características contribuyen al objetivo. Ejecuta las celdas en orden con scikit-learn 1.3 o posterior, pandas, NumPy, Matplotlib y seaborn. Como hay muchas características en relación con el número de muestras, las estimaciones de mínimos cuadrados pueden ser inestables.
 
 ```python
 from sklearn.datasets import make_regression

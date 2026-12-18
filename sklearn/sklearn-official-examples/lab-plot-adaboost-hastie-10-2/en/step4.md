@@ -1,10 +1,10 @@
 # Plot the results
 
-Finally, we plot the train and test errors of our baselines and of the discrete and real AdaBoost classifiers.
+In this step, you will compare four error curves with the test errors of a single stump and a deeper tree. Compare the test curves at the same number of weak learners. A lower training error does not guarantee lower test error.
 
 ```python
 import matplotlib.pyplot as plt
-import seaborn as sns
+from matplotlib import colormaps
 
 fig = plt.figure()
 ax = fig.add_subplot(111)
@@ -12,7 +12,7 @@ ax = fig.add_subplot(111)
 ax.plot([1, n_estimators], [dt_stump_err] * 2, "k-", label="Decision Stump Error")
 ax.plot([1, n_estimators], [dt_err] * 2, "k--", label="Decision Tree Error")
 
-colors = sns.color_palette("colorblind")
+colors = colormaps["tab10"].colors
 
 ax.plot(
     np.arange(n_estimators) + 1,

@@ -21,7 +21,7 @@ class Stock:
 ```python
 {
     'cost': <function>,
-   'sell': <function>,
+    'sell': <function>,
     '__init__': <function>
 }
 ```

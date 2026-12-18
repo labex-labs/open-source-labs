@@ -1,6 +1,6 @@
 # Calcular el error de prueba
 
-Ahora, calculemos el error de prueba de los clasificadores AdaBoost discretos y reales para cada nuevo tronco en `n_estimators` agregado al conjunto.
+En este paso, usarás las predicciones por etapas para calcular el error de entrenamiento y de prueba después de añadir cada tocón al conjunto. Aquí, la pérdida cero-uno es la proporción de muestras clasificadas incorrectamente.
 
 ```python
 import numpy as np

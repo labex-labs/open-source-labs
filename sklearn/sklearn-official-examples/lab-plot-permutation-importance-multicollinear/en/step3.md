@@ -1,19 +1,19 @@
 # Handle Multicollinear Features
 
-When features are collinear, permuting one feature will have little effect on the model's performance because it can get the same information from a correlated feature. One way to handle multicollinear features is by performing hierarchical clustering on the Spearman rank-order correlations, picking a threshold, and keeping a single feature from each cluster. First, we plot a heatmap of the correlated features.
+In this step, you will group features using absolute Spearman rank correlations computed on the training set. Both strong positive and strong negative correlations give small distances. Compare the dendrogram with the heatmap, which shows the signed correlations in the same order.
 
 ```python
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 8))
-corr = spearmanr(X).correlation
+corr = spearmanr(X_train).correlation
 
 # Ensure the correlation matrix is symmetric
 corr = (corr + corr.T) / 2
 np.fill_diagonal(corr, 1)
 
 # We convert the correlation matrix to a distance matrix before performing
-# hierarchical clustering using Ward's linkage.
+# hierarchical clustering with average linkage.
 distance_matrix = 1 - np.abs(corr)
-dist_linkage = hierarchy.ward(squareform(distance_matrix))
+dist_linkage = hierarchy.average(squareform(distance_matrix))
 dendro = hierarchy.dendrogram(
     dist_linkage, labels=data.feature_names.tolist(), ax=ax1, leaf_rotation=90
 )

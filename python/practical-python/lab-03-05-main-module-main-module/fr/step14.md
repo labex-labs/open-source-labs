@@ -3,7 +3,7 @@
 Modifiez les programmes `report.py` et `pcost.py` de manière à ce qu'ils puissent s'exécuter en tant que script sur la ligne de commande :
 
 ```bash
-$./report.py portfolio.csv prices.csv
+$ ./report.py portfolio.csv prices.csv
 Name Shares Price Change
 ---------- ---------- ---------- ----------
 AA 100 9.22 -22.98
@@ -14,6 +14,6 @@ GE 95 13.48 -26.89
 MSFT 50 20.89 -44.21
 IBM 100 106.28 35.84
 
-$./pcost.py portfolio.csv
+$ ./pcost.py portfolio.csv
 Total cost: 44671.15
 ```

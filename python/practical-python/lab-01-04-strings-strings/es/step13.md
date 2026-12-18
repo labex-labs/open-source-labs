@@ -14,7 +14,7 @@ Prueba la siguiente declaración que concatena un nuevo símbolo "GOOG" al final
 Uy! Eso no es lo que querías. Corrige it para que la variable `symbols` tenga el valor `'AAPL,IBM,MSFT,YHOO,SCO,GOOG'`.
 
 ```python
->>> symbols =?
+>>> symbols = ?
 >>> symbols
 'AAPL,IBM,MSFT,YHOO,SCO,GOOG'
 >>>
@@ -23,7 +23,7 @@ Uy! Eso no es lo que querías. Corrige it para que la variable `symbols` tenga e
 Agrega `'HPQ'` al principio de la cadena:
 
 ```python
->>> symbols =?
+>>> symbols = ?
 >>> symbols
 'HPQ,AAPL,IBM,MSFT,YHOO,SCO,GOOG'
 >>>

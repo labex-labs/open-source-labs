@@ -1,47 +1,47 @@
-# Graficar los resultados
+# Representar los resultados
 
-Finalmente, graficamos los errores de entrenamiento y prueba de nuestras líneas base y de los clasificadores AdaBoost discreto y real.
+En este paso, compararás cuatro curvas de error con los errores de prueba de un tocón y de un árbol más profundo. Compara las curvas de prueba para el mismo número de aprendices débiles. Un error de entrenamiento menor no garantiza un error de prueba menor.
 
 ```python
 import matplotlib.pyplot as plt
-import seaborn as sns
+from matplotlib import colormaps
 
 fig = plt.figure()
 ax = fig.add_subplot(111)
 
-ax.plot([1, n_estimators], [dt_stump_err] * 2, "k-", label="Error del Árbol de Decisión de Nodo Hoja")
-ax.plot([1, n_estimators], [dt_err] * 2, "k--", label="Error del Árbol de Decisión")
+ax.plot([1, n_estimators], [dt_stump_err] * 2, "k-", label="Decision Stump Error")
+ax.plot([1, n_estimators], [dt_err] * 2, "k--", label="Decision Tree Error")
 
-colors = sns.color_palette("colorblind")
+colors = colormaps["tab10"].colors
 
 ax.plot(
     np.arange(n_estimators) + 1,
     ada_discrete_err,
-    label="Error de Prueba de AdaBoost Discreto",
+    label="Discrete AdaBoost Test Error",
     color=colors[0],
 )
 ax.plot(
     np.arange(n_estimators) + 1,
     ada_discrete_err_train,
-    label="Error de Entrenamiento de AdaBoost Discreto",
+    label="Discrete AdaBoost Train Error",
     color=colors[1],
 )
 ax.plot(
     np.arange(n_estimators) + 1,
     ada_real_err,
-    label="Error de Prueba de AdaBoost Real",
+    label="Real AdaBoost Test Error",
     color=colors[2],
 )
 ax.plot(
     np.arange(n_estimators) + 1,
     ada_real_err_train,
-    label="Error de Entrenamiento de AdaBoost Real",
+    label="Real AdaBoost Train Error",
     color=colors[4],
 )
 
 ax.set_ylim((0.0, 0.5))
-ax.set_xlabel("Número de clasificadores débiles")
-ax.set_ylabel("tasa de error")
+ax.set_xlabel("Number of weak learners")
+ax.set_ylabel("error rate")
 
 leg = ax.legend(loc="upper right", fancybox=True)
 leg.get_frame().set_alpha(0.7)

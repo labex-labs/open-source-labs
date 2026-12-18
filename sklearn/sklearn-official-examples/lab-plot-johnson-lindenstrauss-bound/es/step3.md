@@ -20,7 +20,7 @@ n_components_range = np.array([300, 1_000, 10_000])
 dists = euclidean_distances(data, squared=True).ravel()
 
 # select only non-identical samples pairs
-nonzero = dists!= 0
+nonzero = dists != 0
 dists = dists[nonzero]
 
 for n_components in n_components_range:

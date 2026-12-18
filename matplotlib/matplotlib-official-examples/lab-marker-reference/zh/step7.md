@@ -30,6 +30,6 @@ for y, cap_style in enumerate(CapStyle):
         m = MarkerStyle('1', transform=t, capstyle=cap_style)
         ax.plot(x, y, marker=m, **marker_inner)
         ax.plot(x, y, marker=m, **marker_outer)
-        ax.text(x, len(CapStyle) -.5, f'{theta}°', ha='center')
+        ax.text(x, len(CapStyle) - .5, f'{theta}°', ha='center')
 format_axes(ax)
 ```

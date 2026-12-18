@@ -8,7 +8,7 @@ from sklearn.feature_selection import VarianceThreshold
 X = [[0, 0, 1], [0, 1, 0], [1, 0, 0], [0, 1, 1], [0, 1, 0], [0, 1, 1]]
 
 # Initialize VarianceThreshold with a threshold of 80% variability
-sel = VarianceThreshold(threshold=(.8 * (1 -.8)))
+sel = VarianceThreshold(threshold=(.8 * (1 - .8)))
 
 # Select features with high variability
 X_selected = sel.fit_transform(X)

@@ -10,5 +10,5 @@ Este código creará una copia de la expresión regular dada. Por ejemplo:
 
 ```js
 const regExp = /lorem ipsum/gi;
-const regExp2 = cloneRegExp(regExp); // regExp!== regExp2
+const regExp2 = cloneRegExp(regExp); // regExp !== regExp2
 ```

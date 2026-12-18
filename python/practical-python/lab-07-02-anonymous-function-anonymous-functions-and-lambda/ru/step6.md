@@ -7,7 +7,7 @@
 >>> for s in portfolio:
         print(s)
 
-... inspect the result...
+... inspect the result ...
 >>>
 ```
 
@@ -18,7 +18,7 @@
 >>> for s in portfolio:
         print(s)
 
-... inspect the result...
+... inspect the result ...
 >>>
 ```
 

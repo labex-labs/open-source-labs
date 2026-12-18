@@ -28,7 +28,7 @@ class PointBrowser:
 
     def on_pick(self, event):
 
-        if event.artist!= line:
+        if event.artist != line:
             return True
 
         N = len(event.ind)

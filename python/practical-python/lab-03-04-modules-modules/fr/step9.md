@@ -7,7 +7,7 @@ Chaque module ne se charge et n'est exécuté qu'_une seule fois_. _Remarque : L
 ```python
 >>> import sys
 >>> sys.modules.keys()
-['copy_reg', '__main__','site', '__builtin__', 'encodings', 'encodings.encodings', 'posixpath',...]
+['copy_reg', '__main__', 'site', '__builtin__', 'encodings', 'encodings.encodings', 'posixpath', ...]
 >>>
 ```
 

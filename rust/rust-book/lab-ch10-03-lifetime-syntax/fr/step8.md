@@ -14,9 +14,9 @@ fn main() {
         "Call me Ishmael. Some years ago..."
     );
   4 let first_sentence = novel
-       .split('.')
-       .next()
-       .expect("Could not find a '.'");
+        .split('.')
+        .next()
+        .expect("Could not find a '.'");
   5 let i = ImportantExcerpt {
         part: first_sentence,
     };

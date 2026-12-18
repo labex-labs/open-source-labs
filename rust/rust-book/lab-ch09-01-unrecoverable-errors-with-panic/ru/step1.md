@@ -85,7 +85,7 @@ at /rustc/e092d0b6b43f2de967af0887873151bb1c0b18d3/library/core
 at /rustc/e092d0b6b43f2de967af0887873151bb1c0b18d3/library/alloc
 /src/vec/mod.rs:2591:9
 6: panic::main
-at./src/main.rs:4:5
+at ./src/main.rs:4:5
 7: core::ops::function::FnOnce::call_once
 at /rustc/e092d0b6b43f2de967af0887873151bb1c0b18d3/library/core
 /src/ops/function.rs:248:5

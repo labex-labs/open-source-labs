@@ -1,13 +1,13 @@
-# 1 クラス SVM モデルをフィットさせる
+# 1クラスSVMモデルを学習させる
 
-次に、生成したデータに 1 クラス SVM モデルをフィットさせます。
+このステップでは、学習データだけを使って `OneClassSVM` を学習させます。学習済みモデルで3つの配列のラベルを予測します。ラベル `1` は正常データ、`-1` は外れ値を表します。
 
 ```python
-# モデルをフィットさせる
+# Fit the model
 clf = svm.OneClassSVM(nu=0.1, kernel="rbf", gamma=0.1)
 clf.fit(X_train)
 
-# 学習データ、通常の新奇な観測値、および異常な新奇な観測値に対するラベルを予測する
+# Predict the labels for the training data, regular novel observations, and abnormal novel observations
 y_pred_train = clf.predict(X_train)
 y_pred_test = clf.predict(X_test)
 y_pred_outliers = clf.predict(X_outliers)

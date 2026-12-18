@@ -15,7 +15,7 @@ let s = &hello[0..4];
 如果我们试图用类似 `&hello[0..1]` 的方式只切片一个字符的部分字节，Rust 会在运行时 panic，就像在向量中访问无效索引一样：
 
 ```rust
-thread'main' panicked at 'byte index 1 is not a char boundary;
+thread 'main' panicked at 'byte index 1 is not a char boundary;
 it is inside 'З' (bytes 0..2) of `Здравствуйте`', src/main.rs:4:14
 ```
 

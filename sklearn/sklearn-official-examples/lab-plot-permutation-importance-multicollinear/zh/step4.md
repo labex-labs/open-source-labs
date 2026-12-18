@@ -1,9 +1,9 @@
-# 选择一个阈值将特征分组为聚类
+# 选择阈值，将特征分组为簇
 
-我们通过直观检查树形图来手动选择一个阈值，以便将特征分组为聚类，并从每个聚类中选择一个特征保留下来，从数据集中选择这些特征，然后训练一个新的随机森林。与在完整数据集上训练的随机森林相比，新随机森林的测试准确率变化不大。
+在本步骤中，你将按距离 `0.2` 切分树状图，并保留每个簇中的第一个特征。使用这些列重新拟合一个随机森林。将打印出的准确率与使用完整特征的模型在同一测试集上的准确率进行比较。在这次数据划分上得分相近，并不能保证模型在新数据上也会得到相同结果。
 
 ```python
-cluster_ids = hierarchy.fcluster(dist_linkage, 1, criterion="distance")
+cluster_ids = hierarchy.fcluster(dist_linkage, 0.2, criterion="distance")
 cluster_id_to_feature_ids = defaultdict(list)
 for idx, cluster_id in enumerate(cluster_ids):
     cluster_id_to_feature_ids[cluster_id].append(idx)

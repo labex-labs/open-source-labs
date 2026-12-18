@@ -11,7 +11,7 @@ $ cargo build
 Cette commande crée un fichier exécutable dans `target/debug/hello_cargo` plutôt que dans votre répertoire actuel. Parce que la compilation par défaut est une compilation de débogage, Cargo place le binaire dans un répertoire nommé `debug`. Vous pouvez exécuter l'exécutable avec cette commande :
 
 ```bash
-$./target/debug/hello_cargo
+$ ./target/debug/hello_cargo
 Hello, world!
 ```
 

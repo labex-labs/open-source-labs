@@ -7,10 +7,10 @@ Dans un module, un dictionnaire contient toutes les variables et fonctions globa
 
 x = 42
 def bar():
-  ...
+    ...
 
 def spam():
-  ...
+    ...
 ```
 
 Si vous examinez `foo.__dict__` ou `globals()`, vous verrez le dictionnaire.
@@ -19,6 +19,6 @@ Si vous examinez `foo.__dict__` ou `globals()`, vous verrez le dictionnaire.
 {
     'x' : 42,
     'bar' : <function bar>,
-   'spam' : <function spam>
+    'spam' : <function spam>
 }
 ```

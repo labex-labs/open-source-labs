@@ -4,7 +4,7 @@ A veces desea que un argumento sea opcional. Si es así, asigne un valor predete
 
 ```python
 def read_prices(filename, debug=False):
- ...
+    ...
 ```
 
 Si se asigna un valor predeterminado, el argumento es opcional en las llamadas a la función.

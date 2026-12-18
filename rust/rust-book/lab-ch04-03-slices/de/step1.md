@@ -7,7 +7,7 @@ Hier ist ein kleines Programmierungsproblem: Schreiben Sie eine Funktion, die ei
 Lassen Sie uns durchgehen, wie wir die Signatur dieser Funktion schreiben würden, ohne Slice zu verwenden, um das Problem zu verstehen, das Slice lösen wird:
 
 ```rust
-fn first_word(s: &String) ->?
+fn first_word(s: &String) -> ?
 ```
 
 Die `first_word`-Funktion hat ein `&String` als Parameter. Wir möchten keine Eigentumsgewalt, also ist das in Ordnung. Aber was sollten wir zurückgeben? Wir haben eigentlich keine Möglichkeit, über einen _Teil_ eines Strings zu sprechen. Wir könnten jedoch den Index des Endes des Worts zurückgeben, der durch ein Leerzeichen angegeben wird. Probieren wir das, wie in Listing 4-7 gezeigt.

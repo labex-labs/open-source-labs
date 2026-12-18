@@ -23,7 +23,7 @@ Edite el archivo `polls/urls.py` y agregue las siguientes líneas:
 ```python
 from django.urls import path
 
-from. import views
+from . import views
 
 urlpatterns = [
     # ex: /polls/

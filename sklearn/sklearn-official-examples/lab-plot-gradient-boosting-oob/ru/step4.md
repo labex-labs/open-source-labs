@@ -1,15 +1,11 @@
-# Вычисление оптимального числа итераций для тестовых данных
+# Оценка выбранной модели на тестовой выборке
 
-Мы также можем вычислить оптимальное число итераций для тестовых данных. Мы вычислим отрицательный логарифмический лосс для каждого числа итераций на тестовых данных.
+На этом шаге обучите новую модель с выбранным числом этапов, используя все обучающие данные. Один раз оцените её на отложенной тестовой выборке. Не используйте эту оценку для выбора параметров или числа этапов.
 
 ```python
-from sklearn.metrics import log_loss
-import matplotlib.pyplot as plt
-
-test_scores = []
-for i, y_pred in enumerate(clf.staged_predict_proba(X)):
-    score = log_loss(y, y_pred)
-    test_scores.append(score)
-
-best_n_estimators = np.argmin(test_scores) + 1
+selected = dict(params, n_estimators=best_n_estimators)
+final_model = GradientBoostingClassifier(**selected)
+final_model.fit(X_train, y_train)
+test_loss = log_loss(y_test, final_model.predict_proba(X_test))
+print("Test log loss:", round(test_loss, 3))
 ```

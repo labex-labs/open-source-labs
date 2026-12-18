@@ -4,7 +4,7 @@ SkewXAxes クラスは、スキューX 軸を射影として登録すること�
 
 ```python
 class SkewXAxes(Axes):
-    name ='skewx'
+    name = 'skewx'
 
     def _init_axis(self):
         super()._init_axis()

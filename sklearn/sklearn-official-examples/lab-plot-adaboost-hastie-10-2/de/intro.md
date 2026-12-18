@@ -1,11 +1,11 @@
 # Einführung
 
-In diesem Lab wird der Unterschied in der Leistung zwischen dem diskreten SAMME-Boosting-Algorithmus und dem realen SAMME.R-Boosting-Algorithmus demonstriert. Beide Algorithmen werden in einem binären Klassifizierungstask ausgewertet, wobei das Ziel Y eine nicht-lineare Funktion von 10 Eingabefeatures ist. Das Lab basiert auf Abbildung 10.2 aus Hastie et al 2009.
+Dieses Lab vergleicht die Leistung des diskreten Boosting-Algorithmus SAMME mit der des reellwertigen SAMME.R. Beide werden für eine binäre Klassifizierungsaufgabe ausgewertet, bei der das Ziel Y eine nichtlineare Funktion von zehn Eingabemerkmalen ist. Das Lab basiert auf Abbildung 10.2 aus Hastie et al. (2009).
 
-## VM-Tipps
+## Hinweise zur VM
 
-Nachdem die VM gestartet ist, klicken Sie in der oberen linken Ecke, um zur Registerkarte **Notebook** zu wechseln und Jupyter Notebook für die Übung zu nutzen.
+Klicken Sie nach dem Start der VM oben links auf die Registerkarte **Notebook**, um für die Übungen [Jupyter Notebook](https://support.labex.io/en/labex-vm/jupyter) zu öffnen.
 
-Manchmal müssen Sie einige Sekunden warten, bis Jupyter Notebook vollständig geladen ist. Die Validierung von Vorgängen kann aufgrund der Einschränkungen in Jupyter Notebook nicht automatisiert werden.
+Es kann einige Sekunden dauern, bis Jupyter Notebook geladen ist. Aufgrund der Einschränkungen von Jupyter Notebook lässt sich die Ausführung der Vorgänge nicht automatisiert überprüfen.
 
-Wenn Sie bei der Lernphase Probleme haben, können Sie Labby gerne fragen. Geben Sie nach der Sitzung Feedback, und wir werden das Problem für Sie prompt beheben.
+Wenn beim Lernen Probleme auftreten, können Sie Labby fragen. Geben Sie nach der Sitzung Feedback; wir kümmern uns zeitnah um das Problem.

@@ -1,11 +1,11 @@
 # Einführung
 
-In diesem Lab wird gezeigt, wie die Permutations-Wichtigkeit auf dem Wisconsin Breast Cancer-Datensatz mithilfe der `permutation_importance`-Funktion aus `sklearn.inspection` verwendet wird. Der Random Forest Classifier wird verwendet, um die Daten zu klassifizieren und seine Genauigkeit auf einem Testset zu berechnen. Wir werden auch zeigen, wie die Multikollinearität in den Merkmalen mit Hilfe der hierarchischen Clusteranalyse behandelt werden kann.
+Dieses Lab zeigt anhand des Wisconsin-Brustkrebsdatensatzes, wie Sie mit der Funktion `permutation_importance` aus `sklearn.inspection` die Permutationswichtigkeit bestimmen. Ein Random-Forest-Klassifikator ordnet die Daten Klassen zu und berechnet seine Genauigkeit auf einem Testdatensatz. Außerdem erfahren Sie, wie sich Multikollinearität zwischen Merkmalen mit hierarchischem Clustering behandeln lässt.
 
-## VM-Tipps
+## Hinweise zur VM
 
-Nachdem der VM-Start abgeschlossen ist, klicken Sie in der oberen linken Ecke, um zur Registerkarte **Notebook** zu wechseln und Jupyter Notebook für die Übung zu öffnen.
+Klicken Sie nach dem Start der VM oben links auf die Registerkarte **Notebook**, um für die Übungen [Jupyter Notebook](https://support.labex.io/en/labex-vm/jupyter) zu öffnen.
 
-Manchmal müssen Sie einige Sekunden warten, bis Jupyter Notebook vollständig geladen ist. Die Validierung von Vorgängen kann aufgrund der Einschränkungen in Jupyter Notebook nicht automatisiert werden.
+Es kann einige Sekunden dauern, bis Jupyter Notebook geladen ist. Aufgrund der Einschränkungen von Jupyter Notebook lässt sich die Ausführung der Vorgänge nicht automatisiert überprüfen.
 
-Wenn Sie bei der Lernphase Probleme haben, können Sie Labby gerne fragen. Geben Sie nach der Sitzung Feedback ab, und wir werden das Problem für Sie prompt beheben.
+Wenn beim Lernen Probleme auftreten, können Sie Labby fragen. Geben Sie nach der Sitzung Feedback; wir kümmern uns zeitnah um das Problem.

@@ -15,7 +15,7 @@ Python 3.6.0 (default, Feb 3 2017, 05:53:21)
 [GCC 4.2.1 Compatible Apple LLVM 8.0.0 (clang-800.0.38)]
 >>> import sys
 >>> sys.path
-['','/project/foo/pyfiles',...]
+['','/project/foo/pyfiles', ...]
 ```
 
 Allgemein sollte es nicht erforderlich sein, den Modulsuchpfad manuell anzupassen. Es kann jedoch vorkommen, wenn Sie versuchen, Python-Code zu importieren, der sich an einem ungewöhnlichen Ort befindet oder nicht von dem aktuellen Arbeitsverzeichnis aus leicht zugänglich ist.

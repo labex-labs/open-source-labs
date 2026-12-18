@@ -29,7 +29,7 @@ fn main() {
     println!("In file {}", file_path);
 
   2 let contents = fs::read_to_string(file_path)
-       .expect("Should have been able to read the file");
+        .expect("Should have been able to read the file");
 
   3 println!("With text:\n{contents}");
 }

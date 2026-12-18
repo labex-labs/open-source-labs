@@ -9,5 +9,5 @@ def split_lines(s):
 
 ```python
 split_lines('This\nis a\nmultiline\nstring.\n')
-# ['This', 'is a', 'multiline', 'string.', '']
+# ['This', 'is a', 'multiline', 'string.' , '']
 ```

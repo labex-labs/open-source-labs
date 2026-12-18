@@ -27,7 +27,7 @@ git branch --merged
 3. Удалите все объединенные ветки:
 
 ```shell
-git branch --merged master | awk '!/^[ *]*$/ &&!/master/ {print $1}' | xargs git branch -d
+git branch --merged master | awk '!/^[ *]*$/ && !/master/ {print $1}' | xargs git branch -d
 ```
 
 4. Снова выведите список всех веток:

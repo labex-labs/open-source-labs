@@ -1,6 +1,6 @@
-# Echelle Multidimensionnelle
+# Positionnement multidimensionnel
 
-L'Echelle Multidimensionnelle (Multidimensional Scaling - MDS) cherche une représentation à basse dimension des données dans laquelle les distances respectent bien les distances dans l'espace original à haute dimension.
+Dans cette étape, vous allez exécuter le positionnement multidimensionnel (MDS). Il tente de préserver les distances entre les paires de points. La limite d'itérations borne le calcul et peut l'arrêter avant la convergence.
 
 ```python
 md_scaling = manifold.MDS(

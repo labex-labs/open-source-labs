@@ -73,7 +73,7 @@ VM には既に `index.html` と `style.css` が用意されています。
   object-fit: cover;
 }
 
-.card.content {
+.card .content {
   margin: 2rem;
   text-align: center;
   line-height: 1.5;

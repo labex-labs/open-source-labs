@@ -1,11 +1,11 @@
 # Einführung
 
-In diesem Lab wird ein synthetisches Dataset verwendet, um zwei verschiedene Bayes'sche Regressoren zu vergleichen: Automatic Relevance Determination und Bayesian Ridge Regression. Der erste Teil des Labs vergleicht die Koeffizienten der Modelle mit den wahren Koeffizienten unter Verwendung eines Ordinary Least Squares (OLS)-Modells als Referenz. Im letzten Abschnitt des Labs werden Vorhersagen und Unsicherheiten für die ARD- und die Bayesian Ridge-Regression geplottet, wobei eine polynomiale Feature Expansion verwendet wird, um eine nicht-lineare Beziehung zwischen `X` und `y` anzupassen.
+In diesem Lab vergleichen Sie anhand eines synthetischen Datensatzes zwei Bayes'sche Regressionsverfahren: Automatic Relevance Determination (ARD) und Bayesian Ridge Regression. Im ersten Teil vergleichen Sie die Modellkoeffizienten mit den tatsächlichen Koeffizienten. Ordinary Least Squares (OLS) dient dabei als Referenz. Im letzten Abschnitt visualisieren Sie die Vorhersagen und Unsicherheiten von ARD und Bayesian Ridge. Dazu erweitern Sie die Merkmale polynomial, um eine nichtlineare Beziehung zwischen `X` und `y` anzupassen.
 
-## Tipps für die VM
+## Hinweise zur VM
 
-Nachdem der Start der VM abgeschlossen ist, klicken Sie in der oberen linken Ecke, um zur Registerkarte **Notebook** zu wechseln und Jupyter Notebook für die Übung zu öffnen.
+Klicken Sie nach dem Start der VM oben links auf die Registerkarte **Notebook**, um für die Übungen [Jupyter Notebook](https://support.labex.io/en/labex-vm/jupyter) zu öffnen.
 
-Manchmal müssen Sie einige Sekunden warten, bis Jupyter Notebook vollständig geladen ist. Die Validierung von Vorgängen kann aufgrund der Einschränkungen von Jupyter Notebook nicht automatisiert werden.
+Es kann einige Sekunden dauern, bis Jupyter Notebook geladen ist. Aufgrund der Einschränkungen von Jupyter Notebook lässt sich die Ausführung der Vorgänge nicht automatisiert überprüfen.
 
-Wenn Sie bei der Lernphase Probleme haben, können Sie Labby gerne fragen. Geben Sie nach der Sitzung Feedback, und wir werden das Problem für Sie prompt beheben.
+Wenn beim Lernen Probleme auftreten, können Sie Labby fragen. Geben Sie nach der Sitzung Feedback; wir kümmern uns zeitnah um das Problem.

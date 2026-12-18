@@ -22,7 +22,7 @@ Für dieses Lab verwenden wir das Repository von `https://github.com/labex-labs/
 
    ```
    echo "hello,labex" >> README.md
-   git add.
+   git add .
    git commit -m "Update README.md"
    ```
 

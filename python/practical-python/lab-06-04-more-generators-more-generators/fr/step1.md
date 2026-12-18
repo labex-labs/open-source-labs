@@ -51,7 +51,7 @@ L'utilisation principale des expressions de générateur est dans le code qui ef
 f = open('somefile.txt')
 lines = (line for line in f if not line.startswith('#'))
 for line in lines:
-  ...
+    ...
 f.close()
 ```
 

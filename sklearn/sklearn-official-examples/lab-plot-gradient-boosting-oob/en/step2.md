@@ -1,6 +1,6 @@
 # Fit Classifier with OOB Estimates
 
-Next, we will create a Gradient Boosting Classifier with OOB estimates using the `GradientBoostingClassifier` class from the `sklearn.ensemble` module. We will set the number of estimators to 100 and the learning rate to 0.1.
+In this step, you will fit `GradientBoostingClassifier` to the training set. With `subsample=0.7`, each stage uses 70% of the training rows. The other rows at that stage provide an out-of-bag (OOB) loss estimate. These subsets change across stages.
 
 ```python
 from sklearn.ensemble import GradientBoostingClassifier
@@ -8,13 +8,13 @@ from sklearn.ensemble import GradientBoostingClassifier
 params = {
     "n_estimators": 100,
     "learning_rate": 0.1,
-    "subsample": 1.0,
+    "subsample": 0.7,
     "max_depth": 3,
     "min_samples_leaf": 1,
-    "random_state": 1,
-    "oob_score": True
+    "random_state": 1
 }
 
 clf = GradientBoostingClassifier(**params)
-clf.fit(X, y)
+clf.fit(X_train, y_train)
+print(len(clf.oob_scores_))
 ```

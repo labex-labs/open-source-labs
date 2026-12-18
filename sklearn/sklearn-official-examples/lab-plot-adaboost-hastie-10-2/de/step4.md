@@ -1,10 +1,10 @@
-# Ergebnisse plotten
+# Ergebnisse darstellen
 
-Schließlich plotten wir die Trainings- und Testfehler unserer Baselinemodelle sowie der diskreten und realen AdaBoost-Klassifizierer.
+In diesem Schritt vergleichen Sie vier Fehlerkurven mit den Testfehlern eines einzelnen Entscheidungsstumpfs und eines tieferen Baums. Vergleichen Sie die Testkurven bei derselben Anzahl schwacher Lernender. Ein geringerer Trainingsfehler garantiert keinen geringeren Testfehler.
 
 ```python
 import matplotlib.pyplot as plt
-import seaborn as sns
+from matplotlib import colormaps
 
 fig = plt.figure()
 ax = fig.add_subplot(111)
@@ -12,7 +12,7 @@ ax = fig.add_subplot(111)
 ax.plot([1, n_estimators], [dt_stump_err] * 2, "k-", label="Decision Stump Error")
 ax.plot([1, n_estimators], [dt_err] * 2, "k--", label="Decision Tree Error")
 
-colors = sns.color_palette("colorblind")
+colors = colormaps["tab10"].colors
 
 ax.plot(
     np.arange(n_estimators) + 1,

@@ -1,6 +1,6 @@
-# Define Plotting Function
+# Definir Função de Plotagem
 
-In this step, we define the `plot_hyperplane` and `plot_subfigure` functions. `plot_hyperplane` function is used to get the separating hyperplane while `plot_subfigure` function is used to plot the subplots.
+Nesta etapa, definimos as funções `plot_hyperplane` e `plot_subfigure`. A função `plot_hyperplane` obtém o hiperplano separador, enquanto `plot_subfigure` desenha os subgráficos.
 
 ```python
 def plot_hyperplane(clf, min_x, max_x, linestyle, label):

@@ -19,7 +19,7 @@ class RadarAxes(PolarAxes):
     def _close_line(self, line):
         # helper method to close the line
         x, y = line.get_data()
-        if x[0]!= x[-1]:
+        if x[0] != x[-1]:
             x = np.append(x, x[0])
             y = np.append(y, y[0])
             line.set_data(x, y)

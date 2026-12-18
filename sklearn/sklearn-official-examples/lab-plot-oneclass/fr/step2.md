@@ -1,13 +1,13 @@
-# Ajustez le modèle de SVM à une classe
+# Ajuster le modèle de SVM à une classe
 
-Ensuite, nous allons ajuster le modèle de SVM à une classe sur les données générées.
+Dans cette étape, vous allez ajuster `OneClassSVM` en utilisant uniquement les points d'entraînement. Utilisez le modèle ajusté pour prédire les étiquettes des trois tableaux. L'étiquette `1` désigne un point considéré comme normal, et `-1` un point considéré comme aberrant.
 
 ```python
-# Ajustez le modèle
+# Fit the model
 clf = svm.OneClassSVM(nu=0.1, kernel="rbf", gamma=0.1)
 clf.fit(X_train)
 
-# Prédisez les étiquettes pour les données d'entraînement, les observations nouvelles régulières et les observations nouvelles anormales
+# Predict the labels for the training data, regular novel observations, and abnormal novel observations
 y_pred_train = clf.predict(X_train)
 y_pred_test = clf.predict(X_test)
 y_pred_outliers = clf.predict(X_outliers)

@@ -4,7 +4,7 @@ Manchmal möchten Sie, dass ein Argument optional ist. Wenn so, weisen Sie im Fu
 
 ```python
 def read_prices(filename, debug=False):
- ...
+    ...
 ```
 
 Wenn ein Standardwert zugewiesen ist, ist das Argument in Funktionsaufrufen optional.

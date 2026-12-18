@@ -51,7 +51,7 @@ Der Hauptgebrauch von Generatorausdrücken liegt in Code, der eine Berechnung au
 f = open('somefile.txt')
 lines = (line for line in f if not line.startswith('#'))
 for line in lines:
-  ...
+    ...
 f.close()
 ```
 

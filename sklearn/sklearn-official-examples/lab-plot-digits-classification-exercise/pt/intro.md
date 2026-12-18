@@ -1,6 +1,6 @@
 # Introdução
 
-Este laboratório é um tutorial passo a passo sobre como utilizar técnicas de classificação no conjunto de dados Digits usando o scikit-learn. Neste laboratório, carregaremos o conjunto de dados, pré-processaremos os dados, dividiremos o conjunto de dados em conjuntos de treino e teste e, em seguida, utilizaremos duas técnicas de classificação diferentes (K-Vizinhos Mais Próximos e Regressão Logística) para classificar os dígitos. Finalmente, compararemos a precisão de ambas as técnicas.
+Este laboratório é um tutorial passo a passo sobre como utilizar técnicas de classificação no conjunto de dados Digits usando o scikit-learn. Neste laboratório, carregaremos o conjunto de dados, pré-processaremos os dados, dividiremos o conjunto de dados em conjuntos de treino e teste e, em seguida, utilizaremos duas técnicas de classificação diferentes (K-Vizinhos Mais Próximos e Regressão Logística) para classificar os dígitos. Finalmente, compararemos a acurácia de ambas as técnicas.
 
 ## Dicas da Máquina Virtual
 

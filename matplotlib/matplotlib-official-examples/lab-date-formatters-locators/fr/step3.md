@@ -18,13 +18,13 @@ def plot_axis(ax, locator=None, xmax='2002-02-01', fmt=None, formatter=None):
             fontsize=14, fontname='Monospace', color='tab:blue')
 
 
-fig, axs = plt.subplots(len(locators), 1, figsize=(8, len(locators) *.8),
+fig, axs = plt.subplots(len(locators), 1, figsize=(8, len(locators) * .8),
                         layout='constrained')
 fig.suptitle('Date Locators')
 for ax, (locator, xmax, fmt) in zip(axs, locators):
     plot_axis(ax, locator, xmax, fmt)
 
-fig, axs = plt.subplots(len(formatters), 1, figsize=(8, len(formatters) *.8),
+fig, axs = plt.subplots(len(formatters), 1, figsize=(8, len(formatters) * .8),
                         layout='constrained')
 fig.suptitle('Date Formatters')
 for ax, fmt in zip(axs, formatters):

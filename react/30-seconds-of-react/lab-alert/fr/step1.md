@@ -57,7 +57,7 @@ Voici le code :
   animation: leave 0.5s forwards;
 }
 
-.alert.close {
+.alert .close {
   position: absolute;
   top: 0;
   right: 0;
@@ -71,7 +71,7 @@ Voici le code :
   font-size: 16px;
 }
 
-.alert.close::after {
+.alert .close::after {
   content: "x";
 }
 ```

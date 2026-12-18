@@ -4,7 +4,7 @@ Parfois, vous voulez qu'un argument soit facultatif. Dans ce cas, affectez-lui u
 
 ```python
 def read_prices(filename, debug=False):
- ...
+    ...
 ```
 
 Si une valeur par défaut est assignée, l'argument est facultatif dans les appels de fonction.

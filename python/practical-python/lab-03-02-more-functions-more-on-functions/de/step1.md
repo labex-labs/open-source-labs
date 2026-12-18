@@ -4,7 +4,7 @@ Betrachten Sie diese Funktion:
 
 ```python
 def read_prices(filename, debug):
-  ...
+    ...
 ```
 
 Sie können die Funktion mit Positionsargumenten aufrufen:

@@ -1,6 +1,6 @@
-# Visualize the Results
+# Visualizar os Resultados
 
-We will now visualize the results of the parameter search algorithms using heatmaps. The heatmaps show the mean test score of the parameter combinations for the SVC instance. The Successive Halving heatmap also shows the iteration at which the combinations were last used.
+Agora, vamos visualizar os resultados dos algoritmos de busca de parâmetros usando mapas de calor. Os mapas mostram a pontuação média de teste das combinações de parâmetros para a instância de SVC. O mapa de calor do Halving Sucessivo também mostra a iteração em que cada combinação foi usada pela última vez.
 
 ```python
 def make_heatmap(ax, gs, is_sh=False, make_cbar=False):

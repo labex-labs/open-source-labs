@@ -4,7 +4,7 @@ Rappelez-vous que nous avons inclus la fonctionnalité d'entrée/sortie de la bi
 
 ```rust
 io::stdin()
- .read_line(&mut guess)
+    .read_line(&mut guess)
 ```
 
 Si nous n'avions pas importé la bibliothèque `io` avec `use std::io;` au début du programme, nous pourrions toujours utiliser la fonction en écrivant cet appel de fonction comme `std::io::stdin`. La fonction `stdin` renvoie une instance de `std::io::Stdin`, qui est un type qui représente un pointeur vers l'entrée standard de votre terminal.

@@ -6,8 +6,8 @@ Ejemplo: consolidando funciones
 
 ```python
 # porty/__init__.py
-from.pcost import portfolio_cost
-from.report import portfolio_report
+from .pcost import portfolio_cost
+from .report import portfolio_report
 ```
 
 Esto hace que los nombres aparezcan en el _nivel superior_ al importar.

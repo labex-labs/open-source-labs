@@ -26,7 +26,7 @@ Maintenant que votre application est mise à jour, vous devez répéter les éta
 Tout d'abord, reconstruisez, cette fois-ci utilisez votre nom d'utilisateur Docker Hub dans la commande de construction :
 
 ```bash
-docker image build -t $DOCKERHUB_USERNAME/python-hello-world.
+docker image build -t $DOCKERHUB_USERNAME/python-hello-world .
 ```
 
 Remarquez "Using cache" pour les étapes 1-3. Ces couches de l'image Docker ont déjà été construites et `docker image build` utilisera ces couches à partir du cache au lieu de les reconstruire.

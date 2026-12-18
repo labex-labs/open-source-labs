@@ -4,7 +4,7 @@
 
 ```python
 DEBUG = False
-SECRET_KEY ='myothersecretkey'
+SECRET_KEY = 'myothersecretkey'
 ```
 
 `app.py` ファイルで、以前の設定コードを次のものに置き換えます。

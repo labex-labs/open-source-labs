@@ -56,7 +56,7 @@ Y aquí está el código CSS para dar estilo a la tarjeta:
   font-size: 20px;
 }
 
-.card.focus-content {
+.card .focus-content {
   display: block;
   padding: 8px 12px;
 }

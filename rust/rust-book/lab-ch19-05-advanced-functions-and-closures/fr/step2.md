@@ -37,9 +37,9 @@ En tant qu'exemple de cas où vous pourriez utiliser soit une closure définie e
 ```rust
 let list_of_numbers = vec![1, 2, 3];
 let list_of_strings: Vec<String> = list_of_numbers
- .iter()
- .map(|i| i.to_string())
- .collect();
+    .iter()
+    .map(|i| i.to_string())
+    .collect();
 ```
 
 Ou nous pourrions nommer une fonction comme argument de `map` au lieu de la closure, comme ceci :
@@ -47,9 +47,9 @@ Ou nous pourrions nommer une fonction comme argument de `map` au lieu de la clos
 ```rust
 let list_of_numbers = vec![1, 2, 3];
 let list_of_strings: Vec<String> = list_of_numbers
- .iter()
- .map(ToString::to_string)
- .collect();
+    .iter()
+    .map(ToString::to_string)
+    .collect();
 ```
 
 Notez que nous devons utiliser la syntaxe qualifiée en entier dont nous avons parlé dans "Traits avancés" car il existe plusieurs fonctions disponibles nommées `to_string`.
@@ -65,8 +65,8 @@ enum Status {
 }
 
 let list_of_statuses: Vec<Status> = (0u32..20)
- .map(Status::Value)
- .collect();
+    .map(Status::Value)
+    .collect();
 ```
 
 Ici, nous créons des instances `Status::Value` en utilisant chaque valeur `u32` dans la plage sur laquelle `map` est appelé en utilisant la fonction d'initialisation de `Status::Value`. Certaines personnes préfèrent ce style et certaines personnes préfèrent utiliser des closures. Elles se compilent en même code, donc utilisez le style qui est le plus clair pour vous.

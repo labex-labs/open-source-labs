@@ -10,7 +10,7 @@ python -c 'import secrets; print(secrets.token_hex())'
 Créez un fichier `config.py` dans le dossier instance et définissez `SECRET_KEY` sur la valeur générée.
 
 ```python
-#.venv/var/flaskr-instance/config.py
+# .venv/var/flaskr-instance/config.py
 
 SECRET_KEY = 'your_generated_secret_key'
 ```

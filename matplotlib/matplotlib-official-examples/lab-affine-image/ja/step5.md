@@ -8,5 +8,5 @@ fig, ax3 = plt.subplots()
 Z = get_image()
 
 # scale and reflection
-do_plot(ax3, Z, mtransforms.Affine2D().scale(-1,.5))
+do_plot(ax3, Z, mtransforms.Affine2D().scale(-1, .5))
 ```

@@ -1,10 +1,10 @@
 # Построение графиков результатов
 
-Наконец, построим графики ошибок на обучающей и тестовой выборках для наших базовых моделей и дискретных и реальных классификаторов AdaBoost.
+На этом шаге сравните четыре кривые ошибок с тестовыми ошибками одиночного пня и более глубокого дерева. Сопоставляйте тестовые кривые при одинаковом числе слабых моделей. Меньшая ошибка на обучающей выборке не гарантирует меньшей ошибки на тестовой.
 
 ```python
 import matplotlib.pyplot as plt
-import seaborn as sns
+from matplotlib import colormaps
 
 fig = plt.figure()
 ax = fig.add_subplot(111)
@@ -12,7 +12,7 @@ ax = fig.add_subplot(111)
 ax.plot([1, n_estimators], [dt_stump_err] * 2, "k-", label="Decision Stump Error")
 ax.plot([1, n_estimators], [dt_err] * 2, "k--", label="Decision Tree Error")
 
-colors = sns.color_palette("colorblind")
+colors = colormaps["tab10"].colors
 
 ax.plot(
     np.arange(n_estimators) + 1,

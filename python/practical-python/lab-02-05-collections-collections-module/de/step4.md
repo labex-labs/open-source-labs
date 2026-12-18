@@ -9,7 +9,7 @@ history = deque(maxlen=N)
 with open(filename) as f:
     for line in f:
         history.append(line)
-     ...
+        ...
 ```
 
 Das Modul `collections` ist möglicherweise eines der nützlichsten Bibliotheksmodule für die Behandlung spezieller Arten von Datenverarbeitungsaufgaben wie der Tabellierung und Indizierung.

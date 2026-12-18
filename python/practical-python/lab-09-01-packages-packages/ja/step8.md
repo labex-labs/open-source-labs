@@ -6,8 +6,8 @@
 
 ```python
 # porty/__init__.py
-from.pcost import portfolio_cost
-from.report import portfolio_report
+from .pcost import portfolio_cost
+from .report import portfolio_report
 ```
 
 これにより、インポート時に名前が _トップレベル_ に表示されます。

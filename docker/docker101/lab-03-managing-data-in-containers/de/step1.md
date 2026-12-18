@@ -114,8 +114,8 @@ Erstellen Sie dann einen zweiten `busybox`-Container namens `busybox2`, indem Si
 $ docker run --rm -it --name busybox2 --volumes-from busybox1 busybox sh
 / # ls -al /data
 total 12
-drwxr-xr-x 2 root root 4096 Jan 23 07:20.
-drwxr-xr-x 1 root root 4096 Jan 23 07:24..
+drwxr-xr-x 2 root root 4096 Jan 23 07:20 .
+drwxr-xr-x 1 root root 4096 Jan 23 07:24 ..
 -rw-r--r-- 1 root root 20 Jan 23 07:20 hi.log
 / # cat /data/hi.log
 hello from busybox1
@@ -182,9 +182,9 @@ labex:~/ $ docker run --rm -it --name busybox -v my-couchdb-data-volume:/myvolum
 / #
 / # ls -al /myvolume
 total 40
-drwxr-xr-x 4 5984 5984 4096 Jan 23 07:30.
-drwxr-xr-x 1 root root 4096 Jan 23 07:31..
-drwxr-xr-x 2 5984 5984 4096 Jan 23 07:29.delete
+drwxr-xr-x 4 5984 5984 4096 Jan 23 07:30 .
+drwxr-xr-x 1 root root 4096 Jan 23 07:31 ..
+drwxr-xr-x 2 5984 5984 4096 Jan 23 07:29 .delete
 -rw-r--r-- 1 5984 5984 8388 Jan 23 07:30 _dbs.couch
 -rw-r--r-- 1 5984 5984 8385 Jan 23 07:29 _nodes.couch
 drwxr-xr-x 4 5984 5984 4096 Jan 23 07:30 shards
@@ -231,8 +231,8 @@ Vergewissern Sie sich, dass ein Verzeichnis `data` erstellt wurde:
 ```bash
 $ ls -al
 total 20
-drwxrwxr-x 3 labex labex 4096 Aug 29 14:14.
-drwxr-x--- 25 labex labex 4096 Aug 29 14:14..
+drwxrwxr-x 3 labex labex 4096 Aug 29 14:14 .
+drwxr-x--- 25 labex labex 4096 Aug 29 14:14 ..
 drwxr-xr-x 3 5984 5984 4096 Aug 29 14:14 data
 ```
 
@@ -241,10 +241,10 @@ und dass CouchDB hier Datenfiles erstellt hat:
 ```bash
 $ ls -al data
 total 32
-drwxr-xr-x 3 5984 5984 4096 Aug 29 14:14.
-drwxrwxr-x 3 labex labex 4096 Aug 29 14:14..
+drwxr-xr-x 3 5984 5984 4096 Aug 29 14:14 .
+drwxrwxr-x 3 labex labex 4096 Aug 29 14:14 ..
 -rw-r--r-- 1 5984 5984 4257 Aug 29 14:14 _dbs.couch
-drwxr-xr-x 2 5984 5984 4096 Aug 29 14:14.delete
+drwxr-xr-x 2 5984 5984 4096 Aug 29 14:14 .delete
 -rw-r--r-- 1 5984 5984 8385 Aug 29 14:14 _nodes.couch
 ```
 
@@ -278,10 +278,10 @@ Beachten Sie, dass CouchDB einen Ordner `shards` erstellt hat:
 ```bash
 $ ls -al data
 total 40
-drwxr-xr-x 4 5984 5984 4096 Aug 29 14:15.
-drwxrwxr-x 3 labex labex 4096 Aug 29 14:14..
+drwxr-xr-x 4 5984 5984 4096 Aug 29 14:15 .
+drwxrwxr-x 3 labex labex 4096 Aug 29 14:14 ..
 -rw-r--r-- 1 5984 5984 8388 Aug 29 14:15 _dbs.couch
-drwxr-xr-x 2 5984 5984 4096 Aug 29 14:14.delete
+drwxr-xr-x 2 5984 5984 4096 Aug 29 14:14 .delete
 -rw-r--r-- 1 5984 5984 8385 Aug 29 14:14 _nodes.couch
 drwxr-xr-x 4 5984 5984 4096 Aug 29 14:15 shards
 ```
@@ -291,8 +291,8 @@ Listen Sie den Inhalt des Ordners `shards` auf:
 ```bash
 $ ls -al data/shards
 total 16
-drwxr-xr-x 4 5984 5984 4096 Aug 29 14:15.
-drwxr-xr-x 4 5984 5984 4096 Aug 29 14:15..
+drwxr-xr-x 4 5984 5984 4096 Aug 29 14:15 .
+drwxr-xr-x 4 5984 5984 4096 Aug 29 14:15 ..
 drwxr-xr-x 2 5984 5984 4096 Aug 29 14:15 00000000-7fffffff
 drwxr-xr-x 2 5984 5984 4096 Aug 29 14:15 80000000-ffffffff
 ```
@@ -302,8 +302,8 @@ und das erste Shard:
 ```bash
 $ ls -al data/shards/00000000-7fffffff/
 total 20
-drwxr-xr-x 2 5984 5984 4096 Aug 29 14:15.
-drwxr-xr-x 4 5984 5984 4096 Aug 29 14:15..
+drwxr-xr-x 2 5984 5984 4096 Aug 29 14:15 .
+drwxr-xr-x 4 5984 5984 4096 Aug 29 14:15 ..
 -rw-r--r-- 1 5984 5984 8346 Aug 29 14:15 mydb.1693289721.couch
 ```
 

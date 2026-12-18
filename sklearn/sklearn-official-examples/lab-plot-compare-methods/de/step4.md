@@ -1,6 +1,6 @@
-# Mehrdimensionale Skalierung
+# Multidimensionale Skalierung
 
-Mehrdimensionale Skalierung (MDS) sucht eine Darstellung der Daten in einer niedrigen Dimension, bei der die Distanzen die Distanzen im ursprünglichen hochdimensionalen Raum gut widerspiegeln.
+In diesem Schritt führen Sie die multidimensionale Skalierung (MDS) aus. Sie versucht, die paarweisen Abstände zwischen den Punkten zu erhalten. Die Iterationsgrenze beschränkt den Berechnungsaufwand und kann dazu führen, dass das Verfahren vor der Konvergenz abbricht.
 
 ```python
 md_scaling = manifold.MDS(

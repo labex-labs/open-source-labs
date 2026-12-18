@@ -21,9 +21,9 @@ Vous pouvez utiliser cette fonction pour convertir des chaînes en kebab case co
 
 ```js
 toKebabCase("camelCase"); // 'camel-case'
-toKebabCase("some text"); //'some-text'
+toKebabCase("some text"); // 'some-text'
 toKebabCase("some-mixed_string With spaces_underscores-and-hyphens");
-//'some-mixed-string-with-spaces-underscores-and-hyphens'
+// 'some-mixed-string-with-spaces-underscores-and-hyphens'
 toKebabCase("AllThe-small Things"); // 'all-the-small-things'
 toKebabCase("IAmEditingSomeXMLAndHTML");
 // 'i-am-editing-some-xml-and-html'

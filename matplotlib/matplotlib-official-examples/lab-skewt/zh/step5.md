@@ -4,7 +4,7 @@ SkewXAxes 类负责将斜 X 轴注册为一种投影，并设置适当的变换�
 
 ```python
 class SkewXAxes(Axes):
-    name ='skewx'
+    name = 'skewx'
 
     def _init_axis(self):
         super()._init_axis()

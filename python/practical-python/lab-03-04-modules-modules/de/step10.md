@@ -9,7 +9,7 @@ Python konsultiert eine Pfadliste (`sys.path`), wenn es nach Modulen sucht.
   '',
   '/usr/local/lib/python36/python36.zip',
   '/usr/local/lib/python36',
-...
+  ...
 ]
 ```
 

@@ -1,6 +1,6 @@
-# Die wahren und geschätzten Koeffizienten plotten
+# Wahre und geschätzte Koeffizienten darstellen
 
-Wir vergleichen die Koeffizienten jedes Modells mit den Gewichten des wahren generativen Modells.
+In diesem Schritt stellen Sie die tatsächlichen und geschätzten Gewichte dar. Vergleichen Sie die Zeilen der Heatmap und beachten Sie, dass nur wenige der Merkmale informativ sind.
 
 ```python
 import matplotlib.pyplot as plt
@@ -11,11 +11,11 @@ plt.figure(figsize=(10, 6))
 ax = sns.heatmap(
     df.T,
     norm=SymLogNorm(linthresh=10e-4, vmin=-80, vmax=80),
-    cbar_kws={"label": "Koeffizientenwerte"},
+    cbar_kws={"label": "coefficients' values"},
     cmap="seismic_r",
 )
-plt.ylabel("lineares Modell")
-plt.xlabel("Koeffizienten")
+plt.ylabel("linear model")
+plt.xlabel("coefficients")
 plt.tight_layout(rect=(0, 0, 1, 0.95))
-_ = plt.title("Koeffizienten der Modelle")
+_ = plt.title("Models' coefficients")
 ```

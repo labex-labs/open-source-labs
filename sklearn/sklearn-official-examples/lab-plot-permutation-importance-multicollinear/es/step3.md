@@ -1,19 +1,19 @@
-# Manejar características multicolineales
+# Gestionar características multicolineales
 
-Cuando las características son colineales, la permutación de una característica tendrá poco efecto en el rendimiento del modelo porque puede obtener la misma información de una característica correlacionada. Una forma de manejar las características multicolineales es realizando un clustering jerárquico en las correlaciones de rango de Spearman, elegir un umbral y mantener una sola característica de cada cluster. Primero, graficamos un mapa de calor de las características correlacionadas.
+En este paso agruparás características usando las correlaciones de rango de Spearman en valor absoluto, calculadas sobre el conjunto de entrenamiento. Tanto las correlaciones positivas fuertes como las negativas fuertes producen distancias pequeñas. Compara el dendrograma con el mapa de calor, que muestra las correlaciones con signo en el mismo orden.
 
 ```python
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 8))
-corr = spearmanr(X).correlation
+corr = spearmanr(X_train).correlation
 
-# Asegurarse de que la matriz de correlación sea simétrica
+# Ensure the correlation matrix is symmetric
 corr = (corr + corr.T) / 2
 np.fill_diagonal(corr, 1)
 
-# Convertimos la matriz de correlación a una matriz de distancias antes de realizar
-# el clustering jerárquico utilizando el enlace de Ward.
+# We convert the correlation matrix to a distance matrix before performing
+# hierarchical clustering with average linkage.
 distance_matrix = 1 - np.abs(corr)
-dist_linkage = hierarchy.ward(squareform(distance_matrix))
+dist_linkage = hierarchy.average(squareform(distance_matrix))
 dendro = hierarchy.dendrogram(
     dist_linkage, labels=data.feature_names.tolist(), ax=ax1, leaf_rotation=90
 )

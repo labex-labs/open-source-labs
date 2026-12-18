@@ -16,7 +16,7 @@
    ```
 3. 次のコマンドを実行して、`sha1collisiondetection` サブモジュールのディレクトリを削除します。
    ```
-   rm -rf.git/modules/sha1collisiondetection
+   rm -rf .git/modules/sha1collisiondetection
    ```
 4. 次のコマンドを実行して、`sha1collisiondetection` サブモジュールのワーキングツリーを削除します。
    ```

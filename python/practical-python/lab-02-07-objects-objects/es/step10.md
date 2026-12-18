@@ -9,7 +9,7 @@ Un ejemplo simple:
 >>> items = [abs, math, ValueError ]
 >>> items
 [<built-in function abs>,
-  <module'math' (builtin)>,
+  <module 'math' (builtin)>,
   <type 'exceptions.ValueError'>]
 >>> items[0](-45)
 45

@@ -18,7 +18,7 @@ In diesem Beispiel sind `filename`, `portfolio`, `line`, `fields` und `s` lokale
 >>> stocks = read_portfolio('portfolio.csv')
 >>> fields
 Traceback (most recent call last):
-File "<stdin>", line 1, in?
+File "<stdin>", line 1, in ?
 NameError: name 'fields' is not defined
 >>>
 ```

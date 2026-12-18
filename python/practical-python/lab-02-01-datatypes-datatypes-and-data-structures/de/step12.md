@@ -5,11 +5,11 @@ Eine Alternative zu einem Tupel ist die Erstellung eines Dictionaries.
 ```python
 >>> d = {
         'name' : row[0],
-      'shares' : int(row[1]),
+        'shares' : int(row[1]),
         'price'  : float(row[2])
     }
 >>> d
-{'name': 'AA','shares': 100, 'price': 32.2 }
+{'name': 'AA', 'shares': 100, 'price': 32.2 }
 >>>
 ```
 
@@ -27,7 +27,7 @@ Vergleichen Sie dieses Beispiel mit der gleichen Berechnung mit Tupeln oben. Än
 ```python
 >>> d['shares'] = 75
 >>> d
-{'name': 'AA','shares': 75, 'price': 32.2 }
+{'name': 'AA', 'shares': 75, 'price': 32.2 }
 >>>
 ```
 
@@ -37,6 +37,6 @@ Im Gegensatz zu Tupeln können Dictionaries frei geändert werden. Fügen Sie ei
 >>> d['date'] = (6, 11, 2007)
 >>> d['account'] = 12345
 >>> d
-{'name': 'AA','shares': 75, 'price':32.2, 'date': (6, 11, 2007), 'account': 12345}
+{'name': 'AA', 'shares': 75, 'price':32.2, 'date': (6, 11, 2007), 'account': 12345}
 >>>
 ```

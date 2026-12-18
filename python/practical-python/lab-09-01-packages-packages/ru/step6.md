@@ -3,7 +3,7 @@
 Вместо прямого использования имени пакета можно использовать `.` для ссылки на текущий пакет.
 
 ```python
-from. import fileparse
+from . import fileparse
 
 def read_portfolio(filename):
     return fileparse.parse_csv(...)
@@ -12,7 +12,7 @@ def read_portfolio(filename):
 Синтаксис:
 
 ```python
-from. import modname
+from . import modname
 ```
 
 Это упрощает переименование пакета.

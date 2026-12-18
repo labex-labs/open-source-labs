@@ -5,7 +5,7 @@ Python 标准库中的模块通常来自诸如 `/usr/local/lib/python3.6` 这样
 ```python
 >>> import re
 >>> re
-<module're' from '/usr/local/lib/python3.6/re.py'>
+<module 're' from '/usr/local/lib/python3.6/re.py'>
 >>>
 ```
 

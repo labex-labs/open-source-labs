@@ -7,7 +7,7 @@ Aquí hay un pequeño problema de programación: escribe una función que tome u
 Veamos cómo escribir la firma de esta función sin usar rebanadas para entender el problema que resolverán las rebanadas:
 
 ```rust
-fn first_word(s: &String) ->?
+fn first_word(s: &String) -> ?
 ```
 
 La función `first_word` tiene un parámetro de tipo `&String`. No queremos la propiedad, por lo que esto está bien. Pero ¿qué debemos devolver? Realmente no tenemos forma de hablar de _parte_ de una cadena. Sin embargo, podríamos devolver el índice del final de la palabra, indicado por un espacio. Intentemos eso, como se muestra en la Lista 4-7.

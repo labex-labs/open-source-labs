@@ -1,6 +1,6 @@
 # Visualizar los resultados
 
-Finalmente, visualizaremos los resultados del modelo de one-class SVM. Graficaremos el límite de decisión, los datos de entrenamiento, las observaciones novedosas regulares y las observaciones novedosas anormales.
+En este paso visualizarás los puntos de entrenamiento, los puntos de prueba regulares y las anomalías simuladas. La línea de color rojo oscuro marca una puntuación de decisión igual a cero. La leyenda identifica el límite aprendido, las observaciones de entrenamiento, las nuevas observaciones regulares y las nuevas observaciones anormales. Observa dónde quedan los puntos dorados respecto a esa línea y consulta debajo del gráfico los recuentos de errores; los denominadores corresponden a cada conjunto: 200 puntos de entrenamiento, 40 observaciones regulares y 20 anomalías simuladas.
 
 ```python
 # Visualize the results
@@ -10,7 +10,7 @@ Z = Z.reshape(xx.shape)
 
 plt.title("Novelty Detection")
 plt.contourf(xx, yy, Z, levels=np.linspace(Z.min(), 0, 7), cmap=plt.cm.PuBu)
-a = plt.contour(xx, yy, Z, levels=[0], linewidths=2, colors="darkred")
+plt.contour(xx, yy, Z, levels=[0], linewidths=2, colors="darkred")
 plt.contourf(xx, yy, Z, levels=[0, Z.max()], colors="palevioletred")
 
 s = 40
@@ -21,18 +21,18 @@ plt.axis("tight")
 plt.xlim((-5, 5))
 plt.ylim((-5, 5))
 plt.legend(
-    [a.collections[0], b1, b2, c],
+    [Line2D([], [], color="darkred", linewidth=2), b1, b2, c],
     [
-        "frontier aprendida",
-        "observaciones de entrenamiento",
-        "nuevas observaciones regulares",
-        "nuevas observaciones anormales"
+        "learned frontier",
+        "training observations",
+        "new regular observations",
+        "new abnormal observations",
     ],
     loc="upper left",
-    prop=matplotlib.font_manager.FontProperties(size=11)
+    fontsize=11,
 )
 plt.xlabel(
-    "error train: %d/200 ; errores novedades regulares: %d/40 ; errores novedades anormales: %d/40"
+    "error train: %d/200 ; errors novel regular: %d/40 ; errors novel abnormal: %d/20"
     % (n_error_train, n_error_test, n_error_outliers)
 )
 plt.show()

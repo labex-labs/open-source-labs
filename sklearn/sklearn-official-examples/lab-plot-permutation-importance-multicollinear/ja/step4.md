@@ -1,9 +1,9 @@
 # クラスタに特徴量をグループ化するための閾値を選ぶ
 
-デンドログラムを目視で確認することで、手動で閾値を選び、特徴量をクラスタにグループ化し、各クラスタから 1 つの特徴量を選んで残します。そして、データセットからそれらの特徴量を選択し、新しいランダムフォレストを学習します。完全なデータセットで学習したランダムフォレストと比較すると、新しいランダムフォレストのテスト精度はあまり変化しませんでした。
+このステップでは、距離 `0.2` でデンドログラムを切り、各クラスタの最初の特徴量を残します。その列だけを使って、新しいランダムフォレストを学習させます。同じテスト分割に対する精度を、全特徴量を使ったモデルと比較してください。この分割でスコアが近くても、新しいデータで同じ結果になるとは限りません。
 
 ```python
-cluster_ids = hierarchy.fcluster(dist_linkage, 1, criterion="distance")
+cluster_ids = hierarchy.fcluster(dist_linkage, 0.2, criterion="distance")
 cluster_id_to_feature_ids = defaultdict(list)
 for idx, cluster_id in enumerate(cluster_ids):
     cluster_id_to_feature_ids[cluster_id].append(idx)

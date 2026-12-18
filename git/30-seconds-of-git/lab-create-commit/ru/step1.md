@@ -22,7 +22,7 @@
 
    ```
    echo "hello,labex" >> README.md
-   git add.
+   git add .
    git commit -m "Update README.md"
    ```
 

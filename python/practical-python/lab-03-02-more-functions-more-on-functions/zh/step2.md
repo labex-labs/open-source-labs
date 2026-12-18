@@ -4,7 +4,7 @@
 
 ```python
 def read_prices(filename, debug=False):
-  ...
+    ...
 ```
 
 如果指定了默认值，那么在函数调用时该参数就是可选的。

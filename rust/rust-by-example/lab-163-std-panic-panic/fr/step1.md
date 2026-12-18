@@ -40,11 +40,11 @@ Vérifions que `panic!` ne fuit pas de mémoire.
 ```
 
 ```shell
-$ rustc panic.rs && valgrind./panic
+$ rustc panic.rs && valgrind ./panic
 ==4401== Memcheck, a memory error detector
 ==4401== Copyright (C) 2002-2013, and GNU GPL'd, by Julian Seward et al.
 ==4401== Using Valgrind-3.10.0.SVN and LibVEX; rerun with -h for copyright info
-==4401== Command:./panic
+==4401== Command: ./panic
 ==4401==
 thread '<main>' panicked at 'division by zero', panic.rs:5
 ==4401==

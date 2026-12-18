@@ -3,7 +3,7 @@
 Los marcadores se pueden modificar pasando una transformada al constructor de MarkerStyle. El siguiente ejemplo muestra cómo se aplica una rotación suministrada a varias formas de marcadores.
 
 ```python
-common_style = {k: v for k, v in filled_marker_style.items() if k!= 'marker'}
+common_style = {k: v for k, v in filled_marker_style.items() if k != 'marker'}
 angles = [0, 10, 20, 30, 45, 60, 90]
 
 fig, ax = plt.subplots()

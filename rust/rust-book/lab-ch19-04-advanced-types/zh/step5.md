@@ -34,7 +34,7 @@ fn generic<T: Sized>(t: T) {
 默认情况下，泛型函数只适用于在编译时大小已知的类型。然而，你可以使用以下特殊语法来放宽这个限制：
 
 ```rust
-fn generic<T:?Sized>(t: &T) {
+fn generic<T: ?Sized>(t: &T) {
     --snip--
 }
 ```

@@ -1,10 +1,10 @@
 # 绘制结果
 
-最后，我们绘制基线以及离散和真实 AdaBoost 分类器的训练误差和测试误差。
+本步骤将把四条误差曲线与单个树桩和较深决策树的测试误差进行比较。比较测试曲线时，请确保弱学习器的数量相同。训练误差较低并不保证测试误差也较低。
 
 ```python
 import matplotlib.pyplot as plt
-import seaborn as sns
+from matplotlib import colormaps
 
 fig = plt.figure()
 ax = fig.add_subplot(111)
@@ -12,7 +12,7 @@ ax = fig.add_subplot(111)
 ax.plot([1, n_estimators], [dt_stump_err] * 2, "k-", label="Decision Stump Error")
 ax.plot([1, n_estimators], [dt_err] * 2, "k--", label="Decision Tree Error")
 
-colors = sns.color_palette("colorblind")
+colors = colormaps["tab10"].colors
 
 ax.plot(
     np.arange(n_estimators) + 1,

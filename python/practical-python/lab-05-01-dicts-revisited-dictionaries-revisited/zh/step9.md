@@ -4,7 +4,7 @@
 
 ```python
 class A(B, C):
-   ...
+    ...
 ```
 
 基类（Base Class）会存储在每个类的一个元组中。

@@ -31,10 +31,10 @@ impl ThreadPool {
         let job = Box::new(f);
 
         self.sender
-           .as_ref()
-           .unwrap()
-           .send(job)
-           .unwrap();
+            .as_ref()
+            .unwrap()
+            .send(job)
+            .unwrap();
     }
 }
 

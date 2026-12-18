@@ -9,7 +9,7 @@ Python は、モジュールを探す際にパスリスト（sys.path）を参�
   '',
   '/usr/local/lib/python36/python36.zip',
   '/usr/local/lib/python36',
-...
+  ...
 ]
 ```
 

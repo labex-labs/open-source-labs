@@ -1,6 +1,6 @@
 # Escalonamento Multidimensional
 
-O escalonamento multidimensional (MDS) busca uma representação de baixa dimensão dos dados na qual as distâncias respeitem bem as distâncias no espaço original de alta dimensão.
+Nesta etapa, você executará o escalonamento multidimensional (MDS). Ele tenta preservar as distâncias entre pares de pontos. O limite de iterações restringe a computação e pode encerrá-la antes da convergência.
 
 ```python
 md_scaling = manifold.MDS(

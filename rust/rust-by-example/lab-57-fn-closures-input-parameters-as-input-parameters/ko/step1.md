@@ -1,66 +1,65 @@
 # 입력 매개변수로서의 클로저
 
-Rust 는 대개 타입 주석 없이 변수를 캡처하는 방법을 자동으로 결정하지만, 함수를 작성할 때는 이러한 모호성을 허용하지 않습니다. 클로저를 입력 매개변수로 받을 때는 클로저의 전체 타입을 몇 가지 `트레이트` 중 하나를 사용하여 주석으로 표시해야 합니다. 이 트레이트는 클로저가 캡처한 값을 참조, 가변 참조 또는 값으로 사용하는 방식에 따라 결정됩니다. 제약 조건이 강한 순서대로 다음과 같습니다.
+이 단계에서는 세 클로저를 각각 호출하는 함수에 맞춰 전달합니다. 제네릭 매개변수 `F`는 여러 구체적인 클로저 타입을 나타낼 수 있습니다. 트레이트 바운드는 함수가 클로저를 어떤 방식으로 호출할 수 있는지 지정합니다.
 
-- `Fn`: 클로저가 캡처한 값을 참조 (`&T`) 로 사용합니다.
-- `FnMut`: 클로저가 캡처한 값을 가변 참조 (`&mut T`) 로 사용합니다.
-- `FnOnce`: 클로저가 캡처한 값을 값 (`T`) 으로 사용합니다.
+- `Fn`은 공유 참조를 통해 호출할 수 있습니다. 첫 번째 클로저는 문자열을 소유하지만 읽기만 하므로 호출자가 여러 번 실행할 수 있습니다.
+- `FnMut`은 가변 참조를 통해 호출할 수 있습니다. 두 번째 클로저는 캡처한 카운터를 증가시키므로 호출자에게 클로저에 대한 가변 접근이 필요합니다.
+- `FnOnce`는 클로저를 소비하는 호출을 허용합니다. 세 번째 클로저는 캡처한 문자열을 `drop`에 전달해 밖으로 이동시킵니다.
 
-변수별로 컴파일러는 가능한 가장 제약이 적은 방식으로 변수를 캡처합니다.
+모든 클로저는 `FnOnce`를 구현합니다. `Fn`을 구현하는 클로저는 `FnMut`도 구현합니다. 필요한 호출을 허용하는 바운드를 선택하세요. 인수를 한 번만 호출하는 함수라면 `FnOnce`가 가장 다양한 클로저를 받을 수 있습니다.
 
-예를 들어, 매개변수가 `FnOnce`로 주석 처리된 경우, 클로저는 `&T`, `&mut T` 또는 `T`로 캡처할 수 있지만, 컴파일러는 클로저 내에서 캡처된 변수가 사용되는 방식에 따라 최종적으로 선택합니다.
-
-이는 이동이 가능하면 모든 종류의 빌드도 가능해야 하기 때문입니다. 반대의 경우는 사실이 아닙니다. 매개변수가 `Fn`으로 주석 처리된 경우, 변수를 `&mut T` 또는 `T`로 캡처하는 것은 허용되지 않지만, `&T`는 허용됩니다.
-
-다음 예제에서 `Fn`, `FnMut`, `FnOnce`의 사용 순서를 바꿔보고 무슨 일이 발생하는지 확인해 보세요.
+다음 프로그램을 `main.rs`로 저장합니다.
 
 ```rust
-// 클로저를 인수로 받아 호출하는 함수.
-// <F>는 F 가 "제네릭 타입 매개변수"임을 나타냅니다.
-fn apply<F>(f: F) where
-    // 클로저는 입력을 받지 않고 아무것도 반환하지 않습니다.
-    F: FnOnce() {
-    // ^ TODO: 이것을 `Fn` 또는 `FnMut` 으로 변경해 보세요.
-
-    f();
-}
-
-// 클로저를 받아 `i32` 를 반환하는 함수.
-fn apply_to_3<F>(f: F) -> i32 where
-    // 클로저는 `i32` 를 받아 `i32` 를 반환합니다.
-    F: Fn(i32) -> i32 {
-
+fn apply_to_3<F: Fn(i32) -> i32>(f: &F) -> i32 {
     f(3)
 }
 
+fn call_twice<F: FnMut()>(mut f: F) {
+    f();
+    f();
+}
+
+fn call_once<F: FnOnce()>(f: F) {
+    f();
+}
+
 fn main() {
-    use std::mem;
-
-    let greeting = "hello";
-    // 복사할 수 없는 타입.
-    // `to_owned` 는 빌려진 데이터에서 소유 데이터를 만듭니다.
-    let mut farewell = "goodbye".to_owned();
-
-    // 2 개의 변수를 캡처합니다: `greeting` 은 참조로, `farewell` 은 값으로.
-    let diary = || {
-        // `greeting` 은 참조입니다: `Fn` 이 필요합니다.
-        println!("I said {}.", greeting);
-
-        // 변수 변경은 `farewell` 이 가변 참조로 캡처되도록 강제합니다. 이제 `FnMut` 이 필요합니다.
-        farewell.push_str("!!!");
-        println!("Then I screamed {}.", farewell);
-        println!("Now I can sleep. zzzzz");
-
-        // 수동으로 drop 을 호출하면 `farewell` 이 값으로 캡처되도록 강제합니다. 이제 `FnOnce` 가 필요합니다.
-        mem::drop(farewell);
+    let label = String::from("Input");
+    let double = move |x| {
+        println!("{}: {}", label, x);
+        2 * x
     };
+    println!("Result: {}", apply_to_3(&double));
+    println!("Again: {}", apply_to_3(&double));
 
-    // 클로저를 적용하는 함수를 호출합니다.
-    apply(diary);
+    let mut count = 0;
+    call_twice(|| count += 1);
+    println!("Count: {}", count);
 
-    // `double` 은 `apply_to_3` 의 트레이트 바운드를 충족합니다.
-    let double = |x| 2 * x;
-
-    println!("3 doubled: {}", apply_to_3(double));
+    let farewell = String::from("Goodbye");
+    call_once(|| {
+        println!("{}", farewell);
+        drop(farewell);
+    });
 }
 ```
+
+파일을 컴파일하고 실행합니다.
+
+```bash
+rustc main.rs && ./main
+```
+
+예상 출력:
+
+```text
+Input: 3
+Result: 6
+Input: 3
+Again: 6
+Count: 2
+Goodbye
+```
+
+클로저를 만들 때 `move`가 `label`의 소유권을 `double`로 옮깁니다. 각 호출에서는 출력할 때 해당 문자열을 빌립니다. 따라서 클로저는 계속 `Fn`을 구현합니다. 마지막 클로저는 호출 중에 `farewell`을 소비하므로 다시 호출할 수 없습니다.

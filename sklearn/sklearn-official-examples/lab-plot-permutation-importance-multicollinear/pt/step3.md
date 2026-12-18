@@ -1,19 +1,19 @@
-# Lidar com Características Multicolinear
+# Lidar com Características Multicolineares
 
-Quando as características são colineares, a permutação de uma característica terá pouco efeito no desempenho do modelo, pois pode obter a mesma informação de uma característica correlacionada. Uma forma de lidar com características multicolinear é realizar agrupamento hierárquico nas correlações de posto de Spearman, escolher um limiar e manter uma única característica de cada cluster. Primeiro, plotamos um mapa de calor das características correlacionadas.
+Nesta etapa, você agrupará características usando as correlações absolutas de postos de Spearman calculadas no conjunto de treinamento. Correlações positivas e negativas fortes produzem distâncias pequenas. Compare o dendrograma com o mapa de calor, que mostra as correlações com sinal na mesma ordem.
 
 ```python
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 8))
-corr = spearmanr(X).correlation
+corr = spearmanr(X_train).correlation
 
-# Garantir que a matriz de correlação seja simétrica
+# Ensure the correlation matrix is symmetric
 corr = (corr + corr.T) / 2
 np.fill_diagonal(corr, 1)
 
-# Convertemos a matriz de correlação em uma matriz de distância antes de realizar
-# o agrupamento hierárquico usando o linkage de Ward.
+# We convert the correlation matrix to a distance matrix before performing
+# hierarchical clustering with average linkage.
 distance_matrix = 1 - np.abs(corr)
-dist_linkage = hierarchy.ward(squareform(distance_matrix))
+dist_linkage = hierarchy.average(squareform(distance_matrix))
 dendro = hierarchy.dendrogram(
     dist_linkage, labels=data.feature_names.tolist(), ax=ax1, leaf_rotation=90
 )

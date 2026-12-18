@@ -19,7 +19,7 @@ L'héritage est implémenté en étendant le processus de recherche d'attributs.
 
 ```python
 >>> NewStock.__bases__
-(<class'stock.Stock'>,)
+(<class 'stock.Stock'>,)
 >>>
 ```
 
@@ -27,7 +27,7 @@ L'attribut `__mro__` a un tuple de tous les parents, dans l'ordre dans lequel il
 
 ```python
 >>> NewStock.__mro__
-(<class '__main__.NewStock'>, <class'stock.Stock'>, <class 'object'>)
+(<class '__main__.NewStock'>, <class 'stock.Stock'>, <class 'object'>)
 >>>
 ```
 

@@ -1,6 +1,6 @@
 # Locally Linear Embeddings
 
-Locally linear embedding (LLE) is a series of local Principal Component Analyses which are globally compared to find the best non-linear embedding. We will be using four different methods of LLE, i.e., Standard, Local tangent space alignment, Hessian eigenmap, and Modified locally linear embedding.
+In this step, you will run four variants of locally linear embedding (LLE). Each one uses nearby points to learn a low-dimensional representation. Compare the standard, local tangent space alignment, Hessian and modified versions in the final plot.
 
 ```python
 params = {

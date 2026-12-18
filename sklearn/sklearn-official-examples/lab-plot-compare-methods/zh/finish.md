@@ -1,3 +1,3 @@
 # 总结
 
-流形学习（Manifold Learning）是一种非线性降维方法。在本实验中，我们比较了不同的流形学习算法，如局部线性嵌入（Locally Linear Embeddings）、等距映射嵌入（Isomap Embedding）、多维缩放（Multidimensional Scaling）、谱嵌入（Spectral Embedding）和 T 分布随机邻域嵌入（T-distributed Stochastic Neighbor Embedding），以便对 S 曲线数据集进行非线性降维。
+流形学习是一种非线性降维方法。本实验使用 S 曲线数据集，对局部线性嵌入、Isomap 嵌入、多维缩放、谱嵌入和 t 分布随机邻域嵌入等算法进行了比较。

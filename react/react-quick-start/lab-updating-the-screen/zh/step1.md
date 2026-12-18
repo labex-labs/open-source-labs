@@ -21,7 +21,7 @@ import { useState } from "react";
 ```js
 function MyButton() {
   const [count, setCount] = useState(0);
-  //...
+  // ...
 ```
 
 通过 `useState`，你将获得两件事：当前状态（`count`）和用于更新状态的函数（`setCount`）。你可以给它们取任何名字，但惯例是写成 `[something, setSomething]`。

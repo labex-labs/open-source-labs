@@ -165,7 +165,7 @@ A baby dog is called a puppy
 En general, la sintaxis completamente cualificada se define como sigue:
 
 ```rust
-<Type as Trait>::function(receiver_if_method, next_arg,...);
+<Type as Trait>::function(receiver_if_method, next_arg, ...);
 ```
 
 Para funciones asociadas que no son métodos, no habría un `receiver`: solo habría la lista de otros argumentos. Podrías usar la sintaxis completamente cualificada en todos los lugares donde llamas a funciones o métodos. Sin embargo, se te permite omitir cualquier parte de esta sintaxis que Rust pueda deducir de otras informaciones en el programa. Solo necesitas usar esta sintaxis más verbosa en casos donde hay múltiples implementaciones que usan el mismo nombre y Rust necesita ayuda para identificar qué implementación quieres llamar.

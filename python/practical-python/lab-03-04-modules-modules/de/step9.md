@@ -7,7 +7,7 @@ Jedes Modul lädt und führt nur _einmal_ aus. _Hinweis: Wiederholte Imports geb
 ```python
 >>> import sys
 >>> sys.modules.keys()
-['copy_reg', '__main__','site', '__builtin__', 'encodings', 'encodings.encodings', 'posixpath',...]
+['copy_reg', '__main__', 'site', '__builtin__', 'encodings', 'encodings.encodings', 'posixpath', ...]
 >>>
 ```
 

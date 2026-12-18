@@ -4,7 +4,7 @@ Una función también puede aceptar cualquier número de argumentos de palabras 
 
 ```python
 def f(x, y, **kwargs):
- ...
+    ...
 ```
 
 Llamada a la función.
@@ -19,5 +19,5 @@ Las palabras clave adicionales se pasan en un diccionario.
 def f(x, y, **kwargs):
     # x -> 2
     # y -> 3
-    # kwargs -> { 'flag': True,'mode': 'fast', 'header': 'debug' }
+    # kwargs -> { 'flag': True, 'mode': 'fast', 'header': 'debug' }
 ```

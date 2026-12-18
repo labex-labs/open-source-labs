@@ -5,7 +5,7 @@
 ```python
 for ax, ve in zip(axs[0], [0.1, 1, 10]):
     ax.set_title(f'{ve}', size=18)
-for ax, mode in zip(axs[:, 0], ['Hillshade', 'hsv', 'overlay','soft']):
+for ax, mode in zip(axs[:, 0], ['Hillshade', 'hsv', 'overlay', 'soft']):
     ax.set_ylabel(mode, size=18)
 
 axs[0, 1].annotate('Vertical Exaggeration', (0.5, 1), xytext=(0, 30),

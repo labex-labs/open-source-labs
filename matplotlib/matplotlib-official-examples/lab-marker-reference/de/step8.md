@@ -13,7 +13,7 @@ for y, join_style in enumerate(JoinStyle):
         t = Affine2D().rotate_deg(theta)
         m = MarkerStyle('*', transform=t, joinstyle=join_style)
         ax.plot(x, y, marker=m, **marker_inner)
-        ax.text(x, len(JoinStyle) -.5, f'{theta}°', ha='center')
+        ax.text(x, len(JoinStyle) - .5, f'{theta}°', ha='center')
 format_axes(ax)
 
 plt.show()

@@ -15,7 +15,7 @@ Python 3.6.0 (default, Feb 3 2017, 05:53:21)
 [GCC 4.2.1 Compatible Apple LLVM 8.0.0 (clang-800.0.38)]
 >>> import sys
 >>> sys.path
-['','/project/foo/pyfiles',...]
+['','/project/foo/pyfiles', ...]
 ```
 
 一般来说，无需手动调整模块搜索路径。不过，当你尝试导入位于不寻常位置或当前工作目录无法轻易访问的 Python 代码时，有时就需要这么做。

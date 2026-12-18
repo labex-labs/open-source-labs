@@ -1,6 +1,6 @@
 # 예측 및 신뢰 구간
 
-모델을 맞춘 후, 커널의 하이퍼파라미터가 최적화되었음을 확인합니다. 이제 전체 데이터 세트의 평균 예측을 계산하고 95% 신뢰 구간을 플롯합니다.
+모델을 적합한 뒤 커널의 하이퍼파라미터가 최적화된 것을 확인할 수 있습니다. 이제 이 커널을 사용해 전체 데이터 세트의 평균 예측값을 계산하고 95% 신뢰 구간을 그립니다.
 
 ```python
 mean_prediction, std_prediction = gaussian_process.predict(X, return_std=True)
@@ -18,5 +18,5 @@ plt.fill_between(
 plt.legend()
 plt.xlabel("$x$")
 plt.ylabel("$f(x)$")
-_ = plt.title("잡음 없는 데이터 세트에 대한 가우시안 프로세스 회귀")
+_ = plt.title("Gaussian process regression on noise-free dataset")
 ```

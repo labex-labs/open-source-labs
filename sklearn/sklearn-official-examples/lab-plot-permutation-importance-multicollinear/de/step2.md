@@ -1,6 +1,6 @@
-# Feature-Wichtigkeit plotten
+# Merkmalswichtigkeit darstellen
 
-Wir plotten die baumbasierte Feature-Wichtigkeit und die Permutations-Wichtigkeit. Das Permutations-Wichtigkeit-Diagramm zeigt, dass das Permutieren eines Features die Genauigkeit um maximal `0,012` verringert, was darauf hindeuten würde, dass keine der Features wichtig ist. Dies steht im Widerspruch zur hohen Testgenauigkeit, die oben berechnet wurde: Es muss mindestens ein Feature wichtig sein. Die Permutations-Wichtigkeit wird auf dem Trainingsset berechnet, um zu zeigen, wie stark das Modell bei der Training auf jedes Feature angewiesen ist.
+In diesem Schritt vergleichen Sie die baumbasierte Merkmalswichtigkeit mit der Permutationswichtigkeit, die anhand der Trainingsdaten berechnet wird. Die Boxplots zeigen, wie sich der Score verändert, wenn jeweils ein einzelnes Merkmal zufällig permutiert wird. Selbst bei hoher Testgenauigkeit können die Abnahmen gering sein, wenn ein anderes Merkmal ähnliche Informationen enthält.
 
 ```python
 result = permutation_importance(clf, X_train, y_train, n_repeats=10, random_state=42)
@@ -17,7 +17,7 @@ ax1.set_ylim((0, len(clf.feature_importances_)))
 ax2.boxplot(
     result.importances[perm_sorted_idx].T,
     vert=False,
-    labels=data.feature_names[perm_sorted_idx],
+    tick_labels=data.feature_names[perm_sorted_idx],
 )
 fig.tight_layout()
 plt.show()

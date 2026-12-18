@@ -1,3 +1,3 @@
-# Sommaire
+# Résumé
 
-Dans ce laboratoire, nous avons démontré la différence de performance entre l'algorithme d'amorçage SAMME discret et l'algorithme d'amorçage SAMME.R réel. Nous avons observé que le taux d'erreur pour les deux ensembles d'entraînement et de test de l'AdaBoost réel est inférieur à celui de l'AdaBoost discret.
+Dans ce laboratoire, nous avons comparé les performances des algorithmes de boosting discret SAMME et réel SAMME.R. Les courbes d'erreur par étape permettent de comparer les deux méthodes aux arbres de référence. Les résultats dépendent des données et du nombre d'étapes de boosting. Redémarrez le noyau du notebook pour rétablir l'installation par défaut de scikit-learn.

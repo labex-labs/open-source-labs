@@ -4,7 +4,7 @@ Una función que acepta _cualquier número_ de argumentos se dice que utiliza ar
 
 ```python
 def f(x, *args):
-  ...
+    ...
 ```
 
 Llamada a la función.

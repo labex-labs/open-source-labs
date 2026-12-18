@@ -1,6 +1,6 @@
 # Generate Synthetic Dataset
 
-We generate a synthetic dataset where `X` and `y` are linearly linked. Ten of the features of `X` will be used to generate `y`. The other features are not useful at predicting `y`. In addition, we generate a dataset where `n_samples == n_features`. Such a setting is challenging for an OLS model and leads potentially to arbitrary large weights. Having a prior on the weights and a penalty alleviates the problem. Finally, gaussian noise is added.
+In this step, you will generate 100 samples with 100 features. Only ten features contribute to the target before Gaussian noise is added. Run all cells in order using scikit-learn 1.3 or later, pandas, NumPy, Matplotlib and seaborn. With so many features relative to the sample count, least squares estimates can be unstable.
 
 ```python
 from sklearn.datasets import make_regression

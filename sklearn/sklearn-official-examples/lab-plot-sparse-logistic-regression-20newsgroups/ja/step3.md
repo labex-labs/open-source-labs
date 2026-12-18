@@ -35,7 +35,7 @@ for model in models:
 
         y_pred = lr.predict(X_test)
         accuracy = np.sum(y_pred == y_test) / y_test.shape[0]
-        density = np.mean(lr.coef_!= 0, axis=1) * 100
+        density = np.mean(lr.coef_ != 0, axis=1) * 100
         accuracies.append(accuracy)
         densities.append(density)
         times.append(train_time)

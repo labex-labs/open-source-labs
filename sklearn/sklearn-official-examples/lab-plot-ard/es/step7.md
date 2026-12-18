@@ -1,14 +1,15 @@
-# Graficando regresiones polinómicas con errores estándar de las puntuaciones
+# Graficar las predicciones polinómicas y la incertidumbre
 
-Las barras de error representan una desviación estándar de la distribución gaussiana predicha de los puntos de consulta. Observe que la regresión ARD captura la verdadera situación de mejor manera al usar los parámetros predeterminados en ambos modelos, pero reducir aún más el hiperparámetro `lambda_init` de Bayesian Ridge puede reducir su sesgo. Finalmente, debido a las limitaciones intrínsecas de una regresión polinómica, ambos modelos fallan al extrapolar.
+En este paso sombrearás una desviación estándar predictiva por encima y por debajo de cada media. Compara ambas curvas con la función subyacente, especialmente más allá del mayor valor de entrada de entrenamiento. Aunque el ajuste sea cercano dentro del intervalo observado, puede extrapolar mal.
 
 ```python
+plt.figure()
 ax = sns.scatterplot(
-    data=full_data, x="característica de entrada", y="variable objetivo", color="black", alpha=0.75
+    data=full_data, x="input_feature", y="target", color="black", alpha=0.75
 )
-ax.plot(X_plot, y_plot, color="black", label="Verdadera situación")
-ax.plot(X_plot, y_brr, color="red", label="BayesianRidge con características polinómicas")
-ax.plot(X_plot, y_ard, color="navy", label="ARD con características polinómicas")
+ax.plot(X_plot, y_plot, color="black", label="Ground Truth")
+ax.plot(X_plot, y_brr, color="red", label="BayesianRidge with polynomial features")
+ax.plot(X_plot, y_ard, color="navy", label="ARD with polynomial features")
 ax.fill_between(
     X_plot.ravel(),
     y_ard - y_ard_std,
@@ -24,5 +25,6 @@ ax.fill_between(
     alpha=0.3,
 )
 ax.legend()
-_ = ax.set_title("Ajuste polinómico de una característica no lineal")
+_ = ax.set_title("Polynomial fit of a non-linear feature")
+plt.show()
 ```

@@ -9,10 +9,10 @@ itertools.cycle(s)
 itertools.dropwhile(predicate, s)
 itertools.groupby(s)
 itertools.ifilter(predicate, s)
-itertools.imap(function, s1,... sN)
+itertools.imap(function, s1, ... sN)
 itertools.repeat(s, n)
 itertools.tee(s, ncopies)
-itertools.izip(s1,..., sN)
+itertools.izip(s1, ... , sN)
 ```
 
 Alle Funktionen verarbeiten die Daten iterativ. Sie implementieren verschiedene Arten von Iterationsmustern.

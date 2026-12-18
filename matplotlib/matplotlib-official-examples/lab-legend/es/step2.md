@@ -4,7 +4,7 @@ A continuación, generaremos algunos datos falsos para usar en nuestra trama. Cr
 
 ```python
 # Make some fake data.
-a = b = np.arange(0, 3,.02)
+a = b = np.arange(0, 3, .02)
 c = np.exp(a)
 d = c[::-1]
 ```

@@ -26,7 +26,7 @@ if __name__ == "__main__":
 まず再構築します。今回は、ビルド コマンドで Docker Hub のユーザー名を使用します。
 
 ```bash
-docker image build -t $DOCKERHUB_USERNAME/python-hello-world.
+docker image build -t $DOCKERHUB_USERNAME/python-hello-world .
 ```
 
 ステップ 1 - 3 における「キャッシュの使用」に注目してください。Docker イメージのこれらのレイヤーは既に構築されており、`docker image build` は再構築する代わりにキャッシュからこれらのレイヤーを使用します。

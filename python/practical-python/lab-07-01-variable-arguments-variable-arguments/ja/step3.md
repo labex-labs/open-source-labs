@@ -4,7 +4,7 @@
 
 ```python
 def f(*args, **kwargs):
- ...
+    ...
 ```
 
 関数呼び出し。
@@ -18,8 +18,8 @@ f(2, 3, flag=True, mode='fast', header='debug')
 ```python
 def f(*args, **kwargs):
     # args = (2, 3)
-    # kwargs -> { 'flag': True,'mode': 'fast', 'header': 'debug' }
- ...
+    # kwargs -> { 'flag': True, 'mode': 'fast', 'header': 'debug' }
+    ...
 ```
 
 この関数は、位置引数またはキーワード引数の任意の組み合わせを受け取ります。これは、ラッパーを書くときや、別の関数に引数を渡したいときに使用されることがあります。

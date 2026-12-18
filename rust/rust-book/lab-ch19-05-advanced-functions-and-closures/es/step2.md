@@ -37,9 +37,9 @@ Como ejemplo de donde podrías usar un cierre definido en línea o una función 
 ```rust
 let list_of_numbers = vec![1, 2, 3];
 let list_of_strings: Vec<String> = list_of_numbers
- .iter()
- .map(|i| i.to_string())
- .collect();
+    .iter()
+    .map(|i| i.to_string())
+    .collect();
 ```
 
 O podríamos nombrar una función como argumento de `map` en lugar del cierre, como este:
@@ -47,9 +47,9 @@ O podríamos nombrar una función como argumento de `map` en lugar del cierre, c
 ```rust
 let list_of_numbers = vec![1, 2, 3];
 let list_of_strings: Vec<String> = list_of_numbers
- .iter()
- .map(ToString::to_string)
- .collect();
+    .iter()
+    .map(ToString::to_string)
+    .collect();
 ```
 
 Tenga en cuenta que debemos usar la sintaxis completamente cualificada que hablamos en "Tratados avanzados" porque hay múltiples funciones disponibles con el nombre `to_string`.
@@ -65,8 +65,8 @@ enum Status {
 }
 
 let list_of_statuses: Vec<Status> = (0u32..20)
- .map(Status::Value)
- .collect();
+    .map(Status::Value)
+    .collect();
 ```
 
 Aquí, creamos instancias de `Status::Value` usando cada valor de tipo `u32` en el rango en el que se llama a `map` usando la función de inicialización de `Status::Value`. Algunas personas prefieren este estilo y otras prefieren usar cierres. Se compilan en el mismo código, así que use el estilo que sea más claro para usted.

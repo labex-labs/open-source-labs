@@ -27,7 +27,7 @@ git branch --merged
 3. すべてのマージ済みブランチを削除します。
 
 ```shell
-git branch --merged master | awk '!/^[ *]*$/ &&!/master/ {print $1}' | xargs git branch -d
+git branch --merged master | awk '!/^[ *]*$/ && !/master/ {print $1}' | xargs git branch -d
 ```
 
 4. 再度すべてのブランチを一覧表示します。

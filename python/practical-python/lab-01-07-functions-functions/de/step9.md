@@ -8,7 +8,7 @@ Python kommt mit einer großen Standardbibliothek von nützlichen Funktionen. Ei
 >>> rows = csv.reader(f)
 >>> headers = next(rows)
 >>> headers
-['name','shares', 'price']
+['name', 'shares', 'price']
 >>> for row in rows:
         print(row)
 

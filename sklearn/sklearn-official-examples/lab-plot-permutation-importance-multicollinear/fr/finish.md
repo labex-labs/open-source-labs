@@ -1,3 +1,3 @@
-# Sommaire
+# Résumé
 
-Ce laboratoire a démontré comment utiliser l'importance de permutation pour calculer l'importance des fonctionnalités sur l'ensemble de données du cancer du sein du Wisconsin en utilisant un classifieur Random Forest. Nous avons montré comment gérer les fonctionnalités multicolinéaires en utilisant une agrégation hiérarchique.
+Dans ce laboratoire, nous avons utilisé un classifieur Random Forest pour calculer l'importance des variables par permutation sur le jeu de données du cancer du sein du Wisconsin. Nous avons également vu comment regrouper les variables multicolinéaires à l'aide du clustering hiérarchique.

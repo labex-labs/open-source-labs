@@ -4,7 +4,7 @@ Maintenant, nous allons afficher les différentes graisses de police disponibles
 
 ```python
 fig.text(0.7, 0.9, 'weight', **alignment)
-weights = ['light', 'normal','medium','semibold', 'bold', 'heavy', 'black']
+weights = ['light', 'normal', 'medium', 'semibold', 'bold', 'heavy', 'black']
 for k, weight in enumerate(weights):
     fig.text(0.7, yp[k], weight, weight=weight, **alignment)
 ```

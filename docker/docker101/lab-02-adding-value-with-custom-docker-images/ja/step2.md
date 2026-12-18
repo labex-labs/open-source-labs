@@ -48,7 +48,7 @@ Docker イメージを構築します。
 `-t` を指定して、イメージ名を `python-hello-world` にします。
 
 ```bash
-docker image build -t python-hello-world.
+docker image build -t python-hello-world .
 ```
 
 イメージがイメージ一覧に表示されていることを確認します。

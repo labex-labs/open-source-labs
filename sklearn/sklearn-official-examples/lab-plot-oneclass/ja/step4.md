@@ -1,16 +1,16 @@
 # 結果を可視化する
 
-最後に、1 クラス SVM モデルの結果を可視化します。決定境界、学習データ、通常の新奇な観測値、および異常な新奇な観測値をプロットします。
+このステップでは、学習点、通常のテスト点、シミュレーション用異常データを可視化します。濃い赤の線は決定スコアが0の境界です。金色の点がこの線に対してどこに位置するかを確認し、プロットの下に表示される各エラー数も読み取ってください。
 
 ```python
-# 結果を可視化する
+# Visualize the results
 xx, yy = np.meshgrid(np.linspace(-5, 5, 500), np.linspace(-5, 5, 500))
 Z = clf.decision_function(np.c_[xx.ravel(), yy.ravel()])
 Z = Z.reshape(xx.shape)
 
 plt.title("Novelty Detection")
 plt.contourf(xx, yy, Z, levels=np.linspace(Z.min(), 0, 7), cmap=plt.cm.PuBu)
-a = plt.contour(xx, yy, Z, levels=[0], linewidths=2, colors="darkred")
+plt.contour(xx, yy, Z, levels=[0], linewidths=2, colors="darkred")
 plt.contourf(xx, yy, Z, levels=[0, Z.max()], colors="palevioletred")
 
 s = 40
@@ -21,18 +21,18 @@ plt.axis("tight")
 plt.xlim((-5, 5))
 plt.ylim((-5, 5))
 plt.legend(
-    [a.collections[0], b1, b2, c],
+    [Line2D([], [], color="darkred", linewidth=2), b1, b2, c],
     [
-        "学習済みの境界",
-        "学習観測値",
-        "新しい通常の観測値",
-        "新しい異常な観測値"
+        "learned frontier",
+        "training observations",
+        "new regular observations",
+        "new abnormal observations",
     ],
     loc="upper left",
-    prop=matplotlib.font_manager.FontProperties(size=11)
+    fontsize=11,
 )
 plt.xlabel(
-    "エラー トレーニング：%d/200 ; エラー 新奇な通常：%d/40 ; エラー 新奇な異常：%d/40"
+    "error train: %d/200 ; errors novel regular: %d/40 ; errors novel abnormal: %d/20"
     % (n_error_train, n_error_test, n_error_outliers)
 )
 plt.show()

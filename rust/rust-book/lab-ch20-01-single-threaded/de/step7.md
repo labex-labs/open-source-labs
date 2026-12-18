@@ -10,10 +10,10 @@ Dateiname: `src/main.rs`
 fn handle_connection(mut stream: TcpStream) {
     let buf_reader = BufReader::new(&mut stream);
   1 let request_line = buf_reader
-      .lines()
-      .next()
-      .unwrap()
-      .unwrap();
+        .lines()
+        .next()
+        .unwrap()
+        .unwrap();
 
   2 if request_line == "GET / HTTP/1.1" {
         let status_line = "HTTP/1.1 200 OK";

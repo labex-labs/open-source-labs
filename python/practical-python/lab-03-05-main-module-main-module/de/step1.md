@@ -5,7 +5,7 @@ In vielen Programmiersprachen gibt es das Konzept einer `main`-Funktion oder -Me
 ```c
 // c / c++
 int main(int argc, char *argv[]) {
-  ...
+    ...
 }
 ```
 
@@ -13,7 +13,7 @@ int main(int argc, char *argv[]) {
 // java
 class myprog {
     public static void main(String args[]) {
-      ...
+        ...
     }
 }
 ```

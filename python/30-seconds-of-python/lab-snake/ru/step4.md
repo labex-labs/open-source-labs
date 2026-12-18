@@ -56,8 +56,8 @@ All tests passed! Your snake case function works correctly.
 if __name__ == "__main__":
     examples = [
         'camelCase',
-      'some text',
-      'some-mixed_string With spaces_underscores-and-hyphens',
+        'some text',
+        'some-mixed_string With spaces_underscores-and-hyphens',
         'AllThe-small Things'
     ]
 

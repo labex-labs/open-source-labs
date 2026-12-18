@@ -1,16 +1,16 @@
 # 可视化结果
 
-最后，我们将可视化单类支持向量机模型的结果。我们将绘制决策边界、训练数据、常规新观测值和异常新观测值。
+在本步骤中，你将可视化训练点、常规测试点和模拟异常点。深红色线表示决策分数为零的边界。观察金色点相对于该线的位置，并查看图下方显示的错误数。
 
 ```python
-# 可视化结果
+# Visualize the results
 xx, yy = np.meshgrid(np.linspace(-5, 5, 500), np.linspace(-5, 5, 500))
 Z = clf.decision_function(np.c_[xx.ravel(), yy.ravel()])
 Z = Z.reshape(xx.shape)
 
-plt.title("异常检测")
+plt.title("Novelty Detection")
 plt.contourf(xx, yy, Z, levels=np.linspace(Z.min(), 0, 7), cmap=plt.cm.PuBu)
-a = plt.contour(xx, yy, Z, levels=[0], linewidths=2, colors="darkred")
+plt.contour(xx, yy, Z, levels=[0], linewidths=2, colors="darkred")
 plt.contourf(xx, yy, Z, levels=[0, Z.max()], colors="palevioletred")
 
 s = 40
@@ -21,21 +21,19 @@ plt.axis("tight")
 plt.xlim((-5, 5))
 plt.ylim((-5, 5))
 plt.legend(
-    [a.collections[0], b1, b2, c],
+    [Line2D([], [], color="darkred", linewidth=2), b1, b2, c],
     [
-        "学习到的边界",
-        "训练观测值",
-        "新的常规观测值",
-        "新的异常观测值"
+        "learned frontier",
+        "training observations",
+        "new regular observations",
+        "new abnormal observations",
     ],
     loc="upper left",
-    prop=matplotlib.font_manager.FontProperties(size=11)
+    fontsize=11,
 )
 plt.xlabel(
-    "训练错误：%d/200 ; 常规新观测值错误：%d/40 ; 异常新观测值错误：%d/40"
+    "error train: %d/200 ; errors novel regular: %d/40 ; errors novel abnormal: %d/20"
     % (n_error_train, n_error_test, n_error_outliers)
 )
 plt.show()
 ```
-
-注：代码中的 `matplotlib.font_manager.FontProperties` 未翻译，因为它是 Python 中用于设置字体属性的类，保留英文更符合编程语境。

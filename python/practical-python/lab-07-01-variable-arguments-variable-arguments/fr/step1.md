@@ -4,7 +4,7 @@ Une fonction qui accepte _n'importe quel nombre_ d'arguments est dite utiliser d
 
 ```python
 def f(x, *args):
-  ...
+    ...
 ```
 
 Appel de fonction.

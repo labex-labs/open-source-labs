@@ -11,7 +11,7 @@ $ cargo build
 此命令会在`target/debug/hello_cargo`中创建一个可执行文件，而不是在当前目录中。因为默认构建是调试构建，所以 Cargo 将二进制文件放在名为`debug`的目录中。你可以使用以下命令运行该可执行文件：
 
 ```bash
-$./target/debug/hello_cargo
+$ ./target/debug/hello_cargo
 Hello, world!
 ```
 

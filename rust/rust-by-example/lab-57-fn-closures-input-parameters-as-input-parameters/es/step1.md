@@ -1,69 +1,67 @@
 # Como parámetros de entrada
 
-Si bien Rust elige cómo capturar variables en la mayoría de los casos sin necesidad de anotación de tipo, esta ambigüedad no está permitida al escribir funciones. Cuando se toma una clausura como parámetro de entrada, el tipo completo de la clausura debe ser anotado utilizando uno de varios `trait`, y se determinan por lo que hace la clausura con el valor capturado. En orden decreciente de restricción, son:
+En este paso, relacionarás tres cierres con las funciones que los invocan. Un parámetro genérico `F` puede representar muchos tipos concretos de cierre. El límite de trait indica cómo puede invocarlo la función.
 
-- `Fn`: la clausura utiliza el valor capturado por referencia (`&T`)
-- `FnMut`: la clausura utiliza el valor capturado por referencia mutable (`&mut T`)
-- `FnOnce`: la clausura utiliza el valor capturado por valor (`T`)
+- `Fn` permite invocar el cierre mediante una referencia compartida. El primer cierre posee una cadena y solo la lee, por lo que quien lo llama puede invocarlo varias veces.
 
-En una base variable por variable, el compilador capturará las variables de la manera menos restrictiva posible.
+- `FnMut` permite invocarlo mediante una referencia mutable. El segundo cierre incrementa un contador capturado, así que quien lo llama necesita acceso mutable al cierre.
 
-Por ejemplo, considere un parámetro anotado como `FnOnce`. Esto especifica que la clausura _puede_ capturar por `&T`, `&mut T` o `T`, pero el compilador finalmente elegirá basado en cómo se utilizan las variables capturadas en la clausura.
+- `FnOnce` permite una llamada que consume el cierre. El tercer cierre mueve fuera su cadena capturada al pasársela a `drop`.
 
-Esto se debe a que si es posible hacer un movimiento, entonces cualquier tipo de préstamo también debería ser posible. Tenga en cuenta que lo contrario no es cierto. Si el parámetro está anotado como `Fn`, entonces no está permitido capturar variables por `&mut T` o `T`. Sin embargo, `&T` está permitido.
+Todos los cierres implementan `FnOnce`. Un cierre que implementa `Fn` también implementa `FnMut` (y, por tanto, `FnOnce`). Elige un límite que permita las llamadas que necesitas. Si una función invoca su argumento una sola vez, `FnOnce` acepta el conjunto más amplio de cierres.
 
-En el siguiente ejemplo, intente intercambiar el uso de `Fn`, `FnMut` y `FnOnce` para ver qué sucede:
+Guarda el siguiente programa como `main.rs`.
 
 ```rust
-// Una función que toma una clausura como argumento y la llama.
-// <F> denota que F es un "parámetro de tipo genérico"
-fn apply<F>(f: F) where
-    // La clausura no toma entrada y no devuelve nada.
-    F: FnOnce() {
-    // ^ TODO: Intente cambiar esto a `Fn` o `FnMut`.
-
-    f();
-}
-
-// Una función que toma una clausura y devuelve un `i32`.
-fn apply_to_3<F>(f: F) -> i32 where
-    // La clausura toma un `i32` y devuelve un `i32`.
-    F: Fn(i32) -> i32 {
-
+fn apply_to_3<F: Fn(i32) -> i32>(f: &F) -> i32 {
     f(3)
 }
 
+fn call_twice<F: FnMut()>(mut f: F) {
+    f();
+    f();
+}
+
+fn call_once<F: FnOnce()>(f: F) {
+    f();
+}
+
 fn main() {
-    use std::mem;
-
-    let greeting = "hello";
-    // Un tipo no copiable.
-    // `to_owned` crea datos con propiedad a partir de uno prestado
-    let mut farewell = "goodbye".to_owned();
-
-    // Capture 2 variables: `greeting` por referencia y
-    // `farewell` por valor.
-    let diary = || {
-        // `greeting` es por referencia: requiere `Fn`.
-        println!("I said {}.", greeting);
-
-        // La mutación fuerza a que `farewell` sea capturado por
-        // referencia mutable. Ahora requiere `FnMut`.
-        farewell.push_str("!!!");
-        println!("Then I screamed {}.", farewell);
-        println!("Now I can sleep. zzzzz");
-
-        // Llamar manualmente a drop fuerza a que `farewell` sea
-        // capturado por valor. Ahora requiere `FnOnce`.
-        mem::drop(farewell);
+    let label = String::from("Input");
+    let double = move |x| {
+        println!("{}: {}", label, x);
+        2 * x
     };
+    println!("Result: {}", apply_to_3(&double));
+    println!("Again: {}", apply_to_3(&double));
 
-    // Llame a la función que aplica la clausura.
-    apply(diary);
+    let mut count = 0;
+    call_twice(|| count += 1);
+    println!("Count: {}", count);
 
-    // `double` satisface el límite de `trait` de `apply_to_3`
-    let double = |x| 2 * x;
-
-    println!("3 doubled: {}", apply_to_3(double));
+    let farewell = String::from("Goodbye");
+    call_once(|| {
+        println!("{}", farewell);
+        drop(farewell);
+    });
 }
 ```
+
+Compila y ejecuta el archivo.
+
+```bash
+rustc main.rs && ./main
+```
+
+La salida esperada es:
+
+```text
+Input: 3
+Result: 6
+Input: 3
+Again: 6
+Count: 2
+Goodbye
+```
+
+Observa que `move` transfiere la propiedad de `label` a `double` al crear el cierre. Cada llamada toma prestada esa cadena para imprimirla, por lo que el cierre sigue implementando `Fn`. El último cierre consume `farewell` durante la llamada y, por eso, no se puede volver a invocar.

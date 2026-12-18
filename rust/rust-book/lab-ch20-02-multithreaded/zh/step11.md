@@ -43,10 +43,10 @@ impl Worker {
     ) -> Worker {
         let thread = thread::spawn(move || loop {
             let job = receiver
-              1.lock()
-              2.unwrap()
-              3.recv()
-              4.unwrap();
+              1 .lock()
+              2 .unwrap()
+              3 .recv()
+              4 .unwrap();
 
             println!("Worker {id} got a job; executing.");
 

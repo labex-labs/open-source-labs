@@ -1,6 +1,6 @@
-# 離散的な SAMME と実際の SAMME.R を使った Adaboost
+# 離散SAMMEと実数値版SAMME.RでAdaBoostを学習する
 
-次に、離散的な Adaboost 分類器と実際の Adaboost 分類器を定義し、訓練セットに適合させます。
+このステップでは、同じ学習データと決定株を使って、離散版 `SAMME` と実数値版 `SAMME.R` の分類器を学習させます。このバージョンでは、実数値版アルゴリズムについて非推奨警告が表示されますが、これは想定どおりです。
 
 ```python
 from sklearn.ensemble import AdaBoostClassifier
@@ -10,6 +10,7 @@ ada_discrete = AdaBoostClassifier(
     learning_rate=learning_rate,
     n_estimators=n_estimators,
     algorithm="SAMME",
+    random_state=1,
 )
 ada_discrete.fit(X_train, y_train)
 
@@ -18,6 +19,7 @@ ada_real = AdaBoostClassifier(
     learning_rate=learning_rate,
     n_estimators=n_estimators,
     algorithm="SAMME.R",
+    random_state=1,
 )
 ada_real.fit(X_train, y_train)
 ```

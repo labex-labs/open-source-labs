@@ -1,8 +1,9 @@
-# Tracer des régressions polynômes avec les erreurs-types des scores
+# Tracer les prédictions polynomiales et leur incertitude
 
-Les barres d'erreur représentent un écart-type de la distribution gaussienne prédite des points de requête. Remarquez que la régression ARD capture la vérité terrain le mieux en utilisant les paramètres par défaut dans les deux modèles, mais réduire davantage le paramètre hyper `lambda_init` de la Ridge bayésienne peut réduire son biais. Enfin, en raison des limitations intrinsèques d'une régression polynomiale, les deux modèles échouent lors de l'extrapolation.
+Dans cette étape, vous allez ombrer une bande allant d'un écart-type prédictif sous la moyenne à un écart-type au-dessus. Comparez les deux courbes à la fonction sous-jacente, en particulier au-delà de la plus grande valeur d'entraînement. Même un ajustement proche dans l'intervalle observé peut mal extrapoler.
 
 ```python
+plt.figure()
 ax = sns.scatterplot(
     data=full_data, x="input_feature", y="target", color="black", alpha=0.75
 )
@@ -25,4 +26,5 @@ ax.fill_between(
 )
 ax.legend()
 _ = ax.set_title("Polynomial fit of a non-linear feature")
+plt.show()
 ```

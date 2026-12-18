@@ -1,13 +1,22 @@
-# Estimar o Número Ideal de Iterações usando Validação Cruzada
+# Estimar o Melhor Número de Iterações usando Validação Cruzada
 
-Podemos estimar o melhor número de iterações usando validação cruzada. Usaremos validação cruzada 5-fold e calculamos a perda de log negativo para cada número de iterações.
+Nesta etapa, você usará cinco partições estratificadas do conjunto de treinamento. Cada modelo produz probabilidades após cada estágio. Calcule a perda logarítmica média de validação em cada estágio e escolha o menor valor. Some 1 ao índice do array para obter o número de árvores.
 
 ```python
-from sklearn.model_selection import cross_val_score
+from sklearn.metrics import log_loss
+from sklearn.model_selection import StratifiedKFold
 
-cv_scores = []
-for i in range(1, params['n_estimators'] + 1):
-    clf.set_params(n_estimators=i)
-    scores = -1 * cross_val_score(clf, X, y, cv=5, scoring='neg_log_loss')
-    cv_scores.append(scores.mean())
+folds = StratifiedKFold(n_splits=5, shuffle=True, random_state=1)
+losses = []
+for train, valid in folds.split(X_train, y_train):
+    model = GradientBoostingClassifier(**params)
+    model.fit(X_train[train], y_train[train])
+    losses.append([
+        log_loss(y_train[valid], probabilities)
+        for probabilities in model.staged_predict_proba(X_train[valid])
+    ])
+
+cv_scores = np.mean(losses, axis=0)
+best_n_estimators = int(np.argmin(cv_scores)) + 1
+print("Selected stages:", best_n_estimators)
 ```

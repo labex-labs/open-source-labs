@@ -9,5 +9,5 @@ Z = get_image()
 
 # everything and a translation
 do_plot(ax4, Z, mtransforms.Affine2D().
-        rotate_deg(30).skew_deg(30, 15).scale(-1,.5).translate(.5, -1))
+        rotate_deg(30).skew_deg(30, 15).scale(-1, .5).translate(.5, -1))
 ```

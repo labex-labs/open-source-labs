@@ -165,7 +165,7 @@ A baby dog is called a puppy
 Im Allgemeinen ist die vollqualifizierte Syntax wie folgt definiert:
 
 ```rust
-<Type as Trait>::function(receiver_if_method, next_arg,...);
+<Type as Trait>::function(receiver_if_method, next_arg, ...);
 ```
 
 Für assoziierte Funktionen, die keine Methoden sind, gäbe es keinen `receiver`: es gäbe nur die Liste der anderen Argumente. Sie könnten die vollqualifizierte Syntax überall verwenden, wo Sie Funktionen oder Methoden aufrufen. Allerdings sind Sie berechtigt, beliebigen Teil dieser Syntax zu weglassen, den Rust aus anderen Informationen im Programm herausfinden kann. Sie müssen nur diese umständlichere Syntax in Fällen verwenden, in denen es mehrere Implementierungen gibt, die den gleichen Namen verwenden und Rust Hilfe benötigt, um zu identifizieren, welche Implementierung Sie aufrufen möchten.

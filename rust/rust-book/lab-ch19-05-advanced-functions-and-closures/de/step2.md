@@ -37,9 +37,9 @@ Als Beispiel dafür, wo man entweder einen inline definierten Closure oder eine 
 ```rust
 let list_of_numbers = vec![1, 2, 3];
 let list_of_strings: Vec<String> = list_of_numbers
- .iter()
- .map(|i| i.to_string())
- .collect();
+    .iter()
+    .map(|i| i.to_string())
+    .collect();
 ```
 
 Oder wir könnten eine benannte Funktion als Argument für `map` angeben, statt des Closures, wie folgt:
@@ -47,9 +47,9 @@ Oder wir könnten eine benannte Funktion als Argument für `map` angeben, statt 
 ```rust
 let list_of_numbers = vec![1, 2, 3];
 let list_of_strings: Vec<String> = list_of_numbers
- .iter()
- .map(ToString::to_string)
- .collect();
+    .iter()
+    .map(ToString::to_string)
+    .collect();
 ```
 
 Beachten Sie, dass wir die vollqualifizierte Syntax verwenden müssen, über die wir in "Erweiterte Traits" gesprochen haben, da es mehrere Funktionen mit dem Namen `to_string` gibt.
@@ -65,8 +65,8 @@ enum Status {
 }
 
 let list_of_statuses: Vec<Status> = (0u32..20)
- .map(Status::Value)
- .collect();
+    .map(Status::Value)
+    .collect();
 ```
 
 Hier erstellen wir `Status::Value`-Instanzen, indem wir jede `u32`-Wert im Bereich verwenden, auf dem `map` aufgerufen wird, indem wir die Initialisierungsfunktion von `Status::Value` verwenden. Einige Leute bevorzugen diesen Stil und einige Leute bevorzugen es, Closures zu verwenden. Sie kompilieren zu demselben Code, daher verwenden Sie den Stil, der Ihnen am klarsten ist.

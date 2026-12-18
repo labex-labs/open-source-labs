@@ -1,69 +1,65 @@
 # 作为输入参数
 
-虽然 Rust 大多在没有类型注释的情况下动态选择如何捕获变量，但在编写函数时不允许这种模糊性。当以闭包作为输入参数时，必须使用几个 `trait` 之一来注释闭包的完整类型，这些 `trait` 由闭包对捕获值的处理方式决定。按照限制程度从高到低的顺序，它们是：
+本步骤将让你把三个闭包分别匹配到调用它们的函数。泛型参数 `F` 可以表示许多不同的闭包类型；trait 约束则说明函数能够以何种方式调用闭包。
 
-- `Fn`：闭包通过引用（`&T`）使用捕获的值
-- `FnMut`：闭包通过可变引用（`&mut T`）使用捕获的值
-- `FnOnce`：闭包通过值（`T`）使用捕获的值
+- `Fn` 允许通过共享引用调用闭包。第一个闭包拥有一个字符串，但只读取它，因此调用方可以反复调用该闭包。
+- `FnMut` 允许通过可变引用调用闭包。第二个闭包会递增捕获的计数器，因此调用方需要对闭包进行可变访问。
+- `FnOnce` 允许以消耗闭包的方式调用它。第三个闭包通过将捕获的字符串传给 `drop`，把它移出闭包。
 
-在逐个变量的基础上，编译器将以尽可能宽松的方式捕获变量。
+所有闭包都实现了 `FnOnce`。实现 `Fn` 的闭包也会实现 `FnMut`。应根据所需的调用方式选择合适的约束。如果函数只调用参数一次，`FnOnce` 能接受范围最广的闭包。
 
-例如，考虑一个注释为 `FnOnce` 的参数。这指定闭包 _可以_ 通过 `&T`、`&mut T` 或 `T` 进行捕获，但编译器最终会根据捕获的变量在闭包中的使用方式来选择。
-
-这是因为如果可以进行移动，那么任何类型的借用也应该是可能的。请注意，反之则不成立。如果参数注释为 `Fn`，那么不允许通过 `&mut T` 或 `T` 捕获变量。但是，允许通过 `&T` 捕获。
-
-在以下示例中，尝试交换 `Fn`、`FnMut` 和 `FnOnce` 的用法，看看会发生什么：
+将下面的程序保存为 `main.rs`。
 
 ```rust
-// 一个接受闭包作为参数并调用它的函数。
-// <F> 表示 F 是一个“泛型类型参数”
-fn apply<F>(f: F) where
-    // 闭包不接受输入且不返回任何值。
-    F: FnOnce() {
-    // ^ TODO：尝试将此改为 `Fn` 或 `FnMut`。
-
-    f();
-}
-
-// 一个接受闭包并返回 `i32` 的函数。
-fn apply_to_3<F>(f: F) -> i32 where
-    // 闭包接受一个 `i32` 并返回一个 `i32`。
-    F: Fn(i32) -> i32 {
-
+fn apply_to_3<F: Fn(i32) -> i32>(f: &F) -> i32 {
     f(3)
 }
 
+fn call_twice<F: FnMut()>(mut f: F) {
+    f();
+    f();
+}
+
+fn call_once<F: FnOnce()>(f: F) {
+    f();
+}
+
 fn main() {
-    use std::mem;
-
-    let greeting = "hello";
-    // 一个非复制类型。
-    // `to_owned` 从借用的数据创建拥有的数据
-    let mut farewell = "goodbye".to_owned();
-
-    // 捕获两个变量：通过引用捕获 `greeting` 并
-    // 通过值捕获 `farewell`。
-    let diary = || {
-        // `greeting` 是通过引用：需要 `Fn`。
-        println!("I said {}.", greeting);
-
-        // 变异迫使 `farewell` 通过
-        // 可变引用捕获。现在需要 `FnMut`。
-        farewell.push_str("!!!");
-        println!("Then I screamed {}.", farewell);
-        println!("Now I can sleep. zzzzz");
-
-        // 手动调用 drop 迫使 `farewell` 通过
-        // 值捕获。现在需要 `FnOnce`。
-        mem::drop(farewell);
+    let label = String::from("Input");
+    let double = move |x| {
+        println!("{}: {}", label, x);
+        2 * x
     };
+    println!("Result: {}", apply_to_3(&double));
+    println!("Again: {}", apply_to_3(&double));
 
-    // 调用应用闭包的函数。
-    apply(diary);
+    let mut count = 0;
+    call_twice(|| count += 1);
+    println!("Count: {}", count);
 
-    // `double` 满足 `apply_to_3` 的 trait 约束
-    let double = |x| 2 * x;
-
-    println!("3 doubled: {}", apply_to_3(double));
+    let farewell = String::from("Goodbye");
+    call_once(|| {
+        println!("{}", farewell);
+        drop(farewell);
+    });
 }
 ```
+
+编译并运行该文件。
+
+```bash
+rustc main.rs && ./main
+```
+
+预期输出：
+
+```text
+Input: 3
+Result: 6
+Input: 3
+Again: 6
+Count: 2
+Goodbye
+```
+
+注意，创建 `double` 时，`move` 会将 `label` 的所有权转移给闭包。每次调用时，闭包都会借用该字符串来打印，因此它仍然实现 `Fn`。最后一个闭包会在调用时消耗 `farewell`，所以不能再次调用。

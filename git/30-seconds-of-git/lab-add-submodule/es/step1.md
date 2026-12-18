@@ -14,7 +14,7 @@ Supongamos que tienes un repositorio Git llamado `my-project` y quieres agregar 
 ```shell
 git init my-project
 cd my-project
-git submodule add https://github.com/labex-labs/git-playground.git./git-playground
+git submodule add https://github.com/labex-labs/git-playground.git ./git-playground
 ```
 
 Este es el resultado después de completar el laboratorio:

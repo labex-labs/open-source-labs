@@ -1,3 +1,3 @@
 # Resumen
 
-En este laboratorio, demostramos la diferencia en el rendimiento entre el algoritmo de potenciación SAMME discreto y el algoritmo de potenciación real SAMME.R. Observamos que la tasa de error para los conjuntos de entrenamiento y prueba de AdaBoost real es menor que la de AdaBoost discreto.
+En este laboratorio, comparamos el rendimiento de los algoritmos de boosting discreto SAMME y real SAMME.R. Las curvas de error por etapas permiten comparar ambos métodos con los árboles de referencia. Los resultados dependen de los datos y del número de etapas de boosting. Reinicia el kernel del notebook para volver a la instalación predeterminada de scikit-learn.

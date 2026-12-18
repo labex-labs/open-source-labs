@@ -11,7 +11,7 @@ $ cargo build
 このコマンドは、実行可能ファイルを現在のディレクトリではなく`target/debug/hello_cargo`に作成します。デフォルトのビルドはデバッグビルドなので、Cargo はバイナリを`debug`という名前のディレクトリに置きます。このコマンドで実行可能ファイルを実行できます。
 
 ```bash
-$./target/debug/hello_cargo
+$ ./target/debug/hello_cargo
 Hello, world!
 ```
 

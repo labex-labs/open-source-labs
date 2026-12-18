@@ -17,7 +17,7 @@ Para usar esta función, pasa la cadena que quieres truncar como primer argument
 Aquí hay algunos ejemplos:
 
 ```js
-truncateStringAtWhitespace("short", 10); //'short'
+truncateStringAtWhitespace("short", 10); // 'short'
 truncateStringAtWhitespace("not so short", 10); // 'not so...'
 truncateStringAtWhitespace("trying a thing", 10); // 'trying...'
 truncateStringAtWhitespace("javascripting", 10); // 'javascr...'

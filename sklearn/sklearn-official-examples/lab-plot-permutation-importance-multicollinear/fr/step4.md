@@ -1,9 +1,9 @@
-# Choisir un seuil pour regrouper les fonctionnalités en clusters
+# Choisir un seuil pour regrouper les variables en clusters
 
-Nous choisissons manuellement un seuil en examinant visuellement le dendrogramme pour regrouper nos fonctionnalités en clusters et choisir une fonctionnalité de chaque cluster à conserver, sélectionner ces fonctionnalités dans notre ensemble de données et entraîner un nouveau forêt aléatoire. La précision sur le test du nouveau forêt aléatoire n'a pas beaucoup changé par rapport à la forêt aléatoire entraînée sur l'ensemble de données complet.
+Dans cette étape, vous allez couper le dendrogramme à la distance `0.2` et conserver la première variable de chaque cluster. Ajustez une nouvelle forêt aléatoire à partir de ces colonnes. Comparez la précision affichée à celle du modèle complet, sur le même découpage entraînement/test. Un score similaire sur ce découpage ne garantit pas le même résultat sur de nouvelles données.
 
 ```python
-cluster_ids = hierarchy.fcluster(dist_linkage, 1, criterion="distance")
+cluster_ids = hierarchy.fcluster(dist_linkage, 0.2, criterion="distance")
 cluster_id_to_feature_ids = defaultdict(list)
 for idx, cluster_id in enumerate(cluster_ids):
     cluster_id_to_feature_ids[cluster_id].append(idx)

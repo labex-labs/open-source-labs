@@ -4,10 +4,10 @@
   "alias": "sklearn-sklearn-official-examples-lab-plot-ard-49066",
   "type": "lab",
   "title": "Comparing Linear Bayesian Regressors",
-  "description": "This lab uses a synthetic dataset to compare two different Bayesian regressors: Automatic Relevance Determination and Bayesian Ridge Regression. The first part of the lab compares the models' coefficients with respect to the true coefficients by using an Ordinary Least Squares (OLS) model as a baseline. In the last section, the lab plots predictions and uncertainties for the ARD and the Bayesian Ridge regressions using a polynomial feature expansion to fit a non-linear relationship between X and y.",
+  "description": "Compare Bayesian ridge, ARD regression and ordinary least squares. Plot model coefficients and predictive uncertainty on synthetic data.",
   "meta": {
     "title": "Bayesian Regression Techniques | Machine Learning Tutorial",
-    "description": "Explore Bayesian regression models like Automatic Relevance Determination and Bayesian Ridge Regression using a synthetic dataset. Understand model coefficients and make non-linear predictions.",
+    "description": "Compare Bayesian ridge, ARD regression and ordinary least squares. Plot model coefficients and predictive uncertainty on synthetic data.",
     "keywords": "Bayesian regression, Automatic Relevance Determination, Bayesian Ridge Regression, machine learning, synthetic dataset"
   },
   "difficulty": "Beginner",
@@ -27,7 +27,10 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/unpacking",
+          "python/keyword_arguments"
+        ]
       },
       {
         "title": "Fit the Regressors",
@@ -40,7 +43,8 @@
           }
         ],
         "skills_v2": [
-          "python/attributes_methods"
+          "python/attributes_methods",
+          "python/dictionaries"
         ]
       },
       {
@@ -53,7 +57,10 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/keyword_arguments",
+          "python/attributes_methods"
+        ]
       },
       {
         "title": "Plot the Marginal Log-likelihood",
@@ -65,7 +72,10 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/attributes_methods",
+          "python/sequence_operations"
+        ]
       },
       {
         "title": "Generate Synthetic Dataset",
@@ -77,7 +87,10 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/sequence_operations",
+          "python/expressions_operators"
+        ]
       },
       {
         "title": "Fit the Regressors",
@@ -89,10 +102,14 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/unpacking",
+          "python/keyword_arguments",
+          "python/attributes_methods"
+        ]
       },
       {
-        "title": "Plotting Polynomial Regressions with Standard Errors of the Scores",
+        "title": "Plot Polynomial Predictions and Uncertainty",
         "text": "en/step7.md",
         "verify": [
           {
@@ -101,7 +118,10 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/attributes_methods",
+          "python/keyword_arguments"
+        ]
       }
     ],
     "intro": {
@@ -136,13 +156,17 @@
     {
       "lang": "zh",
       "title": "比较线性贝叶斯回归器",
-      "description": "本实验使用合成数据集比较两种不同的贝叶斯回归器：自动相关性确定（Automatic Relevance Determination）和贝叶斯岭回归（Bayesian Ridge Regression）。实验的第一部分通过使用普通最小二乘法（OLS）模型作为基线，将模型的系数与真实系数进行比较。在最后一部分，实验使用多项式特征扩展来拟合 X 和 y 之间的非线性关系，绘制自动相关性确定（ARD）和贝叶斯岭回归的预测结果和不确定性。",
+      "description": "使用合成数据集比较贝叶斯岭回归、ARD 回归和普通最小二乘法，并绘制模型系数及预测不确定性。",
       "meta": {
         "title": "贝叶斯回归技术 | 机器学习教程",
-        "description": "使用合成数据集探索自动相关性确定（Automatic Relevance Determination）和贝叶斯岭回归（Bayesian Ridge Regression）等贝叶斯回归模型。了解模型系数并进行非线性预测。",
-        "keywords": "贝叶斯回归，自动相关性确定，贝叶斯岭回归，机器学习，合成数据集"
+        "description": "使用合成数据集比较贝叶斯岭回归、ARD 回归和普通最小二乘法，并绘制模型系数及预测不确定性。",
+        "keywords": "贝叶斯回归, 自动相关性确定, 贝叶斯岭回归, 机器学习, 合成数据集"
       },
       "details": {
+        "intro": {
+          "title": "介绍",
+          "text": "zh/intro.md"
+        },
         "steps": [
           {
             "title": "生成合成数据集",
@@ -193,14 +217,14 @@
             "text": "zh/step5.md",
             "verify": [
               {
-                "name": "此步骤目前无需验证",
+                "name": "此步骤目前没有验证",
                 "file": "verify5-1.sh",
-                "hint": "此步骤目前无需验证"
+                "hint": "此步骤目前没有验证"
               }
             ]
           },
           {
-            "title": "拟合回归变量",
+            "title": "拟合回归器",
             "text": "zh/step6.md",
             "verify": [
               {
@@ -211,7 +235,7 @@
             ]
           },
           {
-            "title": "绘制带有分数标准误差的多项式回归",
+            "title": "绘制多项式预测和不确定性",
             "text": "zh/step7.md",
             "verify": [
               {
@@ -222,29 +246,25 @@
             ]
           }
         ],
-        "intro": {
-          "text": "zh/intro.md",
-          "title": "介绍"
-        },
         "finish": {
-          "text": "zh/finish.md",
-          "title": "总结"
+          "title": "总结",
+          "text": "zh/finish.md"
         }
       }
     },
     {
       "lang": "es",
-      "title": "Comparando regresores bayesianos lineales",
-      "description": "Esta práctica utiliza un conjunto de datos sintético para comparar dos regresores bayesianos diferentes: Determinación de Relevancia Automática y Regresión Bayesian Ridge. La primera parte de la práctica compara los coeficientes de los modelos con respecto a los coeficientes reales utilizando un modelo de mínimos cuadrados ordinarios (OLS) como línea base. En la última sección, la práctica grafica las predicciones y las incertidumbres para las regresiones ARD y Bayesian Ridge utilizando una expansión de características polinómicas para ajustar una relación no lineal entre X e y.",
+      "title": "Comparación de regresores bayesianos lineales",
+      "description": "Compara la regresión Ridge bayesiana, la regresión ARD y los mínimos cuadrados ordinarios. Representa los coeficientes y la incertidumbre predictiva con datos sintéticos.",
       "meta": {
         "title": "Técnicas de regresión bayesiana | Tutorial de aprendizaje automático",
-        "description": "Explora modelos de regresión bayesiana como Determinación de Relevancia Automática y Regresión Bayesian Ridge utilizando un conjunto de datos sintético. Entiende los coeficientes del modelo y realiza predicciones no lineales.",
-        "keywords": "Regresión bayesiana, Determinación de Relevancia Automática, Regresión Bayesian Ridge, aprendizaje automático, conjunto de datos sintético"
+        "description": "Compara modelos de regresión bayesiana y OLS con datos sintéticos, analiza los coeficientes y representa predicciones polinómicas junto con su incertidumbre.",
+        "keywords": "regresión bayesiana, determinación automática de relevancia, regresión Ridge bayesiana, aprendizaje automático, conjunto de datos sintético"
       },
       "details": {
         "steps": [
           {
-            "title": "Generar conjunto de datos sintético",
+            "title": "Generar un conjunto de datos sintético",
             "text": "es/step1.md",
             "verify": [
               {
@@ -288,13 +308,13 @@
             ]
           },
           {
-            "title": "Generar conjunto de datos sintético",
+            "title": "Generar un conjunto de datos sintético",
             "text": "es/step5.md",
             "verify": [
               {
-                "name": "En este momento, este paso no tiene verificación",
+                "name": "Este paso no tiene verificación en este momento",
                 "file": "verify5-1.sh",
-                "hint": "En este momento, este paso no tiene verificación"
+                "hint": "Este paso no tiene verificación en este momento"
               }
             ]
           },
@@ -303,20 +323,20 @@
             "text": "es/step6.md",
             "verify": [
               {
-                "name": "En este momento, este paso no tiene verificación",
+                "name": "Este paso no tiene verificación en este momento",
                 "file": "verify6-1.sh",
-                "hint": "En este momento, este paso no tiene verificación"
+                "hint": "Este paso no tiene verificación en este momento"
               }
             ]
           },
           {
-            "title": "Graficando regresiones polinómicas con errores estándar de las puntuaciones",
+            "title": "Graficar las predicciones polinómicas y la incertidumbre",
             "text": "es/step7.md",
             "verify": [
               {
-                "name": "En este momento, este paso no tiene verificación",
+                "name": "Este paso no tiene verificación en este momento",
                 "file": "verify7-1.sh",
-                "hint": "En este momento, este paso no tiene verificación"
+                "hint": "Este paso no tiene verificación en este momento"
               }
             ]
           }
@@ -333,17 +353,21 @@
     },
     {
       "lang": "fr",
-      "title": "Comparer les régresseurs bayésiens linéaires",
-      "description": "Ce laboratoire utilise un ensemble de données synthétiques pour comparer deux régresseurs bayésiens différents : la détermination de la pertinence automatique et la régression Ridge bayésienne. La première partie du laboratoire compare les coefficients des modèles par rapport aux coefficients réels en utilisant un modèle de moindres carrés ordinaires (OLS) comme référence. Dans la dernière section, le laboratoire trace les prédictions et les incertitudes pour les régressions ARD et Ridge bayésienne en utilisant une expansion de fonction polynomiale pour ajuster une relation non linéaire entre X et y.",
+      "title": "Comparaison de régresseurs bayésiens linéaires",
+      "description": "Comparez la régression Ridge bayésienne, la régression ARD et les moindres carrés ordinaires. Tracez les coefficients des modèles et l'incertitude prédictive sur des données synthétiques.",
       "meta": {
-        "title": "Techniques de régression bayésienne | Tutoriel sur l'apprentissage automatique",
-        "description": "Explorez des modèles de régression bayésienne tels que la détermination de la pertinence automatique et la régression Ridge bayésienne en utilisant un ensemble de données synthétiques. Comprenez les coefficients des modèles et effectuez des prédictions non linéaires.",
-        "keywords": "Régression bayésienne, Détermination de la pertinence automatique, Régression Ridge bayésienne, Apprentissage automatique, Ensemble de données synthétiques"
+        "title": "Techniques de régression bayésienne | Tutoriel d'apprentissage automatique",
+        "description": "Comparez la régression Ridge bayésienne, la régression ARD et les moindres carrés ordinaires. Tracez les coefficients des modèles et l'incertitude prédictive sur des données synthétiques.",
+        "keywords": "régression bayésienne, détermination automatique de pertinence, régression Ridge bayésienne, apprentissage automatique, jeu de données synthétiques"
       },
       "details": {
+        "intro": {
+          "title": "Introduction",
+          "text": "fr/intro.md"
+        },
         "steps": [
           {
-            "title": "Générer un ensemble de données synthétiques",
+            "title": "Générer un jeu de données synthétiques",
             "text": "fr/step1.md",
             "verify": [
               {
@@ -387,7 +411,7 @@
             ]
           },
           {
-            "title": "Générer un ensemble de données synthétiques",
+            "title": "Générer un jeu de données synthétiques",
             "text": "fr/step5.md",
             "verify": [
               {
@@ -409,7 +433,7 @@
             ]
           },
           {
-            "title": "Tracé des régressions polynômes avec les écarts-types des scores",
+            "title": "Tracer les prédictions polynomiales et leur incertitude",
             "text": "fr/step7.md",
             "verify": [
               {
@@ -420,123 +444,119 @@
             ]
           }
         ],
-        "intro": {
-          "text": "fr/intro.md",
-          "title": "Introduction"
-        },
         "finish": {
-          "text": "fr/finish.md",
-          "title": "Résumé"
+          "title": "Résumé",
+          "text": "fr/finish.md"
         }
       }
     },
     {
       "lang": "de",
-      "title": "Vergleich von linearen bayes'schen Regressoren",
-      "description": "In diesem Lab wird ein synthetisches Dataset verwendet, um zwei verschiedene bayes'sche Regressoren zu vergleichen: Automatic Relevance Determination und Bayesian Ridge Regression. Im ersten Teil des Labs werden die Koeffizienten der Modelle im Vergleich zu den wahren Koeffizienten unter Verwendung eines Ordinary Least Squares (OLS)-Modells als Referenz untersucht. Im letzten Abschnitt des Labs werden Vorhersagen und Unsicherheiten für die ARD- und die Bayesian Ridge-Regression mit Hilfe einer polynomiellen Feature-Erweiterung dargestellt, um eine nicht-lineare Beziehung zwischen X und y anzupassen.",
+      "title": "Lineare Bayes-Regressionsmodelle vergleichen",
+      "description": "Vergleiche Bayesian Ridge, ARD-Regression und gewöhnliche Kleinste-Quadrate. Stelle Modellkoeffizienten und prädiktive Unsicherheit anhand synthetischer Daten dar.",
       "meta": {
-        "title": "Bayes'sche Regressionsverfahren | Machine Learning Tutorial",
-        "description": "Erkunden Sie bayes'sche Regressionsmodelle wie Automatic Relevance Determination und Bayesian Ridge Regression mit Hilfe eines synthetischen Datasets. Verstehen Sie die Modellkoeffizienten und treffen Sie nicht-lineare Vorhersagen.",
-        "keywords": "Bayes'sche Regression, Automatic Relevance Determination, Bayesian Ridge Regression, Machine Learning, synthetisches Dataset"
+        "title": "Bayes'sche Regressionsverfahren | Tutorial zu maschinellem Lernen",
+        "description": "Vergleiche Bayesian Ridge, ARD-Regression und gewöhnliche Kleinste-Quadrate. Stelle Modellkoeffizienten und prädiktive Unsicherheit anhand synthetischer Daten dar.",
+        "keywords": "Bayes'sche Regression, Automatic Relevance Determination, Bayesian Ridge Regression, maschinelles Lernen, synthetischer Datensatz"
       },
       "details": {
+        "intro": {
+          "title": "Einführung",
+          "text": "de/intro.md"
+        },
         "steps": [
           {
-            "title": "Synthetisches Dataset generieren",
+            "title": "Synthetischen Datensatz erzeugen",
             "text": "de/step1.md",
             "verify": [
               {
-                "name": "Dieser Schritt hat momentan keine Verifikation",
+                "name": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet",
                 "file": "verify1-1.sh",
-                "hint": "Dieser Schritt hat momentan keine Verifikation"
+                "hint": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet"
               }
             ]
           },
           {
-            "title": "Regressoren anpassen",
+            "title": "Regressionsmodelle anpassen",
             "text": "de/step2.md",
             "verify": [
               {
-                "name": "Dieser Schritt hat momentan keine Verifikation",
+                "name": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet",
                 "file": "verify2-1.sh",
-                "hint": "Dieser Schritt hat momentan keine Verifikation"
+                "hint": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet"
               }
             ]
           },
           {
-            "title": "Wahre und geschätzte Koeffizienten plotten",
+            "title": "Wahre und geschätzte Koeffizienten darstellen",
             "text": "de/step3.md",
             "verify": [
               {
-                "name": "Dieser Schritt hat momentan keine Verifikation",
+                "name": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet",
                 "file": "verify3-1.sh",
-                "hint": "Dieser Schritt hat momentan keine Verifikation"
+                "hint": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet"
               }
             ]
           },
           {
-            "title": "Den marginalen Log-Likelihood plotten",
+            "title": "Marginale Log-Likelihood darstellen",
             "text": "de/step4.md",
             "verify": [
               {
-                "name": "Dieser Schritt hat momentan keine Verifikation",
+                "name": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet",
                 "file": "verify4-1.sh",
-                "hint": "Dieser Schritt hat momentan keine Verifikation"
+                "hint": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet"
               }
             ]
           },
           {
-            "title": "Synthetisches Dataset generieren",
+            "title": "Synthetischen Datensatz erzeugen",
             "text": "de/step5.md",
             "verify": [
               {
-                "name": "Dieser Schritt hat momentan keine Verifikation",
+                "name": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet",
                 "file": "verify5-1.sh",
-                "hint": "Dieser Schritt hat momentan keine Verifikation"
+                "hint": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet"
               }
             ]
           },
           {
-            "title": "Die Regressoren anpassen",
+            "title": "Regressionsmodelle anpassen",
             "text": "de/step6.md",
             "verify": [
               {
-                "name": "Dieser Schritt hat momentan keine Verifikation",
+                "name": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet",
                 "file": "verify6-1.sh",
-                "hint": "Dieser Schritt hat momentan keine Verifikation"
+                "hint": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet"
               }
             ]
           },
           {
-            "title": "Polynomiale Regressionen mit Standardfehlern der Scores plotten",
+            "title": "Polynomiale Vorhersagen und Unsicherheit darstellen",
             "text": "de/step7.md",
             "verify": [
               {
-                "name": "Dieser Schritt hat momentan keine Verifikation",
+                "name": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet",
                 "file": "verify7-1.sh",
-                "hint": "Dieser Schritt hat momentan keine Verifikation"
+                "hint": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet"
               }
             ]
           }
         ],
-        "intro": {
-          "text": "de/intro.md",
-          "title": "Einführung"
-        },
         "finish": {
-          "text": "de/finish.md",
-          "title": "Zusammenfassung"
+          "title": "Zusammenfassung",
+          "text": "de/finish.md"
         }
       }
     },
     {
       "lang": "ja",
       "title": "線形ベイズ回帰の比較",
-      "description": "この実験では、合成データセットを使って 2 つの異なるベイズ回帰モデル：自己適応相関決定（Automatic Relevance Determination）とベイジアンリッジ回帰を比較します。実験の最初の部分では、真の係数に対するモデルの係数を比較するために、最小二乗法（OLS）モデルをベースラインとして使用します。最後のセクションでは、多項式特徴展開を使って X と y の間の非線形関係をフィットさせるため、ARD とベイジアンリッジ回帰の予測と不確定性をプロットします。",
+      "description": "合成データセットでARD回帰とベイズリッジ回帰を比較します。OLSをベースラインとして係数を真の重みと比べ、非線形データに対する多項式回帰の予測と不確実性も確認します。",
       "meta": {
-        "title": "ベイズ回帰技術 | 機械学習チュートリアル",
-        "description": "合成データセットを使って自己適応相関決定やベイジアンリッジ回帰などのベイズ回帰モデルを探求しましょう。モデルの係数を理解し、非線形予測を行いましょう。",
-        "keywords": "ベイズ回帰，自己適応相関決定，ベイジアンリッジ回帰，機械学習，合成データセット"
+        "title": "ベイズ回帰モデルの比較 | 機械学習チュートリアル",
+        "description": "通常最小二乗法（OLS）、自動関連性決定（ARD）回帰、ベイズリッジ回帰を合成データで比較します。係数と限界対数尤度を確認し、多項式特徴量による非線形予測と予測標準偏差を可視化します。",
+        "keywords": "ベイズ回帰, 自動関連性決定, ARD回帰, ベイズリッジ回帰, 機械学習, 合成データセット"
       },
       "details": {
         "steps": [
@@ -596,7 +616,7 @@
             ]
           },
           {
-            "title": "回帰子をフィットさせる",
+            "title": "回帰モデルをフィットさせる",
             "text": "ja/step6.md",
             "verify": [
               {
@@ -607,7 +627,7 @@
             ]
           },
           {
-            "title": "スコアの標準誤差を伴う多項式回帰のプロット",
+            "title": "多項式予測と不確実性をプロットする",
             "text": "ja/step7.md",
             "verify": [
               {
@@ -630,17 +650,21 @@
     },
     {
       "lang": "ru",
-      "title": "Сравнение линейных байесовских регрессоров",
-      "description": "В этом практическом занятии используется синтетический датасет для сравнения двух различных байесовских регрессоров: Automatic Relevance Determination и Bayesian Ridge Regression. В первой части практического занятия сравниваются коэффициенты моделей с истинными коэффициентами с использованием модели Ordinary Least Squares (OLS) в качестве базовой. В последнем разделе практического занятия строятся прогнозы и интервалы неопределенности для ARD и байесовской регрессии Ridge с использованием полиномиального разложения признаков для аппроксимации нелинейной зависимости между X и y.",
+      "title": "Сравнение байесовских моделей регрессии",
+      "description": "Сравните автоматическое определение релевантности (ARD) и Bayesian Ridge Regression на синтетических данных: оцените коэффициенты и постройте нелинейные прогнозы с неопределённостью.",
       "meta": {
-        "title": "Техники байесовской регрессии | Руководство по машинному обучению",
-        "description": "Изучите модели байесовской регрессии, такие как Automatic Relevance Determination и Bayesian Ridge Regression, с использованием синтетического датасета. Разберитесь в коэффициентах модели и сделайте нелинейные прогнозы.",
-        "keywords": "байесовская регрессия, Automatic Relevance Determination, Bayesian Ridge Regression, машинное обучение, синтетический датасет"
+        "title": "Байесовская регрессия | ARD и Bayesian Ridge",
+        "description": "Обучите ARD и Bayesian Ridge на синтетических данных, сопоставьте коэффициенты с истинными весами и изучите прогнозы и неопределённость полиномиальных моделей.",
+        "keywords": "байесовская регрессия, Automatic Relevance Determination, ARD, Bayesian Ridge Regression, OLS, полиномиальная регрессия, машинное обучение"
       },
       "details": {
+        "intro": {
+          "text": "ru/intro.md",
+          "title": "Введение"
+        },
         "steps": [
           {
-            "title": "Сгенерировать синтетический датасет",
+            "title": "Генерация синтетического набора данных",
             "text": "ru/step1.md",
             "verify": [
               {
@@ -651,7 +675,7 @@
             ]
           },
           {
-            "title": "Настроить регрессоры",
+            "title": "Обучение моделей регрессии",
             "text": "ru/step2.md",
             "verify": [
               {
@@ -662,7 +686,7 @@
             ]
           },
           {
-            "title": "Построить истинные и оцененные коэффициенты",
+            "title": "График истинных и оценённых коэффициентов",
             "text": "ru/step3.md",
             "verify": [
               {
@@ -673,7 +697,7 @@
             ]
           },
           {
-            "title": "Построить график предельной лог-вероятности",
+            "title": "График предельного логарифма правдоподобия",
             "text": "ru/step4.md",
             "verify": [
               {
@@ -684,7 +708,7 @@
             ]
           },
           {
-            "title": "Создать синтетический датасет",
+            "title": "Генерация синтетического набора данных",
             "text": "ru/step5.md",
             "verify": [
               {
@@ -695,7 +719,7 @@
             ]
           },
           {
-            "title": "Настроить регрессоры",
+            "title": "Обучение моделей регрессии",
             "text": "ru/step6.md",
             "verify": [
               {
@@ -706,7 +730,7 @@
             ]
           },
           {
-            "title": "Построение полиномиальных регрессий с стандартными ошибками оценок",
+            "title": "Полиномиальные прогнозы и неопределённость",
             "text": "ru/step7.md",
             "verify": [
               {
@@ -717,10 +741,6 @@
             ]
           }
         ],
-        "intro": {
-          "text": "ru/intro.md",
-          "title": "Введение"
-        },
         "finish": {
           "text": "ru/finish.md",
           "title": "Резюме"
@@ -729,97 +749,97 @@
     },
     {
       "lang": "ko",
-      "title": "선형 베이지안 회귀자 비교",
-      "description": "이 실험은 합성 데이터 세트를 사용하여 두 가지 다른 베이지안 회귀자 (자동 관련성 결정 및 베이지안 릿지 회귀) 를 비교합니다. 실험의 첫 번째 부분은 기준선으로서 최소 제곱법 (OLS) 모델을 사용하여 모델의 계수를 실제 계수와 비교합니다. 마지막 섹션에서는 X 와 y 사이의 비선형 관계를 맞추기 위해 다항식 특징 확장을 사용하여 ARD 및 베이지안 릿지 회귀에 대한 예측 및 불확실성을 플롯합니다.",
+      "title": "베이지안 회귀 모델 비교",
+      "description": "합성 데이터 세트로 자동 관련성 결정과 베이지안 릿지 회귀를 비교하고, OLS 기준 모델의 계수와 다항식 회귀의 예측 불확실성을 살펴봅니다.",
       "meta": {
-        "title": "베이지안 회귀 기법 | 머신러닝 튜토리얼",
-        "description": "합성 데이터 세트를 사용하여 자동 관련성 결정 및 베이지안 릿지 회귀와 같은 베이지안 회귀 모델을 탐색합니다. 모델 계수를 이해하고 비선형 예측을 수행하세요.",
-        "keywords": "베이지안 회귀, 자동 관련성 결정, 베이지안 릿지 회귀, 머신러닝, 합성 데이터"
+        "title": "베이지안 회귀 모델 | ARD 및 베이지안 릿지",
+        "description": "합성 데이터 세트에서 OLS, 자동 관련성 결정(ARD), 베이지안 릿지 회귀의 계수를 비교하고 다항식 특징을 이용한 비선형 예측과 불확실성을 살펴봅니다.",
+        "keywords": "베이지안 회귀, 자동 관련성 결정, ARD 회귀, 베이지안 릿지 회귀, 최소제곱법, 다항 회귀, 머신러닝, 합성 데이터"
       },
       "details": {
-        "steps": [
-          {
-            "title": "합성 데이터셋 생성",
-            "text": "ko/step1.md",
-            "verify": [
-              {
-                "name": "현재 단계에는 검증이 없습니다",
-                "file": "verify1-1.sh",
-                "hint": "현재 단계에는 검증이 없습니다"
-              }
-            ]
-          },
-          {
-            "title": "회귀자 적합",
-            "text": "ko/step2.md",
-            "verify": [
-              {
-                "name": "현재 단계에는 검증이 없습니다",
-                "file": "verify2-1.sh",
-                "hint": "현재 단계에는 검증이 없습니다"
-              }
-            ]
-          },
-          {
-            "title": "실제 계수와 추정 계수 플롯",
-            "text": "ko/step3.md",
-            "verify": [
-              {
-                "name": "현재 단계에는 검증이 없습니다",
-                "file": "verify3-1.sh",
-                "hint": "현재 단계에는 검증이 없습니다"
-              }
-            ]
-          },
-          {
-            "title": "주변 로그 - 가능도 플롯",
-            "text": "ko/step4.md",
-            "verify": [
-              {
-                "name": "현재 단계에는 검증이 없습니다",
-                "file": "verify4-1.sh",
-                "hint": "현재 단계에는 검증이 없습니다"
-              }
-            ]
-          },
-          {
-            "title": "합성 데이터셋 생성",
-            "text": "ko/step5.md",
-            "verify": [
-              {
-                "name": "현재 단계에는 검증이 없습니다",
-                "file": "verify5-1.sh",
-                "hint": "현재 단계에는 검증이 없습니다"
-              }
-            ]
-          },
-          {
-            "title": "회귀자를 맞춤",
-            "text": "ko/step6.md",
-            "verify": [
-              {
-                "name": "현재 단계에는 검증이 없습니다",
-                "file": "verify6-1.sh",
-                "hint": "현재 단계에는 검증이 없습니다"
-              }
-            ]
-          },
-          {
-            "title": "점수 표준 오차를 사용한 다항 회귀 플롯",
-            "text": "ko/step7.md",
-            "verify": [
-              {
-                "name": "현재 단계에는 검증이 없습니다",
-                "file": "verify7-1.sh",
-                "hint": "현재 단계에는 검증이 없습니다"
-              }
-            ]
-          }
-        ],
         "intro": {
           "text": "ko/intro.md",
           "title": "소개"
         },
+        "steps": [
+          {
+            "title": "합성 데이터 세트 생성",
+            "text": "ko/step1.md",
+            "verify": [
+              {
+                "name": "현재 이 단계에는 검증이 없습니다",
+                "file": "verify1-1.sh",
+                "hint": "현재 이 단계에는 검증이 없습니다"
+              }
+            ]
+          },
+          {
+            "title": "회귀 모델 적합",
+            "text": "ko/step2.md",
+            "verify": [
+              {
+                "name": "현재 이 단계에는 검증이 없습니다",
+                "file": "verify2-1.sh",
+                "hint": "현재 이 단계에는 검증이 없습니다"
+              }
+            ]
+          },
+          {
+            "title": "실제 계수와 추정 계수 그래프로 비교",
+            "text": "ko/step3.md",
+            "verify": [
+              {
+                "name": "현재 이 단계에는 검증이 없습니다",
+                "file": "verify3-1.sh",
+                "hint": "현재 이 단계에는 검증이 없습니다"
+              }
+            ]
+          },
+          {
+            "title": "주변 로그 가능도 그래프",
+            "text": "ko/step4.md",
+            "verify": [
+              {
+                "name": "현재 이 단계에는 검증이 없습니다",
+                "file": "verify4-1.sh",
+                "hint": "현재 이 단계에는 검증이 없습니다"
+              }
+            ]
+          },
+          {
+            "title": "합성 데이터 세트 생성",
+            "text": "ko/step5.md",
+            "verify": [
+              {
+                "name": "현재 이 단계에는 검증이 없습니다",
+                "file": "verify5-1.sh",
+                "hint": "현재 이 단계에는 검증이 없습니다"
+              }
+            ]
+          },
+          {
+            "title": "회귀 모델 적합",
+            "text": "ko/step6.md",
+            "verify": [
+              {
+                "name": "현재 이 단계에는 검증이 없습니다",
+                "file": "verify6-1.sh",
+                "hint": "현재 이 단계에는 검증이 없습니다"
+              }
+            ]
+          },
+          {
+            "title": "다항식 예측과 불확실성 그래프",
+            "text": "ko/step7.md",
+            "verify": [
+              {
+                "name": "현재 이 단계에는 검증이 없습니다",
+                "file": "verify7-1.sh",
+                "hint": "현재 이 단계에는 검증이 없습니다"
+              }
+            ]
+          }
+        ],
         "finish": {
           "text": "ko/finish.md",
           "title": "요약"
@@ -871,7 +891,7 @@
             ]
           },
           {
-            "title": "Plotar a Verossimilhança Marginal",
+            "title": "Plotar a Log-verossimilhança Marginal",
             "text": "pt/step4.md",
             "verify": [
               {
@@ -904,7 +924,7 @@
             ]
           },
           {
-            "title": "Traçando Regressões Polinomiais com Erros-Padrão das Pontuações",
+            "title": "Plotar Previsões Polinomiais e Incerteza",
             "text": "pt/step7.md",
             "verify": [
               {

@@ -32,7 +32,7 @@ En el archivo `polls/urls.py`, incluye el siguiente código:
 ```python
 from django.urls import path
 
-from. import views
+from . import views
 
 urlpatterns = [
     path("", views.index, name="index"),

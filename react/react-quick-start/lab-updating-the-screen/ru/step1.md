@@ -21,7 +21,7 @@ import { useState } from "react";
 ```js
 function MyButton() {
   const [count, setCount] = useState(0);
-  //...
+  // ...
 ```
 
 Из `useState` вы получите два значения: текущее состояние (`count`) и функцию, которая позволяет вам обновить его (`setCount`). Вы можете дать им любые имена, но по соглашению пишут `[что - то, setЧто - то]`.

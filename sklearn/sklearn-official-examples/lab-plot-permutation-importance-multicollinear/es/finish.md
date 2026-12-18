@@ -1,3 +1,3 @@
 # Resumen
 
-Esta práctica demostró cómo utilizar la importancia de permutación para calcular la importancia de las características en el conjunto de datos de cáncer de mama de Wisconsin utilizando un clasificador de bosque aleatorio. Mostramos cómo manejar las características multicolineales utilizando el clustering jerárquico.
+En este laboratorio aprendiste a calcular la importancia de las características mediante permutación en el conjunto de datos de cáncer de mama de Wisconsin y un clasificador de bosque aleatorio. También aprendiste a agrupar características multicolineales mediante agrupamiento jerárquico.

@@ -17,7 +17,7 @@ np.fill_diagonal(similarities, 0)
 # Plot the edges
 start_idx, end_idx = np.where(pos)
 # a sequence of (*line0*, *line1*, *line2*), where::
-#            linen = (x0, y0), (x1, y1),... (xm, ym)
+#            linen = (x0, y0), (x1, y1), ... (xm, ym)
 segments = [
     [X_true[i, :], X_true[j, :]] for i in range(len(pos)) for j in range(len(pos))
 ]

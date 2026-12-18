@@ -13,7 +13,7 @@ class WatermarkFigure(Figure):
 
         if watermark is not None:
             bbox = dict(boxstyle='square', lw=3, ec='gray',
-                        fc=(0.9, 0.9,.9,.5), alpha=0.5)
+                        fc=(0.9, 0.9, .9, .5), alpha=0.5)
             self.text(0.5, 0.5, watermark,
                       ha='center', va='center', rotation=30,
                       fontsize=40, color='gray', alpha=0.5, bbox=bbox)

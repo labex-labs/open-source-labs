@@ -1,6 +1,6 @@
 # Isomap-Einbettung
 
-Isomap sucht eine Einbettung in einer niedrigeren Dimension, die die geodätischen Distanzen zwischen allen Punkten beibehält.
+In diesem Schritt führen Sie Isomap aus. Das Verfahren schätzt Abstände entlang der Mannigfaltigkeit anhand von Pfaden in einem Nachbarschaftsgraphen. Der Wert `p=1` wählt für die lokale Metrik den Manhattan-Abstand.
 
 ```python
 isomap = manifold.Isomap(n_neighbors=n_neighbors, n_components=n_components, p=1)

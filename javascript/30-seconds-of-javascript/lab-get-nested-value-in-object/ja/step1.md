@@ -34,7 +34,7 @@ const data = {
 次に、JSON オブジェクトと必要なキーを使って `dig` 関数を呼び出します。
 
 ```js
-dig(data, "level3"); //'some data'
+dig(data, "level3"); // 'some data'
 dig(data, "level4"); // undefined
 ```
 

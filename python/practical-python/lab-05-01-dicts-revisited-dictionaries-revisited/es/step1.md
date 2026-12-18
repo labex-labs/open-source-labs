@@ -5,7 +5,7 @@ Recuerda que un diccionario es una colección de valores con nombre.
 ```python
 stock = {
     'name' : 'GOOG',
-   'shares' : 100,
+    'shares' : 100,
     'price' : 490.1
 }
 ```

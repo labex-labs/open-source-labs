@@ -1,11 +1,11 @@
 # Introduction
 
-Ce laboratoire démontre la différence de performance entre l'algorithme d'amélioration SAMME discret et l'algorithme d'amélioration SAMME.R réel. Les deux algorithmes sont évalués sur une tâche de classification binaire où la variable cible Y est une fonction non linéaire de 10 caractéristiques d'entrée. Le laboratoire est basé sur la figure 10.2 d'Hastie et al 2009.
+Ce laboratoire compare les performances de l'algorithme de boosting discret SAMME et de l'algorithme réel SAMME.R. Les deux sont évalués sur une tâche de classification binaire où la cible `Y` est une fonction non linéaire de 10 variables d'entrée. Le laboratoire s'appuie sur la figure 10.2 de Hastie et al. (2009).
 
 ## Conseils sur la machine virtuelle
 
-Une fois le démarrage de la machine virtuelle terminé, cliquez dans le coin supérieur gauche pour basculer vers l'onglet **Carnet de notes** pour accéder à Jupyter Notebook pour la pratique.
+Une fois la machine virtuelle démarrée, cliquez dans le coin supérieur gauche pour passer à l'onglet **Notebook** et accéder à [Jupyter Notebook](https://support.labex.io/en/labex-vm/jupyter) pour effectuer les exercices.
 
-Parfois, vous devrez peut-être attendre quelques secondes pour que Jupyter Notebook ait fini de charger. La validation des opérations ne peut pas être automatisée en raison des limitations de Jupyter Notebook.
+Le chargement de Jupyter Notebook peut parfois prendre quelques secondes. En raison des limites de Jupyter Notebook, les opérations ne peuvent pas être validées automatiquement.
 
-Si vous rencontrez des problèmes pendant l'apprentissage, n'hésitez pas à demander à Labby. Donnez votre feedback après la session, et nous résoudrons rapidement le problème pour vous.
+Si vous rencontrez des difficultés pendant l'exercice, vous pouvez demander de l'aide à Labby. Envoyez-nous vos commentaires après la session et nous nous occuperons rapidement du problème.

@@ -1,5 +1,5 @@
-# Introduction
+# 소개
 
-In this lab, we learn that when writing functions in Rust that take a closure as an input parameter, the closure's complete type must be annotated using one of the `traits`: `Fn`, `FnMut`, or `FnOnce`, which determine how the closure uses the captured value, either by reference, mutable reference, or value. The compiler captures variables in the least restrictive manner possible based on the chosen trait for the closure.
+이 실습에서는 클로저를 인수로 받는 Rust 함수 세 개를 작성합니다. 각 함수는 인수인 클로저에 필요한 호출 방식을 지정합니다. 클로저마다 구체적인 타입은 컴파일러가 추론합니다.
 
-> **Note:** If the lab does not specify a file name, you can use any file name you want. For example, you can use `main.rs`, compile and run it with `rustc main.rs && ./main`.
+> **참고:** 실습에서 파일 이름을 지정하지 않으면 원하는 이름을 사용할 수 있습니다. 예를 들어 `main.rs`로 저장하고 `rustc main.rs && ./main`으로 컴파일하고 실행할 수 있습니다.

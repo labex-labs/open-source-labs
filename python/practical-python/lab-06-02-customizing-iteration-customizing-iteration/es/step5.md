@@ -8,7 +8,7 @@ Modifique el código del Ejercicio 6.5 de modo que la lectura del archivo se rea
 >>> for line in follow('stocklog.csv'):
           print(line, end='')
 
-... Should see lines of output produced here...
+... Should see lines of output produced here ...
 ```
 
 Modifique el código del cotizador de valores para que se vea así:

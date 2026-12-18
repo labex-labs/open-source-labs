@@ -1,19 +1,19 @@
 # Обработка мультиколлинеарных признаков
 
-Когда признаки коррелируют, перестановка одного признака мало повлияет на производительность модели, потому что она может получить ту же информацию из коррелированного признака. Одним из способов обработки мультиколлинеарных признаков является проведение иерархической кластеризации по коэффициентам корреляции Спирмена, выбор порога и сохранение одного признака из каждой кластера. Сначала построим тепловую карту коррелированных признаков.
+На этом шаге сгруппируйте признаки по абсолютным значениям ранговой корреляции Спирмена, рассчитанным на обучающей выборке. И сильная положительная, и сильная отрицательная корреляция дают малое расстояние. Сравните дендрограмму с тепловой картой: на ней показаны знаковые значения корреляций в том же порядке.
 
 ```python
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 8))
-corr = spearmanr(X).correlation
+corr = spearmanr(X_train).correlation
 
 # Ensure the correlation matrix is symmetric
 corr = (corr + corr.T) / 2
 np.fill_diagonal(corr, 1)
 
 # We convert the correlation matrix to a distance matrix before performing
-# hierarchical clustering using Ward's linkage.
+# hierarchical clustering with average linkage.
 distance_matrix = 1 - np.abs(corr)
-dist_linkage = hierarchy.ward(squareform(distance_matrix))
+dist_linkage = hierarchy.average(squareform(distance_matrix))
 dendro = hierarchy.dendrogram(
     dist_linkage, labels=data.feature_names.tolist(), ax=ax1, leaf_rotation=90
 )

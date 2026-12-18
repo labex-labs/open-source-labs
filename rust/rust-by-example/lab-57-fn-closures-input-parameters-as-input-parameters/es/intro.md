@@ -1,5 +1,5 @@
 # Introducción
 
-En este laboratorio, aprendemos que al escribir funciones en Rust que toman una clausura como parámetro de entrada, el tipo completo de la clausura debe ser anotado utilizando uno de los `trait`: `Fn`, `FnMut` o `FnOnce`, que determinan cómo la clausura utiliza el valor capturado, ya sea por referencia, referencia mutable o valor. El compilador captura las variables de la manera menos restrictiva posible basada en el `trait` elegido para la clausura.
+En este laboratorio escribirás tres funciones de Rust que reciben cierres como argumentos. Cada función declara qué necesita hacer con el argumento, y el compilador infiere el tipo concreto de cada cierre.
 
-> **Nota:** Si el laboratorio no especifica un nombre de archivo, puede utilizar cualquier nombre de archivo que desee. Por ejemplo, puede utilizar `main.rs`, compilar y ejecutarlo con `rustc main.rs &&./main`.
+> **Nota:** Si el laboratorio no especifica un nombre de archivo, puedes elegir el que quieras. Por ejemplo, puedes usar `main.rs` y compilarlo y ejecutarlo con `rustc main.rs && ./main`.

@@ -53,7 +53,7 @@ class FourierDemoFrame(wx.Frame):
         else:
             self.state = ''
         self.mouseInfo = (event.xdata, event.ydata,
-                          max(self.f0.value,.1),
+                          max(self.f0.value, .1),
                           self.A.value)
 
     def mouseMotion(self, event):
@@ -67,7 +67,7 @@ class FourierDemoFrame(wx.Frame):
         if self.state == 'frequency':
             self.f0.set(f0Init + (f0Init * (x - x0) / x0))
         elif self.state == 'time':
-            if (x - x0) / x0!= -1.:
+            if (x - x0) / x0 != -1.:
                 self.f0.set(1. / (1. / f0Init + (1. / f0Init * (x - x0) / x0)))
 
     def mouseUp(self, event):
@@ -90,11 +90,11 @@ class FourierDemoFrame(wx.Frame):
         self.subplot1.set_ylim([0, 1])
         self.subplot2.set_xlim([-2, 2])
         self.subplot2.set_ylim([-2, 2])
-        self.subplot1.text(0.05,.95,
+        self.subplot1.text(0.05, .95,
                            r'$X(f) = \mathcal{F}\{x(t)\}$',
                            verticalalignment='top',
                            transform=self.subplot1.transAxes)
-        self.subplot2.text(0.05,.95,
+        self.subplot2.text(0.05, .95,
                            r'$x(t) = a \cdot \cos(2\pi f_0 t) e^{-\pi t^2}$',
                            verticalalignment='top',
                            transform=self.subplot2.transAxes)

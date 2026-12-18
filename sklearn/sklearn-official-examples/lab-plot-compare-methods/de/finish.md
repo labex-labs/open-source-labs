@@ -1,3 +1,3 @@
 # Zusammenfassung
 
-Manifold Learning ist ein Ansatz zur nichtlinearen Dimensionsreduzierung. In diesem Lab haben wir verschiedene Manifold Learning-Algorithmen wie Locally Linear Embeddings, Isomap-Einbettung, Mehrdimensionale Skalierung, Spektrale Einbettung und T-verteilte stochastische Nachbar-Einbettung verglichen, um die nichtlineare Dimensionsreduzierung auf dem S-Kurve-Datensatz durchzuführen.
+Mannigfaltigkeitslernen ist ein Ansatz zur nichtlinearen Dimensionsreduktion. In diesem Lab haben wir verschiedene Algorithmen wie Locally Linear Embeddings, Isomap, multidimensionale Skalierung, spektrale Einbettung und die t-verteilte stochastische Nachbarschaftseinbettung verglichen, um den S-Kurven-Datensatz nichtlinear zu reduzieren.

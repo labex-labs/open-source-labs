@@ -48,7 +48,7 @@ Bauen Sie das Docker-Image.
 Geben Sie `-t` ein, um Ihr Image als `python-hello-world` zu benennen.
 
 ```bash
-docker image build -t python-hello-world.
+docker image build -t python-hello-world .
 ```
 
 Vergewissern Sie sich, dass Ihr Image in Ihrer Imageliste angezeigt wird.

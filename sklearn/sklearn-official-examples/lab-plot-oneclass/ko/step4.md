@@ -1,16 +1,16 @@
 # 결과 시각화
 
-마지막으로, 일원 SVM 모델의 결과를 시각화합니다. 결정 경계, 학습 데이터, 일반적인 새로운 관측치 및 비정상적인 새로운 관측치를 플롯합니다.
+이 단계에서는 학습 데이터, 일반 테스트 데이터, 모의 이상치를 시각화합니다. 진한 빨간색 선은 결정 점수가 0인 경계를 나타냅니다. 금색 점이 이 선을 기준으로 어디에 놓이는지 확인하고 그래프 아래의 오류 개수를 살펴보세요.
 
 ```python
-# 결과 시각화
+# Visualize the results
 xx, yy = np.meshgrid(np.linspace(-5, 5, 500), np.linspace(-5, 5, 500))
 Z = clf.decision_function(np.c_[xx.ravel(), yy.ravel()])
 Z = Z.reshape(xx.shape)
 
-plt.title("새로운 데이터 검출")
+plt.title("Novelty Detection")
 plt.contourf(xx, yy, Z, levels=np.linspace(Z.min(), 0, 7), cmap=plt.cm.PuBu)
-a = plt.contour(xx, yy, Z, levels=[0], linewidths=2, colors="darkred")
+plt.contour(xx, yy, Z, levels=[0], linewidths=2, colors="darkred")
 plt.contourf(xx, yy, Z, levels=[0, Z.max()], colors="palevioletred")
 
 s = 40
@@ -21,18 +21,18 @@ plt.axis("tight")
 plt.xlim((-5, 5))
 plt.ylim((-5, 5))
 plt.legend(
-    [a.collections[0], b1, b2, c],
+    [Line2D([], [], color="darkred", linewidth=2), b1, b2, c],
     [
-        "학습된 경계",
-        "학습 관측치",
-        "새로운 일반 관측치",
-        "새로운 비정상 관측치",
+        "learned frontier",
+        "training observations",
+        "new regular observations",
+        "new abnormal observations",
     ],
     loc="upper left",
-    prop=matplotlib.font_manager.FontProperties(size=11),
+    fontsize=11,
 )
 plt.xlabel(
-    "오류 학습: %d/200 ; 오류 새로운 일반: %d/40 ; 오류 새로운 비정상: %d/40"
+    "error train: %d/200 ; errors novel regular: %d/40 ; errors novel abnormal: %d/20"
     % (n_error_train, n_error_test, n_error_outliers)
 )
 plt.show()

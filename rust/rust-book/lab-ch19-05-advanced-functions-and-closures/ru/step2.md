@@ -37,9 +37,9 @@ fn main() {
 ```rust
 let list_of_numbers = vec![1, 2, 3];
 let list_of_strings: Vec<String> = list_of_numbers
- .iter()
- .map(|i| i.to_string())
- .collect();
+    .iter()
+    .map(|i| i.to_string())
+    .collect();
 ```
 
 Или мы могли бы назвать функцию в качестве аргумента для `map` вместо замыкания, вот так:
@@ -47,9 +47,9 @@ let list_of_strings: Vec<String> = list_of_numbers
 ```rust
 let list_of_numbers = vec![1, 2, 3];
 let list_of_strings: Vec<String> = list_of_numbers
- .iter()
- .map(ToString::to_string)
- .collect();
+    .iter()
+    .map(ToString::to_string)
+    .collect();
 ```
 
 Обратите внимание, что мы должны использовать полностью квалифицированный синтаксис, о котором мы говорили в разделе "Расширенные треиты", потому что есть несколько функций с именем `to_string`.
@@ -65,8 +65,8 @@ enum Status {
 }
 
 let list_of_statuses: Vec<Status> = (0u32..20)
- .map(Status::Value)
- .collect();
+    .map(Status::Value)
+    .collect();
 ```
 
 Здесь мы создаем экземпляры `Status::Value` с использованием каждого значения `u32` в диапазоне, для которого вызывается `map`, с использованием инициализаторной функции `Status::Value`. Некоторые предпочитают этот стиль, а некоторые предпочитают использовать замыкания. Они компилируются в один и тот же код, поэтому используйте тот стиль, который вам кажется более понятным.

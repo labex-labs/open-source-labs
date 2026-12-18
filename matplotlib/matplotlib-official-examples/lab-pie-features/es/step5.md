@@ -4,5 +4,5 @@ Podemos personalizar los colores de los segmentos pasando una lista de colores a
 
 ```python
 fig, ax = plt.subplots()
-ax.pie(sizes, labels=labels, colors=['olivedrab', 'rosybrown', 'gray','saddlebrown'])
+ax.pie(sizes, labels=labels, colors=['olivedrab', 'rosybrown', 'gray', 'saddlebrown'])
 ```

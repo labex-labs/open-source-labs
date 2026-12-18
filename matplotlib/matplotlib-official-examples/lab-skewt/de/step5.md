@@ -4,7 +4,7 @@ Die SkewXAxes-Klasse behandelt die Registrierung der schrägen X-Achsen als Proj
 
 ```python
 class SkewXAxes(Axes):
-    name ='skewx'
+    name = 'skewx'
 
     def _init_axis(self):
         super()._init_axis()

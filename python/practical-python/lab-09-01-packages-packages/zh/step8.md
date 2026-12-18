@@ -6,8 +6,8 @@
 
 ```python
 # porty/__init__.py
-from.pcost import portfolio_cost
-from.report import portfolio_report
+from .pcost import portfolio_cost
+from .report import portfolio_report
 ```
 
 这使得在导入时，名称出现在**顶级**。

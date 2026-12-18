@@ -3,7 +3,7 @@
 Rust hat einen speziellen Typ namens `!`, der in der Typentheorie als _leerer Typ_ bekannt ist, weil er keine Werte hat. Wir bevorzugen es, ihn als _niemals-Typ_ zu nennen, weil er an der Stelle des Rückgabetyps steht, wenn eine Funktion niemals zurückkehrt. Hier ist ein Beispiel:
 
 ```rust
-fn bar() ->! {
+fn bar() -> ! {
     --snip--
 }
 ```

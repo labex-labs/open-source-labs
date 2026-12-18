@@ -32,7 +32,7 @@ Und hier ist der CSS-Code:
   cursor: pointer;
 }
 
-.hamburger-menu.bar {
+.hamburger-menu .bar {
   height: 5px;
   background: black;
   border-radius: 5px;
@@ -41,15 +41,15 @@ Und hier ist der CSS-Code:
   transition: all 0.5s;
 }
 
-.hamburger-menu:hover.top {
+.hamburger-menu:hover .top {
   transform: rotate(45deg);
 }
 
-.hamburger-menu:hover.middle {
+.hamburger-menu:hover .middle {
   opacity: 0;
 }
 
-.hamburger-menu:hover.bottom {
+.hamburger-menu:hover .bottom {
   transform: rotate(-45deg);
 }
 ```

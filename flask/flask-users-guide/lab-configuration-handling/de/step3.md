@@ -4,7 +4,7 @@ Das Hardcodieren von Konfigurationswerten im Code ist nicht ideal, insbesondere 
 
 ```python
 DEBUG = False
-SECRET_KEY ='myothersecretkey'
+SECRET_KEY = 'myothersecretkey'
 ```
 
 In der Datei `app.py` ersetze den vorherigen Konfigurationscode durch folgenden:

@@ -14,7 +14,7 @@ git submodule add <upstream-path> <local-path>
 ```shell
 git init my-project
 cd my-project
-git submodule add https://github.com/labex-labs/git-playground.git./git-playground
+git submodule add https://github.com/labex-labs/git-playground.git ./git-playground
 ```
 
 Вот результат после завершения лабы:

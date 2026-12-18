@@ -1,6 +1,6 @@
-# Générer un ensemble de données synthétiques
+# Générer un jeu de données synthétiques
 
-Nous générons un ensemble de données synthétiques où `X` et `y` sont liés linéairement. Dix des caractéristiques de `X` seront utilisées pour générer `y`. Les autres caractéristiques ne sont pas utiles pour prédire `y`. De plus, nous générons un ensemble de données où `n_samples == n_features`. Un tel paramétrage est difficile pour un modèle OLS et peut potentiellement entraîner des poids arbitrairement grands. Avoir une a priori sur les poids et une pénalité atténue le problème. Enfin, du bruit gaussien est ajouté.
+Dans cette étape, vous allez générer 100 échantillons comportant 100 variables. Seules dix variables contribuent à la cible, avant l'ajout d'un bruit gaussien. Exécutez toutes les cellules dans l'ordre avec scikit-learn 1.3 ou une version ultérieure, pandas, NumPy, Matplotlib et seaborn. Comme le nombre de variables est aussi élevé que celui des échantillons, les estimations par moindres carrés peuvent être instables.
 
 ```python
 from sklearn.datasets import make_regression

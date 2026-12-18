@@ -14,7 +14,7 @@ Ahora, supongamos que quieres crear un objeto `Stock` a partir de estos datos. S
 >>> s = Stock(data)
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
-TypeError: Stock.__init__() missing 2 required positional arguments:'shares' and 'price'
+TypeError: Stock.__init__() missing 2 required positional arguments: 'shares' and 'price'
 >>>
 ```
 
@@ -30,7 +30,7 @@ Stock('GOOG', 100, 490.1)
 Si tienes un diccionario, puedes usar `**` en su lugar. Por ejemplo:
 
 ```python
->>> data = { 'name': 'GOOG','shares': 100, 'price': 490.1 }
+>>> data = { 'name': 'GOOG', 'shares': 100, 'price': 490.1 }
 >>> s = Stock(**data)
 Stock('GOOG', 100, 490.1)
 >>>

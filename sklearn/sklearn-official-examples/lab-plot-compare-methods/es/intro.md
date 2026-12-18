@@ -1,13 +1,13 @@
 # Introducción
 
-En este laboratorio, compararemos diferentes algoritmos de Aprendizaje de Variedades para realizar la reducción de dimensionalidad no lineal. El objetivo de esto es reducir la dimensionalidad del conjunto de datos mientras se preservan las características esenciales de los datos originales.
+En este laboratorio compararemos distintos algoritmos de aprendizaje de variedades para reducir dimensiones de forma no lineal y conservar las características esenciales de los datos originales.
 
-Utilizaremos el conjunto de datos de la curva S, que es un conjunto de datos comúnmente utilizado para la reducción de dimensionalidad. Utilizaremos algoritmos como Embedding Lineal Local, Embedding Isomap, Estandarización Multidimensional, Embedding Espectral y Embedding Estocástico Vecino T-distribuido.
+Usaremos el conjunto de datos de la curva S, habitual en tareas de reducción dimensional. Compararemos Locally Linear Embedding, Isomap, escalamiento multidimensional, embedding espectral y t-SNE (T-distributed Stochastic Neighbor Embedding).
 
-## Consejos sobre la VM
+## Consejos para la VM
 
-Una vez finalizada la inicialización de la VM, haga clic en la esquina superior izquierda para cambiar a la pestaña **Cuaderno** y acceder a Jupyter Notebook para practicar.
+Cuando la VM termine de iniciarse, haz clic en la esquina superior izquierda para cambiar a la pestaña **Notebook** y acceder a [Jupyter Notebook](https://support.labex.io/en/labex-vm/jupyter) para practicar.
 
-A veces, es posible que tenga que esperar unos segundos a que Jupyter Notebook termine de cargarse. La validación de las operaciones no se puede automatizar debido a las limitaciones de Jupyter Notebook.
+A veces tendrás que esperar unos segundos a que Jupyter Notebook termine de cargarse. No se puede automatizar la validación de las operaciones debido a las limitaciones de Jupyter Notebook.
 
-Si tiene problemas durante el aprendizaje, no dude en preguntar a Labby. Deje sus comentarios después de la sesión y resolveremos el problema inmediatamente para usted.
+Si tienes algún problema durante el aprendizaje, puedes pedir ayuda a Labby. Déjanos tus comentarios después de la sesión y resolveremos el problema cuanto antes.

@@ -4,7 +4,7 @@ Eine Funktion, die eine beliebige Anzahl von Argumenten akzeptiert, wird als Fun
 
 ```python
 def f(x, *args):
- ...
+    ...
 ```
 
 Funktionsaufruf:

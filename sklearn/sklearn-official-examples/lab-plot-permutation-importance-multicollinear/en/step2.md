@@ -1,6 +1,6 @@
 # Plot Feature Importance
 
-We plot the tree-based feature importance and the permutation importance. The permutation importance plot shows that permuting a feature drops the accuracy by at most `0.012`, which would suggest that none of the features are important. This is in contradiction with the high test accuracy computed above: some feature must be important. The permutation importance is calculated on the training set to show how much the model relies on each feature during training.
+In this step, you will compare tree-based feature importance with permutation importance on the training set. The box plots show how the score changes when a single feature is shuffled. Small drops can occur even with high test accuracy because another feature may carry similar information.
 
 ```python
 result = permutation_importance(clf, X_train, y_train, n_repeats=10, random_state=42)
@@ -17,7 +17,7 @@ ax1.set_ylim((0, len(clf.feature_importances_)))
 ax2.boxplot(
     result.importances[perm_sorted_idx].T,
     vert=False,
-    labels=data.feature_names[perm_sorted_idx],
+    tick_labels=data.feature_names[perm_sorted_idx],
 )
 fig.tight_layout()
 plt.show()

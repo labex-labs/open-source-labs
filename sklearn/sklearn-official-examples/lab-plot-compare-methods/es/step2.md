@@ -1,6 +1,6 @@
-# Embedding Lineal Local
+# Incrustaciones lineales localmente
 
-El Embedding Lineal Local (LLE) es una serie de Análisis de Componentes Principales locales que se comparan globalmente para encontrar la mejor incrustación no lineal. Utilizaremos cuatro métodos diferentes de LLE, es decir, Estandar, Alineación del espacio tangente local, Mapa eigen Hessiano y Embedding Lineal Local Modificado.
+En este paso ejecutarás cuatro variantes de Locally Linear Embedding (LLE). Cada una usa puntos cercanos para aprender una representación de menor dimensión. Compara las variantes estándar, de alineación del espacio tangente local, de Hessian y modificada en el gráfico final.
 
 ```python
 params = {

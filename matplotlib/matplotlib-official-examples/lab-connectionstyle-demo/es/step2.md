@@ -18,6 +18,6 @@ def demo_con_style(ax, connectionstyle):
                                 ),
                 )
 
-    ax.text(.05,.95, connectionstyle.replace(",", ",\n"),
+    ax.text(.05, .95, connectionstyle.replace(",", ",\n"),
             transform=ax.transAxes, ha="left", va="top")
 ```

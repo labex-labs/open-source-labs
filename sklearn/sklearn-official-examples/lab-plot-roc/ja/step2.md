@@ -33,7 +33,7 @@ fpr["macro"], tpr["macro"] = [], []
 for i in range(n_classes):
     fpr_averaged, tpr_averaged = [], []
     for j in range(n_classes):
-        if i!= j:
+        if i != j:
             fpr_averaged += list(fpr[j])
             tpr_averaged += list(tpr[j])
     fpr_averaged = np.array(fpr_averaged)

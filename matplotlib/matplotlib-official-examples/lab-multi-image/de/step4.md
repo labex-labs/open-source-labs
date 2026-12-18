@@ -5,8 +5,8 @@ Schließlich werden wir die Bilder aktualisieren, um auf Änderungen in der Norm
 ```python
 def update(changed_image):
     for im in images:
-        if (changed_image.get_cmap()!= im.get_cmap()
-                or changed_image.get_clim()!= im.get_clim()):
+        if (changed_image.get_cmap() != im.get_cmap()
+                or changed_image.get_clim() != im.get_clim()):
             im.set_cmap(changed_image.get_cmap())
             im.set_clim(changed_image.get_clim())
 

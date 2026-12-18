@@ -23,7 +23,7 @@ class CanvasFrame(wx.Frame):
 
         # Bind the motion_notify_event to update the status bar
         self.figure_canvas.mpl_connect(
-          'motion_notify_event', self.UpdateStatusBar)
+            'motion_notify_event', self.UpdateStatusBar)
 
         # Bind the enter_window event to change the cursor
         self.figure_canvas.Bind(wx.EVT_ENTER_WINDOW, self.ChangeCursor)

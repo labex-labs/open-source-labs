@@ -26,7 +26,7 @@ if __name__ == "__main__":
 首先重新构建，这次在构建命令中使用你的 Docker Hub 用户名：
 
 ```bash
-docker image build -t $DOCKERHUB_USERNAME/python-hello-world.
+docker image build -t $DOCKERHUB_USERNAME/python-hello-world .
 ```
 
 注意步骤 1 - 3 显示“使用缓存”。Docker 镜像的这些层已经构建过，`docker image build` 将使用缓存中的这些层，而不是重新构建它们。

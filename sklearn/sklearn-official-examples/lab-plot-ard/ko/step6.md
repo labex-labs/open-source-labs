@@ -1,6 +1,6 @@
-# 회귀자 맞추기
+# 회귀 모델 적합
 
-10 차 다항식을 시도하여 과적합될 가능성이 있지만, 베이지안 선형 모델은 다항식 계수의 크기를 규제합니다. ARDRegression 및 BayesianRidge 의 기본값으로 `fit_intercept=True`이므로 PolynomialFeatures 는 추가적인 편향 특징을 도입하지 않아야 합니다. `return_std=True`를 설정하면 베이지안 회귀자는 모델 매개변수에 대한 사후 분포의 표준 편차를 반환합니다.
+이 단계에서는 10차 다항식 특징을 사용해 두 모델을 적합합니다. 회귀기는 기본적으로 절편을 적합하므로 특징 확장에는 상수 열을 포함하지 않습니다. `return_std=True`를 지정하면 각 질의 지점에서 예측 분포의 표준편차를 반환합니다.
 
 ```python
 ard_poly = make_pipeline(

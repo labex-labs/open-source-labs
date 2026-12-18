@@ -4,10 +4,10 @@
   "alias": "sklearn-sklearn-official-examples-lab-plot-permutation-importance-multicollinear-49244",
   "type": "lab",
   "title": "Permutation Importance on Breast Cancer Dataset",
-  "description": "This lab demonstrates how to use permutation importance on the Wisconsin breast cancer dataset using permutation_importance function from sklearn.inspection. The Random Forest Classifier is used to classify the data and compute its accuracy on a test set. We will also show how to handle multicollinearity in the features using hierarchical clustering.",
+  "description": "Compare feature importances and cluster correlated features on the Wisconsin dataset using a random forest.",
   "meta": {
     "title": "Permutation Importance | Random Forest Classifier | Multicollinearity",
-    "description": "Learn how to use permutation importance to analyze the Wisconsin breast cancer dataset and train a Random Forest Classifier with handling multicollinearity.",
+    "description": "Compare feature importances and cluster correlated features on the Wisconsin dataset using a random forest.",
     "keywords": "permutation importance, random forest classifier, multicollinearity, machine learning, data analysis"
   },
   "difficulty": "Beginner",
@@ -28,7 +28,9 @@
           }
         ],
         "skills_v2": [
-          "python/attributes_methods"
+          "python/modules_imports",
+          "python/attributes_methods",
+          "python/unpacking"
         ]
       },
       {
@@ -41,7 +43,10 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/attributes_methods",
+          "python/sequence_operations"
+        ]
       },
       {
         "title": "Handle Multicollinear Features",
@@ -53,7 +58,10 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/attributes_methods",
+          "python/sequence_operations"
+        ]
       },
       {
         "title": "Pick a Threshold to Group Features into Clusters",
@@ -65,7 +73,12 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/loops",
+          "python/comprehensions",
+          "python/dictionaries",
+          "python/attributes_methods"
+        ]
       }
     ],
     "intro": {
@@ -100,16 +113,20 @@
     {
       "lang": "zh",
       "title": "乳腺癌数据集上的排列重要性",
-      "description": "本实验展示了如何使用来自 sklearn.inspection 的 permutation_importance 函数，在威斯康星乳腺癌数据集上使用排列重要性。随机森林分类器用于对数据进行分类，并计算其在测试集上的准确率。我们还将展示如何使用层次聚类来处理特征中的多重共线性。",
+      "description": "使用随机森林和排列重要性分析威斯康星乳腺癌数据集，并通过层次聚类处理相关特征。",
       "meta": {
         "title": "排列重要性 | 随机森林分类器 | 多重共线性",
-        "description": "学习如何使用排列重要性来分析威斯康星乳腺癌数据集，并在处理多重共线性的情况下训练随机森林分类器。",
-        "keywords": "排列重要性，随机森林分类器，多重共线性，机器学习，数据分析"
+        "description": "使用随机森林和排列重要性分析威斯康星乳腺癌数据集，并通过层次聚类处理相关特征。",
+        "keywords": "排列重要性, 随机森林分类器, 多重共线性, 机器学习, 数据分析"
       },
       "details": {
+        "intro": {
+          "title": "介绍",
+          "text": "zh/intro.md"
+        },
         "steps": [
           {
-            "title": "训练一个随机森林分类器",
+            "title": "训练随机森林分类器",
             "text": "zh/step1.md",
             "verify": [
               {
@@ -142,7 +159,7 @@
             ]
           },
           {
-            "title": "选择一个阈值以将特征分组为簇",
+            "title": "选择阈值，将特征分组为簇",
             "text": "zh/step4.md",
             "verify": [
               {
@@ -153,24 +170,20 @@
             ]
           }
         ],
-        "intro": {
-          "text": "zh/intro.md",
-          "title": "介绍"
-        },
         "finish": {
-          "text": "zh/finish.md",
-          "title": "总结"
+          "title": "总结",
+          "text": "zh/finish.md"
         }
       }
     },
     {
       "lang": "es",
-      "title": "Importancia de permutación en el conjunto de datos de cáncer de mama",
-      "description": "Esta práctica demuestra cómo utilizar la importancia de permutación en el conjunto de datos de cáncer de mama de Wisconsin utilizando la función permutation_importance de sklearn.inspection. El clasificador de bosque aleatorio se utiliza para clasificar los datos y calcular su precisión en un conjunto de prueba. También mostraremos cómo manejar la multicolinealidad en las características utilizando el clustering jerárquico.",
+      "title": "Importancia por permutación en el conjunto de datos de cáncer de mama",
+      "description": "Compara la importancia de las características y agrupa características correlacionadas del conjunto de datos de Wisconsin usando un bosque aleatorio.",
       "meta": {
-        "title": "Importancia de permutación | Clasificador de bosque aleatorio | Multicolinealidad",
-        "description": "Aprende cómo utilizar la importancia de permutación para analizar el conjunto de datos de cáncer de mama de Wisconsin y entrenar un clasificador de bosque aleatorio con el manejo de la multicolinealidad.",
-        "keywords": "importancia de permutación, clasificador de bosque aleatorio, multicolinealidad, aprendizaje automático, análisis de datos"
+        "title": "Importancia por permutación | Bosque aleatorio | Multicolinealidad",
+        "description": "Compara la importancia basada en árboles con la importancia por permutación y agrupa características multicolineales del conjunto de datos de cáncer de mama de Wisconsin mediante un bosque aleatorio.",
+        "keywords": "importancia por permutación, clasificador de bosque aleatorio, multicolinealidad, aprendizaje automático, análisis de datos"
       },
       "details": {
         "steps": [
@@ -186,7 +199,7 @@
             ]
           },
           {
-            "title": "Trazar la importancia de las características",
+            "title": "Graficar la importancia de las características",
             "text": "es/step2.md",
             "verify": [
               {
@@ -197,7 +210,7 @@
             ]
           },
           {
-            "title": "Manejar características multicolineales",
+            "title": "Gestionar características multicolineales",
             "text": "es/step3.md",
             "verify": [
               {
@@ -231,14 +244,18 @@
     },
     {
       "lang": "fr",
-      "title": "Importance de permutation sur l'ensemble de données du cancer du sein",
-      "description": "Ce laboratoire démontre comment utiliser l'importance de permutation sur l'ensemble de données du cancer du sein du Wisconsin en utilisant la fonction permutation_importance de sklearn.inspection. Le classifieur Random Forest est utilisé pour classifier les données et calculer sa précision sur un ensemble de test. Nous montrerons également comment gérer la multicolinéarité dans les fonctionnalités en utilisant une agrégation hiérarchique.",
+      "title": "Importance par permutation sur le jeu de données du cancer du sein",
+      "description": "Comparez l'importance des variables et regroupez les variables corrélées du jeu de données du Wisconsin à l'aide d'une forêt aléatoire.",
       "meta": {
-        "title": "Importance de permutation | Classifieur Random Forest | Multicolinéarité",
-        "description": "Apprenez à utiliser l'importance de permutation pour analyser l'ensemble de données du cancer du sein du Wisconsin et entraîner un classifieur Random Forest en gérant la multicolinéarité.",
-        "keywords": "importance de permutation, classifieur Random Forest, multicolinéarité, apprentissage automatique, analyse de données"
+        "title": "Importance par permutation | Classifieur Random Forest | Multicolinéarité",
+        "description": "Comparez l'importance des variables et regroupez celles qui sont corrélées dans le jeu de données du cancer du sein du Wisconsin avec une forêt aléatoire.",
+        "keywords": "importance par permutation, classifieur Random Forest, multicolinéarité, apprentissage automatique, analyse de données"
       },
       "details": {
+        "intro": {
+          "title": "Introduction",
+          "text": "fr/intro.md"
+        },
         "steps": [
           {
             "title": "Entraîner un classifieur Random Forest",
@@ -252,7 +269,7 @@
             ]
           },
           {
-            "title": "Tracer l'importance des fonctionnalités",
+            "title": "Tracer l'importance des variables",
             "text": "fr/step2.md",
             "verify": [
               {
@@ -263,7 +280,7 @@
             ]
           },
           {
-            "title": "Gérer les fonctionnalités multicolinéaires",
+            "title": "Traiter les variables multicolinéaires",
             "text": "fr/step3.md",
             "verify": [
               {
@@ -274,7 +291,7 @@
             ]
           },
           {
-            "title": "Choisir un seuil pour regrouper les fonctionnalités en grappes",
+            "title": "Choisir un seuil pour regrouper les variables en clusters",
             "text": "fr/step4.md",
             "verify": [
               {
@@ -285,90 +302,86 @@
             ]
           }
         ],
-        "intro": {
-          "text": "fr/intro.md",
-          "title": "Introduction"
-        },
         "finish": {
-          "text": "fr/finish.md",
-          "title": "Résumé"
+          "title": "Résumé",
+          "text": "fr/finish.md"
         }
       }
     },
     {
       "lang": "de",
-      "title": "Permutations-Wichtigkeit auf dem Breast-Cancer-Datensatz",
-      "description": "In diesem Lab wird gezeigt, wie die Permutations-Wichtigkeit auf dem Wisconsin Breast Cancer-Datensatz mithilfe der Funktion permutation_importance aus sklearn.inspection verwendet werden kann. Der Random Forest Classifier wird verwendet, um die Daten zu klassifizieren und seine Genauigkeit auf einem Testset zu berechnen. Wir werden auch zeigen, wie die Multikollinearität in den Features mit hierarchischer Clusteranalyse behandelt werden kann.",
+      "title": "Permutationswichtigkeit im Brustkrebsdatensatz",
+      "description": "Vergleiche die Merkmalswichtigkeit und gruppiere korrelierte Merkmale im Wisconsin-Brustkrebsdatensatz mithilfe eines Random Forest.",
       "meta": {
-        "title": "Permutations-Wichtigkeit | Random Forest Classifier | Multikollinearität",
-        "description": "Lernen Sie, wie Sie die Permutations-Wichtigkeit verwenden, um den Wisconsin Breast Cancer-Datensatz zu analysieren und einen Random Forest Classifier mit der Behandlung von Multikollinearität zu trainieren.",
-        "keywords": "Permutations-Wichtigkeit, Random Forest Classifier, Multikollinearität, maschinelles Lernen, Datenanalyse"
+        "title": "Permutationswichtigkeit | Random-Forest-Klassifikator | Multikollinearität",
+        "description": "Vergleiche die Merkmalswichtigkeit und gruppiere korrelierte Merkmale im Wisconsin-Brustkrebsdatensatz mithilfe eines Random Forest.",
+        "keywords": "Permutationswichtigkeit, Random-Forest-Klassifikator, Multikollinearität, maschinelles Lernen, Datenanalyse"
       },
       "details": {
+        "intro": {
+          "title": "Einführung",
+          "text": "de/intro.md"
+        },
         "steps": [
           {
-            "title": "Trainieren Sie einen Random Forest Classifier",
+            "title": "Random-Forest-Klassifikator trainieren",
             "text": "de/step1.md",
             "verify": [
               {
-                "name": "Dieser Schritt hat momentan keine Verifizierung",
+                "name": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet",
                 "file": "verify1-1.sh",
-                "hint": "Dieser Schritt hat momentan keine Verifizierung"
+                "hint": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet"
               }
             ]
           },
           {
-            "title": "Feature-Wichtigkeit darstellen",
+            "title": "Merkmalswichtigkeit darstellen",
             "text": "de/step2.md",
             "verify": [
               {
-                "name": "Dieser Schritt hat momentan keine Verifizierung",
+                "name": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet",
                 "file": "verify2-1.sh",
-                "hint": "Dieser Schritt hat momentan keine Verifizierung"
+                "hint": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet"
               }
             ]
           },
           {
-            "title": "Multikollineare Features behandeln",
+            "title": "Multikollineare Merkmale behandeln",
             "text": "de/step3.md",
             "verify": [
               {
-                "name": "Dieser Schritt hat momentan keine Verifizierung",
+                "name": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet",
                 "file": "verify3-1.sh",
-                "hint": "Dieser Schritt hat momentan keine Verifizierung"
+                "hint": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet"
               }
             ]
           },
           {
-            "title": "Wählen Sie einen Schwellenwert, um Features in Cluster zu gruppieren",
+            "title": "Schwellenwert für die Gruppierung von Merkmalen in Cluster auswählen",
             "text": "de/step4.md",
             "verify": [
               {
-                "name": "Dieser Schritt hat momentan keine Verifizierung",
+                "name": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet",
                 "file": "verify4-1.sh",
-                "hint": "Dieser Schritt hat momentan keine Verifizierung"
+                "hint": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet"
               }
             ]
           }
         ],
-        "intro": {
-          "text": "de/intro.md",
-          "title": "Einführung"
-        },
         "finish": {
-          "text": "de/finish.md",
-          "title": "Zusammenfassung"
+          "title": "Zusammenfassung",
+          "text": "de/finish.md"
         }
       }
     },
     {
       "lang": "ja",
       "title": "乳がんデータセットにおける順列重要度",
-      "description": "この実験では、sklearn.inspection からの permutation_importance 関数を使って、ウィスコンシン乳がんデータセットにおける順列重要度をどのように使用するかを示します。ランダムフォレスト分類器を使ってデータを分類し、テストセットでの精度を計算します。また、階層的クラスタリングを使って特徴量の多重共線性をどのように処理するかも示します。",
+      "description": "ウィスコンシン乳がんデータセットを使い、ランダムフォレストの学習、順列重要度による特徴量評価、階層的クラスタリングによる多重共線性への対処を学びます。学習セットとテストセットの役割も区別します。",
       "meta": {
-        "title": "順列重要度 | ランダムフォレスト分類器 | 多重共線性",
-        "description": "順列重要度を使ってウィスコンシン乳がんデータセットを分析し、多重共線性を処理しながらランダムフォレスト分類器を学習する方法を学びましょう。",
-        "keywords": "順列重要度，ランダムフォレスト分類器，多重共線性，機械学習，データ分析"
+        "title": "順列重要度と多重共線性 | ランダムフォレスト分類器",
+        "description": "ウィスコンシン乳がんデータセットでランダムフォレストを学習し、学習セット上の順列重要度を可視化します。特徴量間の相関を学習データで分析し、クラスタごとに特徴量を選んだモデルの精度を同じテスト分割で比較します。",
+        "keywords": "順列重要度, ランダムフォレスト分類器, 多重共線性, 機械学習, データ分析"
       },
       "details": {
         "steps": [
@@ -377,9 +390,9 @@
             "text": "ja/step1.md",
             "verify": [
               {
-                "name": "このステップには現在検証はありません",
+                "name": "このステップには現在、検証はありません",
                 "file": "verify1-1.sh",
-                "hint": "このステップには現在検証はありません"
+                "hint": "このステップには現在、検証はありません"
               }
             ]
           },
@@ -388,9 +401,9 @@
             "text": "ja/step2.md",
             "verify": [
               {
-                "name": "このステップには現在検証はありません",
+                "name": "このステップには現在、検証はありません",
                 "file": "verify2-1.sh",
-                "hint": "このステップには現在検証はありません"
+                "hint": "このステップには現在、検証はありません"
               }
             ]
           },
@@ -399,9 +412,9 @@
             "text": "ja/step3.md",
             "verify": [
               {
-                "name": "このステップには現在検証はありません",
+                "name": "このステップには現在、検証はありません",
                 "file": "verify3-1.sh",
-                "hint": "このステップには現在検証はありません"
+                "hint": "このステップには現在、検証はありません"
               }
             ]
           },
@@ -410,9 +423,9 @@
             "text": "ja/step4.md",
             "verify": [
               {
-                "name": "このステップには現在検証はありません",
+                "name": "このステップには現在、検証はありません",
                 "file": "verify4-1.sh",
-                "hint": "このステップには現在検証はありません"
+                "hint": "このステップには現在、検証はありません"
               }
             ]
           }
@@ -429,64 +442,64 @@
     },
     {
       "lang": "ru",
-      "title": "Важность перестановок на наборе данных о раке груди",
-      "description": "В этом практическом занятии показано, как использовать важность перестановок на наборе данных о раке груди Висconsin с использованием функции permutation_importance из sklearn.inspection. Для классификации данных и вычисления точности на тестовом наборе используется классификатор Случайный лес. Также покажем, как обрабатывать мультиколлинеарность признаков с использованием иерархической кластеризации.",
+      "title": "Важность перестановок на наборе данных о раке молочной железы",
+      "description": "Сравните важность признаков и сгруппируйте коррелирующие признаки в наборе данных Wisconsin о раке молочной железы с помощью случайного леса.",
       "meta": {
-        "title": "Важность перестановок | Классификатор Случайный лес | Мультиколлинеарность",
-        "description": "Изучите, как использовать важность перестановок для анализа набора данных о раке груди Висconsin и обучить классификатор Случайный лес с обработкой мультиколлинеарности.",
-        "keywords": "важность перестановок, классификатор Случайный лес, мультиколлинеарность, машинное обучение, анализ данных"
+        "title": "Важность перестановок | Случайный лес | Мультиколлинеарность",
+        "description": "Сравните важность признаков по деревьям и важность перестановок, а затем сгруппируйте мультиколлинеарные признаки на наборе данных Wisconsin о раке молочной железы.",
+        "keywords": "важность перестановок, случайный лес, мультиколлинеарность, машинное обучение, анализ данных, Wisconsin, рак молочной железы"
       },
       "details": {
-        "steps": [
-          {
-            "title": "Обучить классификатор Случайный лес",
-            "text": "ru/step1.md",
-            "verify": [
-              {
-                "name": "На данный момент эта стадия не имеет проверки",
-                "file": "verify1-1.sh",
-                "hint": "На данный момент эта стадия не имеет проверки"
-              }
-            ]
-          },
-          {
-            "title": "Построить график важности признаков",
-            "text": "ru/step2.md",
-            "verify": [
-              {
-                "name": "На данный момент эта стадия не имеет проверки",
-                "file": "verify2-1.sh",
-                "hint": "На данный момент эта стадия не имеет проверки"
-              }
-            ]
-          },
-          {
-            "title": "Обработать мультиколлинеарные признаки",
-            "text": "ru/step3.md",
-            "verify": [
-              {
-                "name": "На данный момент эта стадия не имеет проверки",
-                "file": "verify3-1.sh",
-                "hint": "На данный момент эта стадия не имеет проверки"
-              }
-            ]
-          },
-          {
-            "title": "Выбрать порог для группировки признаков в кластеры",
-            "text": "ru/step4.md",
-            "verify": [
-              {
-                "name": "На данный момент эта стадия не имеет проверки",
-                "file": "verify4-1.sh",
-                "hint": "На данный момент эта стадия не имеет проверки"
-              }
-            ]
-          }
-        ],
         "intro": {
           "text": "ru/intro.md",
           "title": "Введение"
         },
+        "steps": [
+          {
+            "title": "Обучение классификатора случайного леса",
+            "text": "ru/step1.md",
+            "verify": [
+              {
+                "name": "На данный момент для этого шага нет проверки",
+                "file": "verify1-1.sh",
+                "hint": "На данный момент для этого шага нет проверки"
+              }
+            ]
+          },
+          {
+            "title": "Построение графика важности признаков",
+            "text": "ru/step2.md",
+            "verify": [
+              {
+                "name": "На данный момент для этого шага нет проверки",
+                "file": "verify2-1.sh",
+                "hint": "На данный момент для этого шага нет проверки"
+              }
+            ]
+          },
+          {
+            "title": "Обработка мультиколлинеарных признаков",
+            "text": "ru/step3.md",
+            "verify": [
+              {
+                "name": "На данный момент для этого шага нет проверки",
+                "file": "verify3-1.sh",
+                "hint": "На данный момент для этого шага нет проверки"
+              }
+            ]
+          },
+          {
+            "title": "Выбор порога для группировки признаков в кластеры",
+            "text": "ru/step4.md",
+            "verify": [
+              {
+                "name": "На данный момент для этого шага нет проверки",
+                "file": "verify4-1.sh",
+                "hint": "На данный момент для этого шага нет проверки"
+              }
+            ]
+          }
+        ],
         "finish": {
           "text": "ru/finish.md",
           "title": "Резюме"
@@ -495,14 +508,18 @@
     },
     {
       "lang": "ko",
-      "title": "유방암 데이터셋에서 변환 중요도 분석",
-      "description": "이 실습에서는 scikit-learn 의 permutation_importance 함수를 사용하여 위스콘신 유방암 데이터셋에서 변환 중요도를 계산하는 방법을 보여줍니다. 랜덤 포레스트 분류기를 사용하여 데이터를 분류하고 테스트 데이터셋에서 정확도를 계산합니다. 또한 계층적 군집화를 사용하여 특징의 다중 공선성 문제를 처리하는 방법을 소개합니다.",
+      "title": "유방암 데이터 세트의 순열 중요도",
+      "description": "위스콘신 유방암 데이터 세트에서 랜덤 포레스트의 특징 중요도를 비교하고, 계층적 군집화로 상관된 특징을 묶습니다.",
       "meta": {
-        "title": "변환 중요도 | 랜덤 포레스트 분류기 | 다중 공선성",
-        "description": "위스콘신 유방암 데이터셋을 분석하고 다중 공선성을 처리하여 랜덤 포레스트 분류기를 학습하는 방법을 변환 중요도를 통해 배우세요.",
-        "keywords": "변환 중요도, 랜덤 포레스트 분류기, 다중 공선성, 머신러닝, 데이터 분석, 유방암 데이터, 위스콘신 유방암 데이터셋, 특징 중요도, 계층적 군집화"
+        "title": "순열 중요도 | 랜덤 포레스트 분류기 | 다중공선성",
+        "description": "위스콘신 유방암 데이터 세트에서 트리 기반 중요도와 순열 중요도를 비교하고, 계층적 군집화로 다중공선성 특징을 그룹화하는 방법을 알아봅니다.",
+        "keywords": "순열 중요도, 랜덤 포레스트 분류기, 다중공선성, 머신러닝, 데이터 분석, 위스콘신 유방암 데이터 세트, 특징 중요도, 계층적 군집화"
       },
       "details": {
+        "intro": {
+          "text": "ko/intro.md",
+          "title": "소개"
+        },
         "steps": [
           {
             "title": "랜덤 포레스트 분류기 학습",
@@ -527,7 +544,7 @@
             ]
           },
           {
-            "title": "다중 공선성 특징 처리",
+            "title": "다중공선성 특징 처리",
             "text": "ko/step3.md",
             "verify": [
               {
@@ -538,7 +555,7 @@
             ]
           },
           {
-            "title": "클러스터링을 위한 특징 그룹화 임계값 설정",
+            "title": "특징을 군집으로 묶을 임계값 선택",
             "text": "ko/step4.md",
             "verify": [
               {
@@ -549,10 +566,6 @@
             ]
           }
         ],
-        "intro": {
-          "text": "ko/intro.md",
-          "title": "소개"
-        },
         "finish": {
           "text": "ko/finish.md",
           "title": "요약"
@@ -562,7 +575,7 @@
     {
       "lang": "pt",
       "title": "Importância por Permutação em Dados de Câncer de Mama",
-      "description": "Este laboratório demonstra como utilizar a importância por permutação no conjunto de dados de câncer de mama de Wisconsin, utilizando a função permutation_importance do sklearn.inspection. Um Classificador de Floresta Aleatória é empregado para classificar os dados e calcular sua precisão em um conjunto de teste. Também mostraremos como lidar com multicolinearidade nas características utilizando agrupamento hierárquico.",
+      "description": "Este laboratório demonstra como utilizar a importância por permutação no conjunto de dados de câncer de mama de Wisconsin, utilizando a função permutation_importance do sklearn.inspection. Um Classificador de Floresta Aleatória é empregado para classificar os dados e calcular sua acurácia em um conjunto de teste. Também mostraremos como lidar com multicolinearidade nas características utilizando agrupamento hierárquico.",
       "meta": {
         "title": "Importância por Permutação | Classificador de Floresta Aleatória | Multicolinearidade",
         "description": "Aprenda a utilizar a importância por permutação para analisar o conjunto de dados de câncer de mama de Wisconsin e treinar um Classificador de Floresta Aleatória, lidando com multicolinearidade.",
@@ -593,7 +606,7 @@
             ]
           },
           {
-            "title": "Lidar com Variáveis Multicolinear",
+            "title": "Lidar com Características Multicolineares",
             "text": "pt/step3.md",
             "verify": [
               {
@@ -604,7 +617,7 @@
             ]
           },
           {
-            "title": "Escolha um Limiar para Agrupar Variáveis em Clusters",
+            "title": "Escolher um Limiar para Agrupar Características em Clusters",
             "text": "pt/step4.md",
             "verify": [
               {

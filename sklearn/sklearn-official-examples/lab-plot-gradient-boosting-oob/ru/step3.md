@@ -1,13 +1,22 @@
-# Оценка оптимального числа итераций с использованием кросс-валидации
+# Выбор оптимального числа этапов с помощью кросс-валидации
 
-Мы можем оценить оптимальное число итераций с использованием кросс-валидации. Мы будем использовать 5-кратную кросс-валидацию и вычислять отрицательный логарифмический лосс для каждого числа итераций.
+На этом шаге разделите обучающую выборку на пять стратифицированных фолдов. Каждая модель выдаёт вероятности после каждого этапа. Рассчитайте средние потери log loss на проверочных фолдах для каждого этапа и выберите этап с наименьшим значением. Чтобы получить число деревьев, прибавьте единицу к индексу массива.
 
 ```python
-from sklearn.model_selection import cross_val_score
+from sklearn.metrics import log_loss
+from sklearn.model_selection import StratifiedKFold
 
-cv_scores = []
-for i in range(1, params['n_estimators'] + 1):
-    clf.set_params(n_estimators=i)
-    scores = -1 * cross_val_score(clf, X, y, cv=5, scoring='neg_log_loss')
-    cv_scores.append(scores.mean())
+folds = StratifiedKFold(n_splits=5, shuffle=True, random_state=1)
+losses = []
+for train, valid in folds.split(X_train, y_train):
+    model = GradientBoostingClassifier(**params)
+    model.fit(X_train[train], y_train[train])
+    losses.append([
+        log_loss(y_train[valid], probabilities)
+        for probabilities in model.staged_predict_proba(X_train[valid])
+    ])
+
+cv_scores = np.mean(losses, axis=0)
+best_n_estimators = int(np.argmin(cv_scores)) + 1
+print("Selected stages:", best_n_estimators)
 ```

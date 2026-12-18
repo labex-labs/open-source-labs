@@ -8,7 +8,7 @@ Un dictionnaire contient les données d'instance, `__dict__`.
 >>> from stock import Stock
 >>> s = Stock('GOOG', 100, 490.1)
 >>> s.__dict__
-{'name' : 'GOOG','shares' : 100, 'price': 490.1 }
+{'name' : 'GOOG', 'shares' : 100, 'price': 490.1 }
 ```
 
 Vous remplit ce dictionnaire (et l'instance) en affectant à `self`.
@@ -26,7 +26,7 @@ Les données d'instance, `self.__dict__`, ressemblent à ceci :
 ```python
 {
     'name': 'GOOG',
-   'shares': 100,
+    'shares': 100,
     'price': 490.1
 }
 ```

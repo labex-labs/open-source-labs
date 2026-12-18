@@ -8,7 +8,7 @@
 >>> from stock import Stock
 >>> s = Stock('GOOG', 100, 490.1)
 >>> s.__dict__
-{'name' : 'GOOG','shares' : 100, 'price': 490.1 }
+{'name' : 'GOOG', 'shares' : 100, 'price': 490.1 }
 ```
 
 この辞書（およびインスタンス）は、`self` に代入することで埋めます。
@@ -26,7 +26,7 @@ class Stock:
 ```python
 {
     'name': 'GOOG',
-   'shares': 100,
+    'shares': 100,
     'price': 490.1
 }
 ```

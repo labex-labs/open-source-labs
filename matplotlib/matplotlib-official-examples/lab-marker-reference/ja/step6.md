@@ -3,7 +3,7 @@
 マーカーは、MarkerStyle コンストラクタに変換を渡すことで変更できます。次の例は、与えられた回転をいくつかのマーカー形状に適用する方法を示しています。
 
 ```python
-common_style = {k: v for k, v in filled_marker_style.items() if k!= 'marker'}
+common_style = {k: v for k, v in filled_marker_style.items() if k != 'marker'}
 angles = [0, 10, 20, 30, 45, 60, 90]
 
 fig, ax = plt.subplots()

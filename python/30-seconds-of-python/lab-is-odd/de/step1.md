@@ -7,7 +7,7 @@ Schreiben Sie eine Funktion namens `is_odd`, die ein einzelnes Integer als Argum
 
 ```python
 def is_odd(num):
-  return num % 2!= 0
+  return num % 2 != 0
 ```
 
 ```python

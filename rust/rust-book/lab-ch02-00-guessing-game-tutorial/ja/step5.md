@@ -4,7 +4,7 @@
 
 ```rust
 io::stdin()
- .read_line(&mut guess)
+    .read_line(&mut guess)
 ```
 
 もしプログラムの最初に`use std::io;`で`io`ライブラリをインポートしていなかった場合でも、この関数呼び出しを`std::io::stdin`と書くことでまだ使うことができます。`stdin`関数は`std::io::Stdin`のインスタンスを返します。これは、端末の標準入力に対するハンドルを表す型です。

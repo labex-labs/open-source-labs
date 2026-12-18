@@ -1,16 +1,16 @@
-# Визуализируем результаты
+# Визуализация результатов
 
-Наконец, мы визуализируем результаты модели одноклассовой SVM. Мы построим границу решения, обучающие данные, обычные новаторские наблюдения и аномальные новаторские наблюдения.
+На этом шаге визуализируйте обучающие точки, обычные тестовые точки и смоделированные аномалии. Тёмно-красная линия соответствует нулевому значению функции принятия решений. Посмотрите, где расположены золотистые точки относительно этой линии, и сверьте счётчики ошибок под графиком.
 
 ```python
-# Визуализируем результаты
+# Visualize the results
 xx, yy = np.meshgrid(np.linspace(-5, 5, 500), np.linspace(-5, 5, 500))
 Z = clf.decision_function(np.c_[xx.ravel(), yy.ravel()])
 Z = Z.reshape(xx.shape)
 
 plt.title("Novelty Detection")
 plt.contourf(xx, yy, Z, levels=np.linspace(Z.min(), 0, 7), cmap=plt.cm.PuBu)
-a = plt.contour(xx, yy, Z, levels=[0], linewidths=2, colors="darkred")
+plt.contour(xx, yy, Z, levels=[0], linewidths=2, colors="darkred")
 plt.contourf(xx, yy, Z, levels=[0, Z.max()], colors="palevioletred")
 
 s = 40
@@ -21,7 +21,7 @@ plt.axis("tight")
 plt.xlim((-5, 5))
 plt.ylim((-5, 5))
 plt.legend(
-    [a.collections[0], b1, b2, c],
+    [Line2D([], [], color="darkred", linewidth=2), b1, b2, c],
     [
         "learned frontier",
         "training observations",
@@ -29,10 +29,10 @@ plt.legend(
         "new abnormal observations",
     ],
     loc="upper left",
-    prop=matplotlib.font_manager.FontProperties(size=11),
+    fontsize=11,
 )
 plt.xlabel(
-    "error train: %d/200 ; errors novel regular: %d/40 ; errors novel abnormal: %d/40"
+    "error train: %d/200 ; errors novel regular: %d/40 ; errors novel abnormal: %d/20"
     % (n_error_train, n_error_test, n_error_outliers)
 )
 plt.show()

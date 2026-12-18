@@ -23,7 +23,7 @@ git checkout -b feature-branch-A
 
 ```shell
 echo "hello,world" >> file2.txt
-git add.
+git add .
 git commit -m "fix file2.txt"
 ```
 

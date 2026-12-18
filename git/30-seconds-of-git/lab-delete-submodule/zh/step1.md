@@ -16,7 +16,7 @@
    ```
 3. 运行以下命令删除 `sha1collisiondetection` 子模块的目录：
    ```
-   rm -rf.git/modules/sha1collisiondetection
+   rm -rf .git/modules/sha1collisiondetection
    ```
 4. 运行以下命令删除 `sha1collisiondetection` 子模块的工作树：
    ```

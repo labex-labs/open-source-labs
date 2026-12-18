@@ -14,7 +14,7 @@
 Упс! Это не то, что вы хотели. Исправьте это так, чтобы переменная `symbols` содержала значение `'AAPL,IBM,MSFT,YHOO,SCO,GOOG'`.
 
 ```python
->>> symbols =?
+>>> symbols = ?
 >>> symbols
 'AAPL,IBM,MSFT,YHOO,SCO,GOOG'
 >>>
@@ -23,7 +23,7 @@
 Добавьте `'HPQ'` в начало строки:
 
 ```python
->>> symbols =?
+>>> symbols = ?
 >>> symbols
 'HPQ,AAPL,IBM,MSFT,YHOO,SCO,GOOG'
 >>>

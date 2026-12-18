@@ -5,7 +5,7 @@ Instanzen und Klassen sind miteinander verknüpft. Das Attribut `__class__` verw
 ```python
 >>> s = Stock('GOOG', 100, 490.1)
 >>> s.__dict__
-{ 'name': 'GOOG','shares': 100, 'price': 490.1 }
+{ 'name': 'GOOG', 'shares': 100, 'price': 490.1 }
 >>> s.__class__
 <class '__main__.Stock'>
 >>>

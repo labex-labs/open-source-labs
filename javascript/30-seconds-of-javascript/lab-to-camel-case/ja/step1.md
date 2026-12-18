@@ -30,10 +30,10 @@ const toCamelCase = (str) => {
 以下は、`toCamelCase` 関数の使い方のいくつかの例です。
 
 ```js
-toCamelCase("some_database_field_name"); //'someDatabaseFieldName'
+toCamelCase("some_database_field_name"); // 'someDatabaseFieldName'
 toCamelCase("Some label that needs to be camelized");
-//'someLabelThatNeedsToBeCamelized'
-toCamelCase("some-javascript-property"); //'someJavascriptProperty'
+// 'someLabelThatNeedsToBeCamelized'
+toCamelCase("some-javascript-property"); // 'someJavascriptProperty'
 toCamelCase("some-mixed_string with spaces_underscores-and-hyphens");
-//'someMixedStringWithSpacesUnderscoresAndHyphens'
+// 'someMixedStringWithSpacesUnderscoresAndHyphens'
 ```

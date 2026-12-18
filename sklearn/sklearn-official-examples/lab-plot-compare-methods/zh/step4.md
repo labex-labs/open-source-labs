@@ -1,6 +1,6 @@
 # 多维缩放
 
-多维缩放（Multidimensional scaling，MDS）旨在寻找数据的低维表示，其中的距离能很好地反映原始高维空间中的距离。
+本步骤将运行多维缩放（MDS），它尝试保留点与点之间的成对距离。迭代次数上限会限制计算量，也可能使算法在收敛前停止。
 
 ```python
 md_scaling = manifold.MDS(

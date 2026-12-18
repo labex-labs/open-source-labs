@@ -4,7 +4,7 @@
 
 ```rust
 io::stdin()
- .read_line(&mut guess)
+    .read_line(&mut guess)
 ```
 
 如果我们在程序开头没有使用 `use std::io;` 导入 `io` 库，我们仍然可以通过将这个函数调用写成 `std::io::stdin` 来使用该函数。`stdin` 函数返回一个 `std::io::Stdin` 的实例，`std::io::Stdin` 是一种表示终端标准输入句柄的类型。

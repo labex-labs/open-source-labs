@@ -4,7 +4,7 @@ Si conviertes un diccionario en una lista, obtendrás todas sus claves:
 
 ```python
 >>> list(d)
-['name','shares', 'price', 'date', 'account']
+['name', 'shares', 'price', 'date', 'account']
 >>>
 ```
 
@@ -41,7 +41,7 @@ También puedes obtener todas las claves usando el método `keys()`:
 ```python
 >>> keys = d.keys()
 >>> keys
-dict_keys(['name','shares', 'price', 'date', 'account'])
+dict_keys(['name', 'shares', 'price', 'date', 'account'])
 >>>
 ```
 
@@ -52,7 +52,7 @@ Este es una superposición sobre el diccionario original que siempre te da las c
 ```python
 >>> del d['account']
 >>> keys
-dict_keys(['name','shares', 'price', 'date'])
+dict_keys(['name', 'shares', 'price', 'date'])
 >>>
 ```
 
@@ -81,6 +81,6 @@ Si tienes tuplas como `items`, puedes crear un diccionario usando la función `d
 dict_items([('name', 'AA'), ('shares', 75), ('price', 32.2), ('date', (6, 11, 2007))])
 >>> d = dict(items)
 >>> d
-{'name': 'AA','shares': 75, 'price':32.2, 'date': (6, 11, 2007)}
+{'name': 'AA', 'shares': 75, 'price':32.2, 'date': (6, 11, 2007)}
 >>>
 ```

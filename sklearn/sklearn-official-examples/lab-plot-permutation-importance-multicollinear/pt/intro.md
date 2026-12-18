@@ -1,6 +1,6 @@
 # Introdução
 
-Este laboratório demonstra como usar a importância de permutação no conjunto de dados de câncer de mama de Wisconsin usando a função `permutation_importance` de `sklearn.inspection`. O Classificador Floresta Aleatória é usado para classificar os dados e calcular sua precisão em um conjunto de teste. Também mostraremos como lidar com a multicolinearidade nas características usando agrupamento hierárquico.
+Este laboratório demonstra como usar a importância de permutação no conjunto de dados de câncer de mama de Wisconsin usando a função `permutation_importance` de `sklearn.inspection`. O Classificador Floresta Aleatória é usado para classificar os dados e calcular sua acurácia em um conjunto de teste. Também mostraremos como lidar com a multicolinearidade nas características usando agrupamento hierárquico.
 
 ## Dicas da Máquina Virtual
 

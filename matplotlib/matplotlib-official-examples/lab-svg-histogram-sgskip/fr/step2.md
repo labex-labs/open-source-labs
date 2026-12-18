@@ -49,7 +49,7 @@ function toggle(oid, attribute, values) {
     var obj = document.getElementById(oid);
     var a = obj.style[attribute];
 
-    a = (a == values[0] || a == "")? values[1] : values[0];
+    a = (a == values[0] || a == "") ? values[1] : values[0];
     obj.style[attribute] = a;
     }
 

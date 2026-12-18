@@ -1,5 +1,5 @@
 # Introdução
 
-Neste laboratório, aprendemos que, ao escrever funções em Rust que recebem um closure como parâmetro de entrada, o tipo completo do closure deve ser anotado usando um dos `traits`: `Fn`, `FnMut` ou `FnOnce`, que determinam como o closure utiliza o valor capturado, seja por referência, referência mutável ou valor. O compilador captura as variáveis da maneira menos restritiva possível com base no trait escolhido para o closure.
+Neste laboratório, você escreverá três funções Rust que recebem closures como argumentos. Cada função especifica o que precisa fazer com seu argumento, e o compilador infere o tipo concreto de cada closure.
 
-> **Nota:** Se o laboratório não especificar um nome de arquivo, você pode usar qualquer nome de arquivo que desejar. Por exemplo, você pode usar `main.rs`, compilar e executar com `rustc main.rs && ./main`.
+> **Nota:** Se o laboratório não especificar um nome de arquivo, você pode escolher qualquer nome. Por exemplo, use `main.rs` e compile e execute o programa com `rustc main.rs && ./main`.

@@ -5,7 +5,7 @@
 ```python
 >>> s = {
     'name': 'IBM',
-   'shares': 100,
+    'shares': 100,
     'price': 91.1
 }
 >>> '{name:>10s} {shares:10d} {price:10.2f}'.format_map(s)

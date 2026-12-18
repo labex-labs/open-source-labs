@@ -4,11 +4,11 @@ Recuerda cómo la función `dict()` puede crear fácilmente un diccionario si ti
 
 ```python
 >>> headers
-['name','shares', 'price']
+['name', 'shares', 'price']
 >>> converted
 ['AA', 100, 32.2]
 >>> dict(zip(headers, converted))
-{'price': 32.2, 'name': 'AA','shares': 100}
+{'price': 32.2, 'name': 'AA', 'shares': 100}
 >>>
 ```
 
@@ -16,6 +16,6 @@ Por supuesto, si estás versado en comprensiones de listas, puedes hacer toda la
 
 ```python
 >>> { name: func(val) for name, func, val in zip(headers, types, row) }
-{'price': 32.2, 'name': 'AA','shares': 100}
+{'price': 32.2, 'name': 'AA', 'shares': 100}
 >>>
 ```

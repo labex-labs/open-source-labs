@@ -7,7 +7,7 @@ La réponse est d'ajouter des espaces de noms à votre configuration d'URL. Dans
 ```python
 from django.urls import path
 
-from. import views
+from . import views
 
 app_name = "polls"
 urlpatterns = [

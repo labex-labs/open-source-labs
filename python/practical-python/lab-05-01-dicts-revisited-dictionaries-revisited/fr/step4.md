@@ -21,7 +21,7 @@ Le dictionnaire se trouve dans `Stock.__dict__`.
 ```python
 {
     'cost': <function>,
-   'sell': <function>,
+    'sell': <function>,
     '__init__': <function>
 }
 ```

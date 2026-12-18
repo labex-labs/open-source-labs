@@ -25,7 +25,7 @@ def confidence_ellipse(x, y, ax, n_std=3.0, facecolor='none', **kwargs):
     -------
     matplotlib.patches.Ellipse
     """
-    if x.size!= y.size:
+    if x.size != y.size:
         raise ValueError("x and y must be the same size")
 
     cov = np.cov(x, y)
@@ -43,14 +43,14 @@ def confidence_ellipse(x, y, ax, n_std=3.0, facecolor='none', **kwargs):
     scale_x = np.sqrt(cov[0, 0]) * n_std
     mean_x = np.mean(x)
 
-    # calculating the standard deviation of y...
+    # calculating the standard deviation of y ...
     scale_y = np.sqrt(cov[1, 1]) * n_std
     mean_y = np.mean(y)
 
     transf = transforms.Affine2D() \
-       .rotate_deg(45) \
-       .scale(scale_x, scale_y) \
-       .translate(mean_x, mean_y)
+        .rotate_deg(45) \
+        .scale(scale_x, scale_y) \
+        .translate(mean_x, mean_y)
 
     ellipse.set_transform(transf + ax.transData)
     return ax.add_patch(ellipse)

@@ -5,7 +5,7 @@ Cuando se hace clic en un punto del diagrama de dispersión, queremos graficar l
 ```python
 def onpick(event):
 
-    if event.artist!= line:
+    if event.artist != line:
         return
 
     N = len(event.ind)
@@ -15,7 +15,7 @@ def onpick(event):
     figi, axs = plt.subplots(N, squeeze=False)
     for ax, dataind in zip(axs.flat, event.ind):
         ax.plot(X[dataind])
-        ax.text(.05,.9, f'mu={xs[dataind]:1.3f}\nsigma={ys[dataind]:1.3f}',
+        ax.text(.05, .9, f'mu={xs[dataind]:1.3f}\nsigma={ys[dataind]:1.3f}',
                 transform=ax.transAxes, va='top')
         ax.set_ylim(-0.5, 1.5)
     figi.show()

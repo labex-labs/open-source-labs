@@ -9,7 +9,7 @@ Para resolver este problema, puedes seguir los siguientes pasos:
 
 ```python
 def has_duplicates(lst):
-  return len(lst)!= len(set(lst))
+  return len(lst) != len(set(lst))
 ```
 
 ```python

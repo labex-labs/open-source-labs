@@ -14,7 +14,7 @@ extent = (0, 25, 0, 25)
 
 # Plot both images
 fig, ax = plt.subplot_mosaic([
-    ['hopper','mri']
+    ['hopper', 'mri']
 ], figsize=(7, 3.5))
 
 ax['hopper'].imshow(image)

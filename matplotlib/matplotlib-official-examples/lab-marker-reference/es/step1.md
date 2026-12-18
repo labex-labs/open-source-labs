@@ -4,7 +4,7 @@ Los marcadores sin relleno son de un solo color. El siguiente código demuestra 
 
 ```python
 unfilled_markers = [m for m, func in Line2D.markers.items()
-                    if func!= 'nothing' and m not in Line2D.filled_markers]
+                    if func != 'nothing' and m not in Line2D.filled_markers]
 
 for ax, markers in zip(axs, split_list(unfilled_markers)):
     for y, marker in enumerate(markers):

@@ -13,7 +13,7 @@ def get_adjacency_matrix(redirects_filename, page_links_filename, limit=None):
     links = list()
     for l, line in enumerate(BZ2File(page_links_filename)):
         split = line.split()
-        if len(split)!= 4:
+        if len(split) != 4:
             print("ignoring malformed line: " + line)
             continue
         i = index(redirects, index_map, short_name(split[0]))

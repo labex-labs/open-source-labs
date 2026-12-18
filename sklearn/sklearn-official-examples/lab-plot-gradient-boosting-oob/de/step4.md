@@ -1,15 +1,11 @@
-# Besten Iterationszähler für Testdaten berechnen
+# Ausgewähltes Modell auf dem Testsatz bewerten
 
-Wir können auch den besten Iterationszähler für die Testdaten berechnen. Wir werden die negative Log-Loss-Funktion für jede Anzahl an Iterationen auf den Testdaten berechnen.
+In diesem Schritt passen Sie mit der gewählten Anzahl von Stufen ein neues Modell anhand aller Trainingsdaten an. Bewerten Sie es einmal mit den zurückgehaltenen Testdaten. Halten Sie diesen Score von der Modellauswahl getrennt.
 
 ```python
-from sklearn.metrics import log_loss
-import matplotlib.pyplot as plt
-
-test_scores = []
-for i, y_pred in enumerate(clf.staged_predict_proba(X)):
-    score = log_loss(y, y_pred)
-    test_scores.append(score)
-
-best_n_estimators = np.argmin(test_scores) + 1
+selected = dict(params, n_estimators=best_n_estimators)
+final_model = GradientBoostingClassifier(**selected)
+final_model.fit(X_train, y_train)
+test_loss = log_loss(y_test, final_model.predict_proba(X_test))
+print("Test log loss:", round(test_loss, 3))
 ```

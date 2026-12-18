@@ -37,7 +37,7 @@ const data = [
 ];
 
 reducedFilter(data, ["id", "name"], (item) => item.age > 24);
-// Output: [{ id: 2, name:'mike'}]
+// Output: [{ id: 2, name: 'mike'}]
 ```
 
 Для начала практики программирования откройте Терминал/SSH и введите `node`.

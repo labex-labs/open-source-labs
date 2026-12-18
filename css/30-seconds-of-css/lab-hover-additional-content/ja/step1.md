@@ -56,7 +56,7 @@ VM 内には既に`index.html`と`style.css`が用意されています。
   font-size: 20px;
 }
 
-.card.focus-content {
+.card .focus-content {
   display: block;
   padding: 8px 12px;
 }

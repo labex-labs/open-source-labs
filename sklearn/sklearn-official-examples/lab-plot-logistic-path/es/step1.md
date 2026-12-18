@@ -9,8 +9,8 @@ iris = datasets.load_iris()
 X = iris.data
 y = iris.target
 
-X = X[y!= 2] # Use only first two features for binary classification
-y = y[y!= 2]
+X = X[y != 2] # Use only first two features for binary classification
+y = y[y != 2]
 
 X /= X.max() # Normalize X to speed-up convergence
 ```

@@ -10,7 +10,7 @@ pcm = ax[0].pcolormesh(X, Y, Z,
                                               vmin=-gain, vmax=gain, base=10),
                        **shadeopts)
 fig.colorbar(pcm, ax=ax[0], extend='both')
-ax[0].text(-2.5, 1.5,'symlog')
+ax[0].text(-2.5, 1.5, 'symlog')
 
 pcm = ax[1].pcolormesh(X, Y, Z, vmin=-gain, vmax=gain,
                        **shadeopts)

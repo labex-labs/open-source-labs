@@ -4,10 +4,10 @@
   "alias": "sklearn-sklearn-official-examples-lab-plot-gradient-boosting-oob-49151",
   "type": "lab",
   "title": "Gradient Boosting Out-of-Bag Estimates",
-  "description": "This lab will guide you through implementing a Gradient Boosting Classifier with out-of-bag (OOB) estimates using the scikit-learn library in Python. OOB estimates are an alternative to cross-validation estimates and can be computed on-the-fly without the need for repeated model fitting. This lab will cover the following steps:",
+  "description": "Compare out-of-bag loss and five-fold validation for gradient boosting, then score the selected model on held-out data.",
   "meta": {
     "title": "Gradient Boosting with Out-of-Bag Estimates",
-    "description": "Learn how to implement a Gradient Boosting Classifier with out-of-bag estimates using scikit-learn in Python.",
+    "description": "Compare out-of-bag loss and five-fold validation for gradient boosting, then score the selected model on held-out data.",
     "keywords": "machine learning, out of bag estimates, gradient boosting, python, scikit learn, scikit-learn, scikit-learn playground"
   },
   "difficulty": "Beginner",
@@ -27,7 +27,10 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/modules_imports",
+          "python/unpacking"
+        ]
       },
       {
         "title": "Fit Classifier with OOB Estimates",
@@ -40,6 +43,8 @@
           }
         ],
         "skills_v2": [
+          "python/dictionaries",
+          "python/keyword_arguments",
           "python/attributes_methods"
         ]
       },
@@ -53,10 +58,14 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/loops",
+          "python/comprehensions",
+          "python/attributes_methods"
+        ]
       },
       {
-        "title": "Compute Best Number of Iterations for Test Data",
+        "title": "Evaluate the Selected Model on the Test Set",
         "text": "en/step4.md",
         "verify": [
           {
@@ -65,7 +74,11 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/dictionaries",
+          "python/keyword_arguments",
+          "python/attributes_methods"
+        ]
       },
       {
         "title": "Plot the Results",
@@ -77,7 +90,10 @@
             "hint": "This step has no verification at the moment"
           }
         ],
-        "skills_v2": []
+        "skills_v2": [
+          "python/attributes_methods",
+          "python/keyword_arguments"
+        ]
       }
     ],
     "intro": {
@@ -111,14 +127,18 @@
   "i18n": [
     {
       "lang": "zh",
-      "title": "梯度提升袋外估计",
-      "description": "本实验将指导你使用 Python 中的 scikit-learn 库实现一个带有袋外（OOB）估计的梯度提升分类器。袋外估计是交叉验证估计的一种替代方法，无需重复模型拟合即可即时计算。本实验将涵盖以下步骤：",
+      "title": "梯度提升的袋外估计",
+      "description": "比较梯度提升模型的袋外损失和五折交叉验证结果，再在保留的测试数据上评估选定模型。",
       "meta": {
         "title": "带袋外估计的梯度提升",
-        "description": "学习如何使用 Python 中的 scikit-learn 实现一个带有袋外估计的梯度提升分类器。",
-        "keywords": "机器学习，袋外估计，梯度提升，Python, scikit learn, scikit-learn, scikit-learn 游乐场"
+        "description": "比较梯度提升模型的袋外损失和五折交叉验证结果，再在保留的测试数据上评估选定模型。",
+        "keywords": "机器学习, 袋外估计, 梯度提升, Python, scikit-learn"
       },
       "details": {
+        "intro": {
+          "title": "介绍",
+          "text": "zh/intro.md"
+        },
         "steps": [
           {
             "title": "生成数据",
@@ -132,7 +152,7 @@
             ]
           },
           {
-            "title": "使用袋外估计拟合分类器",
+            "title": "使用 OOB 估计拟合分类器",
             "text": "zh/step2.md",
             "verify": [
               {
@@ -154,7 +174,7 @@
             ]
           },
           {
-            "title": "计算测试数据的最佳迭代次数",
+            "title": "在测试集上评估选定的模型",
             "text": "zh/step4.md",
             "verify": [
               {
@@ -176,24 +196,20 @@
             ]
           }
         ],
-        "intro": {
-          "text": "zh/intro.md",
-          "title": "介绍"
-        },
         "finish": {
-          "text": "zh/finish.md",
-          "title": "总结"
+          "title": "总结",
+          "text": "zh/finish.md"
         }
       }
     },
     {
       "lang": "es",
-      "title": "Estimaciones out-of-bag del Gradient Boosting",
-      "description": "Este laboratorio te guiará a través de la implementación de un clasificador de Gradient Boosting con estimaciones out-of-bag (OOB) utilizando la biblioteca scikit-learn en Python. Las estimaciones OOB son una alternativa a las estimaciones de validación cruzada y se pueden calcular en tiempo real sin la necesidad de ajustar el modelo repetidamente. Este laboratorio cubrirá los siguientes pasos:",
+      "title": "Estimaciones out-of-bag para Gradient Boosting",
+      "description": "Compara la pérdida out-of-bag y la validación de cinco pliegues para Gradient Boosting, y evalúa después el modelo seleccionado con datos reservados.",
       "meta": {
-        "title": "Gradient Boosting con Estimaciones out-of-bag",
-        "description": "Aprende cómo implementar un clasificador de Gradient Boosting con estimaciones out-of-bag utilizando scikit-learn en Python.",
-        "keywords": "aprendizaje automático, estimaciones out-of-bag, gradient boosting, python, scikit learn, scikit-learn, playground de scikit-learn"
+        "title": "Gradient Boosting con estimaciones out-of-bag",
+        "description": "Compara la pérdida out-of-bag y la validación cruzada para seleccionar el número de etapas de Gradient Boosting; después, evalúa el modelo con un conjunto de prueba reservado.",
+        "keywords": "aprendizaje automático, estimaciones out-of-bag, Gradient Boosting, Python, scikit-learn"
       },
       "details": {
         "steps": [
@@ -209,7 +225,7 @@
             ]
           },
           {
-            "title": "Ajustar el clasificador con estimaciones OOB",
+            "title": "Ajustar un clasificador con estimaciones OOB",
             "text": "es/step2.md",
             "verify": [
               {
@@ -220,7 +236,7 @@
             ]
           },
           {
-            "title": "Estimar el mejor número de iteraciones utilizando validación cruzada",
+            "title": "Estimar el mejor número de iteraciones mediante validación cruzada",
             "text": "es/step3.md",
             "verify": [
               {
@@ -231,7 +247,7 @@
             ]
           },
           {
-            "title": "Calcular el mejor número de iteraciones para los datos de prueba",
+            "title": "Evaluar el modelo seleccionado en el conjunto de prueba",
             "text": "es/step4.md",
             "verify": [
               {
@@ -265,17 +281,21 @@
     },
     {
       "lang": "fr",
-      "title": "Estimations hors-bag pour la Gradient Boosting",
-      "description": "Ce laboratoire vous guidera dans la mise en œuvre d'un classifieur Gradient Boosting avec des estimations hors-bag (OOB) à l'aide de la bibliothèque scikit-learn en Python. Les estimations OOB sont une alternative aux estimations de validation croisée et peuvent être calculées en direct sans avoir besoin de refit répété du modèle. Ce laboratoire couvrira les étapes suivantes :",
+      "title": "Estimations hors sac du gradient boosting",
+      "description": "Comparez la perte hors sac et la validation croisée à cinq plis pour le gradient boosting, puis évaluez le modèle sélectionné sur des données mises de côté.",
       "meta": {
-        "title": "Gradient Boosting avec Estimations Hors-Bag",
-        "description": "Apprenez à implémenter un classifieur Gradient Boosting avec des estimations hors-bag à l'aide de scikit-learn en Python.",
-        "keywords": "apprentissage automatique, estimations hors-bag, gradient boosting, python, scikit learn, scikit-learn, terrain de jeux scikit-learn"
+        "title": "Gradient boosting avec estimations hors sac",
+        "description": "Comparez la perte hors sac et la validation croisée à cinq plis pour le gradient boosting, puis évaluez le modèle sélectionné sur des données mises de côté.",
+        "keywords": "apprentissage automatique, estimations hors sac, gradient boosting, Python, scikit-learn"
       },
       "details": {
+        "intro": {
+          "title": "Introduction",
+          "text": "fr/intro.md"
+        },
         "steps": [
           {
-            "title": "Générer des données",
+            "title": "Générer les données",
             "text": "fr/step1.md",
             "verify": [
               {
@@ -286,7 +306,7 @@
             ]
           },
           {
-            "title": "Ajuster le classifieur avec des estimations hors-bag",
+            "title": "Ajuster le classifieur avec les estimations OOB",
             "text": "fr/step2.md",
             "verify": [
               {
@@ -297,7 +317,7 @@
             ]
           },
           {
-            "title": "Estimer le meilleur nombre d'itérations à l'aide de la validation croisée",
+            "title": "Estimer le meilleur nombre d'étapes par validation croisée",
             "text": "fr/step3.md",
             "verify": [
               {
@@ -308,7 +328,7 @@
             ]
           },
           {
-            "title": "Calculer le meilleur nombre d'itérations pour les données de test",
+            "title": "Évaluer le modèle sélectionné sur le jeu de test",
             "text": "fr/step4.md",
             "verify": [
               {
@@ -330,101 +350,97 @@
             ]
           }
         ],
-        "intro": {
-          "text": "fr/intro.md",
-          "title": "Introduction"
-        },
         "finish": {
-          "text": "fr/finish.md",
-          "title": "Résumé"
+          "title": "Résumé",
+          "text": "fr/finish.md"
         }
       }
     },
     {
       "lang": "de",
-      "title": "Gradient Boosting Out-of-Bag-Schätzungen",
-      "description": "In diesem Lab wird Ihnen die Implementierung eines Gradient Boosting Classifiers mit Out-of-Bag-(OOB)-Schätzungen mithilbe der scikit-learn-Bibliothek in Python gezeigt. OOB-Schätzungen sind eine Alternative zu Kreuzvalidierungsschätzungen und können sofort berechnet werden, ohne dass wiederholtes Anpassen des Modells erforderlich ist. In diesem Lab werden die folgenden Schritte behandelt:",
+      "title": "Out-of-Bag-Schätzungen bei Gradient Boosting",
+      "description": "Vergleiche den Out-of-Bag-Verlust und eine fünfteilige Kreuzvalidierung für Gradient Boosting und bewerte das ausgewählte Modell anschließend anhand zurückgehaltener Testdaten.",
       "meta": {
         "title": "Gradient Boosting mit Out-of-Bag-Schätzungen",
-        "description": "Lernen Sie, wie Sie einen Gradient Boosting Classifier mit Out-of-Bag-Schätzungen mithilfe von scikit-learn in Python implementieren.",
-        "keywords": "Maschinelles Lernen, Out-of-Bag-Schätzungen, Gradient Boosting, Python, scikit learn, scikit-learn, scikit-learn-Spielfeld"
+        "description": "Vergleiche den Out-of-Bag-Verlust und eine fünfteilige Kreuzvalidierung für Gradient Boosting und bewerte das ausgewählte Modell anschließend anhand zurückgehaltener Testdaten.",
+        "keywords": "maschinelles Lernen, Out-of-Bag-Schätzungen, Gradient Boosting, Python, scikit-learn"
       },
       "details": {
+        "intro": {
+          "title": "Einführung",
+          "text": "de/intro.md"
+        },
         "steps": [
           {
             "title": "Daten generieren",
             "text": "de/step1.md",
             "verify": [
               {
-                "name": "Dieser Schritt hat momentan keine Verifizierung",
+                "name": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet",
                 "file": "verify1-1.sh",
-                "hint": "Dieser Schritt hat momentan keine Verifizierung"
+                "hint": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet"
               }
             ]
           },
           {
-            "title": "Classifier mit OOB-Schätzungen anpassen",
+            "title": "Klassifikator mit OOB-Schätzungen anpassen",
             "text": "de/step2.md",
             "verify": [
               {
-                "name": "Dieser Schritt hat momentan keine Verifizierung",
+                "name": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet",
                 "file": "verify2-1.sh",
-                "hint": "Dieser Schritt hat momentan keine Verifizierung"
+                "hint": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet"
               }
             ]
           },
           {
-            "title": "Den besten Iterationszähler mithilfe der Kreuzvalidierung abschätzen",
+            "title": "Beste Anzahl der Boosting-Stufen per Kreuzvalidierung schätzen",
             "text": "de/step3.md",
             "verify": [
               {
-                "name": "Dieser Schritt hat momentan keine Verifizierung",
+                "name": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet",
                 "file": "verify3-1.sh",
-                "hint": "Dieser Schritt hat momentan keine Verifizierung"
+                "hint": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet"
               }
             ]
           },
           {
-            "title": "Den besten Iterationszähler für die Testdaten berechnen",
+            "title": "Ausgewähltes Modell auf dem Testsatz bewerten",
             "text": "de/step4.md",
             "verify": [
               {
-                "name": "Dieser Schritt hat momentan keine Verifizierung",
+                "name": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet",
                 "file": "verify4-1.sh",
-                "hint": "Dieser Schritt hat momentan keine Verifizierung"
+                "hint": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet"
               }
             ]
           },
           {
-            "title": "Die Ergebnisse grafisch darstellen",
+            "title": "Ergebnisse darstellen",
             "text": "de/step5.md",
             "verify": [
               {
-                "name": "Dieser Schritt hat momentan keine Verifizierung",
+                "name": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet",
                 "file": "verify5-1.sh",
-                "hint": "Dieser Schritt hat momentan keine Verifizierung"
+                "hint": "Für diesen Schritt ist derzeit keine automatische Prüfung eingerichtet"
               }
             ]
           }
         ],
-        "intro": {
-          "text": "de/intro.md",
-          "title": "Einführung"
-        },
         "finish": {
-          "text": "de/finish.md",
-          "title": "Zusammenfassung"
+          "title": "Zusammenfassung",
+          "text": "de/finish.md"
         }
       }
     },
     {
       "lang": "ja",
-      "title": "勾配ブースティングのバグ外推定",
-      "description": "この実験では、Python の scikit - learn ライブラリを使って、バグ外（OOB）推定付きの勾配ブースティング分類器を実装する方法を学びます。OOB 推定は交差検証推定の代替手段であり、繰り返しモデル適合を必要とせずに即座に計算できます。この実験では、以下の手順を扱います。",
+      "title": "勾配ブースティングのOOB推定",
+      "description": "勾配ブースティングにおける袋外損失と5分割交差検証を比較し、選択したモデルを保留データで評価します。",
       "meta": {
-        "title": "バグ外推定付きの勾配ブースティング",
-        "description": "Python の scikit - learn を使って、バグ外推定付きの勾配ブースティング分類器を実装する方法を学びましょう。",
-        "keywords": "機械学習，バグ外推定，勾配ブースティング，Python, scikit learn, scikit - learn, scikit - learn playground"
+        "title": "袋外推定を用いた勾配ブースティング",
+        "description": "勾配ブースティングの袋外損失と5分割交差検証を比較して段階数を選び、保留したテストデータでモデルを評価します。",
+        "keywords": "機械学習, 袋外推定, OOB, 勾配ブースティング, scikit-learn, Python, 交差検証"
       },
       "details": {
         "steps": [
@@ -433,20 +449,20 @@
             "text": "ja/step1.md",
             "verify": [
               {
-                "name": "このステップには現在検証はありません",
+                "name": "このステップには現在、検証はありません",
                 "file": "verify1-1.sh",
-                "hint": "このステップには現在検証はありません"
+                "hint": "このステップには現在、検証はありません"
               }
             ]
           },
           {
-            "title": "OOB 推定付きの分類器を適合させる",
+            "title": "OOB 推定付きの分類器を学習させる",
             "text": "ja/step2.md",
             "verify": [
               {
-                "name": "このステップには現在検証はありません",
+                "name": "このステップには現在、検証はありません",
                 "file": "verify2-1.sh",
-                "hint": "このステップには現在検証はありません"
+                "hint": "このステップには現在、検証はありません"
               }
             ]
           },
@@ -455,20 +471,20 @@
             "text": "ja/step3.md",
             "verify": [
               {
-                "name": "このステップには現在検証はありません",
+                "name": "このステップには現在、検証はありません",
                 "file": "verify3-1.sh",
-                "hint": "このステップには現在検証はありません"
+                "hint": "このステップには現在、検証はありません"
               }
             ]
           },
           {
-            "title": "テストデータの最適な反復回数を計算する",
+            "title": "選択したモデルをテストセットで評価する",
             "text": "ja/step4.md",
             "verify": [
               {
-                "name": "このステップには現在検証はありません",
+                "name": "このステップには現在、検証はありません",
                 "file": "verify4-1.sh",
-                "hint": "このステップには現在検証はありません"
+                "hint": "このステップには現在、検証はありません"
               }
             ]
           },
@@ -477,9 +493,9 @@
             "text": "ja/step5.md",
             "verify": [
               {
-                "name": "このステップには現在検証はありません",
+                "name": "このステップには現在、検証はありません",
                 "file": "verify5-1.sh",
-                "hint": "このステップには現在検証はありません"
+                "hint": "このステップには現在、検証はありません"
               }
             ]
           }
@@ -496,75 +512,75 @@
     },
     {
       "lang": "ru",
-      "title": "Оценки вне пакета для градиентного бустинга",
-      "description": "В этом практическом занятии вы научитесь реализовывать классификатор градиентного бустинга с оценками вне пакета (OOB) с использованием библиотеки scikit-learn в Python. Оценки вне пакета - это альтернатива оценкам кросс-валидации и могут быть вычислены в режиме реального времени без необходимости повторного подгонки модели. В этом практическом занятии будут рассмотрены следующие шаги:",
+      "title": "Оценки OOB для градиентного бустинга",
+      "description": "Обучите классификатор градиентного бустинга на синтетических данных и сравните оценку ошибки OOB с кросс-валидацией, не используя тестовую выборку при выборе числа этапов.",
       "meta": {
-        "title": "Градиентный бустинг с оценками вне пакета",
-        "description": "Изучите, как реализовать классификатор градиентного бустинга с оценками вне пакета с использованием scikit-learn в Python.",
-        "keywords": "машинное обучение, оценки вне пакета, градиентный бустинг, python, scikit learn, scikit-learn, scikit-learn playground"
+        "title": "Градиентный бустинг: оценки OOB и кросс-валидация",
+        "description": "Изучите оценки out-of-bag и стратифицированную кросс-валидацию для выбора числа этапов градиентного бустинга, а затем оцените модель на отложенной тестовой выборке.",
+        "keywords": "машинное обучение, оценки OOB, out-of-bag, градиентный бустинг, кросс-валидация, log loss, scikit-learn, Python"
       },
       "details": {
-        "steps": [
-          {
-            "title": "Сгенерировать данные",
-            "text": "ru/step1.md",
-            "verify": [
-              {
-                "name": "На данный момент эта стадия не имеет проверки",
-                "file": "verify1-1.sh",
-                "hint": "На данный момент эта стадия не имеет проверки"
-              }
-            ]
-          },
-          {
-            "title": "Настроить классификатор с оценками вне пакета",
-            "text": "ru/step2.md",
-            "verify": [
-              {
-                "name": "На данный момент эта стадия не имеет проверки",
-                "file": "verify2-1.sh",
-                "hint": "На данный момент эта стадия не имеет проверки"
-              }
-            ]
-          },
-          {
-            "title": "Оценить оптимальное число итераций с использованием кросс-валидации",
-            "text": "ru/step3.md",
-            "verify": [
-              {
-                "name": "На данный момент эта стадия не имеет проверки",
-                "file": "verify3-1.sh",
-                "hint": "На данный момент эта стадия не имеет проверки"
-              }
-            ]
-          },
-          {
-            "title": "Вычислить оптимальное число итераций для тестовых данных",
-            "text": "ru/step4.md",
-            "verify": [
-              {
-                "name": "На данный момент эта стадия не имеет проверки",
-                "file": "verify4-1.sh",
-                "hint": "На данный момент эта стадия не имеет проверки"
-              }
-            ]
-          },
-          {
-            "title": "Построить результаты",
-            "text": "ru/step5.md",
-            "verify": [
-              {
-                "name": "На данный момент эта стадия не имеет проверки",
-                "file": "verify5-1.sh",
-                "hint": "На данный момент эта стадия не имеет проверки"
-              }
-            ]
-          }
-        ],
         "intro": {
           "text": "ru/intro.md",
           "title": "Введение"
         },
+        "steps": [
+          {
+            "title": "Генерация данных",
+            "text": "ru/step1.md",
+            "verify": [
+              {
+                "name": "На данный момент для этого шага нет проверки",
+                "file": "verify1-1.sh",
+                "hint": "На данный момент для этого шага нет проверки"
+              }
+            ]
+          },
+          {
+            "title": "Обучение классификатора с оценками OOB",
+            "text": "ru/step2.md",
+            "verify": [
+              {
+                "name": "На данный момент для этого шага нет проверки",
+                "file": "verify2-1.sh",
+                "hint": "На данный момент для этого шага нет проверки"
+              }
+            ]
+          },
+          {
+            "title": "Выбор оптимального числа этапов с помощью кросс-валидации",
+            "text": "ru/step3.md",
+            "verify": [
+              {
+                "name": "На данный момент для этого шага нет проверки",
+                "file": "verify3-1.sh",
+                "hint": "На данный момент для этого шага нет проверки"
+              }
+            ]
+          },
+          {
+            "title": "Оценка выбранной модели на тестовой выборке",
+            "text": "ru/step4.md",
+            "verify": [
+              {
+                "name": "На данный момент для этого шага нет проверки",
+                "file": "verify4-1.sh",
+                "hint": "На данный момент для этого шага нет проверки"
+              }
+            ]
+          },
+          {
+            "title": "Построение графиков результатов",
+            "text": "ru/step5.md",
+            "verify": [
+              {
+                "name": "На данный момент для этого шага нет проверки",
+                "file": "verify5-1.sh",
+                "hint": "На данный момент для этого шага нет проверки"
+              }
+            ]
+          }
+        ],
         "finish": {
           "text": "ru/finish.md",
           "title": "Резюме"
@@ -573,14 +589,18 @@
     },
     {
       "lang": "ko",
-      "title": "Gradient Boosting Out-of-Bag 추정",
-      "description": "이 실습에서는 scikit-learn 라이브러리를 사용하여 Python 으로 Gradient Boosting 분류기를 Out-of-Bag (OOB) 추정과 함께 구현하는 방법을 안내합니다. OOB 추정은 교차 검증 추정의 대안이며, 반복적인 모델 적합 없이 실시간으로 계산할 수 있습니다. 이 실습에서는 다음 단계를 다룹니다:",
+      "title": "그래디언트 부스팅의 OOB 추정",
+      "description": "합성 데이터로 그래디언트 부스팅 분류기를 학습하고, OOB 손실과 학습 세트 교차 검증으로 선택한 단계 수를 별도 테스트 세트에서 평가합니다.",
       "meta": {
-        "title": "Out-of-Bag 추정을 활용한 Gradient Boosting",
-        "description": "Python 의 scikit-learn 을 사용하여 Out-of-Bag 추정을 활용한 Gradient Boosting 분류기를 구현하는 방법을 배우세요.",
-        "keywords": "머신러닝, Out-of-Bag 추정, Gradient Boosting, 파이썬, scikit-learn, scikit-learn 실습, Gradient Boosting 알고리즘"
+        "title": "OOB 추정을 활용한 그래디언트 부스팅",
+        "description": "scikit-learn 그래디언트 부스팅에서 단계별 OOB 손실과 층화 교차 검증을 비교하고, 테스트 세트로 선택된 모델을 평가합니다.",
+        "keywords": "그래디언트 부스팅, Out-of-bag 추정, OOB 손실, 교차 검증, 로그 손실, 머신러닝, scikit-learn, 분류"
       },
       "details": {
+        "intro": {
+          "text": "ko/intro.md",
+          "title": "소개"
+        },
         "steps": [
           {
             "title": "데이터 생성",
@@ -594,7 +614,7 @@
             ]
           },
           {
-            "title": "OOB 추정을 사용하여 분류기 학습",
+            "title": "OOB 추정으로 분류기 적합",
             "text": "ko/step2.md",
             "verify": [
               {
@@ -605,7 +625,7 @@
             ]
           },
           {
-            "title": "교차 검증을 사용하여 최적 반복 횟수 추정",
+            "title": "교차 검증으로 최적 반복 횟수 추정",
             "text": "ko/step3.md",
             "verify": [
               {
@@ -616,7 +636,7 @@
             ]
           },
           {
-            "title": "테스트 데이터에 대한 최적 반복 횟수 계산",
+            "title": "테스트 세트에서 선택한 모델 평가",
             "text": "ko/step4.md",
             "verify": [
               {
@@ -627,7 +647,7 @@
             ]
           },
           {
-            "title": "결과 플롯",
+            "title": "결과 그래프",
             "text": "ko/step5.md",
             "verify": [
               {
@@ -638,10 +658,6 @@
             ]
           }
         ],
-        "intro": {
-          "text": "ko/intro.md",
-          "title": "소개"
-        },
         "finish": {
           "text": "ko/finish.md",
           "title": "요약"
@@ -651,11 +667,11 @@
     {
       "lang": "pt",
       "title": "Estimativas Fora da Amostra em Reforço Gradiente",
-      "description": "Este laboratório guiará você na implementação de um Classificador de Reforço Gradiente com estimativas fora da amostra (OOB) usando a biblioteca scikit-learn em Python. As estimativas OOB são uma alternativa às estimativas de validação cruzada e podem ser calculadas em tempo real sem a necessidade de ajustes repetidos do modelo. Este laboratório abordará os seguintes passos:",
+      "description": "Você treinará um classificador de boosting de gradiente em dados sintéticos e comparará as estimativas OOB e de validação cruzada do erro de previsão. Usará somente o conjunto de treinamento para selecionar o número de estágios e avaliará o modelo escolhido em um conjunto de teste separado.",
       "meta": {
-        "title": "Reforço Gradiente com Estimativas Fora da Amostra",
-        "description": "Aprenda a implementar um Classificador de Reforço Gradiente com estimativas fora da amostra usando a biblioteca scikit-learn em Python.",
-        "keywords": "machine learning, estimativas fora da amostra, reforço gradiente, python, scikit-learn, aprendizado de máquina, classificação, modelos de aprendizado de máquina"
+        "title": "Boosting de Gradiente com Estimativas OOB e Validação Cruzada",
+        "description": "Compare perda out-of-bag e validação cruzada para selecionar estágios de boosting sem usar o conjunto de teste até a avaliação final.",
+        "keywords": "boosting de gradiente, estimativas out-of-bag, OOB, validação cruzada, perda logarítmica, conjunto de teste, classificação, scikit-learn"
       },
       "details": {
         "steps": [
@@ -671,7 +687,7 @@
             ]
           },
           {
-            "title": "Ajustar Classificador com Estimativas Fora da Amostra",
+            "title": "Ajustar o Classificador com Estimativas OOB",
             "text": "pt/step2.md",
             "verify": [
               {
@@ -682,7 +698,7 @@
             ]
           },
           {
-            "title": "Estimar o Melhor Número de Iterações Usando Validação Cruzada",
+            "title": "Estimar o Melhor Número de Iterações usando Validação Cruzada",
             "text": "pt/step3.md",
             "verify": [
               {
@@ -693,7 +709,7 @@
             ]
           },
           {
-            "title": "Calcular o Melhor Número de Iterações para Dados de Teste",
+            "title": "Avaliar o Modelo Selecionado no Conjunto de Teste",
             "text": "pt/step4.md",
             "verify": [
               {

@@ -52,7 +52,7 @@ different = mbk_means_labels == 4
 ax = fig.add_subplot(1, 3, 3)
 
 for k in range(n_clusters):
-    different += (k_means_labels == k)!= (mbk_means_labels == k)
+    different += (k_means_labels == k) != (mbk_means_labels == k)
 
 identical = np.logical_not(different)
 ax.plot(X[identical, 0], X[identical, 1], "w", markerfacecolor="#bbbbbb", marker=".")

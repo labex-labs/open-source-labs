@@ -16,7 +16,7 @@ Pour supprimer le sous-module `sha1collisiondetection` du référentiel, suivez 
    ```
 3. Exécutez la commande suivante pour supprimer le répertoire du sous-module `sha1collisiondetection` :
    ```
-   rm -rf.git/modules/sha1collisiondetection
+   rm -rf .git/modules/sha1collisiondetection
    ```
 4. Exécutez la commande suivante pour supprimer l'arborescence de travail du sous-module `sha1collisiondetection` :
    ```

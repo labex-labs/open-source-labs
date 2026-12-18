@@ -21,7 +21,7 @@ git checkout master
 
 ```shell
 echo "hello,world" >> hello.txt
-git add.
+git add .
 git commit -m "Added hello.txt"
 ```
 

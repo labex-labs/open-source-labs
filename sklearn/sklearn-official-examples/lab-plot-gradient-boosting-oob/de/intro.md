@@ -1,17 +1,11 @@
 # Einführung
 
-In diesem Lab werden Sie durch die Implementierung eines Gradient Boosting Classifiers mit Out-of-Bag (OOB)-Schätzungen mithilfe der scikit-learn-Bibliothek in Python geführt. OOB-Schätzungen sind eine Alternative zu Kreuzvalidierungsschätzungen und können sofort berechnet werden, ohne dass es erforderlich ist, das Modell wiederholt anzupassen. In diesem Lab werden die folgenden Schritte behandelt:
+In diesem Lab trainieren Sie einen Gradient-Boosting-Klassifikator mit synthetischen Daten und vergleichen zwei Schätzungen des Vorhersagefehlers. Out-of-Bag-Schätzungen verwenden Trainingsbeobachtungen, die in der jeweiligen Stufe nicht zum Trainieren herangezogen wurden. Bei der Kreuzvalidierung werden separate Folds verwendet, um die Anzahl der Stufen auszuwählen. Der Testsatz bleibt unangetastet, bis Sie das ausgewählte Modell bewerten.
 
-1. Daten generieren
-2. Klassifizierer mit OOB-Schätzungen anpassen
-3. Besten Iterationszähler mit Hilfe der Kreuzvalidierung abschätzen
-4. Besten Iterationszähler für Testdaten berechnen
-5. Ergebnisse grafisch darstellen
+## Hinweise zur VM
 
-## Tipps für die VM
+Klicken Sie nach dem Start der VM oben links auf die Registerkarte **Notebook**, um für die Übungen [Jupyter Notebook](https://support.labex.io/en/labex-vm/jupyter) zu öffnen.
 
-Nachdem der Start der VM abgeschlossen ist, klicken Sie in der oberen linken Ecke, um zur Registerkarte **Notebook** zu wechseln und Jupyter Notebook für die Übung zu nutzen.
+Es kann einige Sekunden dauern, bis Jupyter Notebook geladen ist. Aufgrund der Einschränkungen von Jupyter Notebook lässt sich die Ausführung der Vorgänge nicht automatisiert überprüfen.
 
-Manchmal müssen Sie einige Sekunden warten, bis Jupyter Notebook vollständig geladen ist. Die Validierung von Vorgängen kann aufgrund der Einschränkungen von Jupyter Notebook nicht automatisiert werden.
-
-Wenn Sie bei der Lernphase Probleme haben, können Sie Labby gerne fragen. Geben Sie nach der Sitzung Feedback, und wir werden das Problem für Sie sofort beheben.
+Wenn beim Lernen Probleme auftreten, können Sie Labby fragen. Geben Sie nach der Sitzung Feedback; wir kümmern uns zeitnah um das Problem.

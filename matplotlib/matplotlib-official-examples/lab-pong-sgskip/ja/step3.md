@@ -8,7 +8,7 @@ class Pad:
         self.disp = disp
         self.x = x
         self.y = y
-        self.w =.3
+        self.w = .3
         self.score = 0
         self.xoffset = 0.3
         self.yoffset = 0.1
@@ -28,7 +28,7 @@ class Pad:
 
 class Puck:
     def __init__(self, disp, pad, field):
-        self.vmax =.2
+        self.vmax = .2
         self.disp = disp
         self.field = field
         self._reset(pad)
@@ -52,7 +52,7 @@ class Puck:
             if pad.contains(self):
                 self.vx *= 1.2 * pad.signx
                 self.vy *= 1.2 * pad.signy
-        fudge =.001
+        fudge = .001
         # probably cleaner with something like...
         if self.x < fudge:
             pads[1].score += 1

@@ -7,8 +7,8 @@ use std::process::Command;
 
 fn main() {
     let output = Command::new("rustc")
-     .arg("--version")
-     .output().unwrap_or_else(|e| {
+        .arg("--version")
+        .output().unwrap_or_else(|e| {
             panic!("failed to execute process: {}", e)
     });
 

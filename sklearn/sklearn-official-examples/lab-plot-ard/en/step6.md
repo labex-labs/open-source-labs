@@ -1,6 +1,6 @@
 # Fit the Regressors
 
-We try a degree 10 polynomial to potentially overfit, though the bayesian linear models regularize the size of the polynomial coefficients. As `fit_intercept=True` by default for ARDRegression and BayesianRidge, then PolynomialFeatures should not introduce an additional bias feature. By setting `return_std=True`, the bayesian regressors return the standard deviation of the posterior distribution for the model parameters.
+In this step, you will fit two models with degree-ten polynomial features. The regressors fit an intercept by default, so the expansion omits a constant column. Setting `return_std=True` returns the standard deviation of the predictive distribution at each query point.
 
 ```python
 ard_poly = make_pipeline(

@@ -1,47 +1,47 @@
 # Plotar os resultados
 
-Finalmente, plotamos os erros de treino e teste dos nossos modelos base e dos classificadores AdaBoost discretos e reais.
+Nesta etapa, você comparará quatro curvas de erro com os erros de teste de uma árvore rasa e de uma árvore mais profunda. Compare as curvas de teste para a mesma quantidade de aprendizes fracos. Um erro de treinamento menor não garante um erro de teste menor.
 
 ```python
 import matplotlib.pyplot as plt
-import seaborn as sns
+from matplotlib import colormaps
 
 fig = plt.figure()
 ax = fig.add_subplot(111)
 
-ax.plot([1, n_estimators], [dt_stump_err] * 2, "k-", label="Erro do Stump de Decisão")
-ax.plot([1, n_estimators], [dt_err] * 2, "k--", label="Erro da Árvore de Decisão")
+ax.plot([1, n_estimators], [dt_stump_err] * 2, "k-", label="Decision Stump Error")
+ax.plot([1, n_estimators], [dt_err] * 2, "k--", label="Decision Tree Error")
 
-colors = sns.color_palette("colorblind")
+colors = colormaps["tab10"].colors
 
 ax.plot(
     np.arange(n_estimators) + 1,
     ada_discrete_err,
-    label="Erro de Teste do AdaBoost Discreto",
+    label="Discrete AdaBoost Test Error",
     color=colors[0],
 )
 ax.plot(
     np.arange(n_estimators) + 1,
     ada_discrete_err_train,
-    label="Erro de Treino do AdaBoost Discreto",
+    label="Discrete AdaBoost Train Error",
     color=colors[1],
 )
 ax.plot(
     np.arange(n_estimators) + 1,
     ada_real_err,
-    label="Erro de Teste do AdaBoost Real",
+    label="Real AdaBoost Test Error",
     color=colors[2],
 )
 ax.plot(
     np.arange(n_estimators) + 1,
     ada_real_err_train,
-    label="Erro de Treino do AdaBoost Real",
+    label="Real AdaBoost Train Error",
     color=colors[4],
 )
 
 ax.set_ylim((0.0, 0.5))
-ax.set_xlabel("Número de aprendizes fracos")
-ax.set_ylabel("Taxa de erro")
+ax.set_xlabel("Number of weak learners")
+ax.set_ylabel("error rate")
 
 leg = ax.legend(loc="upper right", fancybox=True)
 leg.get_frame().set_alpha(0.7)

@@ -5,7 +5,7 @@ Wir definieren eine Funktion, die den Graphen für jedes Frame der Animation akt
 ```python
 def update_lines(num, walks, lines):
     for line, walk in zip(lines, walks):
-        # NOTE: there is no.set_data() for 3 dim data...
+        # NOTE: there is no .set_data() for 3 dim data...
         line.set_data(walk[:num, :2].T)
         line.set_3d_properties(walk[:num, 2])
     return lines

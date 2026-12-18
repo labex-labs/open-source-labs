@@ -4,7 +4,7 @@ La quatrième propriété de police que nous allons explorer est l'option de poi
 
 ```python
 # Show weight options
-weights = ['light', 'normal','medium','semibold', 'bold', 'heavy', 'black']
+weights = ['light', 'normal', 'medium', 'semibold', 'bold', 'heavy', 'black']
 fig.text(0.7, 0.9, 'weight', fontproperties=heading_font, **alignment)
 for k, weight in enumerate(weights):
     font = FontProperties()

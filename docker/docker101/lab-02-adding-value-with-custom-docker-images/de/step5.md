@@ -26,7 +26,7 @@ Jetzt, da Ihre App aktualisiert ist, müssen Sie die obigen Schritte wiederholen
 Zuerst bauen Sie erneut, diesmal verwenden Sie Ihren Docker Hub-Benutzernamen im Build-Befehl:
 
 ```bash
-docker image build -t $DOCKERHUB_USERNAME/python-hello-world.
+docker image build -t $DOCKERHUB_USERNAME/python-hello-world .
 ```
 
 Beachten Sie die "Using cache" für Schritte 1-3. Diese Schichten des Docker-Images wurden bereits gebaut, und `docker image build` wird diese Schichten aus dem Cache verwenden, anstatt sie erneut zu bauen.

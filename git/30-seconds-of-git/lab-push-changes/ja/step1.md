@@ -26,7 +26,7 @@ echo "hello,world" >> file1.txt
 4. 変更を加えた後、`git add` コマンドを使用してステージングします。
 
 ```shell
-git add.
+git add .
 ```
 
 5. `git commit` コマンドを使用して変更をコミットします。

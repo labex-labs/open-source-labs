@@ -23,7 +23,7 @@ git config --global user.email "your-email"
 ```shell
 git checkout -b one
 touch hello.txt
-git add.
+git add .
 git commit -m "hello.txt"
 ```
 

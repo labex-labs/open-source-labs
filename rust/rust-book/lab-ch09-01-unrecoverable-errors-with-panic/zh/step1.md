@@ -63,7 +63,7 @@ fn main() {
 
 ```bash
 $ RUST_BACKTRACE=1 cargo run
-thread'main' panicked at 'index out of bounds: the len is 3 but the index is
+thread 'main' panicked at 'index out of bounds: the len is 3 but the index is
 99', src/main.rs:4:5
 stack backtrace:
 0: rust_begin_unwind
@@ -85,7 +85,7 @@ at /rustc/e092d0b6b43f2de967af0887873151bb1c0b18d3/library/core
 at /rustc/e092d0b6b43f2de967af0887873151bb1c0b18d3/library/alloc
 /src/vec/mod.rs:2591:9
 6: panic::main
-at./src/main.rs:4:5
+at ./src/main.rs:4:5
 7: core::ops::function::FnOnce::call_once
 at /rustc/e092d0b6b43f2de967af0887873151bb1c0b18d3/library/core
 /src/ops/function.rs:248:5

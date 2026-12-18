@@ -9,7 +9,7 @@ def setup(figure):
         return
     for cls in type(tb).__mro__:
         pkg = cls.__module__.split(".")[0]
-        if pkg!= "matplotlib":
+        if pkg != "matplotlib":
             break
     if pkg == "gi":
         _setup_gtk(tb)

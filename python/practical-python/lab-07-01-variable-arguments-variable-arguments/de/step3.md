@@ -4,7 +4,7 @@ Eine Funktion kann auch eine beliebige Anzahl von variablen Schlüsselwort- und 
 
 ```python
 def f(*args, **kwargs):
-...
+    ...
 ```
 
 Funktionsaufruf:
@@ -18,8 +18,8 @@ Die Argumente werden in positionale und Schlüsselwortkomponenten getrennt:
 ```python
 def f(*args, **kwargs):
     # args = (2, 3)
-    # kwargs -> { 'flag': True,'mode': 'fast', 'header': 'debug' }
-...
+    # kwargs -> { 'flag': True, 'mode': 'fast', 'header': 'debug' }
+    ...
 ```
 
 Diese Funktion nimmt beliebige Kombinationen von positionellen oder Schlüsselwortargumenten entgegen. Sie wird manchmal verwendet, wenn Wrapper geschrieben werden oder wenn Sie Argumente an eine andere Funktion weiterleiten möchten.

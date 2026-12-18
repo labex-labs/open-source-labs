@@ -19,7 +19,7 @@ Die Vererbung wird durch Erweiterung des Suchprozesses für Attribute implementi
 
 ```python
 >>> NewStock.__bases__
-(<class'stock.Stock'>,)
+(<class 'stock.Stock'>,)
 >>>
 ```
 
@@ -27,7 +27,7 @@ Das `__mro__`-Attribut hat ein Tupel aller Elternklassen in der Reihenfolge, in 
 
 ```python
 >>> NewStock.__mro__
-(<class '__main__.NewStock'>, <class'stock.Stock'>, <class 'object'>)
+(<class '__main__.NewStock'>, <class 'stock.Stock'>, <class 'object'>)
 >>>
 ```
 

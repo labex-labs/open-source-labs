@@ -9,7 +9,7 @@ history = deque(maxlen=N)
 with open(filename) as f:
     for line in f:
         history.append(line)
-     ...
+        ...
 ```
 
 `collections` 模块可能是处理诸如制表和索引等特殊用途数据处理问题最有用的库模块之一。
