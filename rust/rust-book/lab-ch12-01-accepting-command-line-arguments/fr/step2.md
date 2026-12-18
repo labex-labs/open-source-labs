@@ -1,4 +1,4 @@
-# Reading the Argument Values
+# Lire les valeurs des arguments
 
 Pour permettre à `minigrep` de lire les valeurs des arguments de ligne de commande que nous lui passons, nous aurons besoin de la fonction `std::env::args` fournie dans la bibliothèque standard de Rust. Cette fonction renvoie un itérateur des arguments de ligne de commande passés à `minigrep`. Nous aborderons les itérateurs en détail au chapitre 13. Pour l'instant, vous n'avez besoin de connaître que deux détails sur les itérateurs : les itérateurs produisent une série de valeurs, et nous pouvons appeler la méthode `collect` sur un itérateur pour le transformer en une collection, telle qu'un vecteur, qui contient tous les éléments produits par l'itérateur.
 

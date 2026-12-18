@@ -1,4 +1,4 @@
-# Squiggle Link Hover Effect
+# リンクに波線を表示するホバー効果
 
 VM 内には既に`index.html`と`style.css`が用意されています。
 

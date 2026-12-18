@@ -1,4 +1,4 @@
-# Création d'un objet à partir de paires clé-valeur
+# Créer un objet à partir de paires clé-valeur
 
 Pour créer un objet à partir de paires clé-valeur, utilisez la fonction `objectFromPairs`.
 

@@ -1,4 +1,4 @@
-# Remove Keys from Object
+# Omettre des clés d’un objet
 
 Pour supprimer des clés spécifiques d'un objet, utilisez la fonction `omit` qui prend un objet et un tableau de clés à supprimer.
 

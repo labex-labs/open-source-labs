@@ -1,4 +1,4 @@
-# Vertical Scroll Snap
+# Accrochage du défilement vertical
 
 `index.html` et `style.css` ont déjà été fournis dans la machine virtuelle.
 

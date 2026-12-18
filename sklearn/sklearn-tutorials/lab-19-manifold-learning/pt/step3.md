@@ -1,4 +1,4 @@
-# t-distributed Stochastic Neighbor Embedding (t-SNE)
+# Incorporação estocástica de vizinhos com distribuição t (t-SNE)
 
 t-SNE é um método popular de aprendizado de variedades que converte afinidades de pontos de dados em probabilidades. É particularmente eficaz na visualização de dados de alta dimensão.
 

@@ -1,4 +1,4 @@
-# Packages vs Modules
+# Packages et modules
 
 Pour de plus grandes collections de code, il est courant d'organiser les modules en un package.
 

@@ -1,4 +1,4 @@
-# Calculating Percentile of Matches
+# Calculer le percentile des correspondances
 
 Pour calculer le centile de correspondances dans le tableau donné ci-dessous ou égales à une valeur donnée, suivez ces étapes :
 

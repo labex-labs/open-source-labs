@@ -1,4 +1,4 @@
-# Autocorrect Git Commands
+# Autocorrección de comandos de Git
 
 El problema es que los desarrolladores a menudo escriben mal los comandos de git, lo que puede causar errores y ralentizar su flujo de trabajo. Por ejemplo, un desarrollador podría accidentalmente escribir `git sttaus` en lugar de `git status`, lo que resultará en un mensaje de error. Esto puede ser frustrante y consume tiempo, especialmente cuando se trabaja en grandes proyectos con muchos archivos y colaboradores.
 

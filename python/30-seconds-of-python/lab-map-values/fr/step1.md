@@ -1,4 +1,4 @@
-# Map Dictionary Values
+# Mapper les valeurs d’un dictionnaire
 
 Écrivez une fonction `map_values(obj, fn)` qui prend un dictionnaire `obj` et une fonction `fn` en arguments et renvoie un nouveau dictionnaire avec les mêmes clés que le dictionnaire original et des valeurs générées en exécutant la fonction fournie pour chaque valeur.
 

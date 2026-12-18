@@ -1,4 +1,4 @@
-# Range Over Channels
+# Parcourir un canal avec range
 
 Vous êtes requis d'écrire une fonction qui prend un canal d'entiers et renvoie la somme de tous les entiers reçus à partir du canal.
 

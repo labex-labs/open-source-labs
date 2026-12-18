@@ -1,4 +1,4 @@
-# Saving the Argument Values in Variables
+# Enregistrer les valeurs des arguments dans des variables
 
 Le programme est actuellement capable d'accéder aux valeurs spécifiées comme arguments de ligne de commande. Maintenant, nous devons enregistrer les valeurs des deux arguments dans des variables pour pouvoir utiliser les valeurs dans le reste du programme. Nous le faisons dans la liste 12-2.
 

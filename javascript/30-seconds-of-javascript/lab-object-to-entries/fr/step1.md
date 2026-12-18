@@ -1,4 +1,4 @@
-# Conversion d'un objet en un tableau de paires clé-valeur
+# Convertir un objet en entrées clé-valeur
 
 Pour convertir un objet en un tableau de paires clé-valeur, utilisez la méthode `Object.keys()` et la méthode `Array.prototype.map()`. Cela permettra d'itérer sur les clés de l'objet et de produire un tableau avec des paires clé-valeur. Alternativement, vous pouvez utiliser la méthode `Object.entries()`, qui offre une fonctionnalité similaire.
 

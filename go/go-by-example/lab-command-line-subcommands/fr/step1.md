@@ -1,4 +1,4 @@
-# Command Line Subcommands
+# Sous-commandes de ligne de commande
 
 Vous êtes requis de créer un programme qui prend en charge deux sous-commandes, `foo` et `bar`, chacune avec son propre ensemble de drapeaux. La sous-commande `foo` devrait avoir deux drapeaux, `enable` et `name`, tandis que la sous-commande `bar` devrait avoir un drapeau, `level`.
 

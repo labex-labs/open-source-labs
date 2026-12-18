@@ -1,4 +1,4 @@
-# Box-Sizing Reset
+# Redefinir box-sizing
 
 `index.html` e `style.css` já foram fornecidos na VM.
 

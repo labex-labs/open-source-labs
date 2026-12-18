@@ -1,4 +1,4 @@
-# Accepting Command Line Arguments
+# Accepter les arguments de ligne de commande
 
 Créons un nouveau projet avec, comme toujours, `cargo new`. Nous appellerons notre projet `minigrep` pour le distinguer de l'outil `grep` que vous pouvez déjà avoir sur votre système.
 

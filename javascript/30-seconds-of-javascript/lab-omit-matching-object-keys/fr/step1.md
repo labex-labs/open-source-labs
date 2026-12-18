@@ -1,4 +1,4 @@
-# Suppression de clés d'objet en fonction d'une fonction de rappel
+# Omettre les clés correspondantes d’un objet
 
 Pour supprimer les clés d'un objet en fonction d'une fonction de rappel, utilisez la fonction `omitBy`.
 

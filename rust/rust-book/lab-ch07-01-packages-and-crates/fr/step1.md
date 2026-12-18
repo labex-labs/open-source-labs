@@ -1,4 +1,4 @@
-# Packages and Crates
+# Packages et crates
 
 Les premières parties du système de modules que nous aborderons sont les packages et les crates.
 

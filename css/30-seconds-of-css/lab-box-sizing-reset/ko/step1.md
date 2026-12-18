@@ -1,4 +1,4 @@
-# Box-Sizing Reset
+# CSS box-sizing 초기화하기
 
 `index.html`과 `style.css` 파일은 VM에 이미 준비되어 있습니다.
 

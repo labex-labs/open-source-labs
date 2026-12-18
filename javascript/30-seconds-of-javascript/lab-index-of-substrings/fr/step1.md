@@ -1,4 +1,4 @@
-# Index of Substrings
+# Indices des sous-chaînes
 
 Pour trouver tous les index d'une sous-chaîne dans une chaîne donnée, suivez ces étapes :
 

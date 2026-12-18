@@ -1,4 +1,4 @@
-# Reverse Compose Functions
+# Composer des fonctions de gauche à droite
 
 Écrivez une fonction `compose_right` qui prend une ou plusieurs fonctions en arguments et renvoie une nouvelle fonction qui effectue une composition de fonctions de gauche à droite. La première (la plus à gauche) fonction peut accepter un ou plusieurs arguments ; les fonctions suivantes doivent être unaires.
 
