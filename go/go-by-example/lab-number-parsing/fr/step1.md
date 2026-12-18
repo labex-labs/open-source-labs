@@ -1,73 +1,54 @@
 # Analyse de nombres
 
-L'analyse de nombres à partir de chaînes de caractères est une tâche courante dans de nombreux programmes. Ce laboratoire vous demande d'utiliser le package intégré `strconv` pour analyser différents types de nombres à partir de chaînes de caractères.
+Dans cette étape, vous allez analyser des nombres avec le package standard Go `strconv`. Ouvrez `~/project/number-parsing.go`. Le fichier de départ contient un marqueur `TODO` dans `main` ; remplacez le fichier par l’exemple complet ci-dessous.
 
-- Utilisez le package `strconv` pour analyser des nombres à partir de chaînes de caractères.
-- Analysez un nombre à virgule flottante avec `ParseFloat`.
-- Analysez un entier avec `ParseInt`.
-- Analysez un nombre au format hexadécimal avec `ParseInt`.
-- Analysez un entier non signé avec `ParseUint`.
-- Analysez un entier en base 10 avec `Atoi`.
-- Gérez les erreurs renvoyées par les fonctions d'analyse.
+- Utilisez `ParseFloat` pour une valeur à virgule flottante. L’entrée utilise un point décimal, même si votre langue emploie habituellement une virgule.
+- Utilisez `ParseInt` pour les entiers signés. Une base de `0` laisse le préfixe déterminer la base ; par exemple, `0x1c8` est une valeur hexadécimale.
+- Utilisez `ParseUint` pour un entier non signé et `Atoi` pour un `int` en base 10.
+- Vérifiez l’erreur avant d’utiliser le résultat. Le dernier appel transmet volontairement `"wat"` à `Atoi`.
 
-```sh
-$ go run number-parsing.go
+```go
+package main
+
+import (
+    "fmt"
+    "strconv"
+)
+
+func show(value interface{}, err error) {
+    if err != nil {
+        fmt.Println(err)
+        return
+    }
+    fmt.Println(value)
+}
+
+func main() {
+    show(strconv.ParseFloat("1.234", 64))
+    show(strconv.ParseInt("123", 0, 64))
+    show(strconv.ParseInt("0x1c8", 0, 64))
+    show(strconv.ParseUint("789", 0, 64))
+    show(strconv.Atoi("135"))
+    show(strconv.Atoi("wat"))
+}
+```
+
+Chaque conversion renvoie deux valeurs. En les passant directement à `show`, vous fournissez d’abord la valeur, puis l’erreur. Enregistrez le fichier et exécutez le programme dans le terminal.
+
+```bash
+cd ~/project
+/usr/local/go/bin/go run number-parsing.go
+```
+
+Comparez la sortie aux six lignes suivantes.
+
+```text
 1.234
 123
 456
 789
 135
-strconv.ParseInt: parsing "wat": invalid syntax
-
-# Ensuite, nous examinerons une autre tâche d'analyse courante : les URL.
+strconv.Atoi: parsing "wat": invalid syntax
 ```
 
-Voici le code complet ci-dessous :
-
-```go
-// L'analyse de nombres à partir de chaînes de caractères est une tâche
-// de base mais courante dans de nombreux programmes ; voici comment
-// le faire en Go.
-
-package main
-
-// Le package intégré `strconv` fournit l'analyse
-// des nombres.
-import (
-	"fmt"
-	"strconv"
-)
-
-func main() {
-
-	// Avec `ParseFloat`, ce `64` indique combien de bits
-	// de précision analyser.
-	f, _ := strconv.ParseFloat("1.234", 64)
-	fmt.Println(f)
-
-	// Pour `ParseInt`, le `0` signifie déduire la base à
-	// partir de la chaîne. `64` exige que le résultat
-	// rentre dans 64 bits.
-	i, _ := strconv.ParseInt("123", 0, 64)
-	fmt.Println(i)
-
-	// `ParseInt` reconnaîtra les nombres au format hexadécimal.
-	d, _ := strconv.ParseInt("0x1c8", 0, 64)
-	fmt.Println(d)
-
-	// Un `ParseUint` est également disponible.
-	u, _ := strconv.ParseUint("789", 0, 64)
-	fmt.Println(u)
-
-	// `Atoi` est une fonction pratique pour l'analyse
-	// de base-10 des `int`.
-	k, _ := strconv.Atoi("135")
-	fmt.Println(k)
-
-	// Les fonctions d'analyse renvoient une erreur en cas
-	// d'entrée incorrecte.
-	_, e := strconv.Atoi("wat")
-	fmt.Println(e)
-}
-
-```
+La troisième ligne est la valeur décimale de `0x1c8`. La dernière ligne est attendue. Si la première ligne affiche une erreur, vérifiez que vous avez saisi `1.234` avec un point et conservé les guillemets.

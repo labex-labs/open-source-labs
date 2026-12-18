@@ -1,3 +1,3 @@
 # Introduction
 
-Le but de ce laboratoire est de démontrer comment analyser des nombres à partir de chaînes de caractères en Go.
+Ce laboratoire présente l’analyse de nombres à partir de chaînes de caractères en Go.

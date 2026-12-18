@@ -69,12 +69,12 @@
   "i18n": [
     {
       "lang": "zh",
-      "title": "在 Go 语言中解析数字",
-      "description": "本实验的目的是演示如何在 Go 语言中从字符串解析数字。",
+      "title": "在 Go 中解析数字",
+      "description": "学习如何使用 Go 的 strconv 包从字符串解析浮点数、有符号整数、无符号整数和十进制整数，并检查解析错误。",
       "meta": {
-        "title": "在 Go 语言中解析数字",
-        "description": "学习如何在 Go 编程语言中有效地从字符串解析不同类型的数字。",
-        "keywords": "Go 语言，Go 实验，strconv, 在线 Go 语言游乐场，数字解析，Go 实验，整数，浮点数，Go 语言练习"
+        "title": "在 Go 中解析数字",
+        "description": "学习使用 Go 标准库 strconv 从字符串解析不同类型的数字，并正确处理错误。",
+        "keywords": "Go，strconv，数字解析，ParseFloat，ParseInt，ParseUint，Atoi，Go 实践"
       },
       "details": {
         "steps": [
@@ -85,7 +85,7 @@
               {
                 "name": "验证数字解析输出",
                 "file": "verify1-1.sh",
-                "hint": "请确保你已完成所需操作。",
+                "hint": "将 `number-parsing.go` 保存到 `~/project`，从该目录运行 `/usr/local/go/bin/go run number-parsing.go`，并核对全部六行输出，包括 `1.234` 和对 `wat` 的错误。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -105,11 +105,11 @@
     {
       "lang": "es",
       "title": "Analizar números en Go",
-      "description": "El propósito de este laboratorio es demostrar cómo analizar números a partir de cadenas en Go.",
+      "description": "Este laboratorio muestra cómo analizar números a partir de cadenas en Go.",
       "meta": {
         "title": "Analizar números en Go",
-        "description": "Aprende cómo analizar efectivamente diferentes tipos de números a partir de cadenas en el lenguaje de programación Go.",
-        "keywords": "go, laboratorios de go, strconv, playground de go en línea, análisis de números, laboratorio de go, int, float, práctica de go"
+        "description": "Aprende a analizar distintos tipos de números a partir de cadenas con el paquete strconv de Go.",
+        "keywords": "Go, strconv, análisis de números, ParseFloat, ParseInt, ParseUint, Atoi"
       },
       "details": {
         "steps": [
@@ -120,7 +120,7 @@
               {
                 "name": "Verificar la salida del análisis de números",
                 "file": "verify1-1.sh",
-                "hint": "Asegúrese de haber completado las acciones requeridas.",
+                "hint": "Guarda number-parsing.go, ejecútalo desde ~/project y comprueba las seis líneas, incluida 1.234 y el error de wat.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -140,11 +140,11 @@
     {
       "lang": "fr",
       "title": "Analyser des nombres en Go",
-      "description": "Le but de ce laboratoire est de démontrer comment analyser des nombres à partir de chaînes de caractères en Go.",
+      "description": "Ce laboratoire montre comment analyser des nombres à partir de chaînes de caractères en Go.",
       "meta": {
         "title": "Analyser des nombres en Go",
-        "description": "Découvrez comment analyser efficacement différents types de nombres à partir de chaînes de caractères dans le langage de programmation Go.",
-        "keywords": "go, laboratoires go, strconv, terrain de jeu en ligne go, analyse de nombres, laboratoire go, int, float, pratique go"
+        "description": "Apprenez à analyser efficacement différents types de nombres à partir de chaînes de caractères en Go.",
+        "keywords": "Go, travaux pratiques Go, strconv, analyse de nombres, conversion de types, int, float, exercice Go"
       },
       "details": {
         "steps": [
@@ -153,9 +153,9 @@
             "text": "fr/step1.md",
             "verify": [
               {
-                "name": "Vérifier la sortie de l'analyse de nombres",
+                "name": "Vérifier la sortie de l’analyse des nombres",
                 "file": "verify1-1.sh",
-                "hint": "Veuillez vous assurer d'avoir effectué les actions requises.",
+                "hint": "Enregistrez `number-parsing.go`, exécutez-le depuis `~/project` et vérifiez les six lignes, notamment `1.234` et l’erreur pour `wat`.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -174,23 +174,23 @@
     },
     {
       "lang": "de",
-      "title": "Zahlen in Go analysieren",
-      "description": "Zweck dieses Labs ist es, zu demonstrieren, wie man in Go Zahlen aus Zeichenketten extrahiert.",
+      "title": "Zahlen in Go parsen",
+      "description": "Lernen Sie, wie Sie verschiedene Arten von Zahlen aus Zeichenketten mit Go und dem Paket strconv parsen.",
       "meta": {
-        "title": "Zahlen in Go analysieren",
-        "description": "Lernen Sie, wie Sie in der Go-Programmiersprache verschiedene Arten von Zahlen aus Zeichenketten effektiv extrahieren können.",
-        "keywords": "go, go labs, strconv, go playground online, Zahlensyntaxanalyse, go lab, int, float, go Übung"
+        "title": "Zahlen aus Zeichenketten in Go parsen",
+        "description": "Verwenden Sie strconv, um Gleitkommazahlen, vorzeichenbehaftete und vorzeichenlose Ganzzahlen sowie Dezimalzahlen in Go zu parsen.",
+        "keywords": "Go, strconv, ParseFloat, ParseInt, ParseUint, Atoi, Zahlen parsen"
       },
       "details": {
         "steps": [
           {
-            "title": "Zahlensyntaxanalyse",
+            "title": "Zahlen parsen",
             "text": "de/step1.md",
             "verify": [
               {
-                "name": "Überprüfen der Ausgabe der Zahlensyntaxanalyse",
+                "name": "Ausgabe des Zahlenparsers prüfen",
                 "file": "verify1-1.sh",
-                "hint": "Stellen Sie sicher, dass Sie die erforderlichen Aktionen abgeschlossen haben.",
+                "hint": "Speichere `number-parsing.go`, führe es aus `~/project` aus und überprüfe alle sechs Zeilen, darunter `1.234` sowie den Fehler für `wat`; die letzte Fehlermeldung stammt von `strconv.Atoi`.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -209,12 +209,12 @@
     },
     {
       "lang": "ja",
-      "title": "Go 言語で数値を解析する",
-      "description": "この実験の目的は、Go 言語で文字列を解析して数値を取得する方法を示すことです。",
+      "title": "Go で数値を解析する",
+      "description": "Go の `strconv` パッケージを使い、文字列から異なる種類の数値を解析する方法を学びます。",
       "meta": {
-        "title": "Go 言語で数値を解析する",
-        "description": "Go 言語で文字列を解析してさまざまな種類の数値を効果的に取得する方法を学びましょう。",
-        "keywords": "go, go 実験，strconv, オンライン Go プレイグラウンド，数値解析，go 実験，int, float, go 練習"
+        "title": "Go で数値を解析する",
+        "description": "Go の標準ライブラリで浮動小数点数、整数、符号なし整数を解析し、変換エラーを確認します。",
+        "keywords": "Go, strconv, 数値解析, ParseFloat, ParseInt, ParseUint, Atoi"
       },
       "details": {
         "steps": [
@@ -225,7 +225,7 @@
               {
                 "name": "数値解析の出力を確認する",
                 "file": "verify1-1.sh",
-                "hint": "必要な操作を完了していることを確認してください。",
+                "hint": "`number-parsing.go` を保存し、`~/project` から `/usr/local/go/bin/go run number-parsing.go` を実行してください。`1.234` と `wat` のエラーを含む 6 行すべてを確認します。不正な整数の変換エラーは `strconv.Atoi` によるものです。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -244,23 +244,23 @@
     },
     {
       "lang": "ru",
-      "title": "Анализ чисел в Go",
-      "description": "Цель этого лабораторного занятия - показать, как анализировать числа из строк в Go.",
+      "title": "Разбор чисел в Go",
+      "description": "Узнайте, как преобразовывать строки в числа разных типов в Go и обрабатывать ошибки разбора.",
       "meta": {
-        "title": "Анализ чисел в Go",
-        "description": "Изучите, как эффективно анализировать различные типы чисел из строк в языке программирования Go.",
-        "keywords": "go, go лаборатории, strconv, онлайн-игровая площадка Go, анализ чисел, go лабораторная работа, int, float, практика Go"
+        "title": "Разбор чисел из строк в Go",
+        "description": "Научитесь использовать strconv.ParseFloat, strconv.ParseInt, strconv.ParseUint и strconv.Atoi для разбора чисел из строк и проверки ошибок.",
+        "keywords": "Go, strconv, разбор чисел, преобразование строк, ParseFloat, ParseInt, ParseUint, Atoi, целые числа, числа с плавающей точкой"
       },
       "details": {
         "steps": [
           {
-            "title": "Анализ чисел",
+            "title": "Разбор чисел",
             "text": "ru/step1.md",
             "verify": [
               {
-                "name": "Проверить вывод анализа чисел",
+                "name": "Проверка результата разбора чисел",
                 "file": "verify1-1.sh",
-                "hint": "Пожалуйста, убедитесь, что вы выполнили требуемые действия.",
+                "hint": "Сохраните `number-parsing.go`, запустите его из `~/project` командой `/usr/local/go/bin/go run number-parsing.go` и проверьте все шесть строк вывода, включая `1.234` и сообщение об ошибке `strconv.Atoi` для `wat`.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -293,9 +293,9 @@
             "text": "ko/step1.md",
             "verify": [
               {
-                "name": "숫자 파싱 결과 검증",
+                "name": "숫자 파싱 출력 확인",
                 "file": "verify1-1.sh",
-                "hint": "필수 작업을 완료했는지 확인하십시오.",
+                "hint": "number-parsing.go를 저장하고 ~/project에서 실행한 뒤 1.234와 wat의 오류를 포함한 여섯 줄을 모두 확인하세요.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -314,33 +314,33 @@
     },
     {
       "lang": "pt",
-      "title": "Analisar Números em Go",
-      "description": "O objetivo deste laboratório é demonstrar como analisar números de strings em Go.",
+      "title": "Analisar números em Go",
+      "description": "Este laboratório demonstra como analisar números a partir de strings em Go.",
       "meta": {
-        "title": "Análise de Números em Go - Tutorial e Exemplos",
-        "description": "Aprenda a analisar efetivamente diferentes tipos de números de strings na linguagem de programação Go. Veja exemplos práticos e dicas de SEO para otimizar seu código.",
-        "keywords": "go, go labs, strconv, go playground online, análise de números, tutorial go, int, float, prática go, programação go, exemplos go"
+        "title": "Análise de números em Go",
+        "description": "Aprenda a analisar diferentes tipos de números a partir de strings com o pacote strconv da linguagem Go.",
+        "keywords": "Go, strconv, análise de números, ParseFloat, ParseInt, ParseUint, Atoi, números e strings"
       },
       "details": {
+        "intro": {
+          "text": "pt/intro.md",
+          "title": "Introdução"
+        },
         "steps": [
           {
-            "title": "Análise de Números",
+            "title": "Análise de números",
             "text": "pt/step1.md",
             "verify": [
               {
-                "name": "Verificar Saída da Análise de Números",
+                "name": "Verificar a saída da análise de números",
                 "file": "verify1-1.sh",
-                "hint": "Certifique-se de ter concluído as ações necessárias.",
+                "hint": "Salve number-parsing.go, execute-o em ~/project e confira as seis linhas, incluindo 1.234 e o erro de wat.",
                 "timeout": 0,
                 "showstderr": true
               }
             ]
           }
         ],
-        "intro": {
-          "text": "pt/intro.md",
-          "title": "Introdução"
-        },
         "finish": {
           "text": "pt/finish.md",
           "title": "Resumo"

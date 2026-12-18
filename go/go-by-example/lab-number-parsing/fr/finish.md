@@ -1,3 +1,3 @@
-# Sommaire
+# Résumé
 
-Ce laboratoire a démontré comment analyser différents types de nombres à partir de chaînes de caractères en Go en utilisant le package `strconv`. En complétant ce laboratoire, vous devriez avoir une meilleure compréhension de la manière de gérer l'analyse de nombres dans vos programmes Go.
+Ce laboratoire a montré comment analyser différents types de nombres à partir de chaînes en Go avec le package `strconv`. Vous pouvez maintenant utiliser ces fonctions de conversion et vérifier les erreurs qu’elles renvoient dans vos programmes Go.

@@ -1,69 +1,54 @@
-# Zahlensyntaxanalyse
+# Zahlen parsen
 
-Das Extrahieren von Zahlen aus Zeichenketten ist eine häufige Aufgabe in vielen Programmen. In diesem Lab müssen Sie das integrierte Paket `strconv` verwenden, um verschiedene Arten von Zahlen aus Zeichenketten zu analysieren.
+In diesem Schritt parsen Sie Zahlen mit dem Go-Standardbibliothekspaket `strconv`. Öffnen Sie `~/project/number-parsing.go`. Die Startdatei enthält innerhalb von `main` einen `TODO`-Platzhalter. Ersetzen Sie die Datei durch das vollständige Beispiel:
 
-- Verwenden Sie das Paket `strconv`, um Zahlen aus Zeichenketten zu analysieren.
-- Analysieren Sie eine Gleitkommazahl mit `ParseFloat`.
-- Analysieren Sie eine Ganzzahl mit `ParseInt`.
-- Analysieren Sie eine hexadezimal formatierte Zahl mit `ParseInt`.
-- Analysieren Sie eine vorzeichenlose Ganzzahl mit `ParseUint`.
-- Analysieren Sie eine Dezimalzahl mit `Atoi`.
-- Behandeln Sie die von den Analysefunktionen zurückgegebenen Fehler.
+- Verwenden Sie `ParseFloat` für einen Gleitkommawert. Die Eingabe verwendet einen Dezimalpunkt, auch wenn in Ihrer Sprache normalerweise ein Komma üblich ist.
+- Verwenden Sie `ParseInt` für vorzeichenbehaftete Ganzzahlen. Mit der Basis `0` wird die Basis anhand des Präfixes bestimmt. Beispielsweise ist `0x1c8` eine Hexadezimalzahl.
+- Verwenden Sie `ParseUint` für eine vorzeichenlose Ganzzahl und `Atoi` für einen dezimalen `int`.
+- Prüfen Sie den Fehler, bevor Sie einen Ergebniswert verwenden. Der letzte Aufruf übergibt absichtlich `"wat"` an `Atoi`.
 
-```sh
-$ go run number-parsing.go
-1,234
+```go
+package main
+
+import (
+    "fmt"
+    "strconv"
+)
+
+func show(value interface{}, err error) {
+    if err != nil {
+        fmt.Println(err)
+        return
+    }
+    fmt.Println(value)
+}
+
+func main() {
+    show(strconv.ParseFloat("1.234", 64))
+    show(strconv.ParseInt("123", 0, 64))
+    show(strconv.ParseInt("0x1c8", 0, 64))
+    show(strconv.ParseUint("789", 0, 64))
+    show(strconv.Atoi("135"))
+    show(strconv.Atoi("wat"))
+}
+```
+
+Jede Konvertierung gibt zwei Werte zurück. Wenn Sie diese direkt an `show` übergeben, erhält die Funktion zuerst den Wert und danach den Fehler. Speichern Sie die Datei und führen Sie das Programm im Terminal aus:
+
+```bash
+cd ~/project
+/usr/local/go/bin/go run number-parsing.go
+```
+
+Vergleichen Sie die Ausgabe mit diesen sechs Zeilen:
+
+```text
+1.234
 123
 456
 789
 135
-strconv.ParseInt: Parsen von "wat": ungültige Syntax
-
-# Als nächstes betrachten wir eine weitere häufige Analysetask: URLs.
+strconv.Atoi: parsing "wat": invalid syntax
 ```
 
-Hier ist der vollständige Code:
-
-```go
-// Das Extrahieren von Zahlen aus Zeichenketten ist eine einfache, aber häufige Aufgabe
-// in vielen Programmen; hier ist, wie man es in Go macht.
-
-package main
-
-// Das integrierte Paket `strconv` bietet die Zahlensyntaxanalyse.
-import (
-	"fmt"
-	"strconv"
-)
-
-func main() {
-
-	// Mit `ParseFloat` gibt diese `64` an, wie viele Bits der
-	// Genauigkeit analysiert werden sollen.
-	f, _ := strconv.ParseFloat("1,234", 64)
-	fmt.Println(f)
-
-	// Für `ParseInt` bedeutet die `0`, dass die Basis aus der
-	// Zeichenkette abgeleitet werden soll. `64` erfordert, dass das Ergebnis in 64
-	// Bits passt.
-	i, _ := strconv.ParseInt("123", 0, 64)
-	fmt.Println(i)
-
-	// `ParseInt` erkennt hexadezimal formatierte Zahlen.
-	d, _ := strconv.ParseInt("0x1c8", 0, 64)
-	fmt.Println(d)
-
-	// Ein `ParseUint` ist ebenfalls verfügbar.
-	u, _ := strconv.ParseUint("789", 0, 64)
-	fmt.Println(u)
-
-	// `Atoi` ist eine Hilfsfunktion für die einfache Dezimalzahl (`int`)-Syntaxanalyse.
-	k, _ := strconv.Atoi("135")
-	fmt.Println(k)
-
-	// Analysefunktionen geben einen Fehler bei ungültiger Eingabe zurück.
-	_, e := strconv.Atoi("wat")
-	fmt.Println(e)
-}
-
-```
+Die dritte Zeile ist der Dezimalwert von `0x1c8`. Die letzte Zeile ist der erwartete Fehler von `strconv.Atoi`. Wenn die erste Zeile einen Fehler meldet, prüfen Sie, ob Sie `1.234` mit einem Punkt eingegeben und die Anführungszeichen beibehalten haben.

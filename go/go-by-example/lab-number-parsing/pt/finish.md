@@ -1,3 +1,3 @@
 # Resumo
 
-Este laboratório demonstrou como analisar diferentes tipos de números de strings em Go usando o pacote `strconv`. Ao concluir este laboratório, você deverá ter uma melhor compreensão de como lidar com a análise de números em seus programas Go.
+Neste laboratório, você analisou diferentes tipos de números de strings usando o pacote `strconv` do Go. Ao concluí-lo, você deve compreender melhor como tratar a análise de números em seus programas Go.

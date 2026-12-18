@@ -1,69 +1,54 @@
 # 数字解析
 
-在许多程序中，从字符串解析数字是一项常见的任务。本实验要求你使用内置的 `strconv` 包从字符串中解析不同类型的数字。
+本步骤将使用 Go 标准库中的 `strconv` 包解析数字。打开 `~/project/number-parsing.go`。初始文件在 `main` 中包含一个 `TODO`。请将文件内容替换为下面的完整示例。
 
-- 使用 `strconv` 包从字符串中解析数字。
-- 使用 `ParseFloat` 解析浮点数。
-- 使用 `ParseInt` 解析整数。
-- 使用 `ParseInt` 解析十六进制格式的数字。
-- 使用 `ParseUint` 解析无符号整数。
-- 使用 `Atoi` 解析十进制整数。
-- 处理解析函数返回的错误。
+- 使用 `ParseFloat` 解析浮点数。输入使用英文句点作为小数点，即使你所用语言通常使用逗号。
+- 使用 `ParseInt` 解析有符号整数。基数设为 `0` 时，会根据前缀推断进制。例如，`0x1c8` 是十六进制数。
+- 使用 `ParseUint` 解析无符号整数，并使用 `Atoi` 解析十进制 `int`。
+- 使用结果前先检查错误。最后一次调用故意将 `"wat"` 传给 `Atoi`。
 
-```sh
-$ go run number-parsing.go
+```go
+package main
+
+import (
+    "fmt"
+    "strconv"
+)
+
+func show(value interface{}, err error) {
+    if err != nil {
+        fmt.Println(err)
+        return
+    }
+    fmt.Println(value)
+}
+
+func main() {
+    show(strconv.ParseFloat("1.234", 64))
+    show(strconv.ParseInt("123", 0, 64))
+    show(strconv.ParseInt("0x1c8", 0, 64))
+    show(strconv.ParseUint("789", 0, 64))
+    show(strconv.Atoi("135"))
+    show(strconv.Atoi("wat"))
+}
+```
+
+每次转换都会返回两个值。将它们直接传给 `show` 时，第一个参数是值，第二个参数是错误。保存文件后，在终端中运行程序。
+
+```bash
+cd ~/project
+/usr/local/go/bin/go run number-parsing.go
+```
+
+将输出与下面六行进行比较。
+
+```text
 1.234
 123
 456
 789
 135
-strconv.ParseInt: 解析 "wat": 语法无效
-
-# 接下来我们将看看另一个常见的解析任务：URL。
+strconv.Atoi: parsing "wat": invalid syntax
 ```
 
-以下是完整代码：
-
-```go
-// 从字符串解析数字是许多程序中一项基本但常见的任务
-// 以下是在 Go 语言中实现的方法。
-
-package main
-
-// 内置的 `strconv` 包提供数字
-// 解析功能。
-import (
-	"fmt"
-	"strconv"
-)
-
-func main() {
-
-	// 使用 `ParseFloat` 时，这个 `64` 表示要解析的
-	// 精度位数。
-	f, _ := strconv.ParseFloat("1.234", 64)
-	fmt.Println(f)
-
-	// 对于 `ParseInt`，`0` 表示从字符串推断基数。`64`
-	// 要求结果能容纳在 64 位中。
-	i, _ := strconv.ParseInt("123", 0, 64)
-	fmt.Println(i)
-
-	// `ParseInt` 会识别十六进制格式的数字。
-	d, _ := strconv.ParseInt("0x1c8", 0, 64)
-	fmt.Println(d)
-
-	// 也有 `ParseUint`。
-	u, _ := strconv.ParseUint("789", 0, 64)
-	fmt.Println(u)
-
-	// `Atoi` 是用于基本十进制 `int` 解析的便捷函数。
-	k, _ := strconv.Atoi("135")
-	fmt.Println(k)
-
-	// 解析函数在输入错误时返回错误。
-	_, e := strconv.Atoi("wat")
-	fmt.Println(e)
-}
-
-```
+第三行是 `0x1c8` 对应的十进制值。最后一行是预期的错误。如果第一行报告错误，请检查输入是否使用句点写成 `1.234`，并确认保留了引号。
