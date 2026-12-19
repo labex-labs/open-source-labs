@@ -1,4 +1,4 @@
-# Hover Shadow Box Animation
+# Hover-Schattenanimation für Boxen
 
 `index.html` und `style.css` wurden bereits in der VM bereitgestellt.
 

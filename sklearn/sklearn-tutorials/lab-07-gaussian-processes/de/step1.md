@@ -1,4 +1,4 @@
-# Gaussian Process Regression (GPR)
+# Regression mit Gauß-Prozessen (GPR)
 
 Die GaussianProcessRegressor-Klasse implementiert Gaussian Prozesse für Regressionsaufgaben. Es ist erforderlich, einen Prior für den GP anzugeben, wie z. B. die Mittel- und Kovarianzfunktionen. Die Hyperparameter des Kerns werden während des Anpassungsprozesses optimiert. Schauen wir uns ein Beispiel für die Verwendung von GPR für die Regression an.
 

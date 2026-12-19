@@ -1,4 +1,4 @@
-# Univariate Feature Selection
+# Univariate Merkmalsauswahl
 
 Als nächstes werden wir die univariate Feature Selection mit F-Test zur Feature Bewertung durchführen. Wir werden die Standardauswahlfunktion verwenden, um die vier wichtigsten Features auszuwählen.
 

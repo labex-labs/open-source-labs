@@ -1,4 +1,4 @@
-# Graceful Shutdown and Cleanup
+# Geordnetes Herunterfahren und Aufräumen
 
 Der Code in Listing 20-20 reagiert wie geplant asynchron auf Anfragen, indem er einen Threadpool verwendet. Wir erhalten einige Warnungen über die Felder `workers`, `id` und `thread`, die wir nicht direkt verwenden, was uns daran erinnert, dass wir nichts bereinigen. Wenn wir die weniger elegante Methode mit Strg+C verwenden, um den Hauptthread zu stoppen, werden auch alle anderen Threads sofort gestoppt, auch wenn sie mitten in der Bearbeitung einer Anfrage sind.
 

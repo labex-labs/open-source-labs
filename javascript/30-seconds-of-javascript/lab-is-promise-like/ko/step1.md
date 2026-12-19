@@ -1,4 +1,4 @@
-# JavaScript Promise
+# Promise와 유사한 값 확인하기
 
 객체가 Promise 와 유사한지 확인하려면 `isPromiseLike` 함수를 사용하십시오. 이 함수는 객체가 null 이 아니고, 타입이 object 또는 function 이며, function 인 `.then` 속성을 가지고 있는지 확인합니다.
 

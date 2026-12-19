@@ -1,4 +1,4 @@
-# To panic or Not to panic
+# Panik auslösen oder darauf verzichten
 
 Wie entscheidest du dann, wann du `panic!` aufrufen sollst und wann du `Result` zurückgeben sollst? Wenn der Code in Panik gerät, gibt es keine Möglichkeit, sich zu erholen. Du könntest `panic!` für jede Fehlersituation aufrufen, ob es eine Möglichkeit der Wiederherstellung gibt oder nicht, aber dann trägst du die Entscheidung, dass eine Situation nicht wiederherstellbar ist, für den aufrufenden Code. Wenn du wählst, ein `Result`-Wert zurückzugeben, gibst du dem aufrufenden Code Optionen. Der aufrufende Code könnte wählen, auf eine Weise zu versuchen, sich zu erholen, die für seine Situation geeignet ist, oder er könnte entscheiden, dass ein `Err`-Wert in diesem Fall nicht wiederherstellbar ist, also kann er `panic!` aufrufen und deine wiederherstellbare Fehlermeldung in eine nicht wiederherstellbare verwandeln. Daher ist das Zurückgeben von `Result` eine gute Standardauswahl, wenn du eine Funktion definierst, die fehlschlagen kann.
 

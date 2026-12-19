@@ -1,4 +1,4 @@
-# Testcase: map-reduce
+# Cas pratique : MapReduce
 
 Rust facilite grandement la parallélisation du traitement des données, sans les nombreux problèmes traditionnellement associés à une telle tentative.
 

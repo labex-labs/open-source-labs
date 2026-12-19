@@ -1,4 +1,4 @@
-# JavaScript Promises
+# Prüfen, ob ein Wert Promise-ähnlich ist
 
 Um zu überprüfen, ob ein Objekt promise-ähnlich ist, verwenden Sie die Funktion `isPromiseLike`. Diese Funktion überprüft, ob das Objekt nicht null ist, vom Typ object oder function ist und eine `.then`-Eigenschaft hat, die ebenfalls eine Funktion ist.
 

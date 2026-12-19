@@ -1,4 +1,4 @@
-# DRY (Don't Repeat Yourself)
+# DRY (Wiederhole dich nicht)
 
 Makros ermöglichen es, DRY-Code zu schreiben, indem man die gemeinsamen Teile von Funktionen und/oder Testsuite extrahiert. Hier ist ein Beispiel, das die Operatoren `+=`, `*=` und `-=` auf `Vec<T>` implementiert und testet:
 

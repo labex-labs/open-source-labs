@@ -1,4 +1,4 @@
-# Support Vector Machines (SVMs)
+# Support-Vektor-Maschinen (SVMs)
 
 In diesem Schritt werden wir das Konzept der Support Vector Machines (SVMs) erkunden und sehen, wie sie für Klassifizierungstasks verwendet werden können. SVMs versuchen, eine Hyperebene zu finden, die die Datenpunkte unterschiedlicher Klassen maximal trennt.
 

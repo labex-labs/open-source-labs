@@ -1,4 +1,4 @@
-# Defining Modules to Control Scope and Privacy
+# Module zur Kontrolle von Gültigkeitsbereich und Sichtbarkeit definieren
 
 In diesem Abschnitt werden wir über Module und andere Teile des Modulsystems sprechen, nämlich _Pfade_, die es Ihnen ermöglichen, Elemente zu benennen; das `use`-Schlüsselwort, das einen Pfad in den Geltungsbereich bringt; und das `pub`-Schlüsselwort, um Elemente öffentlich zu machen. Wir werden auch über das `as`-Schlüsselwort, externe Pakete und den Glob-Operator sprechen.
 

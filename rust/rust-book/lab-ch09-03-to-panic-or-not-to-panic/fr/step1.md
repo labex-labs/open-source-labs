@@ -1,4 +1,4 @@
-# To panic or Not to panic
+# Appeler panic! ou renvoyer une erreur
 
 Alors, comment décider quand il faut appeler `panic!` et quand il faut retourner `Result`? Lorsque le code panique, il n'y a pas de moyen de récupérer. Vous pourriez appeler `panic!` pour n'importe quelle situation d'erreur, que ce soit une situation où il est possible de récupérer ou non, mais alors vous prenez la décision qu'une situation est irréparable au nom du code appelant. Lorsque vous choisissez de retourner une valeur `Result`, vous donnez des options au code appelant. Le code appelant pourrait choisir d'essayer de récupérer d'une manière appropriée à sa situation, ou il pourrait décider qu'une valeur `Err` dans ce cas est irréparable, donc il peut appeler `panic!` et transformer votre erreur récupérable en une erreur irréparable. Par conséquent, retourner `Result` est un bon choix par défaut lorsque vous définissez une fonction qui peut échouer.
 

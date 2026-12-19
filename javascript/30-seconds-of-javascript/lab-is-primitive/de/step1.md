@@ -1,4 +1,4 @@
-# Prüfung auf primitive Werte
+# Prüfen, ob ein Wert primitiv ist
 
 Um das Programmieren zu üben, öffnen Sie das Terminal oder SSH und geben Sie `node` ein. Nachdem Sie das getan haben, können Sie überprüfen, ob ein Wert primitiv ist, indem Sie die folgenden Schritte ausführen:
 

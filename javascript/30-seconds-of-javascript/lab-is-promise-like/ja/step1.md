@@ -1,4 +1,4 @@
-# JavaScript Promises
+# Promise のような値を判定する
 
 オブジェクトが Promise に似ているかどうかを確認するには、`isPromiseLike` 関数を使用します。この関数は、オブジェクトが null でなく、オブジェクトまたは関数の型を持ち、`.then` プロパティも関数であるかどうかを確認します。
 

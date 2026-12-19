@@ -1,4 +1,4 @@
-# Deep Map Object Keys
+# Objektschlüssel rekursiv transformieren
 
 Um die Schlüssel eines Objekts tief zuzuordnen, folgen Sie diesen Schritten:
 

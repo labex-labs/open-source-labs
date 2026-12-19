@@ -1,4 +1,4 @@
-# Algoritmo K-Nearest Neighbors
+# Algoritmo dos k vizinhos mais próximos (k-NN)
 
 Para usar o Algoritmo K-Nearest Neighbors, siga estes passos:
 

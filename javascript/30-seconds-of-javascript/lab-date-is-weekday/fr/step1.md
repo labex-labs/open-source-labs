@@ -1,4 +1,4 @@
-# Vérifier si une date est un jour de semaine
+# Vérifier si une date tombe du lundi au vendredi
 
 Pour vérifier si une date donnée est un jour de semaine, vous pouvez utiliser le extrait de code suivant :
 

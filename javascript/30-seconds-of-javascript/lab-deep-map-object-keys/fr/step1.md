@@ -1,4 +1,4 @@
-# Deep Map Object Keys
+# Mapper récursivement les clés d’un objet
 
 Pour mapper de manière récursive les clés d'un objet, suivez ces étapes :
 

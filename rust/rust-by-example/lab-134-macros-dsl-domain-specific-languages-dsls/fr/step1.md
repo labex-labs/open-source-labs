@@ -1,4 +1,4 @@
-# Domain Specific Languages (DSLs)
+# Langages spécifiques à un domaine (DSL)
 
 Un DSL est un mini "langage" intégré dans une macro Rust. C'est complètement du Rust valide car le système de macros se développe en constructions Rust normales, mais il ressemble à un petit langage. Cela vous permet de définir une syntaxe concise ou intuitive pour une certaine fonctionnalité spécifique (dans des limites).
 

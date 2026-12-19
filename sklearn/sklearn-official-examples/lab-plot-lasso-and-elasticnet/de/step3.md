@@ -1,4 +1,4 @@
-# Automatic Relevance Determination (ARD)
+# Automatische Relevanzbestimmung (ARD)
 
 Eine ARD-Regression ist die bayesische Version des Lasso. Sie kann, wenn erforderlich, Intervallschätzungen für alle Parameter, einschließlich der Fehlervarianz, liefern. Es ist eine geeignete Option, wenn die Signale Gaussian-Rauschen aufweisen.
 

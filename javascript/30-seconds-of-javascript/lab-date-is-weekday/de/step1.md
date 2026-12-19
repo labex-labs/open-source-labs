@@ -1,4 +1,4 @@
-# Überprüfen, ob ein Datum ein Werktag ist
+# Prüfen, ob ein Datum auf Montag bis Freitag fällt
 
 Um zu überprüfen, ob ein bestimmtes Datum ein Werktag ist, können Sie den folgenden Codeausschnitt verwenden:
 

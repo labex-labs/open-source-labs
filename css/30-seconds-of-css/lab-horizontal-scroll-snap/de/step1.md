@@ -1,4 +1,4 @@
-# Horizontal Scroll Snap
+# Horizontales Scrollen mit Scroll-Snap
 
 `index.html` und `style.css` wurden bereits in der VM bereitgestellt.
 

@@ -1,4 +1,4 @@
-# Automatic Relevance Determination (ARD)
+# Détermination automatique de la pertinence (ARD)
 
 Une régression ARD est la version bayésienne du Lasso. Elle peut produire des estimations d'intervalle pour tous les paramètres, y compris la variance d'erreur, si nécessaire. C'est une option appropriée lorsque les signaux ont un bruit gaussien.
 

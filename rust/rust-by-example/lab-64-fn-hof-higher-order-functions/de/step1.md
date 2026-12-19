@@ -1,4 +1,4 @@
-# Higher Order Functions
+# Funktionen höherer Ordnung
 
 Rust bietet Higher Order Functions (HOF). Dies sind Funktionen, die eine oder mehrere Funktionen akzeptieren und/oder eine nützlichere Funktion erzeugen. HOFs und lazy Iterators verleihen Rust seinen funktionalen Geschmack.
 

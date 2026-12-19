@@ -1,4 +1,4 @@
-# Button Swing Animation
+# Schwingende Button-Animation
 
 `index.html` und `style.css` wurden bereits in der VM bereitgestellt.
 

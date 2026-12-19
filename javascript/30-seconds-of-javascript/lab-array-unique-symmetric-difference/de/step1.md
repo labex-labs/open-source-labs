@@ -1,4 +1,4 @@
-# Array Unique Symmetric Difference Funktion
+# Eindeutige symmetrische Differenz zweier Arrays
 
 Um zu üben, öffnen Sie das Terminal/SSH und geben Sie `node` ein. Die folgende Funktion gibt den einzigartigen symmetrischen Unterschied zwischen zwei Arrays zurück. Sie entfernt doppelte Werte aus einem der beiden Arrays.
 
