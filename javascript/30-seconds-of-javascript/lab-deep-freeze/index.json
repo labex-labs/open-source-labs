@@ -3,12 +3,12 @@
   "id": "28263",
   "alias": "javascript-30-seconds-of-javascript-lab-deep-freeze-28263",
   "type": "lab",
-  "title": "Deep Freeze Object",
-  "description": "In this lab, we will explore how to deep freeze an object in JavaScript. We will learn how to use the Object.freeze() method recursively to freeze all properties of an object, making it immutable. By the end of this lab, you will have a better understanding of how to prevent modifications to objects and ensure data integrity in your JavaScript code.",
+  "title": "Deep Freeze Nested JavaScript Objects and Arrays",
+  "description": "Freeze nested JavaScript objects and arrays recursively. Check both levels in strict mode and handle null values and circular references.",
   "meta": {
-    "title": "Deep Freeze Object: Immutable JavaScript Objects",
-    "description": "Learn how to deep freeze JavaScript objects, making them immutable and ensuring data integrity in your code.",
-    "keywords": "javascript, javascript practice, freeze, data integrity, javascript practice online, object, javascript lab, immutable, javascript tutor"
+    "title": "Deep Freeze Nested JavaScript Objects and Arrays",
+    "description": "Freeze nested JavaScript objects and arrays recursively. Check both levels in strict mode and handle null values and circular references.",
+    "keywords": "JavaScript objects, Object.freeze, recursion, nested arrays, strict mode"
   },
   "difficulty": "Beginner",
   "time": 5,
@@ -18,19 +18,22 @@
   "details": {
     "steps": [
       {
-        "title": "Deep Freeze Object",
+        "title": "Deep Freeze Nested JavaScript Objects and Arrays",
         "text": "en/step1.md",
         "verify": [
           {
-            "name": "Verify Node Commands Usage",
+            "name": "Verify nested objects and arrays",
             "file": "verify1-1.sh",
-            "hint": "JavaScript can be run in the Terminal/SSH by typing 'node' and pressing Enter.",
+            "hint": "Export deepFreeze from example.js. Return the original object, freeze nested objects and arrays, and skip null and previously visited objects.",
             "timeout": 0,
             "showstderr": true
           }
         ],
         "skills_v2": [
-          "javascript/objects"
+          "javascript/objects",
+          "javascript/functions",
+          "javascript/iteration",
+          "javascript/maps_sets"
         ]
       }
     ],

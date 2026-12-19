@@ -1,3 +1,3 @@
 # Summary
 
-Congratulations! You have completed the Deep Freeze Object lab. You can practice more labs in LabEx to improve your skills.
+You froze nested data in place and checked that writes to both levels failed. Recording visited objects also lets the function handle cycles.

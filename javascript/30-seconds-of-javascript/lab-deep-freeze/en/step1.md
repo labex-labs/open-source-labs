@@ -1,32 +1,53 @@
-# How to Deep Freeze an Object in JavaScript
+# Deep Freeze Nested JavaScript Objects and Arrays
 
-To deep freeze an object in JavaScript, follow these steps:
+In this step, you will test whether freezing an array also protects an array inside it. A single call to `Object.freeze()` freezes only its argument. The nested array is a separate object.
 
-1. Use `Object.keys()` to get all the properties of the passed object.
-2. Iterate over the properties using `Array.prototype.forEach()`.
-3. Call `Object.freeze()` recursively on all properties that are objects, applying `deepFreeze()` as necessary.
-4. Finally, use `Object.freeze()` to freeze the given object.
+## Visit Each Nested Object
 
-Here's the code:
+Use the terminal to create the exercise file `example.js`. Work with ordinary data objects and arrays whose nested values are stored under enumerable string keys.
 
-```js
-const deepFreeze = (obj) => {
-  Object.keys(obj).forEach((prop) => {
-    if (typeof obj[prop] === "object") deepFreeze(obj[prop]);
-  });
-  return Object.freeze(obj);
-};
+```bash
+cd /home/labex/project
+export PATH="$PATH:/usr/sbin/nodejs/bin:/usr/sbin/nodejs"
+cat > example.js <<'JS'
+function deepFreeze(value, seen = new WeakSet()) {
+  if (value === null || typeof value !== "object" || seen.has(value)) {
+    return value;
+  }
+  seen.add(value);
+  for (const key of Object.keys(value)) {
+    deepFreeze(value[key], seen);
+  }
+  return Object.freeze(value);
+}
+
+module.exports = deepFreeze;
+JS
 ```
 
-You can test the deep frozen object using the following code:
+The first check skips `null` and primitive values. The `WeakSet` records each object before visiting its children, so a circular reference cannot send the function back through the same object forever. The loop visits the own enumerable string keys returned by `Object.keys()`. Nested values stored under symbols or non-enumerable keys are outside this example.
 
-```js
+## Test Both Levels in Strict Mode
+
+Run the following command. The first line of the JavaScript program enables strict mode. Each assignment has its own error handler so that the second test still runs after the first failure.
+
+```bash
+node - <<'JS'
 "use strict";
-
+const deepFreeze = require("./example.js");
 const val = deepFreeze([1, [2, 3]]);
-
-val[0] = 3; // not allowed
-val[1][0] = 4; // not allowed as well
+try { val[0] = 3; } catch (error) { console.log(error.name); }
+try { val[1][0] = 4; } catch (error) { console.log(error.name); }
+console.log(JSON.stringify(val));
+JS
 ```
 
-The above code will throw an error because the `val` object is deeply frozen and cannot be modified.
+Expect two rejected assignments followed by the unchanged array.
+
+```text
+TypeError
+TypeError
+[1,[2,3]]
+```
+
+The first `TypeError` concerns the outer array. The second shows that the nested array is frozen too. Without strict mode these writes can fail silently.
