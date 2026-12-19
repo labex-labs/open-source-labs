@@ -1,4 +1,4 @@
-# Foreign Function Interface
+# Schnittstelle für externe Funktionen (FFI)
 
 Rust bietet eine Foreign Function Interface (FFI) für C-Bibliotheken. Fremde Funktionen müssen innerhalb eines `extern`-Blocks deklariert werden, der mit einem `#[link]`-Attribut versehen ist, das den Namen der fremden Bibliothek enthält.
 

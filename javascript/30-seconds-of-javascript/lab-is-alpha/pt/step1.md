@@ -1,4 +1,4 @@
-# Função para Verificar se uma String é Alfa
+# Verificar se uma string contém apenas letras ASCII
 
 Para verificar se uma string contém apenas caracteres alfabéticos:
 

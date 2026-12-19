@@ -1,4 +1,4 @@
-# New Type Idiom
+# L’idiome newtype en Rust
 
 L'idiome `newtype` offre des garanties au moment de la compilation pour s'assurer que le bon type de valeur est fourni à un programme.
 

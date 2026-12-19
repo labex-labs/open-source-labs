@@ -1,4 +1,4 @@
-# Funktion zum Überprüfen, ob ein String alphabetisch ist
+# Prüfen, ob ein String ausschließlich ASCII-Buchstaben enthält
 
 Um zu überprüfen, ob ein String ausschließlich alphabetische Zeichen enthält:
 
