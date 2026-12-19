@@ -1,3 +1,3 @@
 # 总结
 
-在使用 Git 时，将本地 `master` 分支重置为与远程分支匹配是一项常见任务。通过遵循本挑战中概述的步骤，你可以确保本地分支与远程分支保持同步。请记住使用 `git fetch origin` 从远程获取最新更新，使用 `git checkout master` 切换到 `master` 分支，并使用 `git reset --hard origin/master` 将本地 `master` 分支重置为与远程分支匹配。
+你获取了远程引用，将本地提交保存在另一个分支上，并让 master 与获取到的快照保持一致。远程分支没有改变。

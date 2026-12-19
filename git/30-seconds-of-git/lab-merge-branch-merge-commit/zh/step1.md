@@ -1,51 +1,35 @@
 # 合并分支并创建合并提交
 
-作为一名开发者，你可能需要将一个分支合并到当前分支，并创建一个合并提交。如果你不熟悉 Git，这可能会有点棘手。问题是要使用名为 `https://github.com/labex-labs/git-playground` 目录的 Git 仓库，将一个分支合并到当前分支，并创建一个合并提交。
+本步骤将在功能分支上进行一项更改，然后将其合并到 `master`。准备好的仓库只包含一个提交。
 
-对于这个挑战，让我们使用来自 `https://github.com/labex-labs/git-playground` 的仓库。
+## 创建功能分支
 
-1. 从 `https://github.com/labex-labs/git-playground.git` 克隆一个仓库：
-
-```shell
-git clone https://github.com/labex-labs/git-playground.git
+```bash
+cd /home/labex/project/git-playground
+git switch -c feature-branch
+printf 'New line\n' >> README.md
+git add README.md
+git commit -qm "Add new line to README.md"
+git --no-pager log --oneline --decorate
 ```
 
-2. 导航到该目录并配置身份：
+查看新提交上的 `feature-branch`。分支 `master` 仍指向它的父提交。普通合并可以直接将 `master` 前移到功能分支的尖端，这称为快进。
 
-```shell
-cd git-playground
-git config --global user.name "你的用户名"
-git config --global user.email "你的邮箱"
+## 创建合并提交
+
+```bash
+git switch master
+git merge --no-ff feature-branch -m "Merge feature-branch"
+git --no-pager log --graph --oneline --decorate
+git --no-pager show -s --format='%P' HEAD
+cat README.md
 ```
 
-3. 创建并切换到一个名为 `feature-branch` 的分支：
+即使可以快进，`--no-ff` 选项也会请求创建合并提交。查找同一行上的两个父提交 ID。第一个是原来的 `master` 尖端，第二个是 `feature-branch` 的尖端。文件最后一行应为 `New line`。
 
-```shell
-git checkout -b feature-branch
+```bash
+git --no-pager diff HEAD^1 HEAD -- README.md
+git --no-pager diff HEAD^2 HEAD -- README.md
 ```
 
-4. 将“这是新的一行。”添加到 `README.md` 文件，将其添加到暂存区并提交，提交消息为“向 README.md 添加新行”：
-
-```shell
-echo "这是新的一行。" >> README.md
-git add.
-git commit -am "向 README.md 添加新行"
-```
-
-5. 切换到 `master` 分支：
-
-```shell
-git checkout master
-```
-
-6. 将 `feature-branch` 合并到 `master` 分支，这将创建一个消息为“合并 feature-branch”的合并提交：
-
-```shell
-git merge --no-ff -m "合并 feature-branch" feature-branch
-```
-
-这是运行 `git log` 的结果：
-
-```shell
-[object Object]
-```
+第一条差异显示新增行。第二条应为空，因为合并后的文件与功能分支版本相同。

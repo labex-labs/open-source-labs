@@ -1,7 +1,5 @@
-# 简介
+# 介绍
 
-<div class="alert alert-warning" role="alert">
-<p>🧑‍💻 刚接触 Git 或 LabEx？我们建议从 <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/zh/courses/quick-start-with-git" target="_blank">Git 快速入门</a></b> 课程开始。</p>
-</div>
+使用合并提交将功能分支合并到 master。检查两个父提交，并确认合并后的文件中包含新增行。
 
-Git 是一个强大的版本控制系统，它允许开发者在一个项目上进行协作。Git 的一个关键特性是能够合并分支。合并允许开发者将一个分支中的更改合并到另一个分支中，从而更轻松地管理更改并跟踪项目的不同版本。
+在终端中使用准备好的仓库。本练习中的所有历史都位于本地实验环境中。如果你刚接触 Git，可以从 [Git 快速入门](https://labex.io/zh/courses/quick-start-with-git) 开始。

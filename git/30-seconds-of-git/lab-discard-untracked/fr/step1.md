@@ -1,46 +1,31 @@
-# Discard Untracked Changes
+# Supprimer un fichier non suivi
 
-Vous travaillez sur un projet utilisant Git et avez apporté quelques modifications à votre répertoire de travail. Cependant, vous réalisez que vous n'avez pas besoin de ces modifications et que vous voulez les abandonner. Vous voulez abandonner toutes les modifications non suivies sur la branche actuelle.
+Dans cette étape, vous allez supprimer un fichier non suivi après avoir vérifié précisément ce que Git prévoit d’effacer.
 
-Pour terminer ce laboratoire, vous utiliserez le référentiel Git nommé `https://github.com/labex-labs/git-playground`. Suivez ces étapes :
-
-1. Accédez au répertoire du référentiel :
-
-```shell
-cd git-playground
+```bash
+cd /home/labex/project/git-playground
+git status --short
+cat new-file.txt notes.txt
 ```
 
-2. Vérifiez l'état de votre répertoire de travail :
+Les deux points d’interrogation devant chaque chemin indiquent que le fichier n’est pas suivi. Le premier contient `temporary`. Conservez le second fichier, qui contient `keep this`.
 
-```shell
-git status
+## Prévisualiser le nettoyage
+
+```bash
+git clean -n -- new-file.txt
 ```
 
-Vous devriez voir la sortie suivante :
+Vérifiez la présence de `Would remove new-file.txt`. Arrêtez-vous si autre chose apparaît. L’option `-n` ne fait que prévisualiser la suppression. Dans vos propres projets, sauvegardez d’abord tout travail non suivi auquel vous tenez. Git ne peut pas restaurer un fichier qu’il n’a jamais enregistré.
 
-```shell
-[object Object]
+## Supprimer uniquement le fichier de pratique
+
+Exécutez la commande suivante uniquement dans le répertoire préparé, avec le même chemin que lors de la prévisualisation.
+
+```bash
+git clean -f -- new-file.txt
+git status --short
+cat notes.txt
 ```
 
-3. Abandonnez toutes les modifications non suivies sur la branche actuelle :
-
-```shell
-git clean -f -d
-```
-
-4. Vérifiez à nouveau l'état de votre répertoire de travail :
-
-```shell
-git status
-```
-
-Vous devriez voir la sortie suivante :
-
-```shell
-On branch master
-Your branch is up to date with 'origin/master'.
-
-nothing to commit, working tree clean
-```
-
-La commande `git clean -f -d` a abandonné toutes les modifications non suivies sur la branche actuelle.
+L’option `-f` autorise la suppression. Vous devez voir `?? notes.txt` et le texte `keep this`. Le chemin après `--` a limité l’opération. Un nettoyage sans restriction pourrait également supprimer d’autres fichiers non suivis.

@@ -1,30 +1,35 @@
-# ローカルの master ブランチをリモートに合わせる
+# リモートに合わせてローカルの master ブランチをリセットする
 
-あなたはプロジェクトに取り組んでおり、ローカルの `master` ブランチに変更を加えてきました。しかし、ローカルブランチにはない新しい変更がリモートの `master` ブランチに更新されていることに気づきました。あなたはローカルの `master` ブランチをリモートのブランチに合わせるためにリセットする必要があります。
+このステップでは、手元のコミットへの参照を別に残しながら、ローカルの `master` を `origin/master` に合わせます。使い捨てのこのリポジトリ内だけで作業してください。
 
-1. `master` ブランチに切り替えます：
-   ```shell
-   git checkout master
-   ```
-2. リモートから最新の更新を取得します：
-   ```shell
-   git fetch origin
-   ```
-3. 現在のブランチのコミット履歴を表示します：
-   ```shell
-   git log
-   ```
-4. ローカルの `master` ブランチをリモートのブランチに合わせるためにリセットします：
-   ```shell
-   git reset --hard origin/master
-   ```
-5. ローカルの `master` ブランチが現在リモートの `master` ブランチと最新であることを確認します：
-   ```shell
-   git log
-   ```
+## 対象を確認する
 
-これが完成した結果です：
-
-```shell
-[object Object]
+```bash
+cd /home/labex/project/git-playground
+git remote -v
+git status --short --branch
 ```
+
+両方のアドレスが `../remote.git` で、ブランチが `master` であることを確認します。ファイルに変更がある場合は中止してください。バックアップブランチが保護するのは、コミット済みの作業だけです。
+
+```bash
+git fetch origin
+git --no-pager log --oneline origin/master..master
+git --no-pager log --oneline master..origin/master
+git branch saved-local
+```
+
+ローカルブランチには `Keep a local idea` があり、リモート側には `Added file2.txt` と `Added file1.txt` があります。`saved-local` ブランチがローカルの先端を保持します。共有プロジェクトで両方の作業を残す場合は、マージまたは rebase を検討してください。
+
+## 取得したスナップショットに合わせる
+
+ハードリセットは、追跡対象パスのステージ済みおよび未ステージの変更を破棄します。妨げになる未追跡ファイルが削除されることもあります。実行前に、価値のある作業をバックアップしてください。
+
+```bash
+git reset --hard origin/master
+git rev-list --left-right --count master...origin/master
+git status --short
+git --no-pager show saved-local:idea.txt
+```
+
+2つの件数はいずれも `0` になるはずです。status に変更ファイルが表示されないことも確認します。作業ツリーから `idea.txt` はなくなりますが、最後のコマンドでは保存したコミットの `local idea` が表示されます。push は必要ありませんでした。

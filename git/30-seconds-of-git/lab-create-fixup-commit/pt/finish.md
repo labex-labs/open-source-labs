@@ -1,3 +1,3 @@
 # Resumo
 
-Os commits fixup são uma ferramenta útil para fazer pequenas alterações em commits anteriores sem interromper o trabalho de outros desenvolvedores. Ao criar um commit fixup, você pode fazer as alterações necessárias e tê-las automaticamente mescladas com o commit original durante o próximo rebase.
+Você identificou uma correção com um commit fixup, incorporou-a a um commit anterior e confirmou que a ramificação reescrita manteve os mesmos arquivos finais.

@@ -1,30 +1,35 @@
-# Réinitialiser la branche locale master pour qu'elle corresponde à la branche distante
+# Réinitialiser la branche locale master pour qu’elle corresponde à la branche distante
 
-Vous avez travaillé sur un projet et apporté des modifications à la branche locale `master`. Cependant, vous constatez que la branche distante `master` a été mise à jour avec de nouvelles modifications que vous n'avez pas dans votre branche locale. Vous devez réinitialiser la branche locale `master` pour qu'elle corresponde à celle sur le distant.
+Dans cette étape, vous ferez correspondre votre `master` local à `origin/master` tout en conservant une référence distincte vers votre commit. Travaillez uniquement dans ce dépôt jetable.
 
-1. Basculer sur la branche `master`:
-   ```shell
-   git checkout master
-   ```
-2. Récupérer les dernières mises à jour du distant:
-   ```shell
-   git fetch origin
-   ```
-3. Afficher l'historique des commits de la branche actuelle:
-   ```shell
-   git log
-   ```
-4. Réinitialiser la branche locale `master` pour qu'elle corresponde à celle sur le distant:
-   ```shell
-   git reset --hard origin/master
-   ```
-5. Vérifier que la branche locale `master` est maintenant à jour avec la branche distante `master`:
-   ```shell
-   git log
-   ```
+## Vérifier la cible
 
-Voici le résultat final:
-
-```shell
-[object Object]
+```bash
+cd /home/labex/project/git-playground
+git remote -v
+git status --short --branch
 ```
+
+Vérifiez que les deux adresses sont `../remote.git` et que la branche courante est `master`. Arrêtez-vous si des fichiers ont été modifiés. Une branche de sauvegarde protège uniquement les commits.
+
+```bash
+git fetch origin
+git --no-pager log --oneline origin/master..master
+git --no-pager log --oneline master..origin/master
+git branch saved-local
+```
+
+La branche locale contient `Keep a local idea`. Le distant contient `Added file2.txt` et `Added file1.txt`. La branche `saved-local` conserve désormais votre sommet local. Dans un projet partagé, envisagez une fusion ou un rebase si vous voulez réunir les deux lignes de travail.
+
+## Correspondre à l’instantané récupéré
+
+Une réinitialisation stricte supprime les changements indexés et non indexés des chemins suivis. Elle peut aussi supprimer les fichiers non suivis qui gênent. Sauvegardez tout travail important avant de l’utiliser.
+
+```bash
+git reset --hard origin/master
+git rev-list --left-right --count master...origin/master
+git status --short
+git --no-pager show saved-local:idea.txt
+```
+
+Les deux compteurs doivent être `0`. Le statut ne doit indiquer aucun fichier modifié. `idea.txt` ne figure plus dans l’arbre de travail, mais la dernière commande affiche encore `local idea` depuis le commit sauvegardé. Aucun push n’était nécessaire.

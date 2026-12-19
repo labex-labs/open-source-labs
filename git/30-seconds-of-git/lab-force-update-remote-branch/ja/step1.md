@@ -1,37 +1,44 @@
-# 履歴を書き換えた後のリモートブランチの更新
+# 履歴を書き換えた後にリモートブランチを更新する
 
-ローカルで履歴を書き換えると、異なる SHA-1 ハッシュで新しいコミットが作成されます。これは、ローカルブランチのコミット履歴がリモートブランチのコミット履歴と異なることを意味します。変更をリモートブランチにプッシュしようとすると、Git はコミット履歴が分岐していると見なしてプッシュを拒否します。この問題を解決するには、リモートブランチの更新を強制する必要があります。
+このステップでは、隔離された練習用リモート上の最後のコミットを置き換えます。この手順は、履歴の書き換えについて合意済みの非公開ブランチでのみ使ってください。共有履歴には、追加の修正コミットを使う方法が適しています。
 
-この実験を完了するには、GitHub アカウントから `git-playground` という Git リポジトリを使用します。これは、`https://github.com/labex-labs/git-playground.git` のフォークから来ています。
+## 想定するリモート先端を確認する
 
-1. `git-playground` リポジトリをローカルマシンにクローンします。
-
-```shell
-git clone https://github.com/your-username/git-playground.git
+```bash
+cd /home/labex/project/git-playground
+git remote -v
+git status --short --branch
 ```
 
-2. メッセージ "Added file2.txt" のコミットを、メッセージ "Update file2.txt" のコミットに更新します。
+リモートが `../remote.git`、現在のブランチが `master` で、ファイル変更が表示されないことを確認します。いずれかが異なる場合は中止してください。この演習ではホスティングサービスのアカウントを使いません。
 
-```shell
-git commit --amend
+```bash
+git fetch origin
+expected=$(git rev-parse origin/master)
+git --no-pager log -1 --oneline "$expected"
+git branch before-amend
 ```
 
-3. ローカルブランチからの変更をリモートリポジトリにプッシュします。
+最新のコミットメッセージが `Added file2.txt` であることを確認します。このターミナルを開いたままにしてください。変数 `expected` には、確認した正確なコミット ID が保存されています。
 
-```shell
-git push
+## コミットメッセージを書き換える
+
+```bash
+git commit --amend -qm "Update file2.txt"
+git --no-pager log --oneline --left-right origin/master...master
+git --no-pager diff origin/master master
 ```
 
-4. 正常にプッシュできない場合は、強制プッシュしてください。
+左右に異なるコミットが1つずつ表示され、ファイル差分がないはずです。通常の push では、この non-fast-forward 更新は拒否されます。
 
-```shell
-git push -f origin master
+## lease を使って push する
+
+この lease は、リモートブランチが確認済みの ID にとどまっていることを要求します。失敗した場合は中止し、他の変更を調べてください。拒否を回避するために想定値を差し替えたり、強制 push したりしないでください。
+
+```bash
+git push --force-with-lease=refs/heads/master:"$expected" origin HEAD:refs/heads/master
+git --git-dir=../remote.git --no-pager log -1 --oneline master
+git --no-pager log -1 --oneline before-amend
 ```
 
-`-f` フラグは、コミット履歴が分岐している場合でも、Git に変更でリモートブランチを更新させるよう強制します。
-
-これが最終結果です。
-
-```shell
-[object Object]
-```
+リモートには `Update file2.txt`、バックアップには `Added file2.txt` が表示されるはずです。lease は先端が変更されたかを確認しますが、履歴の書き換えが共同作業者に適切かどうかを判断するものではありません。

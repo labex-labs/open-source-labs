@@ -1,37 +1,44 @@
-# 改写历史记录后更新远程分支
+# 重写历史后更新远程分支
 
-当你在本地改写历史记录时，会创建一个具有不同 SHA-1 哈希值的新提交。这意味着你本地分支上的提交历史与远程分支上的提交历史不同。如果你尝试将更改推送到远程分支，Git 会拒绝推送，因为它会认为提交历史已经分叉。要解决这个问题，你需要强制更新远程分支。
+本步骤将在隔离的练习远程仓库上替换最后一个提交。仅当已同意重写的私有分支时，才使用此流程。对于共享历史，优先创建一个额外的更正提交。
 
-要完成本实验，你将使用 GitHub 账户中的 `git-playground` Git 仓库，它是从 `https://github.com/labex-labs/git-playground.git` 派生而来的。
+## 确认预期的远程尖端
 
-1. 将 `git-playground` 仓库克隆到你的本地机器：
-
-```shell
-git clone https://github.com/your-username/git-playground.git
+```bash
+cd /home/labex/project/git-playground
+git remote -v
+git status --short --branch
 ```
 
-2. 将提交消息为“Added file2.txt”的提交更新为提交消息为“Update file2.txt”的提交：
+确认远程地址为 `../remote.git`，当前分支是 `master`，并且没有列出文件更改。若有任何不同，请停止。本练习不会使用托管服务账号。
 
-```shell
-git commit --amend
+```bash
+git fetch origin
+expected=$(git rev-parse origin/master)
+git --no-pager log -1 --oneline "$expected"
+git branch before-amend
 ```
 
-3. 将本地分支的更改推送到远程仓库：
+确认最新主题是 `Added file2.txt`。保持此终端打开。变量 `expected` 保存了你已审查的确切提交 ID。
 
-```shell
-git push
+## 重写提交主题
+
+```bash
+git commit --amend -qm "Update file2.txt"
+git --no-pager log --oneline --left-right origin/master...master
+git --no-pager diff origin/master master
 ```
 
-4. 如果你无法成功推送，请强制推送：
+两侧都应各有一个不同的提交，且文件没有差异。普通推送会拒绝这项非快进更新。
 
-```shell
-git push -f origin master
+## 使用租约推送
+
+租约要求远程分支仍指向已审查的 ID。如果操作失败，请停止并检查其他更改。不要替换预期值，也不要为了绕过拒绝而盲目强制推送。
+
+```bash
+git push --force-with-lease=refs/heads/master:"$expected" origin HEAD:refs/heads/master
+git --git-dir=../remote.git --no-pager log -1 --oneline master
+git --no-pager log -1 --oneline before-amend
 ```
 
-`-f` 标志会强制 Git 使用你的更改更新远程分支，即使提交历史已经分叉。
-
-这是最终结果：
-
-```shell
-[object Object]
-```
+预期远程提交主题为 `Update file2.txt`，备份分支的主题为 `Added file2.txt`。租约会检查远程尖端是否发生变化，但不会替你判断此次重写是否适合协作者。

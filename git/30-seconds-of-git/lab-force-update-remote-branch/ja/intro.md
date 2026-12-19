@@ -1,7 +1,5 @@
 # はじめに
 
-<div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Git や LabEx の初心者ですか？ <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/ja/courses/quick-start-with-git" target="_blank">Git のクイックスタート</a></b> コースから始めることをおすすめします。</p>
-</div>
+ローカルコミットを amend した後、非公開の練習用ブランチを更新します。明示的な Git lease を使い、予期しないリモート先端への更新を拒否します。
 
-Git は、開発者がコードベースに対して行った変更を追跡できる強力なバージョン管理システムです。Git の主な機能の 1 つは、履歴を書き換える機能であり、以前のコミットに変更を加える必要がある場合に便利です。ただし、履歴を書き換えると、リモートリポジトリに変更をプッシュしようとするときに問題が発生する場合があります。この実験では、ローカルで履歴を書き換えた後にリモートブランチを更新する方法を学びます。
+ターミナルで用意済みのリポジトリを使います。この演習の履歴はすべて Lab 内にあります。Git を初めて使う場合は、[Git クイックスタート](https://labex.io/ja/courses/quick-start-with-git)から始めてください。

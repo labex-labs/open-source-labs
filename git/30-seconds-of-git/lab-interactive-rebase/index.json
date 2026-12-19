@@ -60,12 +60,12 @@
   "i18n": [
     {
       "lang": "zh",
-      "title": "执行交互式变基",
-      "description": "Git 是一个强大的版本控制系统，它允许开发者高效地管理他们的代码库。Git 最有用的特性之一是交互式变基，它允许开发者修改分支的提交历史。在这个挑战中，你将学习如何使用 Git 执行交互式变基。",
+      "title": "执行 Git 交互式变基",
+      "description": "使用交互式 Git 变基将两个相关提交合并为一个，检查新的提交消息，并确认最终文件没有变化。",
       "meta": {
-        "title": "掌握 Git 交互式变基",
-        "description": "释放 Git 交互式变基功能的强大力量，简化你的提交历史并优化你的开发工作流程。",
-        "keywords": "版本控制，开发工作流程，Git 实验室，Git, 提交历史，交互式变基，Git 游乐场"
+        "title": "执行 Git 交互式变基",
+        "description": "使用交互式 Git 变基将两个相关提交合并为一个，检查新的提交消息，并确认最终文件没有变化。",
+        "keywords": "Git, 交互式变基, 提交历史, 版本控制, Git 工作流程"
       },
       "details": {
         "steps": [
@@ -74,9 +74,9 @@
             "text": "zh/step1.md",
             "verify": [
               {
-                "name": "验证交互是否成功",
+                "name": "检查合并后的提交",
                 "file": "verify1-1.sh",
-                "hint": "请确保你已完成所需操作。",
+                "hint": "保留初始提交和一个包含两个文件的合并提交，主题为练习中指定的 `Added file1.txt and file2.txt`。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -95,12 +95,12 @@
     },
     {
       "lang": "es",
-      "title": "Realizar un rebase interactivo",
-      "description": "Git es un sistema de control de versiones poderoso que permite a los desarrolladores administrar eficientemente su código base. Una de las características más útiles de Git es el rebase interactivo, que permite a los desarrolladores modificar el historial de commits de una rama. En este desafío, aprenderás cómo realizar un rebase interactivo utilizando Git.",
+      "title": "Combinar commits con un rebase interactivo de Git",
+      "description": "Combina dos commits relacionados mediante un rebase interactivo de Git. Inspecciona el nuevo mensaje y verifica que los archivos finales no hayan cambiado.",
       "meta": {
-        "title": "Dominando el rebase interactivo de Git",
-        "description": "Desbloquea el poder de la característica de rebase interactivo de Git para racionalizar tu historial de commits y optimizar tu flujo de trabajo de desarrollo.",
-        "keywords": "control de versiones, flujo de trabajo de desarrollo, git labs, git, historial de commits, rebase interactivo, git playground"
+        "title": "Combinar commits con rebase interactivo en Git",
+        "description": "Usa un rebase interactivo para combinar dos commits relacionados y comprobar que los archivos finales se mantienen iguales.",
+        "keywords": "Git, rebase interactivo, squash, commits, historial de Git, git playground"
       },
       "details": {
         "steps": [
@@ -109,9 +109,9 @@
             "text": "es/step1.md",
             "verify": [
               {
-                "name": "Verificar interacción exitosa",
+                "name": "Verificar el commit combinado",
                 "file": "verify1-1.sh",
-                "hint": "Asegúrese de haber completado las acciones requeridas.",
+                "hint": "Conserva el commit inicial y un commit combinado que contenga ambos archivos, con el asunto indicado en el ejercicio.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -131,11 +131,11 @@
     {
       "lang": "fr",
       "title": "Effectuer un rebase interactif",
-      "description": "Git est un puissant système de contrôle de versions qui permet aux développeurs de gérer efficacement leur base de code. L'une des fonctionnalités les plus utiles de Git est le rebase interactif, qui permet aux développeurs de modifier l'historique des commits d'une branche. Dans ce défi, vous allez apprendre à effectuer un rebase interactif à l'aide de Git.",
+      "description": "Regroupez deux commits liés avec un rebase interactif Git. Examinez le nouveau message et vérifiez que les fichiers finaux n’ont pas changé.",
       "meta": {
-        "title": "Maîtriser le rebase interactif de Git",
-        "description": "Découvrez le pouvoir de la fonction rebase interactif de Git pour rationaliser votre historique de commits et optimiser votre flux de travail de développement.",
-        "keywords": "contrôle de versions, flux de travail de développement, git labs, git, historique de commits, rebase interactif, git playground"
+        "title": "Regrouper des commits avec un rebase interactif Git",
+        "description": "Regroupez deux commits locaux avec un rebase interactif, vérifiez le message obtenu et confirmez que les fichiers finaux sont inchangés.",
+        "keywords": "Git, rebase interactif, squash, commits, historique Git, réécriture locale"
       },
       "details": {
         "steps": [
@@ -144,9 +144,9 @@
             "text": "fr/step1.md",
             "verify": [
               {
-                "name": "Vérifier une interaction réussie",
+                "name": "Vérifier le commit regroupé",
                 "file": "verify1-1.sh",
-                "hint": "Veuillez vous assurer d'avoir effectué les actions requises.",
+                "hint": "Conservez le commit initial et un seul commit regroupé contenant les deux fichiers, avec le sujet indiqué dans l’exercice.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -165,23 +165,23 @@
     },
     {
       "lang": "de",
-      "title": "Führen Sie eine interaktive Neuverankerung durch",
-      "description": "Git ist ein leistungsstarkes Versionskontrollsystem, das es Entwicklern ermöglicht, ihre Codebasis effizient zu verwalten. Eine der nützlichsten Funktionen von Git ist die interaktive Neuverankerung, mit der Entwickler die Commit-Historie eines Branches ändern können. In dieser Herausforderung lernen Sie, wie Sie eine interaktive Neuverankerung mit Git durchführen.",
+      "title": "Ein interaktives Rebase durchführen",
+      "description": "Führe zwei zusammengehörige Commits mit einem interaktiven Git-Rebase zusammen. Prüfe die neue Commit-Nachricht und vergewissere dich, dass die endgültigen Dateien unverändert sind.",
       "meta": {
-        "title": "Meisterung der interaktiven Neuverankerung in Git",
-        "description": "Entfalten Sie die Macht der interaktiven Neuverankerungsfunktion in Git, um Ihre Commit-Historie zu vereinfachen und Ihren Entwicklungsablauf zu optimieren.",
-        "keywords": "Versionskontrolle, Entwicklungsablauf, Git Labs, Git, Commit-Historie, interaktive Neuverankerung, Git-Spielfeld"
+        "title": "Interaktives Rebase mit Git durchführen",
+        "description": "Fasse zwei zusammengehörige Commits mit einem interaktiven Git-Rebase zusammen. Prüfe die Commit-Nachricht und vergleiche die resultierenden Dateien.",
+        "keywords": "Versionsverwaltung, Entwicklungsworkflow, Git, Commit-Verlauf, interaktives Rebase, git playground"
       },
       "details": {
         "steps": [
           {
-            "title": "Führen Sie eine interaktive Neuverankerung durch",
+            "title": "Ein interaktives Rebase durchführen",
             "text": "de/step1.md",
             "verify": [
               {
-                "name": "Verifizieren Sie die erfolgreiche Interaktion",
+                "name": "Zusammengeführten Commit prüfen",
                 "file": "verify1-1.sh",
-                "hint": "Bitte stellen Sie sicher, dass Sie die erforderlichen Aktionen abgeschlossen haben.",
+                "hint": "Behalte den Initial-Commit und einen zusammengeführten Commit, der beide Dateien enthält und das in der Übung angegebene Thema trägt.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -200,23 +200,23 @@
     },
     {
       "lang": "ja",
-      "title": "インタラクティブな再ベースを行う",
-      "description": "Git は、開発者がコードベースを効率的に管理できる強力なバージョン管理システムです。Git の最も便利な機能の 1 つは、インタラクティブな再ベースで、これにより開発者はブランチのコミット履歴を変更できます。このチャレンジでは、Git を使ってインタラクティブな再ベースを行う方法を学びます。",
+      "title": "インタラクティブな rebase を行う",
+      "description": "インタラクティブな Git rebase で2つの関連するコミットをまとめ、新しいメッセージを確認し、最終ファイルが変わっていないことを検証します。",
       "meta": {
-        "title": "Git のインタラクティブな再ベースをマスターする",
-        "description": "Git のインタラクティブな再ベース機能の力を解き放ち、コミット履歴を合理化し、開発ワークフローを最適化しましょう。",
-        "keywords": "バージョン管理、開発ワークフロー、git labs、git、コミット履歴、インタラクティブな再ベース、git playground"
+        "title": "Git のインタラクティブな rebase を使いこなす",
+        "description": "インタラクティブな rebase でコミットをまとめ、書き換え後の履歴とファイルを確認する方法を学びます。",
+        "keywords": "バージョン管理, 開発ワークフロー, Git チュートリアル, Git, コミット履歴, インタラクティブ rebase, Git playground"
       },
       "details": {
         "steps": [
           {
-            "title": "インタラクティブな再ベースを行う",
+            "title": "インタラクティブな rebase を行う",
             "text": "ja/step1.md",
             "verify": [
               {
-                "name": "正常なインタラクションを確認する",
+                "name": "コミットが統合されていることを確認する",
                 "file": "verify1-1.sh",
-                "hint": "必要な操作を完了したことを確認してください。",
+                "hint": "最初のコミットと、両方のファイルを含む統合済みコミット1つを残します。統合済みコミットのメッセージは演習に示されたものにしてください。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -225,7 +225,8 @@
         ],
         "intro": {
           "text": "ja/intro.md",
-          "title": "はじめに"
+          "title": "はじめに",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ja/finish.md",
@@ -235,23 +236,23 @@
     },
     {
       "lang": "ru",
-      "title": "Выполнить интерактивную перебазовую интеграцию",
-      "description": "Git - это мощная система контроля версий, которая позволяет разработчикам эффективно управлять их кодовой базой. Одной из самых полезных функций Git является интерактивная перебазовая интеграция, которая позволяет разработчикам изменять историю коммитов ветки. В этом испытании вы научитесь выполнять интерактивную перебазовую интеграцию с использованием Git.",
+      "title": "Выполнение интерактивного rebase",
+      "description": "Объедините два связанных коммита с помощью интерактивного Git rebase. Изучите новое сообщение и проверьте, что итоговые файлы не изменились.",
       "meta": {
-        "title": "Мастерство в интерактивной перебазовой интеграции Git",
-        "description": "Откройте мощь функции интерактивной перебазовой интеграции Git, чтобы упростить свою историю коммитов и оптимизировать свой рабочий процесс разработки.",
-        "keywords": "система контроля версий, рабочий процесс разработки, git labs, git, история коммитов, интерактивная перебазовая интеграция, git playground"
+        "title": "Освоение интерактивного Git rebase",
+        "description": "Объедините два локальных коммита с помощью интерактивного rebase, изучите новое сообщение и убедитесь, что итоговые файлы совпадают с исходными.",
+        "keywords": "контроль версий, рабочий процесс разработки, Git, история коммитов, интерактивный rebase, Git Playground"
       },
       "details": {
         "steps": [
           {
-            "title": "Выполнить интерактивную перебазовую интеграцию",
+            "title": "Выполнение интерактивного rebase",
             "text": "ru/step1.md",
             "verify": [
               {
-                "name": "Проверить успешность взаимодействия",
+                "name": "Проверка объединённого коммита",
                 "file": "verify1-1.sh",
-                "hint": "Пожалуйста, убедитесь, что вы выполнили требуемые действия.",
+                "hint": "Оставьте исходный коммит и один объединённый коммит с обоими файлами, используя тему, указанную в упражнении.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -260,7 +261,8 @@
         ],
         "intro": {
           "text": "ru/intro.md",
-          "title": "Введение"
+          "title": "Введение",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ru/finish.md",
@@ -270,23 +272,23 @@
     },
     {
       "lang": "ko",
-      "title": "대화형 리베이스 수행하기",
-      "description": "Git 은 개발자가 코드베이스를 효율적으로 관리할 수 있도록 해주는 강력한 버전 관리 시스템입니다. Git 의 가장 유용한 기능 중 하나는 대화형 리베이스 (interactive rebase) 로, 개발자가 브랜치의 커밋 기록을 수정할 수 있게 해줍니다. 이 챌린지에서는 Git 을 사용하여 대화형 리베이스를 수행하는 방법을 배우게 됩니다.",
+      "title": "Git 대화형 Rebase 익히기",
+      "description": "대화형 Git rebase로 관련 커밋 두 개를 합치고 새 메시지를 살펴본 뒤 최종 파일이 변경되지 않았는지 확인합니다.",
       "meta": {
-        "title": "Git 대화형 리베이스 마스터하기 - 커밋 기록 정리 및 워크플로우 최적화",
-        "description": "Git 의 대화형 리베이스 기능을 활용하여 커밋 기록을 간소화하고 개발 워크플로우를 최적화하세요.",
-        "keywords": "버전 관리, 개발 워크플로우, git 랩, git, 커밋 기록, 대화형 리베이스, git playground, git 리베이스"
+        "title": "Git 대화형 Rebase 익히기",
+        "description": "대화형 rebase로 로컬 커밋 두 개를 하나로 합치고 커밋 메시지와 파일 변경 여부를 검토합니다.",
+        "keywords": "버전 관리, 개발 작업 흐름, git 실습, git, 커밋 이력, 대화형 rebase, git 연습"
       },
       "details": {
         "steps": [
           {
-            "title": "대화형 리베이스 수행",
+            "title": "대화형 Rebase 수행하기",
             "text": "ko/step1.md",
             "verify": [
               {
-                "name": "성공적인 상호 작용 확인",
+                "name": "결합된 커밋 확인",
                 "file": "verify1-1.sh",
-                "hint": "필수 작업을 완료했는지 확인하십시오.",
+                "hint": "초기 커밋과 두 파일을 모두 포함하는 하나의 결합 커밋을 유지하고 연습에 지정된 제목을 사용하세요.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -295,7 +297,8 @@
         ],
         "intro": {
           "text": "ko/intro.md",
-          "title": "소개"
+          "title": "소개",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ko/finish.md",
@@ -305,23 +308,23 @@
     },
     {
       "lang": "pt",
-      "title": "Realizar um Rebase Interativo",
-      "description": "Git é um poderoso sistema de controle de versão que permite aos desenvolvedores gerenciar seu código-base de forma eficiente. Uma das funcionalidades mais úteis do Git é o rebase interativo, que permite aos desenvolvedores modificar o histórico de commits de um branch. Neste desafio, você aprenderá como realizar um rebase interativo usando Git.",
+      "title": "Dominar o rebase interativo do Git",
+      "description": "Combine dois commits relacionados com um rebase interativo do Git. Inspecione a nova mensagem e confirme que os arquivos finais não mudaram.",
       "meta": {
-        "title": "Dominando o Rebase Interativo do Git",
-        "description": "Desvende o poder do recurso de rebase interativo do Git para otimizar seu histórico de commits e aprimorar seu fluxo de trabalho de desenvolvimento.",
-        "keywords": "controle de versão, fluxo de trabalho de desenvolvimento, git labs, git, histórico de commits, rebase interativo, git playground, rebase git, tutorial git"
+        "title": "Dominar o rebase interativo do Git",
+        "description": "Combine dois commits relacionados com um rebase interativo, inspecione a nova mensagem e confirme que os arquivos finais não mudaram.",
+        "keywords": "controle de versão, fluxo de desenvolvimento, laboratórios Git, Git, histórico de commits, rebase interativo, Git playground"
       },
       "details": {
         "steps": [
           {
-            "title": "Realizar um Rebase Interativo",
+            "title": "Fazer um rebase interativo",
             "text": "pt/step1.md",
             "verify": [
               {
-                "name": "Verificar interação bem-sucedida",
+                "name": "Verificar o commit combinado",
                 "file": "verify1-1.sh",
-                "hint": "Certifique-se de ter concluído as ações necessárias.",
+                "hint": "Mantenha o commit inicial e um commit combinado contendo os dois arquivos, com o assunto indicado no exercício.",
                 "timeout": 0,
                 "showstderr": true
               }

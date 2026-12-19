@@ -1,51 +1,35 @@
-# Fusionar una rama y crear un commit de fusión
+# Combinar una rama y crear un commit de merge
 
-Como desarrollador, es posible que necesites fusionar una rama en la rama actual, creando un commit de fusión. Esto puede resultar un poco complicado si no estás familiarizado con Git. El problema consiste en fusionar una rama en la rama actual, creando un commit de fusión, utilizando el repositorio Git denominado `https://github.com/labex-labs/git-playground` en el directorio.
+En este paso, harás un cambio en una rama de funcionalidad y la integrarás en `master`. El repositorio preparado contiene un solo commit.
 
-Para este desafío, vamos a utilizar el repositorio de `https://github.com/labex-labs/git-playground`.
+## Crear la rama de funcionalidad
 
-1. Clonar un repositorio de `https://github.com/labex-labs/git-playground.git`:
-
-```shell
-git clone https://github.com/labex-labs/git-playground.git
+```bash
+cd /home/labex/project/git-playground
+git switch -c feature-branch
+printf 'New line\n' >> README.md
+git add README.md
+git commit -qm "Add new line to README.md"
+git --no-pager log --oneline --decorate
 ```
 
-2. Navegar hasta el directorio y configurar la identidad:
+Busca `feature-branch` en el nuevo commit. La rama `master` todavía apunta a su padre. Un merge normal podría adelantar `master` directamente hasta la punta de la rama de funcionalidad. Esto se llama avance rápido.
 
-```shell
-cd git-playground
-git config --global user.name "tu-nombre-de-usuario"
-git config --global user.email "tu-correo-electrónico"
+## Crear un commit de merge
+
+```bash
+git switch master
+git merge --no-ff feature-branch -m "Merge feature-branch"
+git --no-pager log --graph --oneline --decorate
+git --no-pager show -s --format='%P' HEAD
+cat README.md
 ```
 
-3. Crear y cambiar a una rama llamada `feature-branch`:
+La opción `--no-ff` solicita un commit de merge aunque sea posible un avance rápido. Busca dos ID de padre en una misma línea. El primero es la antigua punta de `master` y el segundo, la punta de `feature-branch`. La última línea del archivo debe ser `New line`.
 
-```shell
-git checkout -b feature-branch
+```bash
+git --no-pager diff HEAD^1 HEAD -- README.md
+git --no-pager diff HEAD^2 HEAD -- README.md
 ```
 
-4. Agregar "This is a new line." al archivo `README.md`, agregarlo al área de preparación y confirmarlo, el mensaje de confirmación es "Add new line to README.md":
-
-```shell
-echo "This is a new line." >> README.md
-git add.
-git commit -am "Add new line to README.md"
-```
-
-5. Cambiar a la rama `master`:
-
-```shell
-git checkout master
-```
-
-6. Fusionar la rama `feature-branch` en la rama `master`, lo que creará un commit de fusión con el mensaje "Merge feature-branch":
-
-```shell
-git merge --no-ff -m "Merge feature-branch" feature-branch
-```
-
-Este es el resultado de ejecutar `git log`:
-
-```shell
-ADD new line to README.md
-```
+La primera diferencia muestra la línea añadida. La segunda debería estar vacía porque el archivo combinado coincide con la versión de la rama de funcionalidad.

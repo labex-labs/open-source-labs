@@ -1,27 +1,39 @@
 # 查看当前状态
 
-作为一名开发者，了解你的 Git 仓库的当前状态非常重要。这包括哪些文件被修改了、哪些文件已暂存待提交以及哪些文件未被跟踪等信息。`git status` 命令以易于阅读的格式提供这些信息。
+本步骤将查看当前分支和文件状态，再观察暂存操作如何改变报告。
 
-你的任务是使用 `git status` 命令查看位于 `https://github.com/labex-labs/git-playground` 的 Git 仓库的当前状态。你应该留意命令的输出并尝试理解其含义。
-
-要完成本实验，你需要克隆位于 `https://github.com/labex-labs/git-playground` 的 Git 仓库。
-
-1. 克隆仓库后，导航到仓库的根目录：
-
-```shell
-cd git-playground
-```
-
-2. 查看 Git 仓库的当前状态：
-
-```shell
+```bash
+cd /home/labex/project/git-playground
 git status
+git status --short
 ```
 
-这将输出工作目录的当前状态。你应该会看到你当前所在的分支、你的分支是否与远程仓库同步，以及任何未跟踪或已修改的文件的相关信息。
+在长格式输出中查找 `master`。简短格式应在 `README.md` 前显示一个空格和 `M`，并在 `notes.txt` 前显示两个问号。第一列表示索引相对于当前提交的状态，第二列表示工作树相对于索引的状态。`??` 这一组合表示新建的未跟踪路径。
 
-输出如下所示：
+## 比较两列状态
 
-```shell
-[object Object]
+只暂存已跟踪文件，然后在工作副本中再添加一行。
+
+```bash
+git add README.md
+printf 'local draft\n' >> README.md
+git status --short
+git --no-pager diff --cached
+git --no-pager diff
+```
+
+查找 `MM README.md`。已暂存的差异显示 `hello,labex`，未暂存的差异显示 `local draft`。未跟踪文件不会出现在这两个差异中。
+
+## 保存当前状态
+
+```bash
+git status --porcelain=v1 > ../status.txt
+cat ../status.txt
+```
+
+文件位于仓库之外，因此不会在它自己的报告中新增条目。保留这些更改，并核对这两行。
+
+```text
+MM README.md
+?? notes.txt
 ```

@@ -1,30 +1,35 @@
-# 将本地主分支重置为与远程分支匹配
+# 将本地 master 分支重置为与远程分支一致
 
-你一直在处理一个项目，并对本地的 `master` 分支进行了更改。然而，你意识到远程 `master` 分支已经更新了一些你本地分支中没有的新更改。你需要将本地 `master` 分支重置为与远程分支匹配。
+本步骤将在保留指向你自己提交的独立引用的同时，使本地 `master` 与 `origin/master` 一致。请只在这个一次性仓库中操作。
 
-1. 切换到 `master` 分支：
-   ```shell
-   git checkout master
-   ```
-2. 从远程获取最新更新：
-   ```shell
-   git fetch origin
-   ```
-3. 查看当前分支的提交历史：
-   ```shell
-   git log
-   ```
-4. 将本地 `master` 分支重置为与远程分支匹配：
-   ```shell
-   git reset --hard origin/master
-   ```
-5. 验证本地 `master` 分支现在是否与远程 `master` 分支同步：
-   ```shell
-   git log
-   ```
+## 检查目标
 
-这是最终结果：
-
-```shell
-[object Object]
+```bash
+cd /home/labex/project/git-playground
+git remote -v
+git status --short --branch
 ```
+
+确认两个地址都是 `../remote.git`，并且当前分支是 `master`。如果存在文件更改，请停止。备份分支只能保护已提交的工作。
+
+```bash
+git fetch origin
+git --no-pager log --oneline origin/master..master
+git --no-pager log --oneline master..origin/master
+git branch saved-local
+```
+
+本地分支包含 `Keep a local idea`。远程一侧包含 `Added file2.txt` 和 `Added file1.txt`。现在，分支 `saved-local` 会保留本地尖端。在共享项目中，如果你想整合两边的工作，可以考虑合并或变基。
+
+## 与获取到的快照保持一致
+
+硬重置会丢弃已跟踪路径的暂存和未暂存更改，也可能移除阻碍操作的未跟踪文件。使用前请备份有价值的工作。
+
+```bash
+git reset --hard origin/master
+git rev-list --left-right --count master...origin/master
+git status --short
+git --no-pager show saved-local:idea.txt
+```
+
+两个计数都应为 `0`。状态中不应列出任何已更改文件。工作树中不再有 `idea.txt`，但最后一条命令仍会从已保存的提交中显示 `local idea`。无需推送。

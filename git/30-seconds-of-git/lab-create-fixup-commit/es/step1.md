@@ -1,44 +1,43 @@
-# Crear un commit de corrección
+# Crear un commit fixup
 
-Supongamos que estás trabajando en un proyecto con varios otros desarrolladores y notas un pequeño error en un commit que se hizo hace unos días. Quieres corregir el error, pero no quieres crear un nuevo commit y interrumpir el trabajo de los otros desarrolladores. Aquí es donde los commits de corrección resultan útiles. Al crear un commit de corrección, puedes hacer los cambios necesarios sin crear un nuevo commit, y el commit de corrección se fusionará automáticamente con el commit original durante la próxima rebase.
+En este paso, incorporarás `hello.txt` al cambio que introdujo `file1.txt`. Trabaja únicamente con este historial privado de práctica. Reescribir commits ya publicados puede causar problemas a quienes colaboran contigo.
 
-Por ejemplo, tu tarea es escribir la cadena "hello,world" en el archivo `hello.txt` y agregarlo como un commit de "corrección" al commit con el mensaje "Added file1.txt", de modo que se pueda fusionar automáticamente en una operación de rebase posterior.
+## Localizar el commit de destino
 
-Para este laboratorio, usemos el repositorio de `https://github.com/labex-labs/git-playground`.
-
-1. Clona el repositorio, navega hasta el directorio y configura la identidad:
-
-```shell
-git clone https://github.com/labex-labs/git-playground
-cd git-playground
-git config --global user.name "tu-nombre-de-usuario"
-git config --global user.email "tu-correo-electrónico"
+```bash
+cd /home/labex/project/git-playground
+git --no-pager log -3 --oneline
+git status --short
 ```
 
-2. Crea un archivo `hello.txt`, escribe "hello,world" en él y agréguelo al área de preparación:
+El asunto más reciente debería ser `Added file2.txt`, seguido de `Added file1.txt` y `Start guide`. El estado debería estar limpio. El destino es actualmente `HEAD^`. Anota su ID antes de crear otro commit.
 
-```shell
-echo "hello,world" > hello.txt
-git add.
+```bash
+target=$(git rev-parse HEAD^)
+git --no-pager show -s --format='%h %s' "$target"
 ```
 
-3. Para crear un commit de corrección, puedes usar el comando `git commit --fixup <commit>`:
+Continúa en la misma terminal únicamente si el asunto es `Added file1.txt`.
 
-```shell
-git commit --fixup cf80005
-# Este es el hash del commit con el mensaje "Added file1.txt".
+## Crear el fixup
+
+```bash
+printf 'hello,world\n' > hello.txt
+git add hello.txt
+git commit --fixup="$target"
+git --no-pager log -3 --oneline
 ```
 
-Esto creará un commit de corrección para el commit especificado. Tenga en cuenta que debe preparar sus cambios antes de crear el commit de corrección. 4. Una vez que hayas creado el commit de corrección, puedes usar el comando `git rebase --interactive --autosquash` para fusionar automáticamente el commit de corrección con el commit original durante la próxima rebase. Por ejemplo:
+El asunto más reciente debería ser `fixup! Added file1.txt`. El commit original no ha cambiado. El nuevo commit indica a cuál debe incorporarse la corrección.
 
-```shell
-git rebase --interactive --autosquash HEAD~3
+## Incorporar la corrección al commit de destino
+
+```bash
+git branch before-fixup
+GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash "$target^"
+git --no-pager log -3 --oneline
+git --no-pager show --name-only --format=%s HEAD^
+git --no-pager diff before-fixup HEAD
 ```
 
-Al abrir el editor interactivo, no es necesario cambiar el texto y guardar para salir. Esto realizará una rebase en los últimos 3 commits y fusionará automáticamente cualquier commit de corrección con sus respectivos commits originales.
-
-Este es el resultado de ejecutar el comando `git show HEAD~1`:
-
-```shell
-[object Object]
-```
+El rebase comienza después del padre del destino, por lo que incluye el destino. Autosquash coloca el fixup junto a ese commit. El editor de secuencia acepta sin cambios el plan propuesto. Comprueba que `file1.txt` y `hello.txt` estén juntos bajo `Added file1.txt`. La punta todavía añade `file2.txt`. La diferencia final debería estar vacía porque el contenido combinado de los archivos no cambió.

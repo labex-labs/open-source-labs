@@ -1,30 +1,35 @@
-# Restablecer la rama local master para que coincida con la remota
+# Restablecer la rama local master para que coincida con el remoto
 
-Has estado trabajando en un proyecto y has realizado cambios en la rama local `master`. Sin embargo, te das cuenta de que la rama remota `master` ha sido actualizada con nuevos cambios que no tienes en tu rama local. Necesitas restablecer la rama local `master` para que coincida con la de la rama remota.
+En este paso, harás que tu `master` local coincida con `origin/master` y conservarás una referencia aparte a tu propio commit. Trabaja únicamente en este repositorio desechable.
 
-1. Cambia a la rama `master`:
-   ```shell
-   git checkout master
-   ```
-2. Recupera las últimas actualizaciones de la rama remota:
-   ```shell
-   git fetch origin
-   ```
-3. Muestra el historial de commits de la rama actual:
-   ```shell
-   git log
-   ```
-4. Restablece la rama local `master` para que coincida con la de la rama remota:
-   ```shell
-   git reset --hard origin/master
-   ```
-5. Verifica que la rama local `master` esté ahora actualizada con la rama remota `master`:
-   ```shell
-   git log
-   ```
+## Comprobar el objetivo
 
-Este es el resultado final:
-
-```shell
-[object Object]
+```bash
+cd /home/labex/project/git-playground
+git remote -v
+git status --short --branch
 ```
+
+Confirma que ambas direcciones sean `../remote.git` y que la rama actual sea `master`. Detente si hay cambios en archivos. Una rama de respaldo protege únicamente el trabajo confirmado en commits.
+
+```bash
+git fetch origin
+git --no-pager log --oneline origin/master..master
+git --no-pager log --oneline master..origin/master
+git branch saved-local
+```
+
+La rama local contiene `Keep a local idea`. El lado remoto contiene `Added file2.txt` y `Added file1.txt`. Ahora la rama `saved-local` conserva la punta local. En un proyecto compartido, considera hacer merge o rebase si quieres combinar ambas líneas de trabajo.
+
+## Coincidir con la instantánea obtenida
+
+Un restablecimiento forzado descarta los cambios preparados y sin preparar en las rutas rastreadas. También puede eliminar archivos no rastreados que estorben. Haz una copia de seguridad del trabajo valioso antes de usarlo.
+
+```bash
+git reset --hard origin/master
+git rev-list --left-right --count master...origin/master
+git status --short
+git --no-pager show saved-local:idea.txt
+```
+
+Ambos conteos deberían ser `0`. El estado no debería mostrar archivos modificados. `idea.txt` ya no está en el árbol de trabajo, pero el último comando todavía muestra `local idea` desde el commit guardado. No hizo falta hacer push.

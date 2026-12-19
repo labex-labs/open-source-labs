@@ -29,7 +29,9 @@
             "showstderr": true
           }
         ],
-        "skills_v2": ["git/history_inspection"]
+        "skills_v2": [
+          "git/history_inspection"
+        ]
       }
     ],
     "intro": {
@@ -45,7 +47,9 @@
   "backend": {
     "imageid": "webide-ubuntu:2204"
   },
-  "contributors": ["xiaoshengyunan"],
+  "contributors": [
+    "xiaoshengyunan"
+  ],
   "license": {
     "name": "CC-BY-4.0",
     "url": "https://github.com/30-seconds/30-seconds-of-git/blob/master/LICENSE",
@@ -54,23 +58,23 @@
   "i18n": [
     {
       "lang": "zh",
-      "title": "按作者查看提交记录",
-      "description": "Git 是一个强大的版本控制系统，它允许开发者跟踪对其代码库所做的更改。Git 最有用的特性之一是能够查看特定作者所做的提交。当试图追踪特定团队成员所做的更改或审查代码贡献时，这会很有帮助。",
+      "title": "按作者查看 Git 提交",
+      "description": "按作者筛选 Git 历史并保存报告，区分编写更改的人和将更改记录到仓库中的人。",
       "meta": {
-        "title": "探索按作者进行的 Git 提交记录追踪",
-        "description": "在 git-playground 仓库中探索 Git 按作者进行提交历史记录追踪的强大功能。",
-        "keywords": "作者追踪，版本控制，Git 实验室，Git, 提交历史记录，Git 游乐场"
+        "title": "按作者查看 Git 提交",
+        "description": "按作者筛选 Git 历史并保存报告，区分编写更改的人和将更改记录到仓库中的人。",
+        "keywords": "作者, 版本控制, Git, 提交历史, Git 游乐场"
       },
       "details": {
         "steps": [
           {
-            "title": "按作者查看提交记录",
+            "title": "按作者查看提交",
             "text": "zh/step1.md",
             "verify": [
               {
-                "name": "验证是否成功查看",
+                "name": "检查筛选报告",
                 "file": "verify1-1.sh",
-                "hint": "请确保你已完成所需操作。",
+                "hint": "在项目目录中的 `hang-subjects.txt` 里按最新在前的顺序，仅保存匹配的两个提交主题。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -89,12 +93,12 @@
     },
     {
       "lang": "es",
-      "title": "Ver commits por autor",
-      "description": "Git es un sistema de control de versiones poderoso que permite a los desarrolladores rastrear los cambios realizados en su repositorio de código. Una de las características más útiles de Git es la capacidad de ver los commits realizados por un autor específico. Esto puede ser útil cuando se intenta rastrear los cambios realizados por un miembro particular del equipo o cuando se revisan las contribuciones de código.",
+      "title": "Ver commits por autor en Git",
+      "description": "Filtra el historial de Git por autor y guarda un informe que distingue a quien escribió un cambio de quien lo registró.",
       "meta": {
-        "title": "Descubre el seguimiento de commits de Git por autor",
-        "description": "Explora el poder del seguimiento del historial de commits de Git por autor en el repositorio git-playground.",
-        "keywords": "seguimiento de autor, control de versiones, laboratorios de Git, Git, historial de commits, playground de Git"
+        "title": "Filtrar el historial de commits de Git por autor",
+        "description": "Encuentra los commits de una persona por autor, distingue al autor del responsable del registro y guarda sus asuntos en un informe.",
+        "keywords": "Git, commits, historial de commits, autor, committer, git log, git playground"
       },
       "details": {
         "steps": [
@@ -103,9 +107,9 @@
             "text": "es/step1.md",
             "verify": [
               {
-                "name": "Verificar la visualización exitosa",
+                "name": "Verificar el informe filtrado",
                 "file": "verify1-1.sh",
-                "hint": "Asegúrese de haber completado las acciones requeridas.",
+                "hint": "Guarda únicamente los dos asuntos coincidentes en hang-subjects.txt en el directorio del proyecto, del más reciente al más antiguo.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -124,25 +128,25 @@
     },
     {
       "lang": "fr",
-      "title": "Voir les commits par auteur",
-      "description": "Git est un puissant système de contrôle de versions qui permet aux développeurs de suivre les modifications apportées à leur base de code. L'une des fonctionnalités les plus utiles de Git est la possibilité de visualiser les commits effectués par un auteur spécifique. Cela peut être utile lorsqu'il s'agit de retracer les modifications apportées par un membre d'équipe particulier ou lors de la revue des contributions au code.",
+      "title": "Afficher les commits par auteur",
+      "description": "Filtrez l’historique Git par auteur et enregistrez un rapport qui distingue la personne ayant écrit une modification de celle qui l’a enregistrée.",
       "meta": {
-        "title": "Découvrez le suivi des commits Git par auteur",
-        "description": "Explorez le pouvoir du suivi de l'historique des commits Git par auteur dans le référentiel git-playground.",
-        "keywords": "suivi d'auteur, contrôle de versions, laboratoires Git, Git, historique des commits, terrain de jeu Git"
+        "title": "Afficher l’historique des commits Git par auteur",
+        "description": "Filtrez les commits par auteur, distinguez l’auteur de la personne qui a enregistré le commit et enregistrez les sujets correspondants dans un rapport.",
+        "keywords": "auteur Git, historique des commits, git log, auteur et validateur, filtrer les commits"
       },
       "details": {
         "steps": [
           {
-            "title": "Voir les commits par auteur",
+            "title": "Afficher les commits par auteur",
             "text": "fr/step1.md",
             "verify": [
               {
-                "name": "Vérifier pour une visualisation réussie",
                 "file": "verify1-1.sh",
-                "hint": "Veuillez vous assurer d'avoir effectué les actions requises.",
                 "timeout": 0,
-                "showstderr": true
+                "showstderr": true,
+                "name": "Vérifier le rapport filtré",
+                "hint": "Enregistrez uniquement les deux sujets correspondants dans `hang-subjects.txt` dans le répertoire du projet, du plus récent au plus ancien."
               }
             ]
           }
@@ -160,11 +164,11 @@
     {
       "lang": "de",
       "title": "Commits nach Autor anzeigen",
-      "description": "Git ist ein leistungsstarkes Versionskontrollsystem, das es Entwicklern ermöglicht, Änderungen an ihrer Codebasis zu verfolgen. Eine der nützlichsten Funktionen von Git ist die Möglichkeit, Commits eines bestimmten Autors anzuzeigen. Dies kann hilfreich sein, wenn Sie versuchen, Änderungen eines bestimmten Teammitglieds zu verfolgen oder wenn Sie Codebeiträge überprüfen.",
+      "description": "Filtere den Git-Verlauf nach Autor und speichere einen Bericht, der zwischen der Person unterscheidet, die eine Änderung verfasst hat, und der Person, die sie aufgezeichnet hat.",
       "meta": {
-        "title": "Entdecken Sie die Git-Commit-Verfolgung nach Autor",
-        "description": "Erkunden Sie die Macht der Git-Commit-Verlaufsverfolgung nach Autor im Repository git-playground.",
-        "keywords": "Autorverfolgung, Versionskontrolle, Git Labs, Git, Commit-Verlauf, Git Playground"
+        "title": "Git-Commits nach Autor nachvollziehen",
+        "description": "Filtere den Git-Verlauf nach Autor und speichere die passenden Betreffzeilen. Unterscheide dabei den Autor einer Änderung vom Committer, der sie aufgezeichnet hat.",
+        "keywords": "Git-Autor, Committer, Commit-Verlauf, Git-Log, Versionsverwaltung, Git-Übung"
       },
       "details": {
         "steps": [
@@ -173,9 +177,9 @@
             "text": "de/step1.md",
             "verify": [
               {
-                "name": "Verifizieren Sie das erfolgreiche Anzeigen",
+                "name": "Gefilterten Bericht prüfen",
                 "file": "verify1-1.sh",
-                "hint": "Bitte stellen Sie sicher, dass Sie die erforderlichen Aktionen abgeschlossen haben.",
+                "hint": "Speichere nur die beiden passenden Betreffzeilen in `hang-subjects.txt` im Projektverzeichnis, die neueste zuerst.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -194,23 +198,23 @@
     },
     {
       "lang": "ja",
-      "title": "作者によるコミットの表示",
-      "description": "Git は、開発者がコードベースに対して行った変更を追跡できる強力なバージョン管理システムです。Git の最も便利な機能の 1 つは、特定の作者によって作成されたコミットを表示する機能です。これは、特定のチームメンバーによって行われた変更を追跡したり、コードのコントリビューションをレビューする際に役立ちます。",
+      "title": "作者でコミットを表示する",
+      "description": "Git の履歴を作者で絞り込み、変更を書いた人と記録した人を区別するレポートを保存します。",
       "meta": {
-        "title": "作者による Git コミット追跡を発見する",
-        "description": "git-playground リポジトリで作者による Git のコミット履歴追跡の力を探求します。",
-        "keywords": "作者追跡，バージョン管理，Git ラボ，Git, コミット履歴，Git プレイグラウンド"
+        "title": "作者ごとに Git コミットを確認する",
+        "description": "作者で Git の履歴を絞り込み、変更を書いた人と記録した人を区別するレポートを保存します。",
+        "keywords": "作者の追跡, バージョン管理, Git ラボ, Git, コミット履歴, Git プレイグラウンド"
       },
       "details": {
         "steps": [
           {
-            "title": "作者によるコミットの表示",
+            "title": "作者でコミットを表示する",
             "text": "ja/step1.md",
             "verify": [
               {
-                "name": "正常な表示を確認する",
+                "name": "絞り込んだレポートを確認する",
                 "file": "verify1-1.sh",
-                "hint": "必要な操作を完了していることを確認してください。",
+                "hint": "プロジェクトディレクトリの hang-subjects.txt に、一致した2つの件名だけを新しい順に保存します。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -219,7 +223,8 @@
         ],
         "intro": {
           "text": "ja/intro.md",
-          "title": "はじめに"
+          "title": "はじめに",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ja/finish.md",
@@ -230,11 +235,11 @@
     {
       "lang": "ru",
       "title": "Просмотр коммитов по автору",
-      "description": "Git - это мощная система контроля версий, которая позволяет разработчикам отслеживать изменения в их кодовой базе. Одной из самых полезных функций Git является возможность просматривать коммиты, сделанные определенным автором. Это может быть полезно при попытке отследить изменения, сделанные определенным участником команды, или при проверке внесенных в код изменений.",
+      "description": "Отфильтруйте историю Git по автору и сохраните отчёт, различающий человека, написавшего изменение, и человека, записавшего коммит.",
       "meta": {
-        "title": "Откройте отслеживание коммитов Git по автору",
-        "description": "Изучите мощь отслеживания истории коммитов Git по автору в репозитории git-playground.",
-        "keywords": "отслеживание по автору, контроль версий, git-лаборатории, git, история коммитов, git-playground"
+        "title": "Поиск коммитов Git по автору",
+        "description": "Отфильтруйте историю Git по автору и сохраните отчёт, различающий автора изменения и создателя коммита.",
+        "keywords": "автор коммита, контроль версий, Git, история коммитов, Git Playground"
       },
       "details": {
         "steps": [
@@ -243,9 +248,9 @@
             "text": "ru/step1.md",
             "verify": [
               {
-                "name": "Проверить успешный просмотр",
+                "name": "Проверка отфильтрованного отчёта",
                 "file": "verify1-1.sh",
-                "hint": "Пожалуйста, убедитесь, что вы выполнили все необходимые действия.",
+                "hint": "Сохраните только две подходящие темы в `hang-subjects.txt` в каталоге проекта, расположив сначала самую новую.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -254,7 +259,8 @@
         ],
         "intro": {
           "text": "ru/intro.md",
-          "title": "Введение"
+          "title": "Введение",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ru/finish.md",
@@ -265,11 +271,11 @@
     {
       "lang": "ko",
       "title": "작성자별 커밋 보기",
-      "description": "Git 은 개발자가 코드베이스에 대한 변경 사항을 추적할 수 있도록 하는 강력한 버전 관리 시스템입니다. Git 의 가장 유용한 기능 중 하나는 특정 작성자가 수행한 커밋을 볼 수 있는 기능입니다. 이는 특정 팀 구성원이 수행한 변경 사항을 추적하거나 코드 기여를 검토할 때 유용할 수 있습니다.",
+      "description": "Git 이력을 작성자별로 필터링하고 변경을 작성한 사람과 기록한 사람을 구분하는 보고서를 저장합니다.",
       "meta": {
-        "title": "Git 작성자별 커밋 추적 방법 알아보기",
-        "description": "git-playground 저장소에서 Git 의 작성자별 커밋 기록 추적 기능을 살펴보세요.",
-        "keywords": "작성자 추적, 버전 관리, git 랩, git, 커밋 기록, git playground"
+        "title": "작성자로 Git 커밋 추적하기",
+        "description": "Git 이력을 작성자별로 필터링하고 특정 작성자 주소와 일치하는 커밋 제목을 보고서로 저장합니다.",
+        "keywords": "작성자 추적, 버전 관리, git 실습, git, 커밋 이력, git 연습"
       },
       "details": {
         "steps": [
@@ -278,9 +284,9 @@
             "text": "ko/step1.md",
             "verify": [
               {
-                "name": "성공적인 보기 확인",
+                "name": "필터링된 보고서 확인",
                 "file": "verify1-1.sh",
-                "hint": "필수 작업을 완료했는지 확인하십시오.",
+                "hint": "일치하는 제목 두 개만 프로젝트 디렉터리의 hang-subjects.txt에 최신 항목이 먼저 오도록 저장하세요.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -289,7 +295,8 @@
         ],
         "intro": {
           "text": "ko/intro.md",
-          "title": "소개"
+          "title": "소개",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ko/finish.md",
@@ -299,23 +306,23 @@
     },
     {
       "lang": "pt",
-      "title": "Visualizar Commits por Autor",
-      "description": "Git é um poderoso sistema de controle de versão que permite aos desenvolvedores rastrear as alterações feitas em seu código-base. Uma das funcionalidades mais úteis do Git é a capacidade de visualizar os commits feitos por um autor específico. Isso pode ser útil ao tentar rastrear as alterações feitas por um membro específico da equipe ou ao revisar as contribuições de código.",
+      "title": "Visualizar commits por autor",
+      "description": "Filtre o histórico do Git por autor e salve um relatório que diferencie quem escreveu uma alteração de quem a registrou.",
       "meta": {
-        "title": "Descubra o Rastreamento de Commits Git por Autor",
-        "description": "Explore o poder do rastreamento do histórico de commits do Git por autor no repositório git-playground.",
-        "keywords": "rastreamento por autor, controle de versão, laboratórios git, git, histórico de commits, git playground"
+        "title": "Descubra como filtrar commits do Git por autor",
+        "description": "Filtre o histórico do Git por autor e salve um relatório que diferencie quem escreveu uma alteração de quem a registrou.",
+        "keywords": "rastreamento por autor, controle de versão, laboratórios Git, Git, histórico de commits, Git playground"
       },
       "details": {
         "steps": [
           {
-            "title": "Visualizar Commits por Autor",
+            "title": "Visualizar commits por autor",
             "text": "pt/step1.md",
             "verify": [
               {
-                "name": "Verificar visualização bem-sucedida",
+                "name": "Verificar o relatório filtrado",
                 "file": "verify1-1.sh",
-                "hint": "Certifique-se de ter concluído as ações necessárias.",
+                "hint": "Salve somente os dois assuntos correspondentes em hang-subjects.txt no diretório do projeto, do mais recente para o mais antigo.",
                 "timeout": 0,
                 "showstderr": true
               }

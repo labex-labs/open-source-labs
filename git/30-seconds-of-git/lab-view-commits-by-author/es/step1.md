@@ -1,17 +1,33 @@
 # Ver commits por autor
 
-Tu tarea es recuperar todos los commits realizados por un autor específico en el repositorio `git-playground`. Este repositorio contiene una colección de proyectos de muestra que puedes utilizar para practicar tus habilidades de Git.
+En este paso, encontrarás los dos commits de Hang y guardarás sus asuntos fuera del repositorio.
 
-Para completar este laboratorio, necesitarás usar el comando `git log` con la opción `--author`. Esto te permitirá filtrar el historial de commits para mostrar solo los commits realizados por el autor especificado.
-
-Para recuperar todos los commits realizados por el autor "Hang" en el repositorio `git-playground`, puedes usar el siguiente comando:
-
-```shell
-git log --author="Hang"
+```bash
+cd /home/labex/project/git-playground
+git --no-pager log --format='%an | %cn | %s'
 ```
 
-Esto generará una lista de todos los commits realizados por "Hang" en el repositorio, junto con información sobre el mensaje del commit, la fecha y otros detalles:
+Los campos corresponden al autor, al responsable del registro del commit y al asunto. Busca las dos filas en las que `Hang` escribió el cambio, pero `Practice Author` lo registró. El commit inicial tiene otro autor.
 
-```shell
-[object Object]
+## Filtrar por autor
+
+```bash
+git --no-pager log --author="Hang" --oneline
+git --no-pager log --committer="Hang" --oneline
+```
+
+El primer comando debe mostrar dos líneas y el segundo ninguna. El filtro de autor busca un patrón en la identidad del autor. Un nombre común puede coincidir con varias personas; cuando haga falta, usa un patrón más específico.
+
+## Guardar un informe
+
+```bash
+git log --author='<hang@example[.]com>' --format='%s' > ../hang-subjects.txt
+cat ../hang-subjects.txt
+```
+
+Los corchetes alrededor del punto hacen que se interprete literalmente en el patrón. Los signos angulares limitan la coincidencia a la dirección de correo electrónico. Comprueba que el asunto más reciente aparezca primero.
+
+```text
+Added file2.txt
+Added file1.txt
 ```

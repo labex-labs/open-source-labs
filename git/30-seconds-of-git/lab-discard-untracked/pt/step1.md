@@ -1,46 +1,31 @@
-# Descartar Alterações Não Rastreadas
+# Descartar alterações não rastreadas
 
-Você está trabalhando em um projeto usando Git e fez algumas alterações no seu diretório de trabalho. No entanto, você percebe que não precisa dessas alterações e deseja descartá-las. Você quer descartar todas as alterações não rastreadas no branch atual.
+Nesta etapa, você removerá um arquivo não rastreado depois de conferir exatamente o que o Git planeja excluir.
 
-Para completar este laboratório, você usará o repositório Git chamado `https://github.com/labex-labs/git-playground`. Siga estes passos:
-
-1. Navegue até o diretório do repositório:
-
-```shell
-cd git-playground
+```bash
+cd /home/labex/project/git-playground
+git status --short
+cat new-file.txt notes.txt
 ```
 
-2. Verifique o status do seu diretório de trabalho:
+Os dois pontos de interrogação ao lado de cada caminho indicam que o arquivo não é rastreado. O primeiro contém `temporary`. Mantenha o segundo arquivo, que contém `keep this`.
 
-```shell
-git status
+## Pré-visualizar a limpeza
+
+```bash
+git clean -n -- new-file.txt
 ```
 
-Você deve ver a seguinte saída:
+Procure `Would remove new-file.txt`. Pare se aparecer qualquer outra coisa. A opção `-n` apenas pré-visualiza a remoção. Em seus próprios projetos, faça backup de qualquer trabalho não rastreado importante. O Git não consegue restaurar um arquivo que nunca salvou.
 
-```shell
-[object Object]
+## Remover somente o arquivo de prática
+
+Execute o comando a seguir somente no diretório preparado e com o mesmo caminho que você pré-visualizou.
+
+```bash
+git clean -f -- new-file.txt
+git status --short
+cat notes.txt
 ```
 
-3. Descarte todas as alterações não rastreadas no branch atual:
-
-```shell
-git clean -f -d
-```
-
-4. Verifique o status do seu diretório de trabalho novamente:
-
-```shell
-git status
-```
-
-Você deve ver a seguinte saída:
-
-```shell
-On branch master
-Your branch is up to date with 'origin/master'.
-
-nothing to commit, working tree clean
-```
-
-O comando `git clean -f -d` descartou todas as alterações não rastreadas no branch atual.
+A opção `-f` permite a exclusão. Espere `?? notes.txt` e o texto `keep this`. O caminho depois de `--` limitou a operação. Uma limpeza sem restrições também poderia remover outros arquivos não rastreados.

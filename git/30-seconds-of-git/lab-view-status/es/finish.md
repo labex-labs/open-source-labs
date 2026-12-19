@@ -1,3 +1,3 @@
 # Resumen
 
-En este laboratorio, aprendiste a usar el comando `git status` para ver el estado actual de un repositorio de Git. Ahora deberías ser capaz de entender la salida del comando y usarlo para rastrear los cambios en tu repositorio de código. Recuerda usar `git status` con frecuencia para estar al día con el estado de tu repositorio de Git.
+Leíste las dos columnas del estado de Git y las comparaste con las diferencias preparadas y sin preparar. El informe guardado también identifica el archivo no rastreado.

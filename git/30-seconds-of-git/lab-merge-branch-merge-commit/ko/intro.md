@@ -1,7 +1,5 @@
 # 소개
 
-<div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Git 또는 LabEx 를 처음 사용하시나요? <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/ko/courses/quick-start-with-git" target="_blank">Git 퀵 스타트</a></b> 강좌부터 시작하시는 것을 권장합니다.</p>
-</div>
+병합 커밋을 사용해 기능 브랜치를 `master`에 병합합니다. 두 부모를 살펴보고 병합된 파일에 새 줄이 있는지 확인합니다.
 
-Git 은 개발자들이 프로젝트를 공동으로 작업할 수 있도록 해주는 강력한 버전 관리 시스템입니다. Git 의 핵심 기능 중 하나는 브랜치를 병합하는 기능입니다. 병합을 통해 개발자는 한 브랜치의 변경 사항을 다른 브랜치에 결합하여 변경 사항을 더 쉽게 관리하고 프로젝트의 다양한 버전을 추적할 수 있습니다.
+터미널에서 준비된 저장소를 사용하세요. 이 실습의 모든 이력은 랩 안에만 있습니다. Git을 처음 사용한다면 [Git 빠른 시작](https://labex.io/ko/courses/quick-start-with-git)부터 시작하세요.

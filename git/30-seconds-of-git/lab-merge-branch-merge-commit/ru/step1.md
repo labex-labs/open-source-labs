@@ -1,51 +1,35 @@
-# Объединить ветвь и создать коммит слияния
+# Слияние ветки с созданием коммита слияния
 
-В качестве разработчика вы, возможно, захотите объединить ветвь в текущую ветвь, создав коммит слияния. Это может быть немного сложно, если вы не знакомы с Git. Задача - объединить ветвь в текущую ветвь, создав коммит слияния, используя репозиторий Git по адресу `https://github.com/labex-labs/git-playground` в директории.
+На этом шаге вы внесёте одно изменение в ветку функции и объедините её с `master`. В подготовленном репозитории есть один коммит.
 
-Для этого задания давайте используем репозиторий из `https://github.com/labex-labs/git-playground`.
+## Создание ветки функции
 
-1. Клонировать репозиторий из `https://github.com/labex-labs/git-playground.git`:
-
-```shell
-git clone https://github.com/labex-labs/git-playground.git
+```bash
+cd /home/labex/project/git-playground
+git switch -c feature-branch
+printf 'New line\n' >> README.md
+git add README.md
+git commit -qm "Add new line to README.md"
+git --no-pager log --oneline --decorate
 ```
 
-2. Перейти в директорию и настроить идентификацию:
+Найдите `feature-branch` на новом коммите. Ветка `master` по-прежнему указывает на его родителя. Обычное слияние могло бы просто переместить `master` на вершину ветки функции. Это называется перемоткой вперёд.
 
-```shell
-cd git-playground
-git config --global user.name "ваше-имя-пользователя"
-git config --global user.email "ваша-email"
+## Создание коммита слияния
+
+```bash
+git switch master
+git merge --no-ff feature-branch -m "Merge feature-branch"
+git --no-pager log --graph --oneline --decorate
+git --no-pager show -s --format='%P' HEAD
+cat README.md
 ```
 
-3. Создать и переключиться на ветвь с именем `feature-branch`:
+Параметр `--no-ff` запрашивает коммит слияния, даже если возможна перемотка вперёд. Найдите два ID родителей в одной строке. Первый — прежняя вершина `master`, второй — вершина `feature-branch`. Последней строкой файла должна быть `New line`.
 
-```shell
-git checkout -b feature-branch
+```bash
+git --no-pager diff HEAD^1 HEAD -- README.md
+git --no-pager diff HEAD^2 HEAD -- README.md
 ```
 
-4. Добавить "This is a new line." в файл `README.md`, добавить его в область подготовки и закоммитить, комментарий к коммиту - "Add new line to README.md":
-
-```shell
-echo "This is a new line." >> README.md
-git add.
-git commit -am "Add new line to README.md"
-```
-
-5. Переключиться на ветвь `master`:
-
-```shell
-git checkout master
-```
-
-6. Объединить ветвь `feature-branch` в ветвь `master`, что создаст коммит слияния с сообщением "Merge feature-branch":
-
-```shell
-git merge --no-ff -m "Merge feature-branch" feature-branch
-```
-
-Вот результат выполнения `git log`:
-
-```shell
-ADD new line to README.md
-```
+В первом diff показана добавленная строка. Второй diff должен быть пустым, поскольку объединённый файл совпадает с версией ветки функции.

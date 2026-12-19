@@ -1,37 +1,44 @@
-# Actualizar rama remota después de reescribir el historial
+# Actualizar una rama remota después de reescribir el historial
 
-Cuando reescribes el historial localmente, creas un nuevo commit con un hash SHA-1 diferente. Esto significa que el historial de commits en tu rama local es diferente al historial de commits en la rama remota. Si intentas empujar tus cambios a la rama remota, Git rechazará el empuje porque verá el historial de commits como divergido. Para resolver este problema, necesitas forzar una actualización de la rama remota.
+En este paso, sustituirás el último commit de un remoto de práctica aislado. Usa este procedimiento solo en una rama privada cuya reescritura haya sido acordada. Para un historial compartido, es preferible añadir un commit correctivo.
 
-Para completar este laboratorio, usarás el repositorio Git `git-playground` de tu cuenta de GitHub, que proviene de un fork de `https://github.com/labex-labs/git-playground.git`.
+## Identificar la punta remota esperada
 
-1. Clona el repositorio `git-playground` en tu máquina local:
-
-```shell
-git clone https://github.com/your-username/git-playground.git
+```bash
+cd /home/labex/project/git-playground
+git remote -v
+git status --short --branch
 ```
 
-2. Actualiza un commit con el mensaje "Added file2.txt" a un commit con el mensaje "Update file2.txt":
+Comprueba que el remoto sea `../remote.git`, que la rama actual sea `master` y que no haya cambios en archivos. Detente si algo no coincide. Este ejercicio no usa ninguna cuenta de alojamiento.
 
-```shell
-git commit --amend
+```bash
+git fetch origin
+expected=$(git rev-parse origin/master)
+git --no-pager log -1 --oneline "$expected"
+git branch before-amend
 ```
 
-3. Empuja los cambios de la rama local al repositorio remoto:
+Confirma que el asunto más reciente sea `Added file2.txt`. Mantén abierta esta terminal. La variable `expected` contiene el ID exacto del commit que revisaste.
 
-```shell
-git push
+## Reescribir el asunto
+
+```bash
+git commit --amend -qm "Update file2.txt"
+git --no-pager log --oneline --left-right origin/master...master
+git --no-pager diff origin/master master
 ```
 
-4. Si no puedes empujarlo correctamente, forzará el empuje:
+Debería aparecer un commit distinto a cada lado y no debería haber diferencias en los archivos. Un push normal rechazaría esta actualización que no es de avance rápido.
 
-```shell
-git push -f origin master
+## Hacer push con una protección explícita
+
+La protección exige que la rama remota siga en el ID que revisaste. Si falla, detente e inspecciona los otros cambios. No sustituyas el valor esperado ni fuerces el push solo para superar el rechazo.
+
+```bash
+git push --force-with-lease=refs/heads/master:"$expected" origin HEAD:refs/heads/master
+git --git-dir=../remote.git --no-pager log -1 --oneline master
+git --no-pager log -1 --oneline before-amend
 ```
 
-La bandera `-f` fuerza a Git a actualizar la rama remota con tus cambios, aunque el historial de commits haya divergido.
-
-Este es el resultado final:
-
-```shell
-[object Object]
-```
+En el remoto, espera `Update file2.txt`; en la copia de respaldo, `Added file2.txt`. La protección detecta si la punta cambió. No determina si reescribir el historial es apropiado para quienes colaboran contigo.

@@ -1,7 +1,5 @@
 # Introduction
 
-<div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Nouveau dans Git ou LabEx? Nous vous recommandons de commencer par le cours <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/fr/courses/quick-start-with-git" target="_blank">Quick Start with Git</a></b>.</p>
-</div>
+Regroupez deux commits liés avec un rebase interactif Git. Examinez le nouveau message et vérifiez que les fichiers finaux n’ont pas changé.
 
-Git est un puissant système de contrôle de versions qui permet aux développeurs de gérer efficacement leur base de code. L'une des fonctionnalités les plus utiles de Git est le rebase interactif, qui permet aux développeurs de modifier l'historique des commits d'une branche. Dans ce défi, vous allez apprendre à effectuer un rebase interactif à l'aide de Git.
+Utilisez le dépôt préparé dans le terminal. Tout l’historique de cet exercice reste local au laboratoire. Si vous débutez avec Git, commencez par [Quick Start with Git](/fr/courses/quick-start-with-git).

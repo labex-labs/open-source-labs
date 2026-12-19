@@ -1,37 +1,44 @@
-# Mettre à jour une branche distante après avoir réécrit l'historique
+# Mettre à jour une branche distante après la réécriture de l’historique
 
-Lorsque vous réécrivez l'historique localement, vous créez un nouveau commit avec un hash SHA-1 différent. Cela signifie que l'historique des commits sur votre branche locale est différent de l'historique des commits sur la branche distante. Si vous essayez d'envoyer vos modifications vers la branche distante, Git refusera le push car il considérera que l'historique des commits a divergé. Pour résoudre ce problème, vous devez forcer une mise à jour de la branche distante.
+Dans cette étape, vous remplacerez le dernier commit sur un distant de pratique isolé. Utilisez cette procédure uniquement sur une branche privée dont la réécriture a été convenue. Pour un historique partagé, préférez ajouter un commit correctif.
 
-Pour terminer ce laboratoire, vous utiliserez le référentiel Git `git-playground` de votre compte GitHub, qui provient d'un fork de `https://github.com/labex-labs/git-playground.git`.
+## Identifier la pointe distante attendue
 
-1. Clonez le référentiel `git-playground` sur votre machine locale :
-
-```shell
-git clone https://github.com/your-username/git-playground.git
+```bash
+cd /home/labex/project/git-playground
+git remote -v
+git status --short --branch
 ```
 
-2. Mettez à jour un commit avec le message "Added file2.txt" en un commit avec le message "Update file2.txt" :
+Vérifiez que le distant est `../remote.git`, que la branche courante est `master` et qu’aucune modification de fichier n’est listée. Arrêtez-vous si quelque chose diffère. Cet exercice n’utilise aucun compte d’hébergement.
 
-```shell
-git commit --amend
+```bash
+git fetch origin
+expected=$(git rev-parse origin/master)
+git --no-pager log -1 --oneline "$expected"
+git branch before-amend
 ```
 
-3. Poussez les modifications de la branche locale vers le référentiel distant :
+Vérifiez que le sujet le plus récent est `Added file2.txt`. Gardez ce terminal ouvert. La variable `expected` contient l’identifiant exact que vous avez vérifié.
 
-```shell
-git push
+## Réécrire le sujet
+
+```bash
+git commit --amend -qm "Update file2.txt"
+git --no-pager log --oneline --left-right origin/master...master
+git --no-pager diff origin/master master
 ```
 
-4. Si vous ne pouvez pas pousser avec succès, poussez avec force :
+Chaque côté doit afficher un commit différent, sans différence de fichiers. Un push normal refuserait cette mise à jour qui n’est pas une avance rapide.
 
-```shell
-git push -f origin master
+## Pousser avec un bail
+
+Le bail exige que la branche distante soit toujours à l’identifiant examiné. S’il échoue, arrêtez-vous et examinez les autres changements. Ne remplacez pas la valeur attendue et ne forcez pas le push pour contourner un refus.
+
+```bash
+git push --force-with-lease=refs/heads/master:"$expected" origin HEAD:refs/heads/master
+git --git-dir=../remote.git --no-pager log -1 --oneline master
+git --no-pager log -1 --oneline before-amend
 ```
 
-Le drapeau `-f` force Git à mettre à jour la branche distante avec vos modifications, même si l'historique des commits a divergé.
-
-Voici le résultat final :
-
-```shell
-[object Object]
-```
+Le distant doit afficher `Update file2.txt` et la sauvegarde `Added file2.txt`. Le bail détecte une pointe modifiée ; il ne détermine pas si la réécriture convient aux autres contributeurs.

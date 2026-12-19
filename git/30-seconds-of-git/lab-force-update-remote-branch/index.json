@@ -60,23 +60,23 @@
   "i18n": [
     {
       "lang": "zh",
-      "title": "改写历史记录后更新远程分支",
-      "description": "Git 是一个强大的版本控制系统，它允许开发者跟踪对其代码库所做的更改。Git 的关键特性之一是能够改写历史记录，当你需要对之前的提交进行更改时，这会很有用。然而，在尝试将更改推送到远程仓库时，改写历史记录可能会导致问题。在本实验中，你将学习如何在本地改写历史记录后更新远程分支。",
+      "title": "重写历史后更新远程分支",
+      "description": "amend 本地提交后更新私有练习分支，并使用显式租约拒绝远程尖端意外变化。",
       "meta": {
-        "title": "Git 实验场：改写历史记录，更新远程分支",
-        "description": "了解如何在 Git（一款面向开发者的强大版本控制系统）中改写提交历史记录后更新远程分支。",
-        "keywords": "Git, 版本控制，提交历史记录，远程分支，改写历史记录"
+        "title": "重写历史后更新远程分支",
+        "description": "amend 本地提交后更新私有练习分支，并使用显式租约拒绝远程尖端意外变化。",
+        "keywords": "Git, 版本控制, 提交历史, 远程分支, 重写历史"
       },
       "details": {
         "steps": [
           {
-            "title": "改写历史记录后更新远程分支",
+            "title": "重写历史后更新远程分支",
             "text": "zh/step1.md",
             "verify": [
               {
-                "name": "验证强制更新是否成功",
+                "name": "检查重写后的远程分支和原始备份",
                 "file": "verify1-1.sh",
-                "hint": "请确保你已完成所需操作。",
+                "hint": "将旧尖端保留在 before-amend 上。本地和远程 master 分支应包含新主题，且文件内容不变。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -95,23 +95,23 @@
     },
     {
       "lang": "es",
-      "title": "Actualizar rama remota después de reescribir el historial",
-      "description": "Git es un sistema de control de versiones poderoso que permite a los desarrolladores rastrear los cambios realizados en su repositorio de código. Una de las características clave de Git es la capacidad de reescribir el historial, lo que puede ser útil cuando necesites hacer cambios a commits anteriores. Sin embargo, reescribir el historial puede causar problemas al intentar empujar cambios a un repositorio remoto. En este laboratorio, aprenderás cómo actualizar una rama remota después de reescribir el historial localmente.",
+      "title": "Actualizar una rama remota tras reescribir el historial",
+      "description": "Actualiza una rama privada de práctica después de modificar un commit local. Usa una protección explícita de Git para rechazar una punta remota inesperada.",
       "meta": {
-        "title": "Git Playground: Reescribir historial, actualizar rama remota",
-        "description": "Aprende cómo actualizar una rama remota después de reescribir el historial de commits en Git, un sistema de control de versiones poderoso para desarrolladores.",
-        "keywords": "Git, Control de versiones, Historial de commits, Rama remota, Reescribir historial"
+        "title": "Actualizar con seguridad una rama remota tras reescribir commits",
+        "description": "Modifica un commit local y usa --force-with-lease con el ID revisado para impedir que una actualización sobrescriba una punta remota inesperada.",
+        "keywords": "Git, --force-with-lease, reescribir historial, git commit --amend, ramas remotas, git push"
       },
       "details": {
         "steps": [
           {
-            "title": "Actualizar rama remota después de reescribir el historial",
+            "title": "Actualizar una rama remota después de reescribir el historial",
             "text": "es/step1.md",
             "verify": [
               {
-                "name": "Verificar la actualización forzada exitosa",
+                "name": "Verificar la rama remota reescrita y la copia original",
                 "file": "verify1-1.sh",
-                "hint": "Asegúrese de haber completado las acciones requeridas.",
+                "hint": "Conserva la punta anterior en before-amend. Las ramas master local y remota deben contener el nuevo asunto y los mismos archivos sin cambios.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -130,23 +130,23 @@
     },
     {
       "lang": "fr",
-      "title": "Mettre à jour une branche distante après avoir réécrit l'historique",
-      "description": "Git est un puissant système de contrôle de versions qui permet aux développeurs de suivre les modifications apportées à leur base de code. L'une des principales fonctionnalités de Git est la capacité de réécrire l'historique, ce qui peut être utile lorsque vous avez besoin de modifier des commits antérieurs. Cependant, la réécriture de l'historique peut entraîner des problèmes lors de l'envoi de modifications vers un référentiel distant. Dans ce laboratoire, vous allez apprendre à mettre à jour une branche distante après avoir réécrit l'historique localement.",
+      "title": "Mettre à jour une branche distante après la réécriture de l’historique",
+      "description": "Mettez à jour une branche de pratique privée après avoir modifié un commit local. Utilisez un bail Git explicite pour refuser une pointe distante inattendue.",
       "meta": {
-        "title": "Git Playground: Réécrire l'historique, Mettre à jour une branche distante",
-        "description": "Apprenez à mettre à jour une branche distante après avoir réécrit l'historique des commits dans Git, un puissant système de contrôle de versions pour les développeurs.",
-        "keywords": "Git, Contrôle de versions, Historique des commits, Branche distante, Réécrire l'historique"
+        "title": "Réécrire l’historique et mettre à jour une branche distante avec Git",
+        "description": "Modifiez un commit local et ne mettez à jour le distant de pratique que s’il pointe toujours vers l’identifiant examiné, grâce à un bail explicite.",
+        "keywords": "Git, pousser, branche distante, réécriture de l’historique, git push --force-with-lease, commit amend"
       },
       "details": {
         "steps": [
           {
-            "title": "Mettre à jour une branche distante après avoir réécrit l'historique",
+            "title": "Mettre à jour une branche distante après la réécriture de l’historique",
             "text": "fr/step1.md",
             "verify": [
               {
-                "name": "Vérifier la mise à jour forcée réussie",
+                "name": "Vérifier la branche distante réécrite et la sauvegarde",
                 "file": "verify1-1.sh",
-                "hint": "Veuillez vous assurer d'avoir effectué les actions requises.",
+                "hint": "Conservez l’ancienne pointe sur `before-amend`. Les branches `master` locale et distante doivent contenir le nouveau sujet et des fichiers inchangés.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -165,23 +165,23 @@
     },
     {
       "lang": "de",
-      "title": "Remote-Branch aktualisieren, nachdem die Historie geändert wurde",
-      "description": "Git ist ein leistungsstarkes Versionskontrollsystem, das es Entwicklern ermöglicht, Änderungen an ihrer Codebasis zu verfolgen. Eine der wichtigsten Funktionen von Git ist die Möglichkeit, die Historie neu zu schreiben, was nützlich sein kann, wenn Sie Änderungen an früheren Commits vornehmen müssen. Allerdings kann das Neuschreiben der Historie zu Problemen führen, wenn Sie versuchen, Änderungen an einem Remote-Repository zu pushen. In diesem Lab werden Sie lernen, wie Sie einen Remote-Branch aktualisieren, nachdem Sie die Historie lokal geändert haben.",
+      "title": "Remote-Branch nach dem Umschreiben der Historie aktualisieren",
+      "description": "Aktualisiere einen privaten Übungs-Branch, nachdem du einen lokalen Commit geändert hast. Verwende eine explizite Git-Lease, damit ein unerwarteter Remote-Stand abgewiesen wird.",
       "meta": {
-        "title": "Git-Spielfeld: Historie neu schreiben, Remote-Branch aktualisieren",
-        "description": "Lernen Sie, wie Sie einen Remote-Branch aktualisieren, nachdem Sie die Commit-Historie in Git geändert haben, einem leistungsstarken Versionskontrollsystem für Entwickler.",
-        "keywords": "Git, Versionskontrolle, Commit-Historie, Remote-Branch, Historie neu schreiben"
+        "title": "Remote-Branch nach einem Git-Amend mit Lease aktualisieren",
+        "description": "Ändere einen lokalen Commit und aktualisiere den privaten Übungs-Remote-Branch nur, wenn er noch auf die zuvor geprüfte Commit-ID zeigt.",
+        "keywords": "Git, Versionsverwaltung, Commit-Verlauf, Remote-Branch, Historie umschreiben, force-with-lease"
       },
       "details": {
         "steps": [
           {
-            "title": "Remote-Branch aktualisieren, nachdem die Historie geändert wurde",
+            "title": "Remote-Branch nach dem Umschreiben der Historie aktualisieren",
             "text": "de/step1.md",
             "verify": [
               {
-                "name": "Verifizieren Sie die erfolgreiche Zwangsaktualisierung",
+                "name": "Umschriebenen Remote-Branch und ursprüngliche Sicherung prüfen",
                 "file": "verify1-1.sh",
-                "hint": "Bitte stellen Sie sicher, dass Sie die erforderlichen Aktionen abgeschlossen haben.",
+                "hint": "Bewahre den alten Branch-Tipp auf `before-amend`. Die lokalen und entfernten `master`-Branches sollen das neue Thema und unveränderte Dateien enthalten.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -200,23 +200,23 @@
     },
     {
       "lang": "ja",
-      "title": "履歴を書き換えた後のリモートブランチの更新",
-      "description": "Git は、開発者がコードベースに対して行った変更を追跡できる強力なバージョン管理システムです。Git の主な機能の 1 つは、履歴を書き換える機能であり、以前のコミットに変更を加える必要がある場合に便利です。ただし、履歴を書き換えると、リモートリポジトリに変更をプッシュしようとするときに問題が発生する場合があります。この実験では、ローカルで履歴を書き換えた後にリモートブランチを更新する方法を学びます。",
+      "title": "履歴を書き換えた後にリモートブランチを更新する",
+      "description": "ローカルコミットを amend した後、明示的な Git lease で想定外のリモート先端への更新を拒否しながら、非公開の練習用ブランチを更新します。",
       "meta": {
-        "title": "Git プレイグラウンド：履歴を書き換え、リモートブランチを更新する",
-        "description": "開発者にとって強力なバージョン管理システムである Git で、コミット履歴を書き換えた後にリモートブランチを更新する方法を学びましょう。",
-        "keywords": "Git, バージョン管理，コミット履歴，リモートブランチ，履歴を書き換える"
+        "title": "Git の履歴を書き換えてリモートブランチを更新する",
+        "description": "明示的な lease で確認済みのリモート先端を保護し、ローカル履歴を書き換えた後に練習用ブランチを更新する方法を学びます。",
+        "keywords": "Git, バージョン管理, コミット履歴, リモートブランチ, 履歴の書き換え"
       },
       "details": {
         "steps": [
           {
-            "title": "履歴を書き換えた後のリモートブランチの更新",
+            "title": "履歴を書き換えた後にリモートブランチを更新する",
             "text": "ja/step1.md",
             "verify": [
               {
-                "name": "強制更新が成功したことを確認する",
+                "name": "書き換え後のリモートと元のバックアップを確認する",
                 "file": "verify1-1.sh",
-                "hint": "必要な操作を完了したことを確認してください。",
+                "hint": "before-amend に以前の先端を保持します。ローカルとリモートの master ブランチには、新しいコミットメッセージと変更前のファイルを残してください。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -225,7 +225,8 @@
         ],
         "intro": {
           "text": "ja/intro.md",
-          "title": "はじめに"
+          "title": "はじめに",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ja/finish.md",
@@ -235,23 +236,23 @@
     },
     {
       "lang": "ru",
-      "title": "Обновление удаленной ветки после переписывания истории",
-      "description": "Git - это мощная система контроля версий, которая позволяет разработчикам отслеживать изменения в их кодовой базе. Одной из ключевых функций Git является возможность переписывать историю, которая может быть полезной, когда вам нужно внести изменения в предыдущие коммиты. Однако переписывание истории может вызывать проблемы при попытке отправить изменения в удаленный репозиторий. В этом лабе вы узнаете, как обновить удаленную ветку после переписывания истории локально.",
+      "title": "Обновление удалённой ветки после переписывания истории",
+      "description": "Обновите личную учебную ветку после изменения локального коммита. Используйте явную lease-проверку Git, чтобы отклонить неожиданную вершину remote.",
       "meta": {
-        "title": "Git Playground: Переписать историю, обновить удаленную ветку",
-        "description": "Изучите, как обновить удаленную ветку после переписывания истории коммитов в Git, мощной системе контроля версий для разработчиков.",
-        "keywords": "Git, Система контроля версий, История коммитов, Удаленная ветка, Переписать историю"
+        "title": "Git Playground: переписывание истории и обновление удалённой ветки",
+        "description": "Измените локальный коммит и обновите личную учебную ветку только при условии, что она всё ещё указывает на проверенный коммит.",
+        "keywords": "Git, контроль версий, история коммитов, удалённая ветка, переписывание истории"
       },
       "details": {
         "steps": [
           {
-            "title": "Обновление удаленной ветки после переписывания истории",
+            "title": "Обновление удалённой ветки после переписывания истории",
             "text": "ru/step1.md",
             "verify": [
               {
-                "name": "Проверить успешное принудительное обновление",
+                "name": "Проверка переписанной удалённой ветки и исходной резервной ветки",
                 "file": "verify1-1.sh",
-                "hint": "Пожалуйста, убедитесь, что вы выполнили все необходимые действия.",
+                "hint": "Сохраните прежнюю вершину в `before-amend`. В локальной и удалённой ветках `master` должна быть новая тема, а файлы должны остаться без изменений.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -260,7 +261,8 @@
         ],
         "intro": {
           "text": "ru/intro.md",
-          "title": "Введение"
+          "title": "Введение",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ru/finish.md",
@@ -270,23 +272,23 @@
     },
     {
       "lang": "ko",
-      "title": "히스토리 재작성 후 원격 브랜치 업데이트",
-      "description": "Git 은 개발자가 코드베이스에 대한 변경 사항을 추적할 수 있도록 하는 강력한 버전 관리 시스템입니다. Git 의 주요 기능 중 하나는 히스토리를 재작성하는 기능으로, 이전 커밋에 변경 사항을 적용해야 할 때 유용합니다. 그러나 히스토리를 재작성하면 원격 저장소에 변경 사항을 푸시할 때 문제가 발생할 수 있습니다. 이 랩에서는 로컬에서 히스토리를 재작성한 후 원격 브랜치를 업데이트하는 방법을 배웁니다.",
+      "title": "이력을 다시 작성한 뒤 원격 브랜치 업데이트하기",
+      "description": "로컬 커밋을 amend한 뒤 비공개 연습 브랜치를 업데이트하고 명시적 Git lease로 예상하지 못한 원격 끝 커밋을 거부합니다.",
       "meta": {
-        "title": "Git Playground: 히스토리 재작성 및 원격 브랜치 업데이트 방법",
-        "description": "Git 에서 커밋 히스토리를 재작성한 후 원격 브랜치를 업데이트하는 방법을 알아보세요. 개발자를 위한 강력한 버전 관리 시스템입니다.",
-        "keywords": "Git, 버전 관리, 커밋 히스토리, 원격 브랜치, 히스토리 재작성, Git 명령어"
+        "title": "Git 연습: 이력 다시 작성 및 원격 브랜치 업데이트",
+        "description": "로컬 커밋을 amend한 뒤 검토한 원격 끝 커밋이 유지되는 경우에만 비공개 연습 브랜치를 업데이트합니다.",
+        "keywords": "Git, 버전 관리, 커밋 이력, 원격 브랜치, 이력 다시 작성"
       },
       "details": {
         "steps": [
           {
-            "title": "히스토리 재작성 후 원격 브랜치 업데이트",
+            "title": "이력을 다시 작성한 뒤 원격 브랜치 업데이트하기",
             "text": "ko/step1.md",
             "verify": [
               {
-                "name": "강제 업데이트 성공 여부 확인",
+                "name": "다시 작성된 원격 브랜치와 원본 백업 확인",
                 "file": "verify1-1.sh",
-                "hint": "필수 작업을 완료했는지 확인하십시오.",
+                "hint": "이전 끝 커밋은 before-amend에 보존하세요. 로컬 및 원격 master 브랜치에는 새 제목이 표시되고 파일 내용은 변경되지 않아야 합니다.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -295,7 +297,8 @@
         ],
         "intro": {
           "text": "ko/intro.md",
-          "title": "소개"
+          "title": "소개",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ko/finish.md",
@@ -305,23 +308,23 @@
     },
     {
       "lang": "pt",
-      "title": "Atualizar Branch Remota Após Reescrever o Histórico",
-      "description": "Git é um poderoso sistema de controle de versão que permite aos desenvolvedores rastrear as alterações feitas em seu código. Uma das principais funcionalidades do Git é a capacidade de reescrever o histórico, o que pode ser útil quando você precisa fazer alterações em commits anteriores. No entanto, reescrever o histórico pode causar problemas ao tentar enviar (push) as alterações para um repositório remoto. Neste laboratório, você aprenderá como atualizar uma branch remota após reescrever o histórico localmente.",
+      "title": "Atualizar a ramificação remota após reescrever o histórico",
+      "description": "Atualize uma ramificação privada de prática depois de corrigir um commit local. Use uma lease explícita do Git para rejeitar uma ponta remota inesperada.",
       "meta": {
-        "title": "Git Playground: Reescrever Histórico e Atualizar Branch Remota",
-        "description": "Aprenda como atualizar uma branch remota após reescrever o histórico de commits no Git, um poderoso sistema de controle de versão para desenvolvedores. Domine o Git e otimize seu fluxo de trabalho!",
-        "keywords": "Git, Controle de Versão, Histórico de Commits, Branch Remota, Reescrever Histórico, Git Tutorial, Git para Iniciantes"
+        "title": "Git playground: reescrever o histórico e atualizar uma ramificação remota",
+        "description": "Atualize uma ramificação privada de prática após corrigir um commit local. Uma lease explícita rejeita uma ponta remota que não era a esperada.",
+        "keywords": "Git, controle de versão, histórico de commits, ramificação remota, reescrever histórico"
       },
       "details": {
         "steps": [
           {
-            "title": "Atualizar Branch Remota Após Reescrever o Histórico",
+            "title": "Atualizar a ramificação remota após reescrever o histórico",
             "text": "pt/step1.md",
             "verify": [
               {
-                "name": "Verificar atualização forçada com sucesso",
+                "name": "Verificar a ramificação remota reescrita e o backup original",
                 "file": "verify1-1.sh",
-                "hint": "Certifique-se de ter concluído as ações necessárias.",
+                "hint": "Mantenha a ponta antiga em before-amend. As ramificações master local e remota devem conter o novo assunto e os arquivos inalterados.",
                 "timeout": 0,
                 "showstderr": true
               }

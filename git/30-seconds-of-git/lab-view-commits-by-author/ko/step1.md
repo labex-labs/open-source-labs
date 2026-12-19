@@ -1,17 +1,33 @@
 # 작성자별 커밋 보기
 
-`git-playground` 저장소에서 특정 작성자가 수행한 모든 커밋을 검색하는 것이 과제입니다. 이 저장소에는 Git 기술을 연습하는 데 사용할 수 있는 샘플 프로젝트 모음이 포함되어 있습니다.
+이 단계에서는 Hang이 작성한 두 커밋을 찾아 저장소 바깥에 제목을 저장합니다.
 
-이 랩을 완료하려면 `--author` 옵션과 함께 `git log` 명령을 사용해야 합니다. 이렇게 하면 지정된 작성자가 수행한 커밋만 표시하도록 커밋 기록을 필터링할 수 있습니다.
-
-`git-playground` 저장소에서 "Hang" 작성자가 수행한 모든 커밋을 검색하려면 다음 명령을 사용할 수 있습니다.
-
-```shell
-git log --author="Hang"
+```bash
+cd /home/labex/project/git-playground
+git --no-pager log --format='%an | %cn | %s'
 ```
 
-그러면 커밋 메시지, 날짜 및 기타 세부 정보와 함께 저장소에서 "Hang"이 수행한 모든 커밋 목록이 출력됩니다.
+각 필드는 작성자, 커미터, 제목 순서입니다. 변경은 `Hang`이 작성하고 `Practice Author`가 기록한 두 행을 찾으세요. 최초 커밋의 작성자는 다릅니다.
 
-```shell
-[object Object]
+## 작성자로 필터링하기
+
+```bash
+git --no-pager log --author="Hang" --oneline
+git --no-pager log --committer="Hang" --oneline
+```
+
+첫 번째 명령은 두 줄을, 두 번째 명령은 아무 줄도 출력하지 않아야 합니다. 작성자 필터는 작성자 신원에서 패턴을 찾습니다. 흔한 이름은 여러 사람과 일치할 수 있으므로 필요하면 더 구체적인 패턴을 사용하세요.
+
+## 보고서 저장하기
+
+```bash
+git log --author='<hang@example[.]com>' --format='%s' > ../hang-subjects.txt
+cat ../hang-subjects.txt
+```
+
+점 주위의 대괄호는 패턴에서 점을 문자 그대로 취급하게 합니다. 꺾쇠괄호는 이메일 주소와 일치하는 범위를 제한합니다. 최신 제목이 먼저 표시되는지 확인하세요.
+
+```text
+Added file2.txt
+Added file1.txt
 ```

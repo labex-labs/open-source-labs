@@ -1,17 +1,33 @@
 # Commits nach Autor anzeigen
 
-Ihre Aufgabe ist es, alle Commits eines bestimmten Autors im Repository `git-playground` abzurufen. Dieses Repository enthält eine Sammlung von Beispielprojekten, mit denen Sie Ihre Git-Fähigkeiten üben können.
+In diesem Schritt findest du beide Commits von Hang und speicherst ihre Betreffzeilen außerhalb des Repositorys.
 
-Um diese Übung abzuschließen, müssen Sie den Befehl `git log` mit der Option `--author` verwenden. Dadurch können Sie den Commit-Verlauf filtern, um nur die Commits des angegebenen Autors anzuzeigen.
-
-Um alle Commits des Autors "Hang" im Repository `git-playground` abzurufen, können Sie folgenden Befehl verwenden:
-
-```shell
-git log --author="Hang"
+```bash
+cd /home/labex/project/git-playground
+git --no-pager log --format='%an | %cn | %s'
 ```
 
-Dies wird eine Liste aller Commits von "Hang" im Repository ausgeben, zusammen mit Informationen über die Commit-Nachricht, das Datum und andere Details:
+Die Felder stehen für Autor, Committer und Betreff. Suche die beiden Zeilen, in denen `Hang` die Änderung verfasst hat, sie aber von `Practice Author` aufgezeichnet wurde. Beim Initial-Commit ist eine andere Person als Autor eingetragen.
 
-```shell
-[object Object]
+## Nach Autor filtern
+
+```bash
+git --no-pager log --author="Hang" --oneline
+git --no-pager log --committer="Hang" --oneline
+```
+
+Erwarte bei der ersten Abfrage zwei Zeilen und bei der zweiten keine. Der Autorenfilter sucht nach einem Muster in der Autorenidentität. Ein häufiger Name kann auf mehrere Personen zutreffen; verwende bei Bedarf ein genaueres Muster.
+
+## Bericht speichern
+
+```bash
+git log --author='<hang@example[.]com>' --format='%s' > ../hang-subjects.txt
+cat ../hang-subjects.txt
+```
+
+Die eckigen Klammern um den Punkt machen ihn im Muster zu einem wörtlichen Punkt. Die spitzen Klammern begrenzen die Übereinstimmung auf die E-Mail-Adresse. Prüfe, dass der neueste Betreff zuerst erscheint.
+
+```text
+Added file2.txt
+Added file1.txt
 ```

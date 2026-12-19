@@ -1,44 +1,43 @@
 # Créer un commit de correction
 
-Supposons que vous travailliez sur un projet avec plusieurs autres développeurs et que vous remarquez une petite erreur dans un commit effectué il y a quelques jours. Vous voulez corriger l'erreur, mais vous ne voulez pas créer un nouveau commit et perturber le travail des autres développeurs. C'est là que les commits de correction s'avèrent utiles. En créant un commit de correction, vous pouvez apporter les modifications nécessaires sans créer un nouveau commit, et le commit de correction sera automatiquement fusionné avec le commit original lors du prochain rebase.
+Dans cette étape, vous ajouterez `hello.txt` à la modification qui a introduit `file1.txt`. Utilisez uniquement cet historique privé de pratique. Réécrire des commits déjà publiés peut perturber les autres contributeurs.
 
-Par exemple, votre tâche est d'écrire la chaîne "hello,world" dans le fichier `hello.txt` et de l'ajouter en tant que commit de "correction" au commit avec le message "Ajouté file1.txt", de manière à ce qu'il puisse être automatiquement fusionné lors d'une opération de rebase ultérieure.
+## Repérer le commit cible
 
-Pour ce laboratoire, utilisons le référentiel de `https://github.com/labex-labs/git-playground`.
-
-1. Clonez le référentiel, accédez au répertoire et configurez l'identité :
-
-```shell
-git clone https://github.com/labex-labs/git-playground
-cd git-playground
-git config --global user.name "votre-nom-d'utilisateur"
-git config --global user.email "votre-adresse-email"
+```bash
+cd /home/labex/project/git-playground
+git --no-pager log -3 --oneline
+git status --short
 ```
 
-2. Créez un fichier `hello.txt`, écrivez "hello,world" dedans et ajoutez-le à la zone de préparation :
+Le sujet le plus récent doit être `Added file2.txt`, suivi de `Added file1.txt` puis de `Start guide`. Le statut doit être vide. Le commit cible est actuellement `HEAD^`. Notez son identifiant avant de créer un autre commit.
 
-```shell
-echo "hello,world" > hello.txt
-git add.
+```bash
+target=$(git rev-parse HEAD^)
+git --no-pager show -s --format='%h %s' "$target"
 ```
 
-3. Pour créer un commit de correction, vous pouvez utiliser la commande `git commit --fixup <commit>` :
+Continuez dans le même terminal uniquement si le sujet affiché est `Added file1.txt`.
 
-```shell
-git commit --fixup cf80005
-# Ceci est le hash du commit avec le message "Ajouté file1.txt".
+## Créer le commit de correction
+
+```bash
+printf 'hello,world\n' > hello.txt
+git add hello.txt
+git commit --fixup="$target"
+git --no-pager log -3 --oneline
 ```
 
-Cela créera un commit de correction pour le commit spécifié. Notez que vous devez préparer vos modifications avant de créer le commit de correction. 4. Une fois que vous avez créé le commit de correction, vous pouvez utiliser la commande `git rebase --interactive --autosquash` pour fusionner automatiquement le commit de correction avec le commit original lors du prochain rebase. Par exemple :
+Le sujet le plus récent doit être `fixup! Added file1.txt`. Le commit d’origine n’a pas encore changé. Le nouveau commit indique où la correction doit être intégrée.
 
-```shell
-git rebase --interactive --autosquash HEAD~3
+## Intégrer la correction au commit cible
+
+```bash
+git branch before-fixup
+GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash "$target^"
+git --no-pager log -3 --oneline
+git --no-pager show --name-only --format=%s HEAD^
+git --no-pager diff before-fixup HEAD
 ```
 
-Lorsque vous ouvrez l'éditeur interactif, vous n'avez pas besoin de modifier le texte et de le sauvegarder pour sortir. Cela effectuera un rebase sur les 3 derniers commits et fusionnera automatiquement tout commit de correction avec son commit original correspondant.
-
-Voici le résultat de l'exécution de la commande `git show HEAD~1` :
-
-```shell
-[object Object]
-```
+Le rebase repart du parent du commit cible et inclut donc ce commit. Autosquash place le correctif juste après lui. L’éditeur de séquence accepte le plan proposé sans le modifier. Vérifiez que `file1.txt` et `hello.txt` apparaissent ensemble sous `Added file1.txt`. Le sommet conserve l’ajout de `file2.txt`. La dernière comparaison doit être vide, car le contenu final des fichiers n’a pas changé.

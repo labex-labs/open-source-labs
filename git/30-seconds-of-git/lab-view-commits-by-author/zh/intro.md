@@ -1,7 +1,5 @@
-# 简介
+# 介绍
 
-<div class="alert alert-warning" role="alert">
-<p>🧑‍💻 初次接触 Git 或 LabEx？我们建议从 <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/zh/courses/quick-start-with-git" target="_blank">Git 快速入门</a></b> 课程开始。</p>
-</div>
+按作者筛选 Git 历史并保存报告，以区分编写更改的人和将更改记录到仓库中的人。
 
-Git 是一个强大的版本控制系统，它允许开发者跟踪对其代码库所做的更改。Git 最有用的特性之一是能够查看特定作者所做的提交。当试图追踪特定团队成员所做的更改或审查代码贡献时，这会很有帮助。
+在终端中使用准备好的仓库。本练习中的所有历史都位于本地实验环境中。如果你刚接触 Git，可以从 [Git 快速入门](https://labex.io/zh/courses/quick-start-with-git) 开始。

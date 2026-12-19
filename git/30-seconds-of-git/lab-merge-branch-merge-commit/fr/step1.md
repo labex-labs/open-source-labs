@@ -1,51 +1,35 @@
 # Fusionner une branche et créer un commit de fusion
 
-En tant que développeur, vous devrez peut-être fusionner une branche dans la branche actuelle, en créant un commit de fusion. Cela peut être un peu difficile si vous n'êtes pas familier avec Git. Le problème est de fusionner une branche dans la branche actuelle, en créant un commit de fusion, en utilisant le référentiel Git nommé `https://github.com/labex-labs/git-playground` dans le répertoire.
+Dans cette étape, vous apporterez une modification sur une branche de fonctionnalité, puis la fusionnerez dans `master`. Le dépôt préparé contient un seul commit.
 
-Pour ce défi, utilisons le référentiel de `https://github.com/labex-labs/git-playground`.
+## Créer la branche de fonctionnalité
 
-1. Clonez un référentiel à partir de `https://github.com/labex-labs/git-playground.git` :
-
-```shell
-git clone https://github.com/labex-labs/git-playground.git
+```bash
+cd /home/labex/project/git-playground
+git switch -c feature-branch
+printf 'New line\n' >> README.md
+git add README.md
+git commit -qm "Add new line to README.md"
+git --no-pager log --oneline --decorate
 ```
 
-2. Accédez au répertoire et configurez l'identité :
+Repérez `feature-branch` sur le nouveau commit. La branche `master` pointe toujours vers son parent. Une fusion normale pourrait simplement avancer `master` jusqu’au sommet de la branche de fonctionnalité : c’est une avance rapide.
 
-```shell
-cd git-playground
-git config --global user.name "votre-nom-d'utilisateur"
-git config --global user.email "votre-adresse-email"
+## Créer un commit de fusion
+
+```bash
+git switch master
+git merge --no-ff feature-branch -m "Merge feature-branch"
+git --no-pager log --graph --oneline --decorate
+git --no-pager show -s --format='%P' HEAD
+cat README.md
 ```
 
-3. Créez et basculez sur une branche appelée `feature-branch` :
+L’option `--no-ff` demande un commit de fusion même si une avance rapide est possible. Repérez deux identifiants de parent sur une même ligne. Le premier est l’ancien sommet de `master`, le second le sommet de `feature-branch`. La dernière ligne du fichier doit être `New line`.
 
-```shell
-git checkout -b feature-branch
+```bash
+git --no-pager diff HEAD^1 HEAD -- README.md
+git --no-pager diff HEAD^2 HEAD -- README.md
 ```
 
-4. Ajoutez "Ceci est une nouvelle ligne." au fichier `README.md`, ajoutez-le à la zone de préparation et validez-le, le message de commit est "Ajouter une nouvelle ligne au README.md" :
-
-```shell
-echo "Ceci est une nouvelle ligne." >> README.md
-git add.
-git commit -am "Ajouter une nouvelle ligne au README.md"
-```
-
-5. Basculez sur la branche `master` :
-
-```shell
-git checkout master
-```
-
-6. Fusionnez la branche `feature-branch` dans la branche `master`, ce qui créera un commit de fusion avec le message "Fusionner feature-branch" :
-
-```shell
-git merge --no-ff -m "Fusionner feature-branch" feature-branch
-```
-
-Voici le résultat de l'exécution de `git log` :
-
-```shell
-[object Object]
-```
+La première comparaison affiche la ligne ajoutée. La seconde doit être vide, car le fichier fusionné est identique à celui de la branche de fonctionnalité.

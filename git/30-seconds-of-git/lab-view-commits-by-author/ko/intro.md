@@ -1,7 +1,5 @@
 # 소개
 
-<div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Git 또는 LabEx 를 처음 사용하시나요? <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/ko/courses/quick-start-with-git" target="_blank">Git 퀵 스타트</a></b> 강좌부터 시작하는 것을 권장합니다.</p>
-</div>
+Git 이력을 작성자별로 필터링하고, 변경을 작성한 사람과 기록한 사람을 구분하는 보고서를 저장합니다.
 
-Git 은 개발자가 코드베이스에 적용된 변경 사항을 추적할 수 있도록 하는 강력한 버전 관리 시스템입니다. Git 의 가장 유용한 기능 중 하나는 특정 작성자가 수행한 커밋을 볼 수 있다는 것입니다. 이는 특정 팀 구성원이 수행한 변경 사항을 추적하거나 코드 기여를 검토할 때 유용할 수 있습니다.
+터미널에서 준비된 저장소를 사용하세요. 이 실습의 이력은 모두 랩 내부에만 있습니다. Git이 처음이라면 [Git 빠른 시작](https://labex.io/ko/courses/quick-start-with-git)부터 시작하세요.

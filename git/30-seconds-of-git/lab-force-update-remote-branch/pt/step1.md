@@ -1,37 +1,44 @@
-# Atualizar Branch Remota Após Reescrever o Histórico
+# Atualizar a ramificação remota após reescrever o histórico
 
-Quando você reescreve o histórico localmente, você cria um novo commit com um hash SHA-1 diferente. Isso significa que o histórico de commits em sua branch local é diferente do histórico de commits na branch remota. Se você tentar enviar (push) suas alterações para a branch remota, o Git rejeitará o push porque verá o histórico de commits como divergente. Para resolver esse problema, você precisa forçar uma atualização da branch remota.
+Nesta etapa, você substituirá o último commit em um remoto isolado de prática. Use este procedimento somente em uma ramificação privada cuja reescrita foi acordada. Para histórico compartilhado, prefira um commit corretivo adicional.
 
-Para completar este laboratório, você usará o repositório Git `git-playground` da sua conta do GitHub, que vem de um fork de `https://github.com/labex-labs/git-playground.git`.
+## Identificar a ponta remota esperada
 
-1. Clone o repositório `git-playground` para sua máquina local:
-
-```shell
-git clone https://github.com/your-username/git-playground.git
+```bash
+cd /home/labex/project/git-playground
+git remote -v
+git status --short --branch
 ```
 
-2. Atualize um commit com a mensagem "Added file2.txt" para um commit com a mensagem "Update file2.txt":
+Confira se o remoto é `../remote.git`, se a ramificação atual é `master` e se não há alterações nos arquivos. Pare se algo for diferente. Este exercício não usa uma conta de hospedagem.
 
-```shell
-git commit --amend
+```bash
+git fetch origin
+expected=$(git rev-parse origin/master)
+git --no-pager log -1 --oneline "$expected"
+git branch before-amend
 ```
 
-3. Envie (push) as alterações da branch local para o repositório remoto:
+Confirme que o assunto mais recente é `Added file2.txt`. Mantenha este terminal aberto. A variável `expected` contém o ID exato que você revisou.
 
-```shell
-git push
+## Reescrever o assunto
+
+```bash
+git commit --amend -qm "Update file2.txt"
+git --no-pager log --oneline --left-right origin/master...master
+git --no-pager diff origin/master master
 ```
 
-4. Se você não conseguir enviar (push) com sucesso, force o push:
+Deve haver um commit diferente em cada lado e nenhuma diferença nos arquivos. Um push normal rejeitaria essa atualização que não é de avanço rápido.
 
-```shell
-git push -f origin master
+## Fazer push com uma lease
+
+A lease exige que a ramificação remota continue no ID revisado. Se ela falhar, pare e inspecione as outras alterações. Não substitua o valor esperado nem force o push apenas para contornar uma rejeição.
+
+```bash
+git push --force-with-lease=refs/heads/master:"$expected" origin HEAD:refs/heads/master
+git --git-dir=../remote.git --no-pager log -1 --oneline master
+git --no-pager log -1 --oneline before-amend
 ```
 
-A flag `-f` força o Git a atualizar a branch remota com suas alterações, mesmo que o histórico de commits tenha divergido.
-
-Este é o resultado final:
-
-```shell
-[object Object]
-```
+Espere `Update file2.txt` no remoto e `Added file2.txt` no backup. A lease verifica se a ponta mudou. Ela não decide se a reescrita é apropriada para os colaboradores.

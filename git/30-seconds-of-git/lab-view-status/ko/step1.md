@@ -1,27 +1,39 @@
 # 현재 상태 보기
 
-개발자로서 Git 저장소의 현재 상태를 아는 것은 중요합니다. 여기에는 수정된 파일, 커밋을 위해 스테이징된 파일, 그리고 추적되지 않은 파일에 대한 정보가 포함됩니다. `git status` 명령은 이 정보를 읽기 쉬운 형식으로 제공합니다.
+이 단계에서는 현재 브랜치와 파일 상태를 읽은 다음 스테이징이 보고서를 어떻게 바꾸는지 확인합니다.
 
-귀하의 과제는 `git status` 명령을 사용하여 `https://github.com/labex-labs/git-playground`에 위치한 Git 저장소의 현재 상태를 확인하는 것입니다. 명령의 출력을 주의 깊게 살펴보고 그 의미를 이해하려고 노력해야 합니다.
-
-이 랩을 완료하려면 `https://github.com/labex-labs/git-playground`에 위치한 Git 저장소를 클론 (clone) 해야 합니다.
-
-1. 저장소를 클론한 후, 저장소의 루트 디렉토리로 이동합니다.
-
-```shell
-cd git-playground
-```
-
-2. Git 저장소의 현재 상태를 확인합니다.
-
-```shell
+```bash
+cd /home/labex/project/git-playground
 git status
+git status --short
 ```
 
-이렇게 하면 작업 트리 (working tree) 의 현재 상태가 출력됩니다. 현재 사용 중인 브랜치 (branch) 가 무엇인지, 브랜치가 원격 저장소 (remote repository) 와 최신 상태인지, 그리고 추적되지 않거나 수정된 파일이 있는지에 대한 정보를 확인할 수 있습니다.
+긴 출력에서 `master`를 찾으세요. 짧은 형식에서는 `README.md` 앞에 공백과 `M`이 표시되고 `notes.txt` 앞에는 물음표 두 개가 표시되어야 합니다. 첫 번째 열은 현재 커밋을 기준으로 인덱스의 상태를 나타냅니다. 두 번째 열은 인덱스를 기준으로 작업 트리의 상태를 나타냅니다. `??` 쌍은 새로 추가된 추적되지 않은 경로를 표시합니다.
 
-출력은 다음과 같습니다.
+## 두 열 비교하기
 
-```shell
-[object Object]
+추적 중인 파일만 스테이징한 다음 작업 복사본에 줄을 하나 더 추가합니다.
+
+```bash
+git add README.md
+printf 'local draft\n' >> README.md
+git status --short
+git --no-pager diff --cached
+git --no-pager diff
+```
+
+`MM README.md`가 표시되는지 확인합니다. 캐시된 diff에는 `hello,labex`가 표시되고, 스테이징되지 않은 diff에는 `local draft`가 표시됩니다. 추적되지 않은 파일은 어느 diff에도 나타나지 않습니다.
+
+## 현재 상태 저장하기
+
+```bash
+git status --porcelain=v1 > ../status.txt
+cat ../status.txt
+```
+
+파일은 저장소 바깥에 있으므로 자기 자신의 보고서에 항목을 추가하지 않습니다. 두 줄을 비교하고 변경 사항은 그대로 두세요.
+
+```text
+MM README.md
+?? notes.txt
 ```

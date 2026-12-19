@@ -1,7 +1,5 @@
 # Einführung
 
-<div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Neuer zu Git oder LabEx? Wir empfehlen, mit dem Kurs <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/de/courses/quick-start-with-git" target="_blank">Quick Start with Git</a></b> zu beginnen.</p>
-</div>
+Führe zwei zusammengehörige Commits mit einem interaktiven Git-Rebase zusammen. Prüfe die neue Commit-Nachricht und vergewissere dich, dass die endgültigen Dateien unverändert sind.
 
-Git ist ein leistungsstarkes Versionskontrollsystem, das es Entwicklern ermöglicht, ihre Codebasis effizient zu verwalten. Eine der nützlichsten Funktionen von Git ist die interaktive Neuverankerung, mit der Entwickler die Commit-Historie eines Branches ändern können. In dieser Herausforderung lernen Sie, wie Sie eine interaktive Neuverankerung mit Git durchführen.
+Verwende das vorbereitete Repository im Terminal. Der gesamte Verlauf in dieser Übung ist lokal auf das Lab beschränkt. Wenn du neu bei Git bist, beginne mit [Quick Start with Git](https://labex.io/de/courses/quick-start-with-git).

@@ -1,51 +1,35 @@
-# Fazer Merge de uma Branch e Criar um Commit de Merge
+# Mesclar uma ramificação e criar um commit de merge
 
-Como desenvolvedor, você pode precisar fazer merge de uma branch na branch atual, criando um commit de merge. Isso pode ser um pouco complicado se você não estiver familiarizado com o Git. O problema é fazer merge de uma branch na branch atual, criando um commit de merge, usando o repositório Git chamado `https://github.com/labex-labs/git-playground` no diretório.
+Nesta etapa, você fará uma alteração em uma ramificação de funcionalidade e a mesclará em `master`. O repositório preparado contém um único commit.
 
-Para este desafio, vamos usar o repositório de `https://github.com/labex-labs/git-playground`.
+## Criar a ramificação de funcionalidade
 
-1. Clone um repositório de `https://github.com/labex-labs/git-playground.git`:
-
-```shell
-git clone https://github.com/labex-labs/git-playground.git
+```bash
+cd /home/labex/project/git-playground
+git switch -c feature-branch
+printf 'New line\n' >> README.md
+git add README.md
+git commit -qm "Add new line to README.md"
+git --no-pager log --oneline --decorate
 ```
 
-2. Navegue até o diretório e configure a identidade:
+Procure `feature-branch` no novo commit. A ramificação `master` ainda aponta para o pai dele. Uma mesclagem normal poderia avançar `master` diretamente até a ponta da funcionalidade. Isso se chama avanço rápido.
 
-```shell
-cd git-playground
-git config --global user.name "your-username"
-git config --global user.email "your-email"
+## Criar um commit de merge
+
+```bash
+git switch master
+git merge --no-ff feature-branch -m "Merge feature-branch"
+git --no-pager log --graph --oneline --decorate
+git --no-pager show -s --format='%P' HEAD
+cat README.md
 ```
 
-3. Crie e mude para uma branch chamada `feature-branch`:
+A opção `--no-ff` solicita um commit de merge mesmo quando um avanço rápido é possível. Procure dois IDs de pais em uma linha. O primeiro é a ponta anterior de `master`; o segundo é a ponta de `feature-branch`. A última linha do arquivo deve ser `New line`.
 
-```shell
-git checkout -b feature-branch
+```bash
+git --no-pager diff HEAD^1 HEAD -- README.md
+git --no-pager diff HEAD^2 HEAD -- README.md
 ```
 
-4. Adicione "This is a new line." ao arquivo `README.md`, adicione-o à área de staging (preparação) e faça o commit, a mensagem do commit é "Add new line to README.md":
-
-```shell
-echo "This is a new line." >> README.md
-git add .
-git commit -am "Add new line to README.md"
-```
-
-5. Mude para a branch `master`:
-
-```shell
-git checkout master
-```
-
-6. Faça merge da `feature-branch` na branch `master`, o que criará um commit de merge com a mensagem "Merge feature-branch":
-
-```shell
-git merge --no-ff -m "Merge feature-branch" feature-branch
-```
-
-Este é o resultado da execução de `git log`:
-
-```shell
-ADD new line to README.md
-```
+O primeiro diff mostra a linha adicionada. O segundo deve estar vazio, pois o arquivo mesclado corresponde à versão da funcionalidade.

@@ -59,12 +59,12 @@
   "i18n": [
     {
       "lang": "zh",
-      "title": "丢弃未跟踪的更改",
-      "description": "使用 Git 时，工作目录中常有未跟踪的更改。这些更改是 Git 当前未跟踪的文件。有时，你可能想丢弃这些更改并重新开始。在本实验中，你将学习如何丢弃当前分支的所有未跟踪更改。",
+      "title": "丢弃未跟踪文件",
+      "description": "预览 Git 清理操作，并仅删除指定的一次性未跟踪文件，同时保留 notes.txt 和所有已提交内容。",
       "meta": {
-        "title": "在 Git 中丢弃未跟踪的更改",
-        "description": "学习如何在 Git 中丢弃当前分支的所有未跟踪更改。",
-        "keywords": "git 实验，丢弃更改，git, 清理仓库，git 游乐场，工作目录，未跟踪的更改"
+        "title": "丢弃未跟踪文件",
+        "description": "预览 Git 清理操作，并仅删除指定的一次性未跟踪文件，同时保留 notes.txt 和所有已提交内容。",
+        "keywords": "Git, 未跟踪文件, Git 清理, 工作树, 仓库管理"
       },
       "details": {
         "steps": [
@@ -73,9 +73,9 @@
             "text": "zh/step1.md",
             "verify": [
               {
-                "name": "验证是否成功丢弃",
+                "name": "检查指定文件已删除",
                 "file": "verify1-1.sh",
-                "hint": "请确保你已完成所需操作。",
+                "hint": "只删除 `new-file.txt`。保留未跟踪的 `notes.txt` 及其原始内容。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -94,23 +94,23 @@
     },
     {
       "lang": "es",
-      "title": "Descartar los cambios no rastreados",
-      "description": "Cuando se trabaja con Git, es común tener cambios no rastreados en el directorio de trabajo. Estos cambios son archivos que Git no está rastreando actualmente. A veces, es posible que desees descartar estos cambios y comenzar de nuevo. En este laboratorio, aprenderás a descartar todos los cambios no rastreados en la rama actual.",
+      "title": "Descartar un archivo no rastreado en Git",
+      "description": "Previsualiza la limpieza de Git y elimina un archivo no rastreado prescindible mientras conservas otro archivo no rastreado y todo el contenido confirmado.",
       "meta": {
-        "title": "Descartar los cambios no rastreados en Git",
-        "description": "Aprende a descartar todos los cambios no rastreados en la rama actual en Git.",
-        "keywords": "git labs, descartar cambios, git, limpiar repositorio, git playground, directorio de trabajo, cambios no rastreados"
+        "title": "Eliminar un archivo no rastreado con Git clean",
+        "description": "Previsualiza y limita git clean a un único archivo no rastreado, conservando otros archivos y el historial confirmado.",
+        "keywords": "Git, archivos no rastreados, git clean, limpieza del repositorio, directorio de trabajo, cambios no rastreados"
       },
       "details": {
         "steps": [
           {
-            "title": "Descartar los cambios no rastreados",
+            "title": "Descartar cambios no rastreados",
             "text": "es/step1.md",
             "verify": [
               {
-                "name": "Verificar el descartado exitoso",
+                "name": "Verificar que se eliminó el archivo seleccionado",
                 "file": "verify1-1.sh",
-                "hint": "Asegúrese de haber completado las acciones requeridas.",
+                "hint": "Elimina únicamente new-file.txt. Conserva notes.txt como archivo no rastreado y con su contenido original.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -129,25 +129,25 @@
     },
     {
       "lang": "fr",
-      "title": "Détruire les modifications non suivies",
-      "description": "Lorsque vous travaillez avec Git, il est courant d'avoir des modifications non suivies dans votre répertoire de travail. Ces modifications sont des fichiers que Git ne suit pas actuellement. Parfois, vous pouvez vouloir abandonner ces modifications et repartir de zéro. Dans ce laboratoire, vous allez apprendre à abandonner toutes les modifications non suivies sur la branche actuelle.",
+      "title": "Supprimer uniquement un fichier non suivi",
+      "description": "Prévisualisez un nettoyage Git et supprimez un seul fichier non suivi de pratique tout en conservant un second fichier non suivi ainsi que tout le contenu validé.",
       "meta": {
-        "title": "Détruire les modifications non suivies dans Git",
-        "description": "Apprenez à abandonner toutes les modifications non suivies sur la branche actuelle dans Git.",
-        "keywords": "git labs, détruire des modifications, git, nettoyer le référentiel, git playground, répertoire de travail, modifications non suivies"
+        "title": "Supprimer un fichier non suivi dans Git",
+        "description": "Prévisualisez le nettoyage Git, supprimez un fichier non suivi jetable et conservez un autre fichier non suivi ainsi que le contenu des commits.",
+        "keywords": "Git, supprimer un fichier non suivi, git clean, nettoyer un dépôt, répertoire de travail, fichiers non suivis"
       },
       "details": {
         "steps": [
           {
-            "title": "Détruire les modifications non suivies",
+            "title": "Supprimer un fichier non suivi",
             "text": "fr/step1.md",
             "verify": [
               {
-                "name": "Vérifier le rejet réussi",
                 "file": "verify1-1.sh",
-                "hint": "Veuillez vous assurer d'avoir effectué les actions requises.",
                 "timeout": 0,
-                "showstderr": true
+                "showstderr": true,
+                "name": "Vérifier que le fichier choisi a été supprimé",
+                "hint": "Supprimez uniquement `new-file.txt`. Conservez `notes.txt` non suivi avec son contenu d’origine."
               }
             ]
           }
@@ -164,23 +164,23 @@
     },
     {
       "lang": "de",
-      "title": "Unüberwachte Änderungen verwerfen",
-      "description": "Wenn Sie mit Git arbeiten, ist es üblich, dass es in Ihrem Arbeitsverzeichnis unüberwachte Änderungen gibt. Diese Änderungen sind Dateien, die Git derzeit nicht verfolgt. Manchmal möchten Sie diese Änderungen verwerfen und von vorne beginnen. In diesem Lab lernen Sie, wie Sie alle unüberwachten Änderungen an der aktuellen Branch verwerfen.",
+      "title": "Nicht verfolgte Änderungen verwerfen",
+      "description": "Zeige die Git-Bereinigung zunächst als Vorschau an und entferne eine entbehrliche, nicht verfolgte Datei, während eine zweite nicht verfolgte Datei und alle committeten Inhalte erhalten bleiben.",
       "meta": {
-        "title": "Unüberwachte Änderungen in Git verwerfen",
-        "description": "Lernen Sie, wie Sie alle unüberwachten Änderungen an der aktuellen Branch in Git verwerfen.",
-        "keywords": "git labs, Änderungen verwerfen, git, Repository bereinigen, git playground, Arbeitsverzeichnis, unüberwachte Änderungen"
+        "title": "Nicht verfolgte Änderungen mit Git verwerfen",
+        "description": "Sieh dir eine Git-Bereinigung zuerst in der Vorschau an. Entferne gezielt eine nicht verfolgte Datei und behalte eine zweite sowie alle committeten Inhalte.",
+        "keywords": "Git, nicht verfolgte Dateien, git clean, Repository bereinigen, Git-Status, Arbeitsverzeichnis"
       },
       "details": {
         "steps": [
           {
-            "title": "Unüberwachte Änderungen verwerfen",
+            "title": "Nicht verfolgte Änderungen verwerfen",
             "text": "de/step1.md",
             "verify": [
               {
-                "name": "Verifizieren Sie das erfolgreiche Verwerfen",
+                "name": "Ausgewählte Datei auf Entfernung prüfen",
                 "file": "verify1-1.sh",
-                "hint": "Bitte stellen Sie sicher, dass Sie die erforderlichen Aktionen abgeschlossen haben.",
+                "hint": "Entferne nur `new-file.txt`. Lass `notes.txt` mit seinem ursprünglichen Inhalt als nicht verfolgte Datei bestehen.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -199,23 +199,23 @@
     },
     {
       "lang": "ja",
-      "title": "トラックされていない変更を破棄する",
-      "description": "Git を使用する際、作業ディレクトリにトラックされていない変更があるのは一般的です。これらの変更は、Git が現在トラッキングしていないファイルです。時々、これらの変更を破棄して新しく始めたい場合があります。この実験では、現在のブランチのすべてのトラックされていない変更を破棄する方法を学びます。",
+      "title": "未追跡の変更を破棄する",
+      "description": "Git のクリーンアップをプレビューし、コミット済みの内容と別の未追跡ファイルを残して、使い捨ての未追跡ファイルを1つ削除します。",
       "meta": {
-        "title": "Git でトラックされていない変更を破棄する",
-        "description": "Git で現在のブランチのすべてのトラックされていない変更を破棄する方法を学びます。",
-        "keywords": "git ラボ，変更を破棄する，git, クリーンなリポジトリ，git プレイグラウンド，作業ディレクトリ，トラックされていない変更"
+        "title": "Git で未追跡の変更を破棄する",
+        "description": "Git のクリーンアップをプレビューし、コミット済みの内容と別の未追跡ファイルを保持したまま、指定した未追跡ファイルだけを削除します。",
+        "keywords": "Git ラボ, 変更を破棄, Git, リポジトリのクリーンアップ, Git プレイグラウンド, 作業ディレクトリ, 未追跡の変更"
       },
       "details": {
         "steps": [
           {
-            "title": "トラックされていない変更を破棄する",
+            "title": "未追跡の変更を破棄する",
             "text": "ja/step1.md",
             "verify": [
               {
-                "name": "正常に破棄されたことを確認する",
+                "name": "指定したファイルが削除されたことを確認する",
                 "file": "verify1-1.sh",
-                "hint": "必要な操作を完了したことを確認してください。",
+                "hint": "new-file.txt だけを削除します。notes.txt は元の内容のまま未追跡として残します。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -224,7 +224,8 @@
         ],
         "intro": {
           "text": "ja/intro.md",
-          "title": "はじめに"
+          "title": "はじめに",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ja/finish.md",
@@ -234,23 +235,23 @@
     },
     {
       "lang": "ru",
-      "title": "Отбросить изменения, которые не отслеживаются",
-      "description": "При работе с Git в рабочей директории часто бывают изменения, которые не отслеживаются. Эти изменения — это файлы, которые Git не отслеживает в настоящее время. Иногда вы можете захотеть отбросить эти изменения и начать заново. В этом лабе вы узнаете, как отбросить все изменения, которые не отслеживаются, в текущей ветке.",
+      "title": "Удаление неотслеживаемых изменений",
+      "description": "Предварительно просмотрите очистку Git и удалите один ненужный неотслеживаемый файл, сохранив второй такой файл и всё содержимое коммитов.",
       "meta": {
-        "title": "Отбросить изменения, которые не отслеживаются в Git",
-        "description": "Изучите, как отбросить все изменения, которые не отслеживаются, в текущей ветке в Git.",
-        "keywords": "git лабы, отбросить изменения, git, очистить репозиторий, git playground, рабочая директория, изменения, которые не отслеживаются"
+        "title": "Удаление неотслеживаемых изменений в Git",
+        "description": "Просмотрите результат очистки Git и удалите один ненужный неотслеживаемый файл, сохранив второй файл и всё содержимое коммитов.",
+        "keywords": "Git, удаление изменений, git clean, очистка репозитория, рабочий каталог, неотслеживаемые файлы"
       },
       "details": {
         "steps": [
           {
-            "title": "Отбросить изменения, которые не отслеживаются",
+            "title": "Удаление неотслеживаемых изменений",
             "text": "ru/step1.md",
             "verify": [
               {
-                "name": "Проверить успешность отбрасывания",
+                "name": "Проверка удаления выбранного файла",
                 "file": "verify1-1.sh",
-                "hint": "Пожалуйста, убедитесь, что вы выполнили все необходимые действия.",
+                "hint": "Удалите только `new-file.txt`. Оставьте `notes.txt` неотслеживаемым и сохраните его исходное содержимое.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -259,7 +260,8 @@
         ],
         "intro": {
           "text": "ru/intro.md",
-          "title": "Введение"
+          "title": "Введение",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ru/finish.md",
@@ -269,23 +271,23 @@
     },
     {
       "lang": "ko",
-      "title": "추적되지 않은 변경 사항 폐기",
-      "description": "Git 을 사용할 때 작업 디렉토리에 추적되지 않은 변경 사항이 있는 경우가 많습니다. 이러한 변경 사항은 Git 이 현재 추적하지 않는 파일입니다. 때로는 이러한 변경 사항을 폐기하고 처음부터 다시 시작하고 싶을 수 있습니다. 이 랩에서는 현재 브랜치에 대한 모든 추적되지 않은 변경 사항을 폐기하는 방법을 배웁니다.",
+      "title": "추적되지 않은 파일 삭제하기",
+      "description": "Git 정리를 미리 확인하고 커밋된 내용과 두 번째 추적되지 않은 파일은 보존하면서 버려도 되는 추적되지 않은 파일 하나를 제거합니다.",
       "meta": {
-        "title": "Git 에서 추적되지 않은 변경 사항 폐기 방법",
-        "description": "Git 에서 현재 브랜치에 대한 모든 추적되지 않은 변경 사항을 폐기하는 방법을 알아보세요.",
-        "keywords": "git 랩, 변경 사항 폐기, git, 저장소 정리, git playground, 작업 디렉토리, 추적되지 않은 변경 사항, git 변경사항 삭제"
+        "title": "Git에서 추적되지 않은 변경 사항 버리기",
+        "description": "Git 정리 작업을 미리 확인한 뒤 다른 추적되지 않은 파일과 커밋된 내용을 유지하며 지정한 파일만 삭제합니다.",
+        "keywords": "git 실습, 변경 사항 버리기, git, 저장소 정리, git 연습, 작업 디렉터리, 추적되지 않은 변경 사항"
       },
       "details": {
         "steps": [
           {
-            "title": "추적되지 않은 변경 사항 폐기",
+            "title": "추적되지 않은 변경 사항 버리기",
             "text": "ko/step1.md",
             "verify": [
               {
-                "name": "성공적인 폐기 확인",
+                "name": "선택한 파일이 제거되었는지 확인",
                 "file": "verify1-1.sh",
-                "hint": "필수 작업을 완료했는지 확인하십시오.",
+                "hint": "new-file.txt만 제거하세요. notes.txt는 원래 내용 그대로 추적되지 않은 상태로 유지하세요.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -294,7 +296,8 @@
         ],
         "intro": {
           "text": "ko/intro.md",
-          "title": "소개"
+          "title": "소개",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ko/finish.md",
@@ -304,23 +307,23 @@
     },
     {
       "lang": "pt",
-      "title": "Descartar Alterações Não Rastreadas",
-      "description": "Ao trabalhar com Git, é comum ter alterações não rastreadas no seu diretório de trabalho. Essas alterações são arquivos que o Git não está rastreando no momento. Às vezes, você pode querer descartar essas alterações e começar do zero. Neste laboratório, você aprenderá como descartar todas as alterações não rastreadas no branch atual.",
+      "title": "Descartar arquivos não rastreados",
+      "description": "Pré-visualize a limpeza do Git e remova um arquivo não rastreado descartável, mantendo um segundo arquivo não rastreado e todo o conteúdo commitado.",
       "meta": {
-        "title": "Descartar Alterações Não Rastreadas no Git - Tutorial",
-        "description": "Aprenda como descartar todas as alterações não rastreadas no branch atual no Git. Limpe seu repositório Git e comece de novo.",
-        "keywords": "git, descartar alterações, git clean, repositório git, diretório de trabalho, alterações não rastreadas, tutorial git, git playground"
+        "title": "Descartar alterações não rastreadas no Git",
+        "description": "Pré-visualize a limpeza do Git e remova um arquivo não rastreado descartável sem excluir outro arquivo não rastreado nem conteúdo commitado.",
+        "keywords": "laboratórios Git, descartar alterações, Git, limpar repositório, Git playground, diretório de trabalho, alterações não rastreadas"
       },
       "details": {
         "steps": [
           {
-            "title": "Descartar Alterações Não Rastreadas",
+            "title": "Descartar alterações não rastreadas",
             "text": "pt/step1.md",
             "verify": [
               {
-                "name": "Verificar descarte bem-sucedido",
+                "name": "Verificar se o arquivo selecionado foi removido",
                 "file": "verify1-1.sh",
-                "hint": "Certifique-se de ter concluído as ações necessárias.",
+                "hint": "Remova somente new-file.txt. Mantenha notes.txt não rastreado com seu conteúdo original.",
                 "timeout": 0,
                 "showstderr": true
               }

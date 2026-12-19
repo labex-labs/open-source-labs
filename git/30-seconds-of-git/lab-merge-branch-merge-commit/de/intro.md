@@ -1,7 +1,5 @@
 # Einführung
 
-<div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Neuer zu Git oder LabEx? Wir empfehlen, mit dem Kurs <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/de/courses/quick-start-with-git" target="_blank">Quick Start with Git</a></b> zu beginnen.</p>
-</div>
+Führe einen Feature-Branch mit einem Merge-Commit in `master` zusammen. Prüfe die beiden Eltern-Commits und kontrolliere, ob die neue Zeile in der zusammengeführten Datei vorhanden ist.
 
-Git ist ein leistungsstarkes Versionsverwaltungssystem, das es Entwicklern ermöglicht, zusammen an einem Projekt zu arbeiten. Ein Schlüsselmerkmal von Git ist die Fähigkeit, Branches zu mergen. Mit dem Mergen können Entwickler Änderungen aus einem Branch in einen anderen kombinieren, was es einfacher macht, Änderungen zu verwalten und verschiedene Versionen eines Projekts zu verfolgen.
+Verwende das vorbereitete Repository im Terminal. Der gesamte Verlauf in dieser Übung ist lokal auf das Lab beschränkt. Wenn du neu bei Git bist, beginne mit [Quick Start with Git](https://labex.io/de/courses/quick-start-with-git).

@@ -1,46 +1,43 @@
-# Criar um Commit Fixup
+# Criar um commit fixup
 
-Suponha que você esteja trabalhando em um projeto com vários outros desenvolvedores e perceba um pequeno erro em um commit que foi feito alguns dias atrás. Você quer corrigir o erro, mas não quer criar um novo commit e interromper o trabalho dos outros desenvolvedores. É aqui que os commits fixup são úteis. Ao criar um commit fixup, você pode fazer as alterações necessárias sem criar um novo commit, e o commit fixup será automaticamente mesclado com o commit original durante o próximo rebase.
+Nesta etapa, você incluirá `hello.txt` na alteração que introduziu `file1.txt`. Use somente este histórico privado de prática. Reescrever commits publicados pode prejudicar os colaboradores.
 
-Por exemplo, sua tarefa é escrever a string "hello,world" no arquivo `hello.txt` e adicioná-lo como um commit "fixup" ao commit com a mensagem "Added file1.txt", para que ele possa ser automaticamente mesclado em uma operação de rebase subsequente.
+## Localizar o destino
 
-Para este laboratório, vamos usar o repositório de `https://github.com/labex-labs/git-playground`.
-
-1. Clone o repositório, navegue até o diretório e configure a identidade:
-
-```shell
-git clone https://github.com/labex-labs/git-playground
-cd git-playground
-git config --global user.name "your-username"
-git config --global user.email "your-email"
+```bash
+cd /home/labex/project/git-playground
+git --no-pager log -3 --oneline
+git status --short
 ```
 
-2. Crie um arquivo `hello.txt`, escreva "hello,world" nele e adicione-o à área de staging:
+O assunto mais recente deve ser `Added file2.txt`, seguido de `Added file1.txt` e `Start guide`. O status deve estar vazio. O destino é atualmente `HEAD^`. Registre seu ID antes de criar outro commit.
 
-```shell
-echo "hello,world" > hello.txt
-git add .
+```bash
+target=$(git rev-parse HEAD^)
+git --no-pager show -s --format='%h %s' "$target"
 ```
 
-3. Para criar um commit fixup, você pode usar o comando `git commit --fixup <commit>`:
+Continue no mesmo terminal somente se o assunto for `Added file1.txt`.
 
-```shell
-git commit --fixup cf80005
-# This is the hash of the commit message "Added file1.txt".
+## Criar o fixup
+
+```bash
+printf 'hello,world\n' > hello.txt
+git add hello.txt
+git commit --fixup="$target"
+git --no-pager log -3 --oneline
 ```
 
-Isso criará um commit fixup para o commit especificado. Observe que você deve fazer o stage de suas alterações antes de criar o commit fixup.
+O assunto mais recente deve ser `fixup! Added file1.txt`. O commit original permanece inalterado. O novo commit indica onde a correção deve ser incorporada.
 
-4. Depois de criar o commit fixup, você pode usar o comando `git rebase --interactive --autosquash` para mesclar automaticamente o commit fixup com o commit original durante o próximo rebase. Por exemplo:
+## Incorporar a correção ao commit de destino
 
-```shell
-git rebase --interactive --autosquash HEAD~3
+```bash
+git branch before-fixup
+GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash "$target^"
+git --no-pager log -3 --oneline
+git --no-pager show --name-only --format=%s HEAD^
+git --no-pager diff before-fixup HEAD
 ```
 
-Ao abrir o editor interativo, você não precisa alterar o texto e salvar para sair. Isso executará um rebase nos últimos 3 commits e mesclará automaticamente quaisquer commits fixup com seus commits originais correspondentes.
-
-Este é o resultado da execução do comando `git show HEAD~1`:
-
-```shell
-[object Object]
-```
+O rebase começa depois do pai do destino e, por isso, inclui o próprio destino. O autosquash move o fixup para junto dele. O editor da sequência aceita o plano proposto sem alterações. Procure `file1.txt` e `hello.txt` juntos sob `Added file1.txt`. A ponta ainda adiciona `file2.txt`. O diff final deve estar vazio, pois o conteúdo combinado dos arquivos permaneceu igual.

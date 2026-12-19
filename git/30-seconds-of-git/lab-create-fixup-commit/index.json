@@ -60,23 +60,23 @@
   "i18n": [
     {
       "lang": "zh",
-      "title": "创建修正提交",
-      "description": "在本实验中，你将学习如何使用 Git 的“修正”提交功能，在协作项目中对之前的提交进行小的更改，而不会干扰其他贡献者的工作。",
+      "title": "掌握 Git Fixup 提交",
+      "description": "为较早的更改创建 Git fixup 提交，在本地历史中使用 autosquash，并检查修正归入了哪个提交。",
       "meta": {
-        "title": "掌握 Git 修正提交：简化你的工作流程",
-        "description": "学习如何创建和使用 Git 修正提交，以高效地修复和优化项目的提交历史记录。",
-        "keywords": "优化，Git 实验室，工作流程，Git, 提交历史记录，Git 游乐场，修正提交"
+        "title": "掌握 Git Fixup 提交",
+        "description": "为较早的更改创建 Git fixup 提交，在本地历史中使用 autosquash，并检查修正归入了哪个提交。",
+        "keywords": "Git, fixup 提交, autosquash, 提交历史, Git 工作流程"
       },
       "details": {
         "steps": [
           {
-            "title": "创建修正提交",
+            "title": "创建 Fixup 提交",
             "text": "zh/step1.md",
             "verify": [
               {
-                "name": "验证创建是否成功",
+                "name": "检查较早提交中的修正",
                 "file": "verify1-1.sh",
-                "hint": "请确保你已完成所需操作。",
+                "hint": "将 hello.txt 合并进添加 file1.txt 的提交。保留 file2.txt 的更改，作为尖端处的独立提交。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -95,23 +95,23 @@
     },
     {
       "lang": "es",
-      "title": "Crear un commit de corrección",
-      "description": "En este laboratorio, aprenderás a usar la característica de commit 'corrección' de Git para hacer pequeños cambios a commits anteriores sin interrumpir el trabajo de otros colaboradores en un proyecto colaborativo.",
+      "title": "Corregir un commit anterior con Git fixup",
+      "description": "Crea un commit fixup de Git para un cambio anterior, usa autosquash en el historial local y comprueba qué commit contiene ahora la corrección.",
       "meta": {
-        "title": "Dominando los commits de corrección de Git: Optimiza tu flujo de trabajo",
-        "description": "Aprende cómo crear y usar commits de corrección de Git para arreglar y refinar eficientemente el historial de commits de tu proyecto.",
-        "keywords": "refinar, laboratorios de Git, flujo de trabajo, Git, historial de commits, playground de Git, commit de corrección"
+        "title": "Corregir commits anteriores con fixup y autosquash en Git",
+        "description": "Crea un commit fixup, incorpóralo a un commit anterior del historial local y verifica los archivos resultantes.",
+        "keywords": "Git, commit fixup, autosquash, rebase interactivo, historial de commits, git playground"
       },
       "details": {
         "steps": [
           {
-            "title": "Crear un commit de corrección",
+            "title": "Crear un commit fixup",
             "text": "es/step1.md",
             "verify": [
               {
-                "name": "Verificar la creación exitosa",
+                "name": "Verificar la corrección en el commit anterior",
                 "file": "verify1-1.sh",
-                "hint": "Asegúrese de haber completado las acciones requeridas.",
+                "hint": "Incorpora hello.txt al commit que añade file1.txt. Mantén separado en la punta el cambio de file2.txt.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -131,11 +131,11 @@
     {
       "lang": "fr",
       "title": "Créer un commit de correction",
-      "description": "Dans ce laboratoire, vous allez apprendre à utiliser la fonction de commit de correction de Git pour apporter de petites modifications à des commits antérieurs sans perturber le travail d'autres contributeurs dans un projet collaboratif.",
+      "description": "Créez un commit de correction Git pour une modification antérieure, utilisez autosquash dans l’historique local et vérifiez quel commit contient désormais la correction.",
       "meta": {
-        "title": "Maîtriser les commits de correction Git : Rationaliser votre flux de travail",
-        "description": "Découvrez comment créer et utiliser des commits de correction Git pour corriger et affiner efficacement l'historique des commits de votre projet.",
-        "keywords": "affiner, Git labs, flux de travail, Git, historique des commits, Git playground, commit de correction"
+        "title": "Créer et intégrer un commit de correction Git",
+        "description": "Créez un commit de correction pour une modification antérieure, intégrez-le à l’historique local avec autosquash et vérifiez le commit qui contient la correction.",
+        "keywords": "Git, commit de correction, fixup, autosquash, rebase interactif, historique des commits"
       },
       "details": {
         "steps": [
@@ -144,9 +144,9 @@
             "text": "fr/step1.md",
             "verify": [
               {
-                "name": "Vérifier la création réussie",
+                "name": "Vérifier la correction dans le commit antérieur",
                 "file": "verify1-1.sh",
-                "hint": "Veuillez vous assurer d'avoir effectué les actions requises.",
+                "hint": "Intégrez `hello.txt` au commit qui ajoute `file1.txt`. Gardez séparée au sommet la modification de `file2.txt`.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -165,23 +165,23 @@
     },
     {
       "lang": "de",
-      "title": "Erstellen eines Fixup-Commits",
-      "description": "In dieser Übung lernen Sie, wie Sie Git's 'Fixup'-Commit-Funktion verwenden, um kleine Änderungen an früheren Commits vorzunehmen, ohne die Arbeit anderer Mitwirkende in einem kollaborativen Projekt zu stören.",
+      "title": "Einen Fixup-Commit erstellen",
+      "description": "Erstelle einen Git-Fixup-Commit für eine frühere Änderung, verwende Autosquash für den lokalen Verlauf und prüfe, in welchem Commit die Korrektur jetzt enthalten ist.",
       "meta": {
-        "title": "Meisterhaft mit Git Fixup-Commits: Streamline Ihren Workflow",
-        "description": "Lernen Sie, wie Sie Git Fixup-Commits erstellen und verwenden, um Ihre Projekt-Commit-Historie effizient zu beheben und zu verfeinern.",
-        "keywords": "verfeinern, Git Labs, Workflow, Git, Commit-Historie, Git Playground, Fixup-Commit"
+        "title": "Git-Fixup-Commits sicher erstellen und zusammenführen",
+        "description": "Erstelle einen Fixup-Commit für eine frühere Änderung und nutze Autosquash im lokalen Verlauf, um die Korrektur in den vorgesehenen Commit einzufügen.",
+        "keywords": "Git, Fixup-Commit, Autosquash, Commit-Verlauf, Rebase, Versionsverwaltung, git playground"
       },
       "details": {
         "steps": [
           {
-            "title": "Erstellen eines Fixup-Commits",
+            "title": "Einen Fixup-Commit erstellen",
             "text": "de/step1.md",
             "verify": [
               {
-                "name": "Verifizieren der erfolgreichen Erstellung",
+                "name": "Korrektur im früheren Commit prüfen",
                 "file": "verify1-1.sh",
-                "hint": "Bitte stellen Sie sicher, dass Sie die erforderlichen Aktionen abgeschlossen haben.",
+                "hint": "Füge `hello.txt` in den Commit ein, der `file1.txt` hinzufügt. Lass die Änderung an `file2.txt` separat an der Spitze des Branches bestehen.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -201,11 +201,11 @@
     {
       "lang": "ja",
       "title": "fixup コミットを作成する",
-      "description": "この実験では、共同作業プロジェクトにおいて、他の貢献者の作業を混乱させることなく、以前のコミットに小さな変更を加えるために、Git の「fixup」コミット機能をどのように使用するかを学びます。",
+      "description": "Git の fixup コミットで古い変更を修正し、ローカル履歴を autosquash して、修正が含まれるコミットを確認します。",
       "meta": {
-        "title": "Git fixup コミットのマスター：作業フローを効率化する",
-        "description": "Git fixup コミットを作成して使用する方法を学び、プロジェクトのコミット履歴を効率的に修正して改善しましょう。",
-        "keywords": "改善，Git ラボ，作業フロー, Git, コミット履歴，Git プレイグラウンド，fixup コミット"
+        "title": "Git の fixup コミットを使いこなす",
+        "description": "Git の fixup コミットを作成し、autosquash で以前の変更にまとめて、コミット履歴を整える方法を学びます。",
+        "keywords": "修正, Git チュートリアル, ワークフロー, Git, コミット履歴, Git playground, fixup コミット"
       },
       "details": {
         "steps": [
@@ -214,9 +214,9 @@
             "text": "ja/step1.md",
             "verify": [
               {
-                "name": "正常に作成されたことを確認する",
+                "name": "以前のコミットに修正が含まれていることを確認する",
                 "file": "verify1-1.sh",
-                "hint": "必要な操作を完了したことを確認してください。",
+                "hint": "hello.txt を file1.txt を追加したコミットにまとめます。file2.txt の変更は先端のコミットに分けて残してください。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -225,7 +225,8 @@
         ],
         "intro": {
           "text": "ja/intro.md",
-          "title": "はじめに"
+          "title": "はじめに",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ja/finish.md",
@@ -235,23 +236,23 @@
     },
     {
       "lang": "ru",
-      "title": "Создание фиксационного коммита",
-      "description": "В этом практическом занятии вы научитесь использовать функцию фиксационного коммита в Git для внесения небольших изменений в предыдущие коммиты без нарушения работы других участников в совместном проекте.",
+      "title": "Создание коммита fixup",
+      "description": "Создайте коммит fixup для более раннего изменения Git, примените autosquash к локальной истории и проверьте, в каком коммите теперь находится исправление.",
       "meta": {
-        "title": "Мастерство в фиксационных коммитах Git: упростите свою рабочий процесс",
-        "description": "Изучите, как создавать и использовать фиксационные коммиты Git для эффективного исправления и усовершенствования истории коммитов вашего проекта.",
-        "keywords": "улучшить, Git-лаборатории, рабочий процесс, Git, история коммитов, Git-плейгрунд, фиксационный коммит"
+        "title": "Коммиты Git fixup: упрощение рабочего процесса",
+        "description": "Создайте коммит fixup для более раннего изменения Git, автоматически объедините его с локальной историей и проверьте, в каком коммите теперь находится исправление.",
+        "keywords": "Git, рабочий процесс, история коммитов, Git Playground, коммит fixup, интерактивный rebase"
       },
       "details": {
         "steps": [
           {
-            "title": "Создание фиксационного коммита",
+            "title": "Создание коммита fixup",
             "text": "ru/step1.md",
             "verify": [
               {
-                "name": "Проверить успешное создание",
+                "name": "Проверка исправления в более раннем коммите",
                 "file": "verify1-1.sh",
-                "hint": "Пожалуйста, убедитесь, что вы выполнили все необходимые действия.",
+                "hint": "Включите `hello.txt` в коммит, который добавляет `file1.txt`. Оставьте изменение `file2.txt` отдельным коммитом на вершине ветки.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -260,7 +261,8 @@
         ],
         "intro": {
           "text": "ru/intro.md",
-          "title": "Введение"
+          "title": "Введение",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ru/finish.md",
@@ -270,23 +272,23 @@
     },
     {
       "lang": "ko",
-      "title": "Fixup 커밋 생성하기",
-      "description": "이 랩에서는 Git 의 'fixup' 커밋 기능을 사용하여 협업 프로젝트에서 다른 기여자의 작업에 지장을 주지 않고 이전 커밋에 작은 변경 사항을 적용하는 방법을 배웁니다.",
+      "title": "Git Fixup 커밋 만들기",
+      "description": "이전 변경을 위한 Git fixup 커밋을 만들고 로컬 이력에서 autosquash를 사용해 수정 사항이 어느 커밋에 포함되었는지 확인합니다.",
       "meta": {
-        "title": "Git Fixup 커밋 마스터하기: 워크플로우 간소화",
-        "description": "Git fixup 커밋을 생성하고 사용하여 프로젝트의 커밋 기록을 효율적으로 수정하고 개선하는 방법을 알아보세요.",
-        "keywords": "수정, git 랩, 워크플로우, git, 커밋 기록, git playground, fixup 커밋"
+        "title": "Git Fixup 커밋으로 작업 흐름 간소화하기",
+        "description": "이전 커밋을 위한 fixup을 만들고 로컬 이력에 autosquash를 적용한 뒤 수정 사항이 포함된 커밋을 확인합니다.",
+        "keywords": "수정, git 실습, 작업 흐름, git, 커밋 이력, git 연습, fixup 커밋"
       },
       "details": {
         "steps": [
           {
-            "title": "Fixup 커밋 생성",
+            "title": "Fixup 커밋 만들기",
             "text": "ko/step1.md",
             "verify": [
               {
-                "name": "성공적인 생성 확인",
+                "name": "이전 커밋의 수정 사항 확인",
                 "file": "verify1-1.sh",
-                "hint": "필수 작업을 완료했는지 확인하십시오.",
+                "hint": "hello.txt를 file1.txt를 추가한 커밋에 포함하세요. file2.txt 변경은 끝 커밋에 별도로 유지하세요.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -295,7 +297,8 @@
         ],
         "intro": {
           "text": "ko/intro.md",
-          "title": "소개"
+          "title": "소개",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ko/finish.md",
@@ -305,23 +308,23 @@
     },
     {
       "lang": "pt",
-      "title": "Criar um Commit Fixup",
-      "description": "Neste laboratório, você aprenderá como usar o recurso de commit 'fixup' do Git para fazer pequenas alterações em commits anteriores sem interromper o trabalho de outros colaboradores em um projeto colaborativo.",
+      "title": "Criar um commit fixup no Git",
+      "description": "Crie um commit fixup do Git para uma alteração mais antiga, use autosquash no histórico local e confira qual commit contém a correção.",
       "meta": {
-        "title": "Dominando Commits Fixup do Git: Otimize Seu Fluxo de Trabalho",
-        "description": "Aprenda a criar e usar commits fixup do Git para corrigir e refinar eficientemente o histórico de commits do seu projeto.",
-        "keywords": "refinar, git labs, fluxo de trabalho, git, histórico de commits, git playground, commit fixup, corrigir commit"
+        "title": "Domine commits fixup do Git e simplifique seu fluxo de trabalho",
+        "description": "Crie um commit fixup para uma alteração mais antiga, use autosquash no histórico local e verifique em qual commit a correção foi incorporada.",
+        "keywords": "refinar, laboratórios Git, fluxo de trabalho, Git, histórico de commits, Git playground, commit fixup"
       },
       "details": {
         "steps": [
           {
-            "title": "Criar um Commit Fixup",
+            "title": "Criar um commit fixup",
             "text": "pt/step1.md",
             "verify": [
               {
-                "name": "Verificar criação bem-sucedida",
+                "name": "Verificar a correção no commit anterior",
                 "file": "verify1-1.sh",
-                "hint": "Certifique-se de ter concluído as ações necessárias.",
+                "hint": "Incorpore hello.txt ao commit que adiciona file1.txt. Mantenha separada na ponta a alteração de file2.txt.",
                 "timeout": 0,
                 "showstderr": true
               }

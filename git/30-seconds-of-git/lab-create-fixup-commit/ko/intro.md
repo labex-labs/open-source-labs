@@ -1,7 +1,5 @@
 # 소개
 
-<div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Git 또는 LabEx 를 처음 사용하시나요? <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/ko/courses/quick-start-with-git" target="_blank">Git 퀵 스타트</a></b> 코스부터 시작하는 것을 권장합니다.</p>
-</div>
+이전 변경을 위한 Git fixup 커밋을 만들고 로컬 이력에서 autosquash를 사용해 수정 사항이 어느 커밋에 포함되었는지 확인합니다.
 
-Git 에서 fixup 커밋은 이전 커밋을 수정하는 데 사용되는 특수한 유형의 커밋입니다. 이미 생성된 커밋에 작은 변경 사항을 적용하고 싶을 때, 새로운 커밋을 생성하지 않고도 수정할 수 있도록 해줍니다. Fixup 커밋은 많은 기여자가 참여하는 대규모 프로젝트에서 특히 유용합니다. 다른 사람의 작업에 지장을 주지 않고 작은 변경 사항을 적용할 수 있기 때문입니다.
+터미널에서 준비된 저장소를 사용하세요. 이 실습의 모든 이력은 랩 안에만 있습니다. Git을 처음 사용한다면 [Git 빠른 시작](https://labex.io/ko/courses/quick-start-with-git)부터 시작하세요.

@@ -1,46 +1,31 @@
-# Unüberwachte Änderungen verwerfen
+# Nicht verfolgte Änderungen verwerfen
 
-Sie arbeiten an einem Projekt mit Git und haben einige Änderungen an Ihrem Arbeitsverzeichnis vorgenommen. Sie stellen jedoch fest, dass Sie diese Änderungen nicht benötigen und möchten sie verwerfen. Sie möchten alle unüberwachten Änderungen an der aktuellen Branch verwerfen.
+In diesem Schritt entfernst du eine nicht verfolgte Datei, nachdem du genau geprüft hast, was Git löschen würde.
 
-Um dieses Lab zu absolvieren, verwenden Sie das Git-Repository unter `https://github.com/labex-labs/git-playground`. Folgen Sie diesen Schritten:
-
-1. Navigieren Sie zum Repository-Verzeichnis:
-
-```shell
-cd git-playground
+```bash
+cd /home/labex/project/git-playground
+git status --short
+cat new-file.txt notes.txt
 ```
 
-2. Überprüfen Sie den Status Ihres Arbeitsverzeichnisses:
+Die beiden Fragezeichen neben jedem Pfad bedeuten, dass die Datei nicht verfolgt wird. Die erste Datei enthält `temporary`. Behalte die zweite Datei, deren Inhalt `keep this` lautet.
 
-```shell
-git status
+## Bereinigung in der Vorschau anzeigen
+
+```bash
+git clean -n -- new-file.txt
 ```
 
-Sie sollten die folgende Ausgabe sehen:
+Achte auf `Would remove new-file.txt`. Beende den Schritt, falls etwas anderes angezeigt wird. Die Option `-n` zeigt die Entfernung nur in einer Vorschau an. Sichere in eigenen Projekten zuerst alle wertvollen, nicht verfolgten Dateien. Git kann eine Datei nicht wiederherstellen, die es nie gespeichert hat.
 
-```shell
-[object Object]
+## Nur die Übungsdatei entfernen
+
+Führe den folgenden Befehl nur im vorbereiteten Verzeichnis und mit demselben Pfad aus, den du in der Vorschau geprüft hast.
+
+```bash
+git clean -f -- new-file.txt
+git status --short
+cat notes.txt
 ```
 
-3. Verwerfen Sie alle unüberwachten Änderungen an der aktuellen Branch:
-
-```shell
-git clean -f -d
-```
-
-4. Überprüfen Sie erneut den Status Ihres Arbeitsverzeichnisses:
-
-```shell
-git status
-```
-
-Sie sollten die folgende Ausgabe sehen:
-
-```shell
-On branch master
-Your branch is up to date with 'origin/master'.
-
-nothing to commit, working tree clean
-```
-
-Der Befehl `git clean -f -d` hat alle unüberwachten Änderungen an der aktuellen Branch verworfen.
+Die Option `-f` erlaubt das Löschen. Erwarte `?? notes.txt` und den Text `keep this`. Der Pfad nach `--` begrenzt den Vorgang. Eine Bereinigung ohne Pfadangabe könnte auch andere nicht verfolgte Dateien entfernen.

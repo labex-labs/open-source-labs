@@ -1,44 +1,43 @@
 # fixup コミットを作成する
 
-他の数人の開発者と共同作業をしているとしましょう。そして、数日前に作成されたコミットに小さなエラーがあることに気付きました。エラーを修正したいのですが、新しいコミットを作成して他の開発者の作業を混乱させたくありません。このときに便利なのが fixup コミットです。fixup コミットを作成することで、新しいコミットを作成することなく必要な変更を加えることができ、次の rebase の際に fixup コミットは自動的に元のコミットにマージされます。
+このステップでは、`file1.txt` を追加した変更に `hello.txt` を加えます。この非公開の練習用履歴だけを使ってください。公開済みコミットを書き換えると、共同作業者に影響することがあります。
 
-たとえば、あなたのタスクは文字列 "hello,world" を `hello.txt` ファイルに書き込み、メッセージ "Added file1.txt" のコミットに対して "fixup" コミットとして追加し、それが後続の rebase 操作で自動的にマージされるようにすることです。
+## 対象を見つける
 
-この実験では、`https://github.com/labex-labs/git-playground` のリポジトリを使用しましょう。
-
-1. リポジトリをクローンし、ディレクトリに移動して ID を設定します。
-
-```shell
-git clone https://github.com/labex-labs/git-playground
-cd git-playground
-git config --global user.name "your-username"
-git config --global user.email "your-email"
+```bash
+cd /home/labex/project/git-playground
+git --no-pager log -3 --oneline
+git status --short
 ```
 
-2. `hello.txt` ファイルを作成し、その中に "hello,world" を書き込み、ステージング エリアに追加します。
+最新のコミットメッセージは `Added file2.txt`、その次は `Added file1.txt`、続いて `Start guide` です。作業ツリーに変更がないことも確認します。対象は現在の `HEAD^` です。別のコミットを作成する前に、その ID を記録します。
 
-```shell
-echo "hello,world" > hello.txt
-git add.
+```bash
+target=$(git rev-parse HEAD^)
+git --no-pager show -s --format='%h %s' "$target"
 ```
 
-3. fixup コミットを作成するには、`git commit --fixup <commit>` コマンドを使用できます。
+表示されたメッセージが `Added file1.txt` の場合に限り、同じターミナルで続けてください。
 
-```shell
-git commit --fixup cf80005
-# これはメッセージ "Added file1.txt" のコミットのハッシュです。
+## fixup を作成する
+
+```bash
+printf 'hello,world\n' > hello.txt
+git add hello.txt
+git commit --fixup="$target"
+git --no-pager log -3 --oneline
 ```
 
-これにより、指定されたコミットに対する fixup コミットが作成されます。fixup コミットを作成する前には、変更をステージングする必要があることに注意してください。4. fixup コミットを作成したら、`git rebase --interactive --autosquash` コマンドを使用して、次の rebase の際に fixup コミットを自動的に元のコミットにマージできます。たとえば：
+最新のメッセージが `fixup! Added file1.txt` になっているはずです。元のコミットはまだ変更されていません。新しいコミットは、修正をどこに含めるかを示します。
 
-```shell
-git rebase --interactive --autosquash HEAD~3
+## 修正を対象コミットにまとめる
+
+```bash
+git branch before-fixup
+GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash "$target^"
+git --no-pager log -3 --oneline
+git --no-pager show --name-only --format=%s HEAD^
+git --no-pager diff before-fixup HEAD
 ```
 
-対話型エディタを開いたとき、テキストを変更せずに保存して終了する必要はありません。これにより、最後の 3 つのコミットに対して rebase が実行され、対応する元のコミットに対してすべての fixup コミットが自動的にマージされます。
-
-これが `git show HEAD~1` コマンドを実行した結果です。
-
-```shell
-[object Object]
-```
+rebase は対象コミットの親の後から始まるため、対象コミットも範囲に含まれます。autosquash は fixup を対象コミットの隣へ移動します。シーケンスエディターは提案された計画を変更せずに受け入れます。`Added file1.txt` の下に `file1.txt` と `hello.txt` がまとめられていることを確認します。先端のコミットでは引き続き `file2.txt` が追加されます。統合後もファイル内容が同じなので、最後の diff は空になります。

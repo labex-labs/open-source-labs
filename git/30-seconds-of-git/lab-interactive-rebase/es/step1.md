@@ -1,23 +1,36 @@
 # Realizar un rebase interactivo
 
-Estás trabajando en un proyecto con un equipo de desarrolladores y has realizado varios commits en tu rama. Sin embargo, te das cuenta de que algunos de los commits son innecesarios o deben ser combinados. Quieres limpiar tu historial de commits y hacerlo más organizado.
+En este paso, combinarás los dos commits más recientes de una rama privada. Realiza esta reescritura únicamente en el repositorio preparado.
 
-Para este laboratorio, usemos el repositorio de `https://github.com/labex-labs/git-playground`. Siga estos pasos:
+## Revisar el punto de partida
 
-1. Navegue hasta el directorio:
-   ```shell
-   cd git-playground
-   ```
-2. Realice un rebase interactivo de los últimos 2 commits:
-   ```shell
-   git rebase -i HEAD~2
-   ```
-   El archivo de rebase interactivo se abrirá en tu editor de texto predeterminado. Puedes modificar el orden de los commits y la acción a realizar para cada uno (pick, squash, drop, reword, etc.).
-3. Cambie "pick" a "squash" en el mensaje de commit "Added file2.txt", presione <kbd>Esc</kbd> y escriba el comando <kbd>:wq</kbd>, luego presione <kbd>Enter</kbd> para guardar tus cambios y salir del editor, cambie el mensaje de commit a "Added file1.txt and file2.txt" de la misma manera y salga.
-4. Si hay conflictos de fusión o necesitas hacer cambios, puedes continuar el rebase cuando estés listo usando `git rebase --continue` o abortarlo usando `git rebase --abort`.
-
-Ejecutar `git log` te dará un resultado que se parece a esto:
-
-```shell
-[object Object]
+```bash
+cd /home/labex/project/git-playground
+git --no-pager log -3 --oneline
+git status --short
+git branch before-squash
 ```
+
+Comprueba que los asuntos de los dos commits más recientes sean `Added file2.txt` y `Added file1.txt`, en ese orden. Detente si el estado muestra cambios. La rama `before-squash` conserva los commits originales.
+
+## Preparar el rebase
+
+El comando interactivo `git rebase -i HEAD~2` enumera primero el commit más antiguo. La primera línea debe conservar `pick`. Cambia la acción de la segunda línea a `squash` para combinar ese commit con el anterior. Git abrirá entonces un editor de mensajes.
+
+El siguiente comando realiza esas dos acciones del editor para este historial concreto mediante GNU `sed`. Ejecútalo una sola vez. Cambia la segunda acción y establece el asunto combinado.
+
+```bash
+GIT_SEQUENCE_EDITOR="sed -i '2s/^pick /squash /'" GIT_EDITOR="sed -i -e '1c Added file1.txt and file2.txt' -e '2,\$d'" git rebase -i HEAD~2
+```
+
+Si Git se detiene por un conflicto, inspecciona `git status`. Después de resolverlo y preparar los archivos afectados, usa `git rebase --continue`. Para abandonar un rebase en curso, usa `git rebase --abort`.
+
+## Comparar los resultados
+
+```bash
+git --no-pager log --oneline
+git --no-pager show --name-only --format=%s HEAD
+git --no-pager diff before-squash HEAD
+```
+
+Deberías ver solo dos commits, con `Added file1.txt and file2.txt` encima de `Start guide`. Ambos nombres de archivo deberían aparecer bajo el nuevo asunto. El último comando no debería mostrar diferencias. Reescribir cambia los ID de los commits, así que coordínate con quienes colaboran contigo antes de reescribir ramas compartidas.

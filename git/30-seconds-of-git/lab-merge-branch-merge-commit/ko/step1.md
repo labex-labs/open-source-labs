@@ -1,51 +1,35 @@
-# 브랜치 병합 및 병합 커밋 생성
+# 브랜치를 병합 커밋으로 병합하기
 
-개발자로서 현재 브랜치에 브랜치를 병합하여 병합 커밋을 생성해야 할 수 있습니다. Git 에 익숙하지 않다면 다소 까다로울 수 있습니다. 문제는 `https://github.com/labex-labs/git-playground` 디렉토리라는 이름의 Git 저장소를 사용하여 현재 브랜치에 브랜치를 병합하여 병합 커밋을 생성하는 것입니다.
+이 단계에서는 기능 브랜치에서 변경 사항 하나를 만들고 이를 `master`에 병합합니다. 준비된 저장소에는 커밋 하나가 있습니다.
 
-이 챌린지를 위해 `https://github.com/labex-labs/git-playground`의 저장소를 사용해 보겠습니다.
+## 기능 브랜치 만들기
 
-1. `https://github.com/labex-labs/git-playground.git`에서 저장소를 복제합니다.
-
-```shell
-git clone https://github.com/labex-labs/git-playground.git
+```bash
+cd /home/labex/project/git-playground
+git switch -c feature-branch
+printf 'New line\n' >> README.md
+git add README.md
+git commit -qm "Add new line to README.md"
+git --no-pager log --oneline --decorate
 ```
 
-2. 디렉토리로 이동하여 ID 를 구성합니다.
+새 커밋에서 `feature-branch`를 찾으세요. `master`는 여전히 부모 커밋을 가리킵니다. 일반 병합을 하면 `master`를 기능 브랜치의 끝으로 바로 이동할 수 있습니다. 이를 빨리 감기라고 합니다.
 
-```shell
-cd git-playground
-git config --global user.name "your-username"
-git config --global user.email "your-email"
+## 병합 커밋 만들기
+
+```bash
+git switch master
+git merge --no-ff feature-branch -m "Merge feature-branch"
+git --no-pager log --graph --oneline --decorate
+git --no-pager show -s --format='%P' HEAD
+cat README.md
 ```
 
-3. `feature-branch`라는 브랜치를 생성하고 전환합니다.
+`--no-ff` 옵션은 빨리 감기가 가능해도 병합 커밋을 만들도록 요청합니다. 한 줄에 부모 ID 두 개가 표시되는지 확인합니다. 첫 번째는 이전 `master`의 끝 커밋이고 두 번째는 `feature-branch`의 끝 커밋입니다. 파일의 마지막 줄은 `New line`이어야 합니다.
 
-```shell
-git checkout -b feature-branch
+```bash
+git --no-pager diff HEAD^1 HEAD -- README.md
+git --no-pager diff HEAD^2 HEAD -- README.md
 ```
 
-4. "This is a new line."을 `README.md` 파일에 추가하고, 스테이징 영역에 추가하고 커밋합니다. 커밋 메시지는 "Add new line to README.md"입니다.
-
-```shell
-echo "This is a new line." >> README.md
-git add .
-git commit -am "Add new line to README.md"
-```
-
-5. `master` 브랜치로 전환합니다.
-
-```shell
-git checkout master
-```
-
-6. `feature-branch`를 `master` 브랜치에 병합합니다. 그러면 "Merge feature-branch" 메시지가 있는 병합 커밋이 생성됩니다.
-
-```shell
-git merge --no-ff -m "Merge feature-branch" feature-branch
-```
-
-다음은 `git log`를 실행한 결과입니다.
-
-```shell
-ADD new line to README.md
-```
+첫 번째 diff에는 추가된 줄이 표시됩니다. 병합된 파일이 기능 브랜치 버전과 같으므로 두 번째 diff는 비어 있어야 합니다.

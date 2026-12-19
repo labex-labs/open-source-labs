@@ -60,23 +60,23 @@
   "i18n": [
     {
       "lang": "zh",
-      "title": "将本地主分支重置为与远程分支匹配",
-      "description": "使用 Git 时，本地分支与其远程分支不同步是很常见的情况。当对远程分支进行了更改而本地分支未反映这些更改时，就会发生这种情况。在这种情况下，有必要重置本地分支以使其与远程分支匹配。本实验将指导你完成将本地主分支重置为与远程分支匹配的步骤。",
+      "title": "将本地 master 分支重置为与远程一致",
+      "description": "获取练习远程仓库，保存本地提交，并将 master 与获取到的快照对齐，而不更改远程。",
       "meta": {
-        "title": "Git 重置本地主分支 | 编程教程",
-        "description": "学习如何将本地 Git 主分支重置为与远程分支匹配，确保你的本地仓库与最新更改保持同步。",
-        "keywords": "Git、Git 重置、Git 主分支、编程教程、远程仓库、本地仓库"
+        "title": "将本地 master 分支重置为与远程一致",
+        "description": "获取练习远程仓库，保存本地提交，并将 master 与获取到的快照对齐，而不更改远程。",
+        "keywords": "Git, Git 重置, master 分支, 远程仓库, 本地仓库"
       },
       "details": {
         "steps": [
           {
-            "title": "将本地主分支重置为与远程分支匹配",
+            "title": "将本地 master 分支重置为与远程分支一致",
             "text": "zh/step1.md",
             "verify": [
               {
-                "name": "验证重置是否成功",
+                "name": "检查 master 和已保存的本地提交",
                 "file": "verify1-1.sh",
-                "hint": "请确保你已完成所需操作。",
+                "hint": "使 master 与 origin/master 一致，并将包含 idea.txt 的提交保留在 saved-local 上。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -95,23 +95,23 @@
     },
     {
       "lang": "es",
-      "title": "Restablecer la rama local master para que coincida con la remota",
-      "description": "Cuando se trabaja con Git, es común tener una rama local que está desincronizada con su contraparte remota. Esto puede suceder cuando se realizan cambios en la rama remota que no se reflejan en la rama local. En tales casos, es necesario restablecer la rama local para que coincida con la rama remota. Esta práctica te guiará a través de los pasos para restablecer la rama local master para que coincida con la de la rama remota.",
+      "title": "Restablecer la rama local master para que coincida con el remoto",
+      "description": "Obtén una referencia del remoto de práctica, protege un commit local y restablece master para que coincida con la instantánea obtenida, sin modificar el remoto.",
       "meta": {
-        "title": "Restablecer la rama local master de Git | Tutoriales de programación",
-        "description": "Aprende cómo restablecer tu rama local master de Git para que coincida con la rama remota, asegurando que tu repositorio local esté actualizado con los últimos cambios.",
-        "keywords": "Git, Restablecimiento de Git, Rama local master de Git, Tutoriales de programación, Repositorio remoto, Repositorio local"
+        "title": "Restablecer master local para que coincida con el remoto",
+        "description": "Obtén los cambios del remoto, guarda un commit local en otra rama y alinea master sin cambiar el remoto.",
+        "keywords": "Git, git fetch, git reset --hard, master, ramas remotas, origin/master, repositorio local"
       },
       "details": {
         "steps": [
           {
-            "title": "Restablecer la rama local master para que coincida con la remota",
+            "title": "Restablecer la rama local master para que coincida con el remoto",
             "text": "es/step1.md",
             "verify": [
               {
-                "name": "Verificar que el restablecimiento fue exitoso",
+                "name": "Verificar master y el commit local guardado",
                 "file": "verify1-1.sh",
-                "hint": "Asegúrese de haber completado las acciones requeridas.",
+                "hint": "Haz que master coincida con origin/master y conserva en saved-local el commit que contiene idea.txt.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -130,23 +130,23 @@
     },
     {
       "lang": "fr",
-      "title": "Réinitialiser la branche locale master pour qu'elle corresponde à la branche distante",
-      "description": "Lorsque vous travaillez avec Git, il est courant d'avoir une branche locale qui est désynchronisée de sa contrepartie distante. Cela peut arriver lorsqu'il y a des modifications sur la branche distante qui ne sont pas reflétées dans la branche locale. Dans de tels cas, il est nécessaire de réinitialiser la branche locale pour qu'elle corresponde à la branche distante. Ce laboratoire vous guidera tout au long des étapes pour réinitialiser la branche locale master pour qu'elle corresponde à celle sur le distant.",
+      "title": "Réinitialiser la branche locale master pour qu’elle corresponde à la branche distante",
+      "description": "Récupérez une référence distante de pratique, protégez un commit local et réinitialisez la branche master locale sur l’instantané récupéré sans modifier la branche distante.",
       "meta": {
-        "title": "Réinitialiser la branche locale master de Git | Tutoriels de programmation",
-        "description": "Découvrez comment réinitialiser votre branche locale master de Git pour qu'elle corresponde à la branche distante, ce qui vous assure que votre référentiel local est à jour avec les dernières modifications.",
-        "keywords": "Git, Réinitialisation Git, Branche locale master de Git, Tutoriels de programmation, Référentiel distant, Référentiel local"
+        "title": "Réinitialiser master local pour correspondre au distant avec Git",
+        "description": "Récupérez le distant, sauvegardez un commit local puis alignez master sur origin/master sans modifier le dépôt distant.",
+        "keywords": "Git, réinitialisation, master, origin/master, git fetch, git reset --hard, branche distante"
       },
       "details": {
         "steps": [
           {
-            "title": "Réinitialiser la branche locale master pour qu'elle corresponde à la branche distante",
+            "title": "Réinitialiser la branche locale master pour qu’elle corresponde à la branche distante",
             "text": "fr/step1.md",
             "verify": [
               {
-                "name": "Vérifiez que la réinitialisation a réussi",
+                "name": "Vérifier master et le commit local sauvegardé",
                 "file": "verify1-1.sh",
-                "hint": "Veuillez vous assurer d'avoir effectué les actions requises.",
+                "hint": "Alignez `master` sur `origin/master` et conservez sur `saved-local` le commit contenant `idea.txt`.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -165,23 +165,23 @@
     },
     {
       "lang": "de",
-      "title": "Lokale Master-Branch zurücksetzen, um der Remote zu entsprechen",
-      "description": "Wenn Sie mit Git arbeiten, ist es üblich, dass eine lokale Branch nicht mit ihrer remote Entsprechung synchron ist. Dies kann passieren, wenn Änderungen an der remote Branch vorgenommen werden, die in der lokalen Branch nicht widergespiegelt werden. In solchen Fällen ist es erforderlich, die lokale Branch zurückzusetzen, um der remote Branch zu entsprechen. In diesem Lab führen wir Sie durch die Schritte, um die lokale master-Branch zurückzusetzen, um derjenigen auf der Remote zu entsprechen.",
+      "title": "Lokalen master-Branch an den Remote-Stand anpassen",
+      "description": "Hole ein Übungs-Remote ab, sichere einen lokalen Commit und setze den lokalen master-Branch auf den abgerufenen Stand zurück, ohne das Remote zu ändern.",
       "meta": {
-        "title": "Git - Lokale Master-Branch zurücksetzen | Programmier-Tutorials",
-        "description": "Lernen Sie, wie Sie Ihre lokale Git-Master-Branch zurücksetzen, um der Remote-Branch zu entsprechen, und gewährleisten Sie, dass Ihr lokales Repository mit den neuesten Änderungen synchron ist.",
-        "keywords": "Git, Git-Zurücksetzung, Git-Master-Branch, Programmier-Tutorials, Remote-Repository, Lokales Repository"
+        "title": "Lokalen master-Branch an den Remote-Stand anpassen | Git",
+        "description": "Rufe den Remote-Stand ab, sichere einen lokalen Commit auf einem separaten Branch und gleiche master mit origin/master ab, ohne den Remote-Branch zu verändern.",
+        "keywords": "Git, master-Branch, origin/master, git fetch, git reset --hard, lokaler Commit, Remote-Repository"
       },
       "details": {
         "steps": [
           {
-            "title": "Lokale Master-Branch zurücksetzen, um der Remote zu entsprechen",
+            "title": "Lokalen master-Branch an den Remote-Stand anpassen",
             "text": "de/step1.md",
             "verify": [
               {
-                "name": "Vergewissern Sie sich, dass die Zurücksetzung erfolgreich war",
+                "name": "master und gesicherten lokalen Commit prüfen",
                 "file": "verify1-1.sh",
-                "hint": "Bitte stellen Sie sicher, dass Sie die erforderlichen Aktionen abgeschlossen haben.",
+                "hint": "Gleiche `master` an `origin/master` an und bewahre den Commit mit `idea.txt` auf `saved-local`.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -201,11 +201,11 @@
     {
       "lang": "ja",
       "title": "リモートに合わせてローカルの master ブランチをリセットする",
-      "description": "Git を使用する際、ローカルブランチがリモートブランチと同期していないことがよくあります。これは、ローカルブランチに反映されていないリモートブランチに変更が加えられた場合に発生します。このような場合、ローカルブランチをリモートブランチに合わせるためにリセットする必要があります。この実験では、ローカルの master ブランチをリモートのブランチに合わせるための手順を案内します。",
+      "description": "練習用リモートを fetch し、ローカルコミットを保護してから、リモートを変更せずにローカルの master ブランチを取得したスナップショットに合わせます。",
       "meta": {
-        "title": "Git でローカルの master ブランチをリセットする | プログラミングチュートリアル",
-        "description": "ローカルの Git master ブランチをリモートブランチに合わせる方法を学び、ローカルリポジトリが最新の変更と同期されていることを確認しましょう。",
-        "keywords": "Git、Git リセット、Git master ブランチ、プログラミングチュートリアル、リモートリポジトリ、ローカルリポジトリ"
+        "title": "Git のローカル master ブランチをリモートに合わせてリセットする",
+        "description": "リモートのスナップショットを取得し、ローカルコミットを別ブランチに保持してから master を合わせる手順を学びます。",
+        "keywords": "Git, Git reset, master ブランチ, プログラミングチュートリアル, リモートリポジトリ, ローカルリポジトリ"
       },
       "details": {
         "steps": [
@@ -214,9 +214,9 @@
             "text": "ja/step1.md",
             "verify": [
               {
-                "name": "リセットが成功したことを確認する",
+                "name": "master と保存したローカルコミットを確認する",
                 "file": "verify1-1.sh",
-                "hint": "必要な操作を完了していることを確認してください。",
+                "hint": "master を origin/master に合わせ、idea.txt を含むコミットを saved-local に保持します。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -225,7 +225,8 @@
         ],
         "intro": {
           "text": "ja/intro.md",
-          "title": "はじめに"
+          "title": "はじめに",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ja/finish.md",
@@ -235,23 +236,23 @@
     },
     {
       "lang": "ru",
-      "title": "Сброс локальной ветки master для совпадения с удаленной",
-      "description": "При работе с Git часто возникает ситуация, когда локальная ветка не синхронизирована с удаленной. Это может произойти, если в удаленной ветке были сделаны изменения, которые не отразились в локальной ветке. В таких случаях необходимо сбросить локальную ветку, чтобы она соответствовала удаленной. В этом лабе мы проведем вас по шагам по сбросу локальной ветки master так, чтобы она соответствовала удаленной.",
+      "title": "Сброс локальной ветки master к состоянию remote",
+      "description": "Получите изменения из учебного удалённого репозитория, сохраните локальный коммит и сбросьте локальную ветку master к полученному снимку, не изменяя remote.",
       "meta": {
-        "title": "Сброс локальной ветки master в Git | Руководства по программированию",
-        "description": "Изучите, как сбросить локальную ветку master в Git, чтобы она соответствовала удаленной ветке, обеспечивая актуальность локального репозитория с последними изменениями.",
-        "keywords": "Git, Сброс Git, Локальная ветка master в Git, Руководства по программированию, Удаленный репозиторий, Локальный репозиторий"
+        "title": "Сброс локальной ветки master в Git",
+        "description": "Получите данные из учебного remote, сохраните локальный коммит в отдельной ветке и приведите master к полученному снимку, не изменяя удалённую ветку.",
+        "keywords": "Git, git reset, ветка master, remote-репозиторий, локальный репозиторий, история Git"
       },
       "details": {
         "steps": [
           {
-            "title": "Сброс локальной ветки master для совпадения с удаленной",
+            "title": "Сброс локальной ветки master к состоянию удалённой",
             "text": "ru/step1.md",
             "verify": [
               {
-                "name": "Проверить, что сброс был успешным",
+                "name": "Проверка ветки master и сохранённого локального коммита",
                 "file": "verify1-1.sh",
-                "hint": "Пожалуйста, убедитесь, что вы выполнили все необходимые действия.",
+                "hint": "Приведите `master` к состоянию `origin/master` и сохраните коммит с `idea.txt` в ветке `saved-local`.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -260,7 +261,8 @@
         ],
         "intro": {
           "text": "ru/intro.md",
-          "title": "Введение"
+          "title": "Введение",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ru/finish.md",
@@ -270,23 +272,23 @@
     },
     {
       "lang": "ko",
-      "title": "로컬 Master 브랜치를 원격 브랜치와 일치하도록 재설정",
-      "description": "Git 을 사용할 때 로컬 브랜치가 원격 브랜치와 동기화되지 않는 경우가 흔합니다. 이는 원격 브랜치에 변경 사항이 적용되었지만 로컬 브랜치에는 반영되지 않은 경우 발생할 수 있습니다. 이러한 경우 로컬 브랜치를 원격 브랜치와 일치하도록 재설정해야 합니다. 이 랩에서는 로컬 master 브랜치를 원격 브랜치와 일치하도록 재설정하는 단계를 안내합니다.",
+      "title": "로컬 Master 브랜치를 원격과 일치하도록 재설정하기",
+      "description": "연습용 원격에서 가져온 뒤 로컬 커밋을 보호하고 원격은 변경하지 않은 채 로컬 master를 가져온 스냅샷과 일치하도록 재설정합니다.",
       "meta": {
-        "title": "Git 로컬 Master 브랜치 재설정 방법 | 프로그래밍 튜토리얼",
-        "description": "로컬 Git master 브랜치를 원격 브랜치와 일치하도록 재설정하는 방법을 배우고, 로컬 저장소가 최신 변경 사항으로 업데이트되도록 하세요.",
-        "keywords": "Git, Git reset, Git master 브랜치, 프로그래밍 튜토리얼, 원격 저장소, 로컬 저장소, Git 브랜치 동기화, Git 최신 상태 유지"
+        "title": "Git 로컬 Master 브랜치 재설정 | 프로그래밍 튜토리얼",
+        "description": "연습용 원격을 가져오고 로컬 커밋을 보존한 뒤 원격을 바꾸지 않고 로컬 master 브랜치를 가져온 스냅샷에 맞춥니다.",
+        "keywords": "Git, Git reset, Git master 브랜치, 프로그래밍 튜토리얼, 원격 저장소, 로컬 저장소"
       },
       "details": {
         "steps": [
           {
-            "title": "로컬 Master 브랜치를 원격 브랜치와 일치하도록 재설정",
+            "title": "로컬 Master 브랜치를 원격과 일치하도록 재설정하기",
             "text": "ko/step1.md",
             "verify": [
               {
-                "name": "재설정 성공 여부 확인",
+                "name": "master와 저장한 로컬 커밋 확인",
                 "file": "verify1-1.sh",
-                "hint": "필수 작업을 완료했는지 확인하십시오.",
+                "hint": "master를 origin/master와 일치시키고 idea.txt가 포함된 커밋은 saved-local에 보존하세요.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -295,7 +297,8 @@
         ],
         "intro": {
           "text": "ko/intro.md",
-          "title": "소개"
+          "title": "소개",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ko/finish.md",
@@ -305,23 +308,23 @@
     },
     {
       "lang": "pt",
-      "title": "Resetar o Branch Master Local para Corresponder ao Remoto",
-      "description": "Ao trabalhar com Git, é comum ter um branch local que não está sincronizado com seu correspondente remoto. Isso pode acontecer quando alterações são feitas no branch remoto que não são refletidas no branch local. Nesses casos, é necessário resetar o branch local para corresponder ao branch remoto. Este laboratório irá guiá-lo pelos passos para resetar o branch master local para corresponder ao do remoto.",
+      "title": "Redefinir a ramificação local master para corresponder ao remoto",
+      "description": "Busque um remoto de prática, proteja um commit local e redefina a ramificação local master para corresponder ao snapshot obtido sem alterar o remoto.",
       "meta": {
-        "title": "Git Resetar Branch Master Local | Tutoriais de Programação",
-        "description": "Aprenda como resetar seu branch master local do Git para corresponder ao branch remoto, garantindo que seu repositório local esteja atualizado com as últimas alterações.",
-        "keywords": "Git, Git reset, Branch master Git, Tutoriais de programação, Repositório remoto, Repositório local"
+        "title": "Redefinir a ramificação local master no Git",
+        "description": "Busque um remoto de prática, proteja um commit local e redefina master para corresponder ao snapshot obtido sem alterar o remoto.",
+        "keywords": "Git, Git reset, ramificação master do Git, tutoriais de programação, repositório remoto, repositório local"
       },
       "details": {
         "steps": [
           {
-            "title": "Resetar o Branch Master Local para Corresponder ao Remoto",
+            "title": "Redefinir a ramificação local master para corresponder ao remoto",
             "text": "pt/step1.md",
             "verify": [
               {
-                "name": "Verificar se o reset foi bem-sucedido",
+                "name": "Verificar master e o commit local salvo",
                 "file": "verify1-1.sh",
-                "hint": "Por favor, certifique-se de ter concluído as ações necessárias.",
+                "hint": "Faça master corresponder a origin/master e mantenha em saved-local o commit que contém idea.txt.",
                 "timeout": 0,
                 "showstderr": true
               }

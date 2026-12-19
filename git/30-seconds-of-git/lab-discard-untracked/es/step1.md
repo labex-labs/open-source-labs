@@ -1,46 +1,31 @@
-# Descarta los cambios no rastreados
+# Descartar cambios no rastreados
 
-Estás trabajando en un proyecto utilizando Git y has realizado algunos cambios en tu directorio de trabajo. Sin embargo, te das cuenta de que no necesitas estos cambios y los quieres descartar. Quieres descartar todos los cambios no rastreados en la rama actual.
+En este paso, eliminarás un archivo no rastreado después de comprobar exactamente qué planea borrar Git.
 
-Para completar este laboratorio, utilizarás el repositorio de Git denominado `https://github.com/labex-labs/git-playground`. Sigue estos pasos:
-
-1. Navega hasta el directorio del repositorio:
-
-```shell
-cd git-playground
+```bash
+cd /home/labex/project/git-playground
+git status --short
+cat new-file.txt notes.txt
 ```
 
-2. Verifica el estado de tu directorio de trabajo:
+Los dos signos de interrogación junto a cada ruta indican que el archivo no está rastreado. El primer archivo contiene `temporary`. Conserva el segundo, que contiene `keep this`.
 
-```shell
-git status
+## Previsualizar la limpieza
+
+```bash
+git clean -n -- new-file.txt
 ```
 
-Deberías ver la siguiente salida:
+Busca `Would remove new-file.txt`. Detente si aparece cualquier otra cosa. La opción `-n` solo previsualiza la eliminación. En tus propios proyectos, haz antes una copia de seguridad de cualquier trabajo no rastreado que quieras conservar. Git no puede restaurar un archivo que nunca ha guardado.
 
-```shell
-[object Object]
+## Eliminar solo el archivo de práctica
+
+Ejecuta el siguiente comando únicamente en el directorio preparado y usando la misma ruta que previsualizaste.
+
+```bash
+git clean -f -- new-file.txt
+git status --short
+cat notes.txt
 ```
 
-3. Descarta todos los cambios no rastreados en la rama actual:
-
-```shell
-git clean -f -d
-```
-
-4. Verifica nuevamente el estado de tu directorio de trabajo:
-
-```shell
-git status
-```
-
-Deberías ver la siguiente salida:
-
-```shell
-On branch master
-Your branch is up to date with 'origin/master'.
-
-nothing to commit, working tree clean
-```
-
-El comando `git clean -f -d` ha descartado todos los cambios no rastreados en la rama actual.
+La opción `-f` permite la eliminación. Deberías ver `?? notes.txt` y el texto `keep this`. La ruta después de `--` limitó la operación. Una limpieza sin restricciones también podría eliminar otros archivos no rastreados.

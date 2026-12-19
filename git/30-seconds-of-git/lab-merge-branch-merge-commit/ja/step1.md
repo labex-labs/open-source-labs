@@ -1,51 +1,35 @@
 # ブランチをマージしてマージコミットを作成する
 
-開発者として、ブランチを現在のブランチにマージしてマージコミットを作成する必要がある場合があります。Git に慣れていない場合は、これが少し難しい場合があります。問題は、`https://github.com/labex-labs/git-playground` ディレクトリの Git リポジトリを使用して、ブランチを現在のブランチにマージしてマージコミットを作成することです。
+このステップでは、feature ブランチで1つ変更し、それを `master` にマージします。用意済みのリポジトリにはコミットが1つあります。
 
-このチャレンジでは、`https://github.com/labex-labs/git-playground` のリポジトリを使用しましょう。
+## feature を作成する
 
-1. `https://github.com/labex-labs/git-playground.git` からリポジトリをクローンする：
-
-```shell
-git clone https://github.com/labex-labs/git-playground.git
+```bash
+cd /home/labex/project/git-playground
+git switch -c feature-branch
+printf 'New line\n' >> README.md
+git add README.md
+git commit -qm "Add new line to README.md"
+git --no-pager log --oneline --decorate
 ```
 
-2. ディレクトリに移動して ID を設定する：
+新しいコミットに `feature-branch` が表示されることを確認してください。`master` は引き続きその親を指しています。通常のマージでは、`master` を feature の先端へ直接進めることができます。これを fast-forward と呼びます。
 
-```shell
-cd git-playground
-git config --global user.name "your-username"
-git config --global user.email "your-email"
+## マージコミットを作成する
+
+```bash
+git switch master
+git merge --no-ff feature-branch -m "Merge feature-branch"
+git --no-pager log --graph --oneline --decorate
+git --no-pager show -s --format='%P' HEAD
+cat README.md
 ```
 
-3. `feature-branch` と呼ばれるブランチを作成して切り替える：
+`--no-ff` オプションを使うと、fast-forward が可能な場合でもマージコミットを作成します。1行に2つの親 ID が表示されることを確認してください。1つ目は以前の `master` の先端、2つ目は `feature-branch` の先端です。ファイルの最終行は `New line` です。
 
-```shell
-git checkout -b feature-branch
+```bash
+git --no-pager diff HEAD^1 HEAD -- README.md
+git --no-pager diff HEAD^2 HEAD -- README.md
 ```
 
-4. `README.md` ファイルに "This is a new line." を追加し、ステージングエリアに追加してコミットし、コミットメッセージは "Add new line to README.md" とする：
-
-```shell
-echo "This is a new line." >> README.md
-git add .
-git commit -am "Add new line to README.md"
-```
-
-5. `master` ブランチに切り替える：
-
-```shell
-git checkout master
-```
-
-6. `feature-branch` を `master` ブランチにマージして、メッセージ "Merge feature-branch" のマージコミットを作成する：
-
-```shell
-git merge --no-ff -m "Merge feature-branch" feature-branch
-```
-
-これが `git log` を実行した結果です：
-
-```shell
-ADD new line to README.md
-```
+最初の diff には追加行が表示されます。マージ後のファイルは feature の版と一致するため、2つ目の diff は空になるはずです。

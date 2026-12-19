@@ -1,46 +1,43 @@
-# Fixup 커밋 생성하기
+# Fixup 커밋 만들기
 
-여러 명의 개발자와 함께 프로젝트를 진행하는 중, 며칠 전에 생성된 커밋에서 작은 오류를 발견했다고 가정해 봅시다. 오류를 수정하고 싶지만, 새로운 커밋을 생성하여 다른 개발자의 작업에 지장을 주고 싶지 않습니다. 이럴 때 fixup 커밋이 유용합니다. Fixup 커밋을 생성하면 새로운 커밋을 생성하지 않고도 필요한 변경 사항을 적용할 수 있으며, fixup 커밋은 다음 rebase 작업 중에 자동으로 원래 커밋과 병합됩니다.
+이 단계에서는 `hello.txt`를 `file1.txt`를 추가한 변경에 포함합니다. 이 비공개 연습 이력에서만 작업하세요. 게시된 커밋을 다시 작성하면 협업자에게 문제가 생길 수 있습니다.
 
-예를 들어, `hello.txt` 파일에 문자열 "hello,world"를 쓰고, "Added file1.txt"라는 메시지가 있는 커밋에 "fixup" 커밋으로 추가하여, 후속 rebase 작업에서 자동으로 병합되도록 하는 것이 목표입니다.
+## 대상 커밋 찾기
 
-이 랩에서는 `https://github.com/labex-labs/git-playground`의 저장소를 사용해 보겠습니다.
-
-1. 저장소를 복제하고, 디렉토리로 이동한 후, 신원을 구성합니다.
-
-```shell
-git clone https://github.com/labex-labs/git-playground
-cd git-playground
-git config --global user.name "your-username"
-git config --global user.email "your-email"
+```bash
+cd /home/labex/project/git-playground
+git --no-pager log -3 --oneline
+git status --short
 ```
 
-2. `hello.txt` 파일을 생성하고, "hello,world"를 작성한 후, 스테이징 영역에 추가합니다.
+최신 제목이 `Added file2.txt`이고 그 아래에 `Added file1.txt`, `Start guide`가 이어져야 합니다. 상태 출력은 비어 있어야 합니다. 현재 대상은 `HEAD^`입니다. 커밋을 더 만들기 전에 대상 ID를 기록하세요.
 
-```shell
-echo "hello,world" > hello.txt
-git add .
+```bash
+target=$(git rev-parse HEAD^)
+git --no-pager show -s --format='%h %s' "$target"
 ```
 
-3. fixup 커밋을 생성하려면, `git commit --fixup <commit>` 명령을 사용할 수 있습니다.
+제목이 `Added file1.txt`일 때만 같은 터미널에서 계속 진행하세요.
 
-```shell
-git commit --fixup cf80005
-# This is the hash of the commit message "Added file1.txt".
+## Fixup 만들기
+
+```bash
+printf 'hello,world\n' > hello.txt
+git add hello.txt
+git commit --fixup="$target"
+git --no-pager log -3 --oneline
 ```
 
-이렇게 하면 지정된 커밋에 대한 fixup 커밋이 생성됩니다. fixup 커밋을 생성하기 전에 변경 사항을 스테이징해야 합니다.
+최신 제목은 `fixup! Added file1.txt`여야 합니다. 원래 커밋은 아직 변경되지 않았습니다. 새 커밋은 수정 사항을 어디에 포함할지 지정합니다.
 
-4. fixup 커밋을 생성한 후, `git rebase --interactive --autosquash` 명령을 사용하여 다음 rebase 작업 중에 fixup 커밋을 원래 커밋과 자동으로 병합할 수 있습니다. 예를 들어:
+## 수정 사항을 대상 커밋에 포함하기
 
-```shell
-git rebase --interactive --autosquash HEAD~3
+```bash
+git branch before-fixup
+GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash "$target^"
+git --no-pager log -3 --oneline
+git --no-pager show --name-only --format=%s HEAD^
+git --no-pager diff before-fixup HEAD
 ```
 
-대화형 편집기를 열 때, 텍스트를 변경할 필요 없이 저장하고 종료하면 됩니다. 이렇게 하면 마지막 3 개의 커밋에 대해 rebase 가 수행되고, 모든 fixup 커밋이 해당 원래 커밋과 자동으로 병합됩니다.
-
-`git show HEAD~1` 명령을 실행한 결과는 다음과 같습니다.
-
-```shell
-[object Object]
-```
+rebase는 대상의 부모 다음부터 시작하므로 대상 커밋도 포함합니다. autosquash가 fixup을 대상 커밋 옆으로 이동합니다. 시퀀스 편집기는 제안된 계획을 그대로 승인합니다. `Added file1.txt` 아래에 `file1.txt`와 `hello.txt`가 함께 있는지 확인하세요. 끝 커밋은 여전히 `file2.txt`를 추가합니다. 결합한 파일 내용은 그대로이므로 마지막 diff는 비어 있어야 합니다.

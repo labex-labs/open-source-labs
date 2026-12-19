@@ -1,7 +1,5 @@
 # Einführung
 
-<div class="alert alert-warning" role="alert">
-<p>🧑‍💻 Neuer zu Git oder LabEx? Wir empfehlen, mit dem Kurs <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/de/courses/quick-start-with-git" target="_blank">Quick Start with Git</a></b> zu beginnen.</p>
-</div>
+Hole ein Übungs-Remote ab, sichere einen lokalen Commit und setze den lokalen `master`-Branch auf den abgerufenen Stand zurück, ohne das Remote zu ändern.
 
-Wenn Sie mit Git arbeiten, ist es üblich, dass eine lokale Branch nicht mit ihrer remote Entsprechung synchron ist. Dies kann passieren, wenn Änderungen an der remote Branch vorgenommen werden, die in der lokalen Branch nicht widergespiegelt werden. In solchen Fällen ist es erforderlich, die lokale Branch zurückzusetzen, um der remote Branch zu entsprechen. In diesem Lab führen wir Sie durch die Schritte, um die lokale `master`-Branch zurückzusetzen, um derjenigen auf der Remote zu entsprechen.
+Verwende das vorbereitete Repository im Terminal. Der gesamte Verlauf in dieser Übung ist lokal auf das Lab beschränkt. Wenn du neu bei Git bist, beginne mit [Quick Start with Git](https://labex.io/de/courses/quick-start-with-git).

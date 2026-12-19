@@ -1,7 +1,5 @@
 # Introducción
 
-<div class="alert alert-warning" role="alert">
-<p>🧑‍💻 ¿Nuevo en Git o LabEx? Te recomendamos comenzar con el curso <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/es/courses/quick-start-with-git" target="_blank">Quick Start with Git</a></b>.</p>
-</div>
+Filtra el historial de Git por autor y guarda un informe que distinga a la persona que escribió un cambio de quien lo registró.
 
-Git es un sistema de control de versiones poderoso que permite a los desarrolladores rastrear los cambios realizados en su repositorio de código. Una de las características más útiles de Git es la capacidad de ver los commits realizados por un autor específico. Esto puede ser útil cuando se intenta rastrear los cambios realizados por un miembro particular del equipo o cuando se revisan las contribuciones de código.
+Usa el repositorio preparado en la terminal. Todo el historial de este ejercicio es local al laboratorio. Si estás empezando con Git, comienza con [Inicio rápido con Git](https://labex.io/es/courses/quick-start-with-git).

@@ -1,46 +1,31 @@
 # 丢弃未跟踪的更改
 
-你正在使用 Git 处理一个项目，并对工作目录做了一些更改。然而，你意识到不需要这些更改，想要丢弃它们。你想丢弃当前分支的所有未跟踪更改。
+本步骤将在确认 Git 计划删除的内容后，移除一个未跟踪文件。
 
-要完成本实验，你将使用名为 `https://github.com/labex-labs/git-playground` 的 Git 仓库。请按以下步骤操作：
-
-1. 导航到仓库目录：
-
-```shell
-cd git-playground
+```bash
+cd /home/labex/project/git-playground
+git status --short
+cat new-file.txt notes.txt
 ```
 
-2. 检查工作目录的状态：
+每个路径旁边的两个问号表示该文件未被跟踪。第一个文件包含 `temporary`。请保留第二个文件，它包含 `keep this`。
 
-```shell
-git status
+## 预览清理操作
+
+```bash
+git clean -n -- new-file.txt
 ```
 
-你应该会看到以下输出：
+查找 `Would remove new-file.txt`。如果看到其他内容，请停止。`-n` 选项只预览删除操作。在自己的项目中，请先备份有价值的未跟踪内容。Git 无法恢复它从未保存过的文件。
 
-```shell
-[object Object]
+## 只删除练习文件
+
+仅在准备好的目录中运行以下命令，并使用刚才预览过的同一路径。
+
+```bash
+git clean -f -- new-file.txt
+git status --short
+cat notes.txt
 ```
 
-3. 丢弃当前分支的所有未跟踪更改：
-
-```shell
-git clean -f -d
-```
-
-4. 再次检查工作目录的状态：
-
-```shell
-git status
-```
-
-你应该会看到以下输出：
-
-```shell
-On branch master
-Your branch is up to date with 'origin/master'.
-
-nothing to commit, working tree clean
-```
-
-`git clean -f -d` 命令已丢弃了当前分支的所有未跟踪更改。
+`-f` 选项允许执行删除。预期会看到 `?? notes.txt` 和文本 `keep this`。`--` 后面的路径限制了操作范围。不加路径限制的清理也可能删除其他未跟踪文件。

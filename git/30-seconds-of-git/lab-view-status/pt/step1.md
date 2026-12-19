@@ -1,27 +1,39 @@
-# Visualizar o Status Atual
+# Visualizar o status atual
 
-Como desenvolvedor, é importante saber o status atual do seu repositório Git. Isso inclui informações sobre quais arquivos foram modificados, quais arquivos estão preparados (staged) para o commit e quais arquivos não estão sendo rastreados (untracked). O comando `git status` fornece essas informações em um formato fácil de ler.
+Nesta etapa, você lerá a ramificação atual e os estados dos arquivos e verá como preparar alterações muda o relatório.
 
-Sua tarefa é usar o comando `git status` para visualizar o status atual do repositório Git localizado em `https://github.com/labex-labs/git-playground`. Você deve prestar atenção à saída do comando e tentar entender o que ela significa.
-
-Para completar este laboratório, você precisará clonar o repositório Git localizado em `https://github.com/labex-labs/git-playground`.
-
-1. Depois de clonar o repositório, navegue até o diretório raiz do repositório:
-
-```shell
-cd git-playground
-```
-
-2. Visualize o status atual do repositório Git:
-
-```shell
+```bash
+cd /home/labex/project/git-playground
 git status
+git status --short
 ```
 
-Isso exibirá o status atual da árvore de trabalho (working tree). Você deve ver informações sobre em qual branch você está atualmente, se sua branch está atualizada com o repositório remoto e quaisquer arquivos não rastreados ou modificados.
+Encontre `master` na saída longa. O formato curto deve mostrar um espaço e `M` antes de `README.md`, além de dois pontos de interrogação antes de `notes.txt`. A primeira coluna descreve o índice em relação ao commit atual. A segunda descreve a árvore de trabalho em relação ao índice. O par `??` marca um caminho novo não rastreado.
 
-A saída se parece com isto:
+## Compare as duas colunas
 
-```shell
-[object Object]
+Prepare somente o arquivo rastreado e, em seguida, adicione outra linha à cópia de trabalho.
+
+```bash
+git add README.md
+printf 'local draft\n' >> README.md
+git status --short
+git --no-pager diff --cached
+git --no-pager diff
+```
+
+Procure `MM README.md`. O diff preparado mostra `hello,labex`. O diff não preparado mostra `local draft`. O arquivo não rastreado não aparece em nenhum dos dois diffs.
+
+## Salve o status atual
+
+```bash
+git status --porcelain=v1 > ../status.txt
+cat ../status.txt
+```
+
+O arquivo fica fora do repositório, então não aparece no próprio relatório. Mantenha as alterações e compare as duas linhas.
+
+```text
+MM README.md
+?? notes.txt
 ```

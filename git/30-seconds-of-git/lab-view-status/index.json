@@ -60,12 +60,12 @@
   "i18n": [
     {
       "lang": "zh",
-      "title": "查看当前状态",
-      "description": "Git 是一个广受欢迎的版本控制系统，它允许开发者追踪其代码库中的更改。Git 最重要的特性之一就是能够查看工作目录的当前状态。在本实验中，你将学习如何使用 git status 命令来查看你的 Git 仓库的当前状态。",
+      "title": "查看 Git 当前状态",
+      "description": "使用长格式和简短格式读取 Git 状态，并在练习仓库中区分已暂存更改、未暂存更改和未跟踪文件。",
       "meta": {
-        "title": "轻松掌握版本控制：学习 Git 状态",
-        "description": "探索 Git 状态命令的强大功能，轻松追踪代码库中的更改。",
-        "keywords": "软件开发，版本控制，git 状态，git 实验室，git, git 游乐场，代码管理"
+        "title": "查看 Git 当前状态",
+        "description": "使用长格式和简短格式读取 Git 状态，并在练习仓库中区分已暂存更改、未暂存更改和未跟踪文件。",
+        "keywords": "软件开发, 版本控制, Git 状态, Git, Git 游乐场, 代码管理"
       },
       "details": {
         "steps": [
@@ -74,9 +74,9 @@
             "text": "zh/step1.md",
             "verify": [
               {
-                "name": "验证是否成功查看",
+                "name": "检查已保存的状态及文件状态",
                 "file": "verify1-1.sh",
-                "hint": "请确保你已完成所需操作。",
+                "hint": "只暂存 README.md 的第一项编辑。保留 notes.txt 为未跟踪文件，并将两行状态保存到项目目录中的 `status.txt`。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -95,12 +95,12 @@
     },
     {
       "lang": "es",
-      "title": "Ver el estado actual",
-      "description": "Git es un sistema de control de versiones popular que permite a los desarrolladores rastrear los cambios en su repositorio de código. Una de las características más importantes de Git es la capacidad de ver el estado actual del árbol de trabajo. En este laboratorio, aprenderás a usar el comando git status para ver el estado actual de tu repositorio de Git.",
+      "title": "Interpretar el estado de Git",
+      "description": "Lee el estado de Git en formato largo y corto. Distingue los cambios preparados, los cambios sin preparar y los archivos no rastreados en un repositorio de práctica.",
       "meta": {
-        "title": "Aprende el estado de Git: Domina el control de versiones con facilidad",
-        "description": "Descubre el poder del comando de estado de Git para rastrear con facilidad los cambios en tu repositorio de código.",
-        "keywords": "desarrollo de software, control de versiones, estado de Git, laboratorios de Git, Git, playground de Git, gestión de código"
+        "title": "Consultar e interpretar el estado de Git",
+        "description": "Usa git status para distinguir los cambios preparados y sin preparar, además de los archivos no rastreados.",
+        "keywords": "Git, git status, estado del repositorio, cambios preparados, cambios sin preparar, archivos no rastreados, git playground"
       },
       "details": {
         "steps": [
@@ -109,9 +109,9 @@
             "text": "es/step1.md",
             "verify": [
               {
-                "name": "Verificar la vista exitosa",
+                "name": "Verificar el estado guardado y los estados de los archivos",
                 "file": "verify1-1.sh",
-                "hint": "Asegúrese de haber completado las acciones requeridas.",
+                "hint": "Prepara únicamente la primera edición de README.md. Deja notes.txt sin rastrear y guarda las dos líneas del estado en status.txt en el directorio del proyecto.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -130,25 +130,25 @@
     },
     {
       "lang": "fr",
-      "title": "Afficher l'état actuel",
-      "description": "Git est un système de contrôle de versions populaire qui permet aux développeurs de suivre les modifications de leur base de code. L'une des fonctionnalités les plus importantes de Git est la capacité à afficher l'état actuel de l'arbre de travail. Dans ce laboratoire, vous allez apprendre à utiliser la commande git status pour afficher l'état actuel de votre référentiel Git.",
+      "title": "Afficher l’état actuel de Git",
+      "description": "Lisez l’état Git sous forme longue et courte. Distinguez les changements indexés, les changements non indexés et les fichiers non suivis dans un dépôt de pratique.",
       "meta": {
-        "title": "Apprenez à utiliser Git Status : Maîtrisez le contrôle de versions facilement",
-        "description": "Découvrez le pouvoir de la commande status de Git pour suivre sans effort les modifications de votre base de code.",
-        "keywords": "développement logiciel, contrôle de versions, git status, git labs, git, git playground, gestion de code"
+        "title": "Lire l’état Git et les changements du dépôt",
+        "description": "Utilisez git status sous forme longue et courte pour distinguer les changements indexés, non indexés et les fichiers non suivis.",
+        "keywords": "état Git, git status, index Git, changements non indexés, fichiers non suivis"
       },
       "details": {
         "steps": [
           {
-            "title": "Afficher l'état actuel",
+            "title": "Afficher l’état actuel",
             "text": "fr/step1.md",
             "verify": [
               {
-                "name": "Vérifier pour une visualisation réussie",
                 "file": "verify1-1.sh",
-                "hint": "Veuillez vous assurer d'avoir effectué les actions requises.",
                 "timeout": 0,
-                "showstderr": true
+                "showstderr": true,
+                "name": "Vérifier l’état enregistré et les états des fichiers",
+                "hint": "N’indexez que la première modification de `README.md`. Laissez `notes.txt` non suivi et enregistrez les deux lignes d’état dans `status.txt` dans le répertoire du projet."
               }
             ]
           }
@@ -166,11 +166,11 @@
     {
       "lang": "de",
       "title": "Aktuellen Status anzeigen",
-      "description": "Git ist ein beliebtes Versionsverwaltungssystem, das es Entwicklern ermöglicht, Änderungen in ihrer Codebasis zu verfolgen. Eine der wichtigsten Funktionen von Git ist die Möglichkeit, den aktuellen Status des Arbeitsbaums anzuzeigen. In diesem Lab werden Sie lernen, wie Sie den Befehl git status verwenden, um den aktuellen Status Ihres Git-Repositorys anzuzeigen.",
+      "description": "Lies den Git-Status im ausführlichen und im Kurzformat. Unterscheide in einem Übungsrepository zwischen vorgemerkten, nicht vorgemerkten und nicht verfolgten Änderungen.",
       "meta": {
-        "title": "Lernen Sie den Git-Status: Beherrschen Sie die Versionsverwaltung mit Leichtigkeit",
-        "description": "Entdecken Sie die Macht des Git-Status-Befehls, um Änderungen in Ihrer Codebasis mühelos zu verfolgen.",
-        "keywords": "Softwareentwicklung, Versionsverwaltung, Git-Status, Git Labs, Git, Git Playground, Codeverwaltung"
+        "title": "Git-Status lesen und Änderungen einordnen",
+        "description": "Lies `git status` im Lang- und Kurzformat und unterscheide vorgemerkte Änderungen, Änderungen im Arbeitsverzeichnis und nicht verfolgte Dateien.",
+        "keywords": "Git-Status, git status, vorgemerkte Änderungen, nicht vorgemerkte Änderungen, nicht verfolgte Dateien, Git-Übung"
       },
       "details": {
         "steps": [
@@ -179,9 +179,9 @@
             "text": "de/step1.md",
             "verify": [
               {
-                "name": "Verifizieren Sie das erfolgreiche Anzeigen",
+                "name": "Gespeicherten Status und Dateizustände prüfen",
                 "file": "verify1-1.sh",
-                "hint": "Bitte stellen Sie sicher, dass Sie die erforderlichen Aktionen abgeschlossen haben.",
+                "hint": "Nimm nur die erste Änderung an `README.md` in den Index auf. Lass `notes.txt` nicht verfolgt und speichere die beiden Statuszeilen in `status.txt` im Projektverzeichnis.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -201,11 +201,11 @@
     {
       "lang": "ja",
       "title": "現在の状態を表示する",
-      "description": "Git は、開発者がコードベースの変更を追跡できる人気のあるバージョン管理システムです。Git の最も重要な機能の 1 つは、ワーキングツリーの現在の状態を表示する機能です。この実験では、git status コマンドを使用して Git リポジトリの現在の状態を表示する方法を学びます。",
+      "description": "Git status を長い形式と短い形式で読み取り、練習用リポジトリでステージ済み、未ステージ、未追跡のファイルを区別します。",
       "meta": {
-        "title": "Git の状態を学ぶ：バージョン管理を簡単にマスターする",
-        "description": "コードベースの変更を簡単に追跡するための Git の状態コマンドの力を発見しましょう。",
-        "keywords": "ソフトウェア開発，バージョン管理，git status, git labs, git, git playground, コード管理"
+        "title": "Git status を学ぶ：バージョン管理を簡単に習得",
+        "description": "Git status の出力でコードベースの変更を確認します。",
+        "keywords": "ソフトウェア開発, バージョン管理, git status, Git ラボ, Git, Git プレイグラウンド, コード管理"
       },
       "details": {
         "steps": [
@@ -214,9 +214,9 @@
             "text": "ja/step1.md",
             "verify": [
               {
-                "name": "正常な表示を確認する",
+                "name": "保存した状態とファイルの状態を確認する",
                 "file": "verify1-1.sh",
-                "hint": "必要な操作を完了していることを確認してください。",
+                "hint": "最初の README.md の編集だけをステージします。notes.txt は未追跡のままにし、status の2行をプロジェクトディレクトリの status.txt に保存します。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -225,7 +225,8 @@
         ],
         "intro": {
           "text": "ja/intro.md",
-          "title": "はじめに"
+          "title": "はじめに",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ja/finish.md",
@@ -236,11 +237,11 @@
     {
       "lang": "ru",
       "title": "Просмотр текущего состояния",
-      "description": "Git - это популярная система контроля версий, которая позволяет разработчикам отслеживать изменения в их кодовой базе. Одной из наиболее важных функций Git является возможность просматривать текущее состояние рабочего дерева. В этом лабе вы научитесь использовать команду git status для просмотра текущего состояния вашего репозитория Git.",
+      "description": "Читайте статус Git в полном и кратком форматах. Различайте подготовленные и неподготовленные изменения, а также неотслеживаемые файлы в учебном репозитории.",
       "meta": {
-        "title": "Изучите статус Git: легко освоите управление версиями",
-        "description": "Откройте силу команды статуса Git для effortless отслеживания изменений в вашей кодовой базе.",
-        "keywords": "разработка программного обеспечения, управление версиями, статус Git, лаборатории Git, Git, игровой площадка Git, управление кодом"
+        "title": "Изучение статуса Git",
+        "description": "Читайте полный и краткий статус Git, чтобы различать подготовленные изменения, неподготовленные изменения и неотслеживаемые файлы в учебном репозитории.",
+        "keywords": "разработка ПО, контроль версий, git status, Git, статус репозитория, управление кодом"
       },
       "details": {
         "steps": [
@@ -249,9 +250,9 @@
             "text": "ru/step1.md",
             "verify": [
               {
-                "name": "Проверить успешный просмотр",
+                "name": "Проверка сохранённого статуса и состояний файлов",
                 "file": "verify1-1.sh",
-                "hint": "Пожалуйста, убедитесь, что вы выполнили требуемые действия.",
+                "hint": "Подготовьте только первое изменение `README.md`. Оставьте `notes.txt` неотслеживаемым и сохраните две строки статуса в `status.txt` в каталоге проекта.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -260,7 +261,8 @@
         ],
         "intro": {
           "text": "ru/intro.md",
-          "title": "Введение"
+          "title": "Введение",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ru/finish.md",
@@ -270,12 +272,12 @@
     },
     {
       "lang": "ko",
-      "title": "현재 상태 보기",
-      "description": "Git 은 개발자가 코드베이스의 변경 사항을 추적할 수 있도록 하는 인기 있는 버전 관리 시스템입니다. Git 의 가장 중요한 기능 중 하나는 작업 트리의 현재 상태를 볼 수 있는 기능입니다. 이 랩에서는 git status 명령을 사용하여 Git 저장소의 현재 상태를 확인하는 방법을 배우게 됩니다.",
+      "title": "현재 Git 상태 보기",
+      "description": "연습용 저장소에서 긴 형식과 짧은 형식의 Git 상태를 읽고 스테이징된 변경, 스테이징되지 않은 변경, 추적되지 않은 파일을 구분합니다.",
       "meta": {
-        "title": "Git Status 배우기: 손쉬운 버전 관리 마스터하기",
-        "description": "Git 의 status 명령의 강력함을 발견하여 코드베이스의 변경 사항을 손쉽게 추적하세요.",
-        "keywords": "소프트웨어 개발, 버전 관리, git status, git 랩, git, git playground, 코드 관리"
+        "title": "Git 상태 익히기: 버전 관리 시작하기",
+        "description": "Git 상태의 두 형식을 읽고 연습용 저장소에서 스테이징, 미스테이징 및 추적되지 않은 변경을 구분합니다.",
+        "keywords": "소프트웨어 개발, 버전 관리, git status, git 실습, git, git 연습, 코드 관리"
       },
       "details": {
         "steps": [
@@ -284,9 +286,9 @@
             "text": "ko/step1.md",
             "verify": [
               {
-                "name": "성공적인 보기 확인",
+                "name": "저장된 상태와 파일 상태 확인",
                 "file": "verify1-1.sh",
-                "hint": "필수 작업을 완료했는지 확인하십시오.",
+                "hint": "README.md의 첫 번째 편집만 스테이징하세요. notes.txt는 추적되지 않은 상태로 두고 상태 출력 두 줄을 프로젝트 디렉터리의 status.txt에 저장하세요.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -295,7 +297,8 @@
         ],
         "intro": {
           "text": "ko/intro.md",
-          "title": "소개"
+          "title": "소개",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ko/finish.md",
@@ -305,23 +308,23 @@
     },
     {
       "lang": "pt",
-      "title": "Visualizar Status Atual",
-      "description": "Git é um sistema de controle de versão popular que permite aos desenvolvedores rastrear as alterações em seu código-base. Uma das características mais importantes do Git é a capacidade de visualizar o status atual da árvore de trabalho. Neste laboratório, você aprenderá como usar o comando git status para visualizar o status atual do seu repositório Git.",
+      "title": "Visualizar o status atual do Git",
+      "description": "Leia o status do Git nos formatos longo e curto. Diferencie alterações preparadas, alterações não preparadas e arquivos não rastreados em um repositório de prática.",
       "meta": {
-        "title": "Aprenda Git Status: Domine o Controle de Versão com Facilidade",
-        "description": "Descubra o poder do comando status do Git para rastrear alterações em seu código-base sem esforço.",
-        "keywords": "desenvolvimento de software, controle de versão, git status, laboratórios git, git, git playground, gerenciamento de código"
+        "title": "Aprenda o status do Git e controle versões com facilidade",
+        "description": "Leia o status do Git nos formatos longo e curto para diferenciar alterações preparadas, alterações não preparadas e arquivos não rastreados em um repositório de prática.",
+        "keywords": "desenvolvimento de software, controle de versão, status do Git, laboratórios Git, Git, Git playground, gerenciamento de código"
       },
       "details": {
         "steps": [
           {
-            "title": "Visualizar Status Atual",
+            "title": "Visualizar o status atual",
             "text": "pt/step1.md",
             "verify": [
               {
-                "name": "Verificar visualização bem-sucedida",
+                "name": "Verificar o status salvo e os estados dos arquivos",
                 "file": "verify1-1.sh",
-                "hint": "Certifique-se de ter concluído as ações necessárias.",
+                "hint": "Prepare somente a primeira edição de README.md. Deixe notes.txt não rastreado e salve as duas linhas de status em status.txt no diretório do projeto.",
                 "timeout": 0,
                 "showstderr": true
               }

@@ -1,30 +1,35 @@
-# Lokale Master-Branch zurücksetzen, um der Remote zu entsprechen
+# Lokalen master-Branch an den Remote-Stand anpassen
 
-Sie haben an einem Projekt gearbeitet und Änderungen an der lokalen `master`-Branch vorgenommen. Allerdings stellen Sie fest, dass die remote `master`-Branch mit neuen Änderungen aktualisiert wurde, die in Ihrer lokalen Branch nicht vorhanden sind. Sie müssen die lokale `master`-Branch zurücksetzen, um derjenigen auf der Remote zu entsprechen.
+In diesem Schritt bringst du deinen lokalen `master`-Branch auf denselben Stand wie `origin/master` und behältst zugleich einen separaten Verweis auf deinen eigenen Commit. Arbeite ausschließlich in diesem entbehrlichen Übungsrepository.
 
-1. Wechseln Sie zur `master`-Branch:
-   ```shell
-   git checkout master
-   ```
-2. Holen Sie die neuesten Updates von der Remote:
-   ```shell
-   git fetch origin
-   ```
-3. Zeigen Sie den Commit-Verlauf der aktuellen Branch an:
-   ```shell
-   git log
-   ```
-4. Setzen Sie die lokale `master`-Branch zurück, um derjenigen auf der Remote zu entsprechen:
-   ```shell
-   git reset --hard origin/master
-   ```
-5. Vergewissern Sie sich, dass die lokale `master`-Branch jetzt mit der remote `master`-Branch synchron ist:
-   ```shell
-   git log
-   ```
+## Zielzustand prüfen
 
-Dies ist das fertige Ergebnis:
-
-```shell
-[object Object]
+```bash
+cd /home/labex/project/git-playground
+git remote -v
+git status --short --branch
 ```
+
+Bestätige, dass beide Adressen `../remote.git` lauten und der Branch `master` ist. Beende den Schritt, wenn Dateien geändert wurden. Ein Sicherungs-Branch schützt nur committete Arbeit.
+
+```bash
+git fetch origin
+git --no-pager log --oneline origin/master..master
+git --no-pager log --oneline master..origin/master
+git branch saved-local
+```
+
+Der lokale Branch enthält `Keep a local idea`. Auf der Remote-Seite befinden sich `Added file2.txt` und `Added file1.txt`. Der Branch `saved-local` bewahrt jetzt deinen lokalen Branch-Tipp. In einem gemeinsamen Projekt kannst du die Änderungen zusammenführen oder rebasen, wenn du beide Arbeitsstände erhalten möchtest.
+
+## An den abgerufenen Stand anpassen
+
+Ein Hard-Reset verwirft vorgemerkte und nicht vorgemerkte Änderungen an verfolgten Pfaden. Er kann außerdem nicht verfolgte Dateien entfernen, die im Weg liegen. Sichere wertvolle Arbeit, bevor du ihn verwendest.
+
+```bash
+git reset --hard origin/master
+git rev-list --left-right --count master...origin/master
+git status --short
+git --no-pager show saved-local:idea.txt
+```
+
+Beide Zähler sollten `0` anzeigen. Der Status sollte keine geänderten Dateien auflisten. `idea.txt` befindet sich nicht mehr im Arbeitsverzeichnis, aber der letzte Befehl gibt `local idea` aus dem gesicherten Commit weiterhin aus. Ein Push war nicht nötig.

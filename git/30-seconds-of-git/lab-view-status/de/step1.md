@@ -1,27 +1,39 @@
 # Aktuellen Status anzeigen
 
-Als Entwickler ist es wichtig, den aktuellen Status Ihres Git-Repositorys zu kennen. Dies umfasst Informationen darüber, welche Dateien geändert wurden, welche Dateien für den Commit vorgemerkt sind und welche Dateien nicht verfolgt werden. Der Befehl `git status` liefert diese Informationen in einem leicht lesbaren Format.
+In diesem Schritt liest du den aktuellen Branch und die Dateizustände aus. Anschließend siehst du, wie das Vormerken einer Änderung die Statusausgabe verändert.
 
-Ihre Aufgabe ist es, den Befehl `git status` zu verwenden, um den aktuellen Status des Git-Repositorys unter `https://github.com/labex-labs/git-playground` anzuzeigen. Sie sollten auf die Ausgabe des Befehls achten und versuchen, zu verstehen, was sie bedeutet.
-
-Um dieses Lab zu absolvieren, müssen Sie das Git-Repository unter `https://github.com/labex-labs/git-playground` klonen.
-
-1. Nachdem Sie das Repository geklont haben, navigieren Sie zum Stammverzeichnis des Repositorys:
-
-```shell
-cd git-playground
-```
-
-2. Zeigen Sie den aktuellen Status des Git-Repositorys an:
-
-```shell
+```bash
+cd /home/labex/project/git-playground
 git status
+git status --short
 ```
 
-Dies wird den aktuellen Status des Arbeitsbaums ausgeben. Sie sollten Informationen darüber sehen, auf welchem Branch Sie sich aktuell befinden, ob Ihr Branch mit dem Remote-Repository aktuell ist und alle nicht verfolgten oder geänderten Dateien.
+Suche in der ausführlichen Ausgabe nach `master`. Die Kurzform sollte vor `README.md` ein Leerzeichen und `M` sowie vor `notes.txt` zwei Fragezeichen anzeigen. Die erste Spalte beschreibt den Index im Vergleich zum aktuellen Commit. Die zweite zeigt den Arbeitsbaum im Vergleich zum Index. Das Paar `??` kennzeichnet einen neuen, nicht verfolgten Pfad.
 
-Die Ausgabe sieht so aus:
+## Die beiden Spalten vergleichen
 
-```shell
-[object Object]
+Nimm nur die verfolgte Datei in den Index auf und füge anschließend im Arbeitsverzeichnis eine weitere Zeile hinzu.
+
+```bash
+git add README.md
+printf 'local draft\n' >> README.md
+git status --short
+git --no-pager diff --cached
+git --no-pager diff
+```
+
+Suche nach `MM README.md`. Der zwischengespeicherte Diff zeigt `hello,labex`. Der nicht vorgemerkte Diff zeigt `local draft`. Die nicht verfolgte Datei erscheint in keinem der beiden Diffs.
+
+## Aktuellen Status speichern
+
+```bash
+git status --porcelain=v1 > ../status.txt
+cat ../status.txt
+```
+
+Die Datei liegt außerhalb des Repositorys und erscheint deshalb nicht in ihrem eigenen Bericht. Lass die Änderungen bestehen und vergleiche die beiden Zeilen.
+
+```text
+MM README.md
+?? notes.txt
 ```

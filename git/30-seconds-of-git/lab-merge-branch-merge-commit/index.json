@@ -60,12 +60,12 @@
   "i18n": [
     {
       "lang": "zh",
-      "title": "Git 合并协作式项目管理",
-      "description": "Git 是一个强大的版本控制系统，它允许开发者在一个项目上进行协作。Git 的一个关键特性是能够合并分支。合并允许开发者将一个分支中的更改合并到另一个分支中，从而更轻松地管理更改并跟踪项目的不同版本。",
+      "title": "使用 Git 合并分支并协作",
+      "description": "使用合并提交将功能分支合并到 master，检查两个父提交，并确认合并后的文件包含新增行。",
       "meta": {
-        "title": "使用 Git 合并分支并进行协作",
-        "description": "学习如何使用强大的 Git 版本控制系统合并分支并管理协作项目。",
-        "keywords": "版本控制，Git 实验室，项目管理，Git, 协作，Git 游乐场，合并"
+        "title": "使用 Git 合并分支并协作",
+        "description": "使用合并提交将功能分支合并到 master，检查两个父提交，并确认合并后的文件包含新增行。",
+        "keywords": "版本控制, Git, 分支合并, 协作, 提交历史"
       },
       "details": {
         "steps": [
@@ -74,9 +74,9 @@
             "text": "zh/step1.md",
             "verify": [
               {
-                "name": "验证合并是否成功",
+                "name": "检查合并及 README",
                 "file": "verify1-1.sh",
-                "hint": "请确保你已完成所需操作。",
+                "hint": "返回 master，并保留一个以原 master 尖端和 feature-branch 为父提交的合并提交。确保 README.md 中保留新增行。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -95,23 +95,23 @@
     },
     {
       "lang": "es",
-      "title": "Gestión colaborativa de proyectos con la fusión de ramas en Git",
-      "description": "Git es un sistema de control de versiones poderoso que permite a los desarrolladores trabajar de manera colaborativa en un proyecto. Una de las características clave de Git es la capacidad de fusionar ramas. La fusión permite a los desarrolladores combinar los cambios de una rama en otra, lo que facilita la gestión de los cambios y el seguimiento de diferentes versiones de un proyecto.",
+      "title": "Integrar una rama con un commit de merge en Git",
+      "description": "Integra una rama de funcionalidad en master mediante un commit de merge. Inspecciona sus dos padres y comprueba que la nueva línea esté en el archivo combinado.",
       "meta": {
-        "title": "Fusionar ramas y colaborar con Git",
-        "description": "Aprende cómo fusionar ramas y gestionar proyectos colaborativos utilizando el poderoso sistema de control de versiones Git.",
-        "keywords": "control de versiones, laboratorios de Git, gestión de proyectos, Git, colaboración, playground de Git, fusión"
+        "title": "Crear un commit de merge en Git",
+        "description": "Integra una rama de funcionalidad en master con un commit de merge y revisa sus dos padres.",
+        "keywords": "Git, merge, commit de merge, ramas, master, feature-branch, historial de Git"
       },
       "details": {
         "steps": [
           {
-            "title": "Fusionar una rama y crear un commit de fusión",
+            "title": "Combinar una rama y crear un commit de merge",
             "text": "es/step1.md",
             "verify": [
               {
-                "name": "Verificar que la fusión fue exitosa",
+                "name": "Verificar el merge y el README",
                 "file": "verify1-1.sh",
-                "hint": "Asegúrese de haber completado las acciones requeridas.",
+                "hint": "Vuelve a master y conserva un commit de merge cuyos padres sean la punta original de master y feature-branch. Conserva la nueva línea en README.md.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -130,12 +130,12 @@
     },
     {
       "lang": "fr",
-      "title": "Gestion de projet collaborative avec la fusion Git",
-      "description": "Git est un puissant système de contrôle de versions qui permet aux développeurs de travailler de manière collaborative sur un projet. L'une des principales fonctionnalités de Git est la capacité à fusionner des branches. La fusion permet aux développeurs de combiner les modifications d'une branche dans une autre, facilitant ainsi la gestion des modifications et la traçabilité des différentes versions d'un projet.",
+      "title": "Fusionner une branche et créer un commit de fusion",
+      "description": "Fusionnez une branche de fonctionnalité dans master avec un commit de fusion. Examinez ses deux parents et vérifiez que la nouvelle ligne figure dans le fichier fusionné.",
       "meta": {
-        "title": "Fusionner des branches et collaborer avec Git",
-        "description": "Découvrez comment fusionner des branches et gérer des projets collaboratifs en utilisant le puissant système de contrôle de versions Git.",
-        "keywords": "contrôle de versions, git labs, gestion de projet, git, collaboration, git playground, fusion"
+        "title": "Fusionner une branche et créer un commit de fusion avec Git",
+        "description": "Fusionnez une branche de fonctionnalité dans master avec un commit de fusion, puis inspectez ses deux parents et le fichier README.md.",
+        "keywords": "Git, fusion de branches, commit de fusion, master, feature-branch, historique Git"
       },
       "details": {
         "steps": [
@@ -144,9 +144,9 @@
             "text": "fr/step1.md",
             "verify": [
               {
-                "name": "Vérifiez que la fusion a réussi",
+                "name": "Vérifier la fusion et le fichier README",
                 "file": "verify1-1.sh",
-                "hint": "Veuillez vous assurer d'avoir effectué les actions requises.",
+                "hint": "Revenez sur `master` et conservez un commit de fusion dont les parents sont l’ancien sommet de `master` et `feature-branch`. Gardez la nouvelle ligne dans `README.md`.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -165,23 +165,23 @@
     },
     {
       "lang": "de",
-      "title": "Git-Merge: Zusammenarbeit bei der Projektverwaltung",
-      "description": "Git ist ein leistungsstarkes Versionsverwaltungssystem, das es Entwicklern ermöglicht, zusammen an einem Projekt zu arbeiten. Ein Schlüsselmerkmal von Git ist die Fähigkeit, Branches zu mergen. Mit dem Mergen können Entwickler Änderungen aus einem Branch in einen anderen kombinieren, was es einfacher macht, Änderungen zu verwalten und verschiedene Versionen eines Projekts zu verfolgen.",
+      "title": "Git-Zusammenführung für die gemeinsame Projektarbeit",
+      "description": "Führe einen Feature-Branch mit einem Merge-Commit in master zusammen. Prüfe die beiden Eltern-Commits und kontrolliere, ob die neue Zeile in der zusammengeführten Datei vorhanden ist.",
       "meta": {
-        "title": "Branches zusammenführen und mit Git zusammenarbeiten",
-        "description": "Lernen Sie, wie Sie Branches zusammenführen und kollaborative Projekte mit dem leistungsstarken Git-Versionsverwaltungssystem verwalten.",
-        "keywords": "Versionsverwaltung, Git Labs, Projektmanagement, Git, Zusammenarbeit, Git Playground, Merge"
+        "title": "Branches mit Git zusammenführen und gemeinsam arbeiten",
+        "description": "Führe einen Feature-Branch mit einem Merge-Commit in master zusammen. Prüfe die Eltern-Commits und die neue Zeile in der zusammengeführten Datei.",
+        "keywords": "Versionsverwaltung, Git, Projektverwaltung, Zusammenarbeit, Git-Übung, git playground, Merge"
       },
       "details": {
         "steps": [
           {
-            "title": "Ein Branch zusammenführen und einen Merge-Commit erstellen",
+            "title": "Einen Branch zusammenführen und einen Merge-Commit erstellen",
             "text": "de/step1.md",
             "verify": [
               {
-                "name": "Überprüfen, ob das Zusammenführen erfolgreich war",
+                "name": "Zusammenführung und README prüfen",
                 "file": "verify1-1.sh",
-                "hint": "Bitte stellen Sie sicher, dass Sie die erforderlichen Aktionen abgeschlossen haben.",
+                "hint": "Wechsle zurück zu `master` und behalte einen Merge-Commit, dessen Eltern der ursprüngliche Commit-Stand von `master` und `feature-branch` sind. Die neue Zeile muss in `README.md` stehen.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -200,12 +200,12 @@
     },
     {
       "lang": "ja",
-      "title": "Git マージによる共同プロジェクト管理",
-      "description": "Git は、開発者がプロジェクトで共同作業できる強力なバージョン管理システムです。Git の主な機能の 1 つは、ブランチをマージする機能です。マージにより、開発者は 1 つのブランチの変更を別のブランチに結合でき、変更の管理とプロジェクトの異なるバージョンの追跡が容易になります。",
+      "title": "Git のマージによる共同プロジェクト管理",
+      "description": "マージコミットを使って feature ブランチを master に統合します。2つの親コミットを調べ、マージ後のファイルに新しい行があることを確認します。",
       "meta": {
-        "title": "ブランチをマージして Git で共同作業する",
-        "description": "強力な Git バージョン管理システムを使って、ブランチをどのようにマージし、共同プロジェクトを管理するか学びましょう。",
-        "keywords": "バージョン管理，Git ラボ，プロジェクト管理，Git, 共同作業，Git プレイグラウンド，マージ"
+        "title": "Git でブランチをマージして共同作業する",
+        "description": "マージコミットを使って feature ブランチを master に統合し、2つの親コミットとマージ後のファイルを確認する方法を学びます。",
+        "keywords": "バージョン管理, Git チュートリアル, プロジェクト管理, Git, 共同作業, Git playground, マージ"
       },
       "details": {
         "steps": [
@@ -214,9 +214,9 @@
             "text": "ja/step1.md",
             "verify": [
               {
-                "name": "マージが成功したことを確認する",
+                "name": "マージと README を確認する",
                 "file": "verify1-1.sh",
-                "hint": "必要な操作を完了していることを確認してください。",
+                "hint": "master に戻り、元の master の先端と feature-branch を親に持つマージコミットを作成します。README.md に新しい行を残してください。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -225,7 +225,8 @@
         ],
         "intro": {
           "text": "ja/intro.md",
-          "title": "はじめに"
+          "title": "はじめに",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ja/finish.md",
@@ -235,23 +236,23 @@
     },
     {
       "lang": "ru",
-      "title": "Управление проектами в Git с использованием слияния ветвей",
-      "description": "Git - это мощная система контроля версий, которая позволяет разработчикам работать совместно над проектом. Одной из ключевых функций Git является возможность объединения ветвей. Объединение позволяет разработчикам комбинировать изменения из одной ветви в другую, что делает проще управлять изменениями и отслеживать разные версии проекта.",
+      "title": "Совместная работа с проектом с помощью слияния Git",
+      "description": "Объедините ветку функции в master с коммитом слияния. Изучите двух родителей и проверьте, что новая строка присутствует в объединённом файле.",
       "meta": {
-        "title": "Объединить ветви и сотрудничать с Git",
-        "description": "Изучите, как объединить ветви и управлять совместными проектами с использованием мощной системы контроля версий Git.",
-        "keywords": "контроль версий, git-лаборатории, управление проектами, git, сотрудничество, git-плейгрунд, слияние"
+        "title": "Слияние веток и совместная работа в Git",
+        "description": "Объедините ветку функции в master с коммитом слияния. Проверьте двух родителей и убедитесь, что новая строка появилась в объединённом файле.",
+        "keywords": "контроль версий, Git, управление проектами, совместная работа, Git Playground, слияние веток"
       },
       "details": {
         "steps": [
           {
-            "title": "Объединить ветвь и создать коммит слияния",
+            "title": "Слияние ветки с созданием коммита слияния",
             "text": "ru/step1.md",
             "verify": [
               {
-                "name": "Проверить, что слияние прошло успешно",
+                "name": "Проверка слияния и файла README",
                 "file": "verify1-1.sh",
-                "hint": "Пожалуйста, убедитесь, что вы выполнили все необходимые действия.",
+                "hint": "Вернитесь в `master` и сохраните коммит слияния, родителями которого являются исходная вершина `master` и `feature-branch`. Оставьте новую строку в `README.md`.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -260,7 +261,8 @@
         ],
         "intro": {
           "text": "ru/intro.md",
-          "title": "Введение"
+          "title": "Введение",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ru/finish.md",
@@ -270,23 +272,23 @@
     },
     {
       "lang": "ko",
-      "title": "Git 병합을 활용한 협업 프로젝트 관리",
-      "description": "Git 은 개발자가 프로젝트에서 협업할 수 있도록 하는 강력한 버전 관리 시스템입니다. Git 의 주요 기능 중 하나는 브랜치를 병합하는 기능입니다. 병합을 통해 개발자는 한 브랜치의 변경 사항을 다른 브랜치에 결합하여 변경 사항을 관리하고 프로젝트의 다양한 버전을 추적하기가 더 쉬워집니다.",
+      "title": "Git 병합 커밋으로 브랜치 병합하기",
+      "description": "병합 커밋으로 기능 브랜치를 master에 병합하고 두 부모를 살펴본 뒤 병합 파일에 새 줄이 있는지 확인합니다.",
       "meta": {
-        "title": "Git 으로 브랜치 병합 및 협업하기",
-        "description": "강력한 Git 버전 관리 시스템을 사용하여 브랜치를 병합하고 협업 프로젝트를 관리하는 방법을 알아보세요.",
-        "keywords": "버전 관리, git 랩, 프로젝트 관리, git, 협업, git playground, 병합, git 브랜치 병합, git 협업"
+        "title": "Git으로 브랜치 병합하고 협업하기",
+        "description": "기능 브랜치를 master에 병합 커밋으로 통합하고 부모 커밋과 결과 파일을 확인합니다.",
+        "keywords": "버전 관리, git 실습, 프로젝트 관리, git, 협업, git 연습, 병합"
       },
       "details": {
         "steps": [
           {
-            "title": "브랜치 병합 및 병합 커밋 생성",
+            "title": "브랜치를 병합 커밋으로 병합하기",
             "text": "ko/step1.md",
             "verify": [
               {
-                "name": "병합 성공 여부 확인",
+                "name": "병합 및 README 확인",
                 "file": "verify1-1.sh",
-                "hint": "필수 작업을 완료했는지 확인하십시오.",
+                "hint": "master로 돌아가 원래 master 끝 커밋과 feature-branch를 부모로 갖는 병합 커밋을 유지하세요. README.md에 새 줄도 남기세요.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -295,7 +297,8 @@
         ],
         "intro": {
           "text": "ko/intro.md",
-          "title": "소개"
+          "title": "소개",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ko/finish.md",
@@ -305,23 +308,23 @@
     },
     {
       "lang": "pt",
-      "title": "Merge de Git e Gestão Colaborativa de Projetos",
-      "description": "Git é um poderoso sistema de controle de versão que permite aos desenvolvedores trabalhar colaborativamente em um projeto. Uma das principais funcionalidades do Git é a capacidade de fazer merge (fusão) de branches. O merge permite que os desenvolvedores combinem as alterações de uma branch em outra, facilitando o gerenciamento de alterações e o acompanhamento de diferentes versões de um projeto.",
+      "title": "Gerenciar projetos colaborativos com merge do Git",
+      "description": "Mescle uma ramificação de funcionalidade em master com um commit de merge. Inspecione os dois pais e confira se a nova linha está presente no arquivo mesclado.",
       "meta": {
-        "title": "Merge de Branches e Colabore com Git: Guia Completo",
-        "description": "Aprenda como fazer merge de branches e gerenciar projetos colaborativos usando o poderoso sistema de controle de versão Git. Dicas e melhores práticas para otimizar seu fluxo de trabalho.",
-        "keywords": "controle de versão, git, merge, fusão de branches, colaboração, gestão de projetos, git playground, tutorial git"
+        "title": "Mesclar ramificações e colaborar com Git",
+        "description": "Mescle uma ramificação de funcionalidade em master com um commit de merge. Inspecione os dois pais e confira se a nova linha está presente no arquivo resultante.",
+        "keywords": "controle de versão, laboratórios Git, gerenciamento de projetos, Git, colaboração, Git playground, merge"
       },
       "details": {
         "steps": [
           {
-            "title": "Fazer Merge de uma Branch e Criar um Commit de Merge",
+            "title": "Mesclar uma ramificação e criar um commit de merge",
             "text": "pt/step1.md",
             "verify": [
               {
-                "name": "Verificar se o merge foi bem-sucedido",
+                "name": "Verificar o merge e o README",
                 "file": "verify1-1.sh",
-                "hint": "Certifique-se de ter concluído as ações necessárias.",
+                "hint": "Volte para master e mantenha um commit de merge cujos pais sejam a ponta original de master e feature-branch. Mantenha a nova linha em README.md.",
                 "timeout": 0,
                 "showstderr": true
               }

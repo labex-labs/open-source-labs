@@ -1,46 +1,31 @@
-# トラックされていない変更を破棄する
+# 未追跡の変更を破棄する
 
-あなたは Git を使ってプロジェクトを行っており、作業ディレクトリにいくつかの変更を加えました。しかし、これらの変更が必要ないことに気づき、破棄したいと思います。現在のブランチのすべてのトラックされていない変更を破棄したいのです。
+このステップでは、Git が削除する予定の内容を正確に確認してから、未追跡ファイルを1つ削除します。
 
-この実験を完了するには、`https://github.com/labex-labs/git-playground` という名前の Git リポジトリを使用します。以下の手順に従ってください。
-
-1. リポジトリディレクトリに移動します。
-
-```shell
-cd git-playground
+```bash
+cd /home/labex/project/git-playground
+git status --short
+cat new-file.txt notes.txt
 ```
 
-2. 作業ディレクトリの状態を確認します。
+各パスの横にある2つの疑問符は、そのファイルが未追跡であることを示します。最初のファイルには `temporary` が含まれています。`keep this` と書かれた2つ目のファイルは残します。
 
-```shell
-git status
+## クリーンアップをプレビューする
+
+```bash
+git clean -n -- new-file.txt
 ```
 
-以下の出力が表示されるはずです。
+`Would remove new-file.txt` と表示されることを確認してください。それ以外の内容が表示されたら中止します。`-n` オプションは削除をプレビューするだけです。自分のプロジェクトで作業するときは、価値のある未追跡ファイルを先にバックアップしてください。Git に一度も保存されていないファイルは、Git から復元できません。
 
-```shell
-[object Object]
+## 練習用ファイルだけを削除する
+
+次のコマンドは、プレビューしたものと同じパスを指定して、用意済みのディレクトリ内でのみ実行してください。
+
+```bash
+git clean -f -- new-file.txt
+git status --short
+cat notes.txt
 ```
 
-3. 現在のブランチのすべてのトラックされていない変更を破棄します。
-
-```shell
-git clean -f -d
-```
-
-4. 再度、作業ディレクトリの状態を確認します。
-
-```shell
-git status
-```
-
-以下の出力が表示されるはずです。
-
-```shell
-On branch master
-Your branch is up to date with 'origin/master'.
-
-nothing to commit, working tree clean
-```
-
-`git clean -f -d` コマンドは、現在のブランチのすべてのトラックされていない変更を破棄しました。
+`-f` オプションは削除を許可します。`?? notes.txt` と `keep this` というテキストが残るはずです。`--` の後にパスを指定したため、操作対象が限定されています。対象を限定しないクリーンアップでは、ほかの未追跡ファイルも削除される可能性があります。
