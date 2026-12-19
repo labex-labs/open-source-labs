@@ -51,7 +51,7 @@ urlpatterns = [
 ]
 ```
 
-La fonction `~django.urls.include` permet de référencer d'autres configurations d'URL.每当 Django 遇到 `~django.urls.include` 时，它会截断到该点为止匹配的 URL 的任何部分，并将剩余的字符串发送到包含的 URLconf 进行进一步处理。
+La fonction `~django.urls.include` permet de faire référence à d’autres configurations d’URL. Lorsque Django rencontre `~django.urls.include`, il retire la partie de l’URL qui correspond au motif déjà reconnu et transmet le reste de la chaîne à la configuration d’URL (URLconf) incluse pour poursuivre le traitement.
 
 L'idée derrière `~django.urls.include` est de faciliter l'utilisation des URLs en les connectant facilement. Étant donné que les sondages sont dans leur propre configuration d'URL (`polls/urls.py`), ils peuvent être placés sous "/polls/", ou sous "/fun_polls/", ou sous "/content/polls/", ou n'importe quel autre chemin racine, et l'application fonctionnera toujours.
 

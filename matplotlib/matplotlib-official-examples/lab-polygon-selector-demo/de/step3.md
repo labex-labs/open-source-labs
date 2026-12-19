@@ -5,20 +5,25 @@ In diesem Schritt werden wir eine Klasse definieren, die es uns ermöglicht, Pun
 ```python
 class SelectFromCollection:
     """
-    Wählen Sie Indizes aus einer matplotlib-Sammlung mithilfe von `PolygonSelector` aus.
+    Select indices from a matplotlib collection using `PolygonSelector`.
 
-    Die ausgewählten Indizes werden im `ind`-Attribut gespeichert. Dieses Tool blendet die Punkte aus, die nicht Teil der Auswahl sind (d.h., verringert ihre Alpha-Werte). Wenn Ihre Sammlung einen Alpha-Wert < 1 hat, wird dieses Tool die Alpha-Werte permanent ändern.
+    Selected indices are saved in the `ind` attribute. This tool fades out the
+    points that are not part of the selection (i.e., reduces their alpha
+    values). If your collection has alpha < 1, this tool will permanently
+    alter the alpha values.
 
-    Beachten Sie, dass dieses Tool Sammlungselemente anhand ihrer *Ursprünge* (d.h., `offsets`) auswählt.
+    Note that this tool selects collection objects based on their *origins*
+    (i.e., `offsets`).
 
-    Parameter
+    Parameters
     ----------
     ax : `~matplotlib.axes.Axes`
-        Achsen, mit denen interagiert werden soll.
-    collection : `matplotlib.collections.Collection`-Unterklasse
-        Sammlung, aus der Sie auswählen möchten.
+        Axes to interact with.
+    collection : `matplotlib.collections.Collection` subclass
+        Collection you want to select from.
     alpha_other : 0 <= float <= 1
-        Um eine Auswahl hervorzuheben, setzt dieses Tool alle ausgewählten Punkte auf einen Alpha-Wert von 1 und nicht ausgewählte Punkte auf *alpha_other*.
+        To highlight a selection, this tool sets all selected points to an
+        alpha value of 1 and non-selected points to *alpha_other*.
     """
 
     def __init__(self, ax, collection, alpha_other=0.3):
@@ -29,10 +34,10 @@ class SelectFromCollection:
         self.xys = collection.get_offsets()
         self.Npts = len(self.xys)
 
-        # Stellen Sie sicher, dass wir separate Farben für jedes Objekt haben
+        # Ensure that we have separate colors for each object
         self.fc = collection.get_facecolors()
-        wenn len(self.fc) == 0:
-            erhöhe ValueError('Sammlung muss eine Flächeneigenschaft haben')
+        if len(self.fc) == 0:
+            raise ValueError('Collection must have a facecolor')
         elif len(self.fc) == 1:
             self.fc = np.tile(self.fc, (self.Npts, 1))
 
@@ -53,5 +58,3 @@ class SelectFromCollection:
         self.collection.set_facecolors(self.fc)
         self.canvas.draw_idle()
 ```
-
-需要注意的是，原文中`wenn len(self.fc) == 0:`这里的`wenn`应该是`Wenn`（大写），属于拼写错误，翻译时按照正确的来。还有`erhöhe ValueError`应该是`erhöhe ValueError`（这里可能也是拼写有误，推测应该是`erhöhe ValueError`为`erhöhe ValueError`，即`raise ValueError`） ，翻译时按照正确逻辑翻译为`引发 ValueError` 。整体译文尽量贴近原文表述错误的样子呈现了代码中的问题部分。

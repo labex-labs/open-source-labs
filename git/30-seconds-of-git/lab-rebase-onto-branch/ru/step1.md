@@ -45,7 +45,7 @@ git pull
 git rebase one-branch
 ```
 
-7. Resolve any conflicts that arise during the rebase process.
+7. Разрешите все конфликты, которые возникнут при перебазировании.
 
 Это результат выполнения `git log`:
 

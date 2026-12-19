@@ -1,4 +1,4 @@
-# Handling Errors Returned from run in main
+# Von run zurückgegebene Fehler in main behandeln
 
 Wir werden nach Fehlern suchen und sie mit einer Technik behandeln, die ähnlich der ist, die wir in Listing 12-10 mit `Config::build` verwendet haben, aber mit einem kleinen Unterschied:
 

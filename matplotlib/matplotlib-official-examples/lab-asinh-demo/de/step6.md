@@ -1,6 +1,6 @@
-# Vergleiche die Skalierungen "symlog" und "asinh" für 2D Cauchy-verteilte Zufallszahlen
+# „symlog“ und „asinh“ für zweidimensionale Cauchy-verteilte Zufallszahlen vergleichen
 
-Schließlich werden wir die Skalierungen "symlog" und "asinh" für 2D Cauchy-verteilte Zufallszahlen vergleichen. Wir werden denselben Graphen 两次 mals plotten, einmal mit "symlog" und einmal mit "asinh".
+Schließlich werden wir die Skalierungen "symlog" und "asinh" für 2D Cauchy-verteilte Zufallszahlen vergleichen. Wir werden denselben Graphen zweimal plotten, einmal mit "symlog" und einmal mit "asinh".
 
 ```python
 fig3 = plt.figure()
@@ -19,5 +19,3 @@ ax.set_xlim(-50, 50)
 ax.set_ylim(-50, 50)
 ax.grid()
 ```
-
-注：原文中“两次”表述有误，已按正确意思翻译。

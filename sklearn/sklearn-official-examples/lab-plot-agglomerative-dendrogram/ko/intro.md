@@ -1,6 +1,6 @@
 # 소개
 
-이 실습에서는 scipy 에서 제공하는 AgglomerativeClustering 과 dendrogram 메서드를 사용하여 계층적 군집화의 해당 데ンドログラム을 그리는 방법을 배웁니다.
+이 실습에서는 scipy 에서 제공하는 AgglomerativeClustering 과 dendrogram 메서드를 사용하여 계층적 군집화의 해당 덴드로그램을 그리는 방법을 배웁니다.
 
 ## VM 팁
 

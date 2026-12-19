@@ -1,4 +1,4 @@
-# Improving the Error Message
+# Verbesserung der Fehlermeldung
 
 In Listing 12-8 fügen wir in der `new`-Funktion eine Prüfung hinzu, die überprüft, ob der Slice lang genug ist, bevor wir auf Index 1 und Index 2 zugreifen. Wenn der Slice nicht lang genug ist, bricht das Programm ab und zeigt eine bessere Fehlermeldung an.
 
@@ -13,7 +13,7 @@ fn new(args: &[String]) -> Config {
     --snip--
 ```
 
-Listing 12-8: Adding a check for the number of arguments
+Listing 12-8 – Die Anzahl der Argumente prüfen
 
 Dieser Code ähnelt der `Guess::new`-Funktion, die wir in Listing 9-13 geschrieben haben, wo wir `panic!` aufgerufen haben, wenn der `value`-Argument außerhalb des Bereichs gültiger Werte lag. Anstatt hier auf einen Bereich von Werten zu prüfen, überprüfen wir, dass die Länge von `args` mindestens `3` ist, und der Rest der Funktion kann unter der Annahme arbeiten, dass diese Bedingung erfüllt ist. Wenn `args` weniger als drei Elemente hat, wird diese Bedingung `true` sein, und wir rufen die `panic!`-Makro auf, um das Programm sofort zu beenden.
 

@@ -1,4 +1,4 @@
-# Creating a Constructor for Config
+# Erstellen eines Konstruktors für die Konfiguration
 
 Bisher haben wir die Logik, die für die Analyse der Befehlszeilenargumente verantwortlich ist, aus `main` extrahiert und in die `parse_config`-Funktion gelegt. Dadurch konnten wir erkennen, dass die `query`- und `file_path`-Werte zusammenhängen, und diese Beziehung sollte in unserem Code vermittelt werden. Anschließend haben wir eine `Config`-Struktur hinzugefügt, um den zusammenhängenden Zweck von `query` und `file_path` zu benennen und um die Werte als Strukturfeldnamen zurückgeben zu können, wenn die `parse_config`-Funktion aufgerufen wird.
 
@@ -27,6 +27,6 @@ fn main() {
 }
 ```
 
-Listing 12-7: Changing `parse_config` into `Config::new`
+Listing 12-7 – `parse_config` in `Config::new` umwandeln
 
 Wir haben `main` aktualisiert, wo wir zuvor `parse_config` aufruften, um stattdessen `Config::new` aufzurufen \[1\]. Wir haben den Namen von `parse_config` in `new` geändert \[3\] und ihn innerhalb eines `impl`-Blocks verschoben \[2\], was die `new`-Funktion mit `Config` assoziiert. Versuchen Sie, diesen Code erneut zu kompilieren, um sicherzustellen, dass er funktioniert.

@@ -11,7 +11,7 @@
    cd git-playground
    ```
 
-2. Configure your github account in the environment:
+2. Настройте учётную запись GitHub в рабочем окружении.
 
    ```
    git config --global user.name "your-name"
@@ -30,4 +30,4 @@
 
 Вот результат выполнения команды `git log`:
 
-![git log command output](../assets/challenge-create-commit-step1-1.png)
+![Вывод команды git log](../assets/challenge-create-commit-step1-1.png)

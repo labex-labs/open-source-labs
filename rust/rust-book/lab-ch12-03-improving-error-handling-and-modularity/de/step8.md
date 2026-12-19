@@ -1,4 +1,4 @@
-# Returning a Result Instead of Calling panic!
+# Ein Result zurückgeben, statt panic! aufzurufen
 
 Stattdessen können wir einen `Result`-Wert zurückgeben, der in einem erfolgreichen Fall eine `Config`-Instanz enthalten wird und das Problem im Fehlerfall beschreiben wird. Wir werden auch den Funktionsnamen von `new` in `build` ändern, da viele Programmierer erwarten, dass `new`-Funktionen niemals fehlschlagen. Wenn `Config::build` mit `main` kommuniziert, können wir den `Result`-Typ verwenden, um anzuzeigen, dass ein Problem aufgetreten ist. Dann können wir `main` ändern, um eine `Err`-Variante in einen für unsere Benutzer praktikableren Fehler umzuwandeln, ohne den umgebenden Text über `thread'main'` und `RUST_BACKTRACE`, den ein Aufruf von `panic!` verursacht.
 
@@ -21,7 +21,7 @@ impl Config {
 }
 ```
 
-Listing 12-9: Returning a `Result` from `Config::build`
+Listing 12-9 – Ein `Result` aus `Config::build` zurückgeben
 
 Unsere `build`-Funktion gibt ein `Result` zurück, das in einem erfolgreichen Fall eine `Config`-Instanz und im Fehlerfall einen `&'static str` enthält. Unsere Fehlerwerte werden immer Stringliterale sein, die die `'static`-Lebensdauer haben.
 

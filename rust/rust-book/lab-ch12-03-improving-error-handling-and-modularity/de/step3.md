@@ -1,4 +1,4 @@
-# Extracting the Argument Parser
+# Extraktion des Argument-Parsers
 
 Wir extrahieren die Funktionalität zum Analysieren von Argumenten in eine Funktion, die `main` aufrufen wird, um die Vorbereitung für das Verschieben der Befehlszeilenanalyse-Logik in `src/lib.rs*` zu erleichtern. Listing 12-5 zeigt den neuen Anfang von `main`, der eine neue Funktion `parse_config` aufruft, die wir momentan in `src/main.rs*` definieren werden.
 
@@ -21,7 +21,7 @@ fn parse_config(args: &[String]) -> (&str, &str) {
 }
 ```
 
-Listing 12-5: Extracting a `parse_config` function from `main`
+Listing 12-5 – Die Funktion `parse_config` aus `main` extrahieren
 
 Wir sammeln immer noch die Befehlszeilenargumente in einem Vektor, aber anstatt die Argumentwerte an Index 1 der Variable `query` und die Argumentwerte an Index 2 der Variable `file_path` innerhalb der `main`-Funktion zuzuweisen, übergeben wir den gesamten Vektor an die `parse_config`-Funktion. Die `parse_config`-Funktion enthält dann die Logik, die bestimmt, welches Argument in welche Variable gehört, und gibt die Werte zurück an `main`. Wir erstellen die `query`- und `file_path`-Variablen immer noch in `main`, aber `main` hat keine Verantwortung mehr für die Bestimmung, wie die Befehlszeilenargumente und die Variablen korrespondieren.
 

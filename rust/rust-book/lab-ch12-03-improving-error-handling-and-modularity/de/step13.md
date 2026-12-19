@@ -1,4 +1,4 @@
-# Splitting Code into a Library Crate
+# Code in ein Bibliotheks-Crate auslagern
 
 Unser `minigrep`-Projekt sieht bisher gut aus! Jetzt werden wir die Datei `src/main.rs` aufteilen und einige Code in die Datei `src/lib.rs` verschieben. Auf diese Weise können wir den Code testen und eine `src/main.rs`-Datei mit weniger Verantwortungen haben.
 
@@ -35,7 +35,7 @@ pub fn run(config: Config) -> Result<(), Box<dyn Error>> {
 }
 ```
 
-Listing 12-13: Moving `Config` and `run` into `src/lib.rs`
+Listing 12-13 – `Config` und `run` nach `src/lib.rs` verschieben
 
 Wir haben liberal das `pub`-Schlüsselwort verwendet: auf `Config`, auf seine Felder und seine `build`-Methode und auf die `run`-Funktion. Wir haben jetzt einen Bibliothekskasten, der eine öffentliche API hat, die wir testen können!
 
@@ -57,7 +57,7 @@ fn main() {
 }
 ```
 
-Listing 12-14: Using the `minigrep` library crate in `src/main.rs`
+Listing 12-14 – Das Bibliotheks-Crate `minigrep` in `src/main.rs` verwenden
 
 Wir fügen eine `use minigrep::Config`-Zeile hinzu, um den `Config`-Typ aus dem Bibliothekskasten in den Gültigkeitsbereich des Binärkastens zu bringen, und wir präfixieren die `run`-Funktion mit unserem Kastennamen. Jetzt sollten alle Funktionalitäten verbunden sein und funktionieren. Führen Sie das Programm mit `cargo run` aus und stellen Sie sicher, dass alles korrekt funktioniert.
 

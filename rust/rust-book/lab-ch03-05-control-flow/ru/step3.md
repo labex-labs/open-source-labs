@@ -9,13 +9,13 @@ fn main() {
     let number = 6;
 
     if number % 4 == 0 {
-        println!("число делится на 4");
+        println!("number is divisible by 4");
     } else if number % 3 == 0 {
-        println!("число делится на 3");
+        println!("number is divisible by 3");
     } else if number % 2 == 0 {
-        println!("число делится на 2");
+        println!("number is divisible by 2");
     } else {
-        println!("число не делится на 4, 3 или 2");
+        println!("number is not divisible by 4, 3, or 2");
     }
 }
 ```
@@ -27,9 +27,9 @@ $ cargo run
    Compiling branches v0.1.0 (file:///projects/branches)
     Finished dev [unoptimized + debuginfo] target(s) in 0.31s
      Running `target/debug/branches`
-число делится на 3
+number is divisible by 3
 ```
 
-Когда эта программа выполняется, она依次检查每个`if`表达式，并执行第一个条件计算结果为`true`的主体。请注意，尽管 6 能被 2 整除，但我们看不到输出“число делится на 2”，也看不到`else`块中的“число не делится на 4, 3 или 2”文本。这是因为 Rust 只会执行第一个`true`条件的块，一旦找到一个，它甚至不会检查其余的条件。
+При выполнении программа по очереди проверяет условия выражений `if` и выполняет тело первого из них, для которого условие равно `true`. Хотя 6 делится на 2, в выводе нет строки «number is divisible by 2». Нет и текста «number is not divisible by 4, 3, or 2» из блока `else`. Rust выполняет только блок первого истинного условия (`true`). Как только оно найдено, остальные условия даже не проверяются.
 
-使用过多的`else if`表达式会使代码变得杂乱，因此如果您有多个这样的表达式，可能需要重构代码。第 6 章介绍了一种强大的 Rust 分支构造，称为`match`，适用于这些情况。
+Слишком много выражений `else if` затрудняют чтение кода. Если у вас несколько таких выражений, подумайте о рефакторинге. В главе 6 мы рассмотрим мощную конструкцию ветвления Rust, подходящую для подобных случаев, — `match`.

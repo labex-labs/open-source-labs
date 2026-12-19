@@ -1,6 +1,6 @@
-#计算模型
+# Modell bewerten
 
 ```python
-#计算模型精度
+# Evaluate the model accuracy
 accuracy = clf.score(X, y)
 ```

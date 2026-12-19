@@ -7,28 +7,26 @@ import matplotlib.pyplot as plt
 
 fig, ax = plt.subplots()
 
-# Datos originales
-ax.hist(perm_scores_iris, bins=20, densidad=True)
+# Original data
+ax.hist(perm_scores_iris, bins=20, density=True)
 ax.axvline(score_iris, ls="--", color="r")
-etiqueta_puntuación = f"Puntuación en datos originales:\n{score_iris:.2f}\n(p-valor: {pvalue_iris:.3f})"
-ax.text(0.7, 10, etiqueta_puntuación, tamaño_fuente=12)
-ax.set_xlabel("Puntuación de exactitud")
-_ = ax.set_ylabel("Densidad de probabilidad")
+score_label = f"Score on original\ndata: {score_iris:.2f}\n(p-value: {pvalue_iris:.3f})"
+ax.text(0.7, 10, score_label, fontsize=12)
+ax.set_xlabel("Accuracy score")
+_ = ax.set_ylabel("Probability density")
 
 plt.show()
 
 fig, ax = plt.subplots()
 
-# Datos aleatorios
-ax.hist(perm_scores_rand, bins=20, densidad=True)
+# Random data
+ax.hist(perm_scores_rand, bins=20, density=True)
 ax.set_xlim(0.13)
 ax.axvline(score_rand, ls="--", color="r")
-etiqueta_puntuación = f"Puntuación en datos originales:\n{score_rand:.2f}\n(p-valor: {pvalue_rand:.3f})"
-ax.text(0.14, 7.5, etiqueta_puntuación, tamaño_fuente=12)
-ax.set_xlabel("Puntuación de exactitud")
-ax.set_ylabel("Densidad de probabilidad")
+score_label = f"Score on original\ndata: {score_rand:.2f}\n(p-value: {pvalue_rand:.3f})"
+ax.text(0.14, 7.5, score_label, fontsize=12)
+ax.set_xlabel("Accuracy score")
+ax.set_ylabel("Probability density")
 
 plt.show()
 ```
-
-注：这里代码中的`densidad`是对`density`不太准确的翻译，实际使用中建议保留`density`英文原文；`tamaño_fuente`是对`fontsize`不太准确的翻译，实际使用中建议保留`fontsize`英文原文。

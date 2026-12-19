@@ -1,4 +1,4 @@
-# Returning Errors from the run Function
+# Fehler aus der Funktion run zurückgeben
 
 Mit der verbleibenden Programmlogik in die `run`-Funktion aufgeteilt, können wir die Fehlerbehandlung verbessern, wie wir es in Listing 12-9 mit `Config::build` getan haben. Anstatt das Programm zu einem Absturz zu bringen, indem wir `expect` aufrufen, wird die `run`-Funktion ein `Result<T, E>` zurückgeben, wenn etwas schief geht. Dies wird uns ermöglichen, die Logik um die Fehlerbehandlung weiter in `main` auf eine benutzerfreundliche Weise zusammenzufassen. Listing 12-12 zeigt die Änderungen, die wir am Signatur und am Körper von `run` vornehmen müssen.
 
@@ -18,7 +18,7 @@ Dateiname: `src/main.rs`
 }
 ```
 
-Listing 12-12: Changing the `run` function to return `Result`
+Listing 12-12 – `run` so ändern, dass die Funktion ein `Result` zurückgibt
 
 Wir haben hier drei bedeutende Änderungen vorgenommen. Erstens haben wir den Rückgabetyp der `run`-Funktion in `Result<(), Box<dyn Error>>` geändert \[2\]. Diese Funktion hat zuvor den Einheitstyp `()` zurückgegeben, und wir behalten diesen als den Wert bei, der im `Ok`-Fall zurückgegeben wird.
 

@@ -1,4 +1,4 @@
-# Fixing the Error Handling
+# Die Fehlerbehandlung korrigieren
 
 Jetzt werden wir uns um die Verbesserung unserer Fehlerbehandlung kümmern. Denken Sie daran, dass das Versuchen, auf die Werte im `args`-Vektor an Index 1 oder Index 2 zuzugreifen, dazu führen wird, dass das Programm abstürzt, wenn der Vektor weniger als drei Elemente enthält. Versuchen Sie, das Programm ohne Argumente auszuführen; es wird so aussehen:
 

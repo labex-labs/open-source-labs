@@ -1,6 +1,6 @@
-#计算管道的性能
+# Leistung der Pipeline bewerten
 
-在这一步中，我们将通过计算模型得分来评估管道的性能。
+In diesem Schritt bewerten wir die Leistung der Pipeline, indem wir den Modellscore berechnen.
 
 ```python
 print("model score: %.3f" % clf.score(X_test, y_test))

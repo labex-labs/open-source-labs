@@ -14,5 +14,3 @@ start = time.time()
 gbes.fit(X_train, y_train)
 time_gbes.append(time.time() - start)
 ```
-
-- 这里的“validation*fraction”和“n_estimators*”原文表述有误，推测应该是“validation_fraction”和“n_estimators”，翻译时按照正确的内容翻译了。

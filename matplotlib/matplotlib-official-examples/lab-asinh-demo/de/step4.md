@@ -1,6 +1,6 @@
-# Vergleiche das Verhalten von "symlog" und "asinh" auf einem Beispiel y=x-Graphen
+# „symlog“ und „asinh“ am Beispiel y = x vergleichen
 
-Wir werden das Verhalten von "symlog" und "asinh" auf einem Beispiel y=x-Graphen vergleichen. Wir werden denselben Graphen 两次 mals plotten, einmal mit "symlog" und einmal mit "asinh".
+Wir werden das Verhalten von "symlog" und "asinh" auf einem Beispiel y=x-Graphen vergleichen. Wir werden denselben Graphen zweimal plotten, einmal mit "symlog" und einmal mit "asinh".
 
 ```python
 fig1 = plt.figure()
@@ -16,5 +16,3 @@ ax1.set_yscale('asinh')
 ax1.grid()
 ax1.set_title('asinh')
 ```
-
-注：原文中“两次”表述有误，已按正确意思翻译。

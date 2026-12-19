@@ -1,6 +1,6 @@
-# Matching auf verschiedene Fehler
+# Abgleich von verschiedenen Fehlern
 
-Der Code in Listing 9-4 wird `panic!` auslösen, unabhängig davon, warum `File::open` fehlschlägt. Wir möchten jedoch unterschiedliche Aktionen für verschiedene Fehlgründe unternehmen. Wenn `File::open` fehlschlägt, weil die Datei nicht existiert, möchten wir die Datei erstellen und den Handle für die neue Datei zurückgeben. Wenn `File::open` aus irgendeinem anderen Grund fehlschlägt - beispielsweise, weil wir keine Berechtigung hatten, die Datei zu öffnen - möchten wir, dass der Code auf die gleiche Weise `panic!` auslöst, wie er es in Listing 9-4 tat.为此，我们添加了一个内部的 `match` 表达式，如清单 9-5 所示。
+Der Code in Listing 9-4 wird `panic!` auslösen, unabhängig davon, warum `File::open` fehlschlägt. Wir möchten jedoch unterschiedliche Aktionen für verschiedene Fehlgründe unternehmen. Wenn `File::open` fehlschlägt, weil die Datei nicht existiert, möchten wir die Datei erstellen und den Handle für die neue Datei zurückgeben. Wenn `File::open` aus irgendeinem anderen Grund fehlschlägt - beispielsweise, weil wir keine Berechtigung hatten, die Datei zu öffnen - möchten wir, dass der Code auf die gleiche Weise `panic!` auslöst, wie er es in Listing 9-4 tat. Dazu fügen wir einen inneren `match`-Ausdruck ein, wie Listing 9-5 zeigt.
 
 Dateiname: `src/main.rs`
 

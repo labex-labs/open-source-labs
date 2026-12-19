@@ -1,4 +1,4 @@
-# Extracting Logic from main
+# Extraktion der Logik aus main
 
 Jetzt, nachdem wir die Umgestaltung der Konfigurationsanalyse abgeschlossen haben, kehren wir zur Logik des Programms zurück. Wie wir in "Separation of Concerns for Binary Projects" erwähnt haben, extrahieren wir eine Funktion namens `run`, die alle Logik enthalten wird, die derzeit in der `main`-Funktion ist und die nicht mit der Einrichtung der Konfiguration oder der Fehlerbehandlung zusammenhängt. Wenn wir fertig sind, wird `main` prägnant und leicht durch Überprüfung zu verifizieren, und wir können Tests für alle anderen Logiken schreiben.
 
@@ -26,6 +26,6 @@ fn run(config: Config) {
 --snip--
 ```
 
-Listing 12-11: Extracting a `run` function containing the rest of the program logic
+Listing 12-11 – Den Rest der Programmlogik in die Funktion `run` auslagern
 
 Die `run`-Funktion enthält jetzt alle verbleibende Logik aus `main`, beginnend mit dem Lesen der Datei. Die `run`-Funktion nimmt die `Config`-Instanz als Argument entgegen.

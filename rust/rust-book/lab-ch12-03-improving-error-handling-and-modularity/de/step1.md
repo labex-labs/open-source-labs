@@ -1,4 +1,4 @@
-# Refactoring to Improve Modularity and Error Handling
+# Refactoring zur Verbesserung von Modularität und Fehlerbehandlung
 
 Um unser Programm zu verbessern, werden wir vier Probleme beheben, die mit der Struktur des Programms und der Art und Weise zusammenhängen, wie es potenzielle Fehler behandelt. Erstens führt unsere `main`-Funktion derzeit zwei Aufgaben aus: Sie analysiert Argumente und liest Dateien. Wenn sich unser Programm erweitert, wird die Anzahl der einzelnen Aufgaben, die die `main`-Funktion behandelt, zunehmen. Je mehr Verantwortungen eine Funktion übernimmt, desto schwieriger wird es, über sie nachzudenken, zu testen und zu ändern, ohne einen ihrer Teile zu zerstören. Es ist am besten, die Funktionalität zu trennen, sodass jede Funktion für eine Aufgabe verantwortlich ist.
 

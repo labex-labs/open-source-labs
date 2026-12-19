@@ -39,7 +39,7 @@ git checkout master
 git merge feature-branch-A
 ```
 
-6. Resolve any conflicts that may arise during the merge process.
+6. Разрешите все конфликты, которые могут возникнуть при слиянии.
 
 Это результат выполнения `git log`:
 
