@@ -1,4 +1,4 @@
-# Run the Application with a Production Server
+# Exécuter l'application avec un serveur de production
 
 Pour un environnement de production, vous devriez utiliser un serveur WSGI au lieu du serveur de développement intégré. Nous allons utiliser Waitress comme notre serveur WSGI.
 

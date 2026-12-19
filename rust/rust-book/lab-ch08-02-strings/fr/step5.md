@@ -1,4 +1,4 @@
-# Appending to a String with push_str and push
+# Ajout à une chaîne de caractères avec push_str et push
 
 Nous pouvons faire croître une `String` en utilisant la méthode `push_str` pour ajouter une tranche de chaîne de caractères, comme montré dans la Liste 8-15.
 

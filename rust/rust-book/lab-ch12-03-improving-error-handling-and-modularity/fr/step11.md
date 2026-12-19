@@ -1,4 +1,4 @@
-# Returning Errors from the run Function
+# Retourner des erreurs à partir de la fonction run
 
 Avec le reste de la logique du programme séparé dans la fonction `run`, nous pouvons améliorer la gestion des erreurs, comme nous l'avons fait avec `Config::build` dans le Listing 12-9. Au lieu de laisser le programme générer une panique en appelant `expect`, la fonction `run` renverra un `Result<T, E>` lorsqu'il y a un problème. Cela nous permettra de consolider davantage la logique autour de la gestion des erreurs dans `main` de manière conviviale pour l'utilisateur. Le Listing 12-12 montre les modifications que nous devons apporter à la signature et au corps de `run`.
 

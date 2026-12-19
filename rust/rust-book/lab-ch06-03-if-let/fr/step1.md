@@ -1,4 +1,4 @@
-# Concise Control Flow with if let
+# Flux de contrôle concis avec if let
 
 La syntaxe `if let` vous permet de combiner `if` et `let` d'une manière moins verbeuse pour traiter les valeurs qui correspondent à un motif tout en ignorant le reste. Considérez le programme de la Liste 6-6 qui effectue une correspondance sur une valeur `Option<u8>` dans la variable `config_max`, mais ne veut exécuter le code que si la valeur est la variante `Some`.
 

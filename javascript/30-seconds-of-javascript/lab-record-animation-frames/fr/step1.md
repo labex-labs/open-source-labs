@@ -1,4 +1,4 @@
-# Guide to Record Animation Frames
+# Enregistrer les trames d'animation
 
 Pour enregistrer les trames d'animation, suivez les étapes suivantes :
 

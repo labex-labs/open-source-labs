@@ -1,4 +1,4 @@
-# Implementing an Object-Oriented Design Pattern
+# Implémentation d'un patron de conception orienté objet
 
 Le _patron d'état_ est un patron de conception orienté objet. Le cœur du patron est que nous définissons un ensemble d'états qu'une valeur peut avoir en interne. Les états sont représentés par un ensemble d'_objets d'état_, et le comportement de la valeur change en fonction de son état. Nous allons travailler sur un exemple d'une structure de publication de blog qui a un champ pour stocker son état, qui sera un objet d'état de l'ensemble "brouillon", "en revue" ou "publié".
 

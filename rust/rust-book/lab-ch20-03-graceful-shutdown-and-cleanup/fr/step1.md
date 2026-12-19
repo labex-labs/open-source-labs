@@ -1,4 +1,4 @@
-# Graceful Shutdown and Cleanup
+# Arrêt propre et nettoyage
 
 Le code de la liste 20-20 répond aux requêtes de manière asynchrone en utilisant un pool de threads, comme prévu. Nous recevons quelques avertissements concernant les champs `workers`, `id` et `thread` que nous n'utilisons pas de manière directe, ce qui nous rappelle que nous ne nettoyons rien. Lorsque nous utilisons la méthode moins élégante du ctrl-C pour arrêter le thread principal, tous les autres threads sont également stoppés immédiatement, même s'ils sont en train de traiter une requête.
 

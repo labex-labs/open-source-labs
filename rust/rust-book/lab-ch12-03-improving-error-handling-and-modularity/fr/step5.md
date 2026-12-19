@@ -1,4 +1,4 @@
-# Creating a Constructor for Config
+# Création d'un constructeur pour la configuration
 
 Jusqu'à présent, nous avons extrait la logique responsable de l'analyse des arguments de ligne de commande de `main` et l'avons placée dans la fonction `parse_config`. Cela nous a aidé à voir que les valeurs `query` et `file_path` étaient liées, et cette relation devrait être exprimée dans notre code. Nous avons ensuite ajouté une structure `Config` pour nommer le but commun de `query` et `file_path` et pour pouvoir renvoyer les noms des valeurs comme noms de champs de structure à partir de la fonction `parse_config`.
 

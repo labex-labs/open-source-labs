@@ -1,4 +1,4 @@
-# String to Slug
+# Défi de conversion de chaîne de caractères en slug
 
 Écrivez une fonction `slugify(s)` qui prend une chaîne de caractères `s` en argument et renvoie un slug. La fonction doit effectuer les opérations suivantes :
 

@@ -1,4 +1,4 @@
-# Mapping Array to Object
+# Mapper un tableau en objet
 
 Pour mapper les valeurs d'un tableau vers un objet en utilisant une fonction, suivez ces étapes :
 

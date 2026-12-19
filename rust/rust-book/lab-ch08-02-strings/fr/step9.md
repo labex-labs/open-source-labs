@@ -1,4 +1,4 @@
-# Bytes and Scalar Values and Grapheme Clusters! Oh My!
+# Octets, valeurs scalaires et grappes de caractères! Oh mon dieu!
 
 Un autre point concernant UTF-8 est qu'il existe en fait trois façons pertinentes de considérer les chaînes de caractères du point de vue de Rust : en tant que bytes, en tant que valeurs scalaires et en tant que grappes de caractères (ce qui est le plus proche de ce que nous appellerions des _lettres_).
 

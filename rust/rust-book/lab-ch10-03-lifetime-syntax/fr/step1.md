@@ -1,4 +1,4 @@
-# Validating References with Lifetimes
+# Validation des références avec des durées de vie
 
 Les durées de vie sont un autre type de paramètres génériques que nous avons déjà utilisé. Au lieu de garantir qu'un type a le comportement que nous voulons, les durées de vie garantissent que les références sont valides aussi longtemps que nous en avons besoin.
 

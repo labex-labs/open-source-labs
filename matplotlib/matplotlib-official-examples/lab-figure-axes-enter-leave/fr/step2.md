@@ -1,4 +1,4 @@
-# Creating the Figure and Axes
+# Création de la figure et des axes
 
 Nous allons créer une figure avec deux sous-graphiques (axes) à l'aide de la fonction `subplots`. Nous allons également définir le titre de la figure.
 

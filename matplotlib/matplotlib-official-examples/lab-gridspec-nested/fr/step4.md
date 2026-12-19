@@ -1,4 +1,4 @@
-# Add Subplots to the Inner GridSpec
+# Ajouter des sous-graphiques au GridSpec interne
 
 Nous allons maintenant ajouter des sous-graphes au gridspec interne. Nous allons créer trois sous-graphes : `ax1`, `ax2` et `ax3`.
 

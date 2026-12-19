@@ -1,4 +1,4 @@
-# Extracting Logic from main
+# Extraction de la logique de main
 
 Maintenant que nous avons fini de refactoriser l'analyse de la configuration, passons à la logique du programme. Comme nous l'avons déclaré dans "Separation of Concerns for Binary Projects", nous allons extraire une fonction nommée `run` qui contiendra toute la logique actuellement dans la fonction `main` qui n'est pas impliquée dans la configuration ou la gestion des erreurs. Lorsque nous aurons fini, `main` sera concise et facile à vérifier par inspection, et nous pourrons écrire des tests pour toute l'autre logique.
 

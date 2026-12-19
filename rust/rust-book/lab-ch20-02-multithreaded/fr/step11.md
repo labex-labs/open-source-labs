@@ -25,7 +25,7 @@ impl ThreadPool {
 --snip--
 ```
 
-Listing 20-19: Creating a `Job` type alias for a `Box` that holds each closure and then sending the job down the channel
+Exemple 20-19 — Créer un alias de type `Job` pour une `Box` contenant chaque fermeture, puis envoyer la tâche dans le canal
 
 Après avoir créé une nouvelle instance de `Job` à l'aide de la closure que nous obtenons dans `execute` \[1\], nous envoyons cette tâche par l'extrémité d'envoi du canal \[2\]. Nous appelons `unwrap` sur `send` pour le cas où l'envoi échoue. Cela peut arriver si, par exemple, nous arrêtons tous nos threads d'exécution, ce qui signifie que l'extrémité de réception a cessé de recevoir de nouveaux messages. En ce moment, nous ne pouvons pas arrêter nos threads d'exécution : nos threads continuent d'exécuter tant que le pool existe. La raison pour laquelle nous utilisons `unwrap` est que nous savons que le cas d'échec ne se produira pas, mais le compilateur ne le sait pas.
 
@@ -58,7 +58,7 @@ impl Worker {
 }
 ```
 
-Listing 20-20: Receiving and executing the jobs in the `Worker` instance's thread
+Exemple 20-20 — Recevoir et exécuter les tâches dans le thread de l’instance de `Worker`
 
 Ici, nous appelons d'abord `lock` sur le `receiver` pour acquérir le verrou \[1\], puis nous appelons `unwrap` pour générer une panique en cas d'erreur \[2\]. L'acquisition d'un verrou peut échouer si le verrou est dans un état _empoisonné_, ce qui peut arriver si un autre thread a généré une panique tout en maintenant le verrou au lieu de le libérer. Dans cette situation, appeler `unwrap` pour que ce thread génère une panique est la bonne action à prendre. N'hésitez pas à changer cet `unwrap` en un `expect` avec un message d'erreur qui a du sens pour vous.
 
@@ -135,7 +135,7 @@ impl Worker {
 }
 ```
 
-Listing 20-21: An alternative implementation of `Worker::new` using `while let`
+Exemple 20-21 — Autre implémentation de `Worker::new` avec `while let`
 
 Ce code compile et s'exécute mais ne produit pas le comportement de threading souhaité : une requête lente fera toujours attendre les autres requêtes à être traitées. La raison est un peu subtile : la struct `Mutex` n'a pas de méthode publique `unlock` car la propriété du verrou est basée sur la durée de vie du `MutexGuard<T>` dans le `LockResult<MutexGuard<T>>` que la méthode `lock` renvoie. Au moment de la compilation, le vérificateur d'emprunt peut donc appliquer la règle selon laquelle une ressource protégée par un `Mutex` ne peut pas être accédée à moins que nous ne tenions le verrou. Cependant, cette implémentation peut également entraîner le verrou étant maintenu plus longtemps que prévu si nous ne sommes pas attentifs à la durée de vie du `MutexGuard<T>`.
 

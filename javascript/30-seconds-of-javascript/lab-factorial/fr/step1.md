@@ -1,4 +1,4 @@
-# Calculating the Factorial of a Number
+# Factorielle d'un nombre
 
 Pour calculer la factorielle d'un nombre, suivez ces étapes :
 

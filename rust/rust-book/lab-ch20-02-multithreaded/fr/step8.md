@@ -1,4 +1,4 @@
-# Creating Space to Store the Threads
+# Création d'un espace pour stocker les threads
 
 Maintenant que nous avons un moyen de savoir que nous avons un nombre valide de threads à stocker dans le pool, nous pouvons créer ces threads et les stocker dans la structure `ThreadPool` avant de renvoyer la structure. Mais comment "stockons-nous" un thread? Regardons à nouveau la signature de `thread::spawn` :
 

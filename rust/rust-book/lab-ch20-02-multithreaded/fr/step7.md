@@ -1,4 +1,4 @@
-# Validating the Number of Threads in new
+# Vérification du nombre de threads dans new
 
 Nous ne faisons rien avec les paramètres de `new` et `execute`. Implémentons le corps de ces fonctions avec le comportement que nous voulons. Pour commencer, pensons à `new`. Plus tôt, nous avons choisi un type non signé pour le paramètre `size` car un pool avec un nombre négatif de threads n'a pas de sens. Cependant, un pool avec zéro threads n'a pas de sens non plus, et pourtant zéro est un `usize` parfaitement valide. Nous allons ajouter du code pour vérifier que `size` est supérieur à zéro avant de renvoyer une instance de `ThreadPool` et faire planter le programme s'il reçoit un zéro en utilisant le macro `assert!`, comme montré dans le Listing 20-13.
 

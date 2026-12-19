@@ -1,4 +1,4 @@
-# Configure the Secret Key
+# Configurer la clé secrète
 
 Dans un environnement de production, vous devriez changer la clé secrète en une valeur aléatoire. Pour générer une clé secrète aléatoire, exécutez la commande suivante :
 

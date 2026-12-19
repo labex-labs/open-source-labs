@@ -1,4 +1,4 @@
-# Recoverable Errors with Result
+# Gérer les erreurs réparables avec Result
 
 La plupart des erreurs ne sont pas assez graves pour nécessiter l'arrêt total du programme. Parfois, lorsqu'une fonction échoue, c'est pour une raison que vous pouvez facilement interpréter et répondre. Par exemple, si vous essayez d'ouvrir un fichier et que cette opération échoue parce que le fichier n'existe pas, vous pouvez vouloir créer le fichier au lieu de terminer le processus.
 

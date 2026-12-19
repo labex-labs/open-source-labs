@@ -1,4 +1,4 @@
-# Create the Inner GridSpec
+# Créer le GridSpec interne
 
 Maintenant, nous allons créer le gridspec interne. Nous utiliserons la méthode `GridSpecFromSubplotSpec` pour créer un gridspec 3 x 3 qui sera un sous-graphe du gridspec externe.
 

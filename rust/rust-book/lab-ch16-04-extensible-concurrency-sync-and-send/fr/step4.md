@@ -1,4 +1,4 @@
-# Implementing Send and Sync Manually Is Unsafe
+# Mettre en œuvre Send et Sync manuellement est dangereux
 
 Étant donné que les types composés des traits `Send` et `Sync` sont automatiquement également `Send` et `Sync`, nous n'avons pas besoin d'implémenter manuellement ces traits. En tant que traits marqueurs, ils n'ont même pas de méthodes à implémenter. Ils sont simplement utiles pour imposer des invariants liés à la concurrence.
 

@@ -1,4 +1,4 @@
-# Shortcuts for Panic on Error: unwrap and expect
+# Raccourcis pour générer une panique en cas d'erreur : unwrap et expect
 
 Utiliser `match` fonctionne assez bien, mais cela peut être un peu verbeux et ne communique pas toujours bien l'intention. Le type `Result<T, E>` a de nombreuses méthodes d'aide définies dessus pour effectuer diverses tâches plus spécifiques. La méthode `unwrap` est une méthode raccourcie implémentée de la même manière que l'expression `match` que nous avons écrite dans la liste 9-4. Si la valeur `Result` est la variante `Ok`, `unwrap` renverra la valeur à l'intérieur de `Ok`. Si le `Result` est la variante `Err`, `unwrap` appellera la macro `panic!` pour nous. Voici un exemple d'utilisation de `unwrap` :
 

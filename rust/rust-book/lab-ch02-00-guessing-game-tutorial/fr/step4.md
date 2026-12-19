@@ -1,4 +1,4 @@
-# Storing Values with Variables
+# Stockage de valeurs avec des variables
 
 Ensuite, nous allons créer une _variable_ pour stocker l'entrée de l'utilisateur, comme ceci :
 

@@ -1,4 +1,4 @@
-# Using Trait Objects That Allow for Values of Different Types
+# Utilisation d'objets de trait autorisant des valeurs de différents types
 
 Dans le chapitre 8, nous avons mentionné qu'une limitation des vecteurs est qu'ils ne peuvent stocker que des éléments d'un seul type. Nous avons créé un contournement dans la liste 8-9 où nous avons défini une énumération `SpreadsheetCell` qui avait des variantes pour stocker des entiers, des flottants et du texte. Cela signifie que nous pouvions stocker différents types de données dans chaque cellule et toujours avoir un vecteur représentant une ligne de cellules. C'est une solution parfaitement valable lorsque nos éléments interchangeables sont un ensemble fixe de types que nous connaissons au moment de la compilation de notre code.
 

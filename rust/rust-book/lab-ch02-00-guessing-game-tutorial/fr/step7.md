@@ -1,4 +1,4 @@
-# Printing Values with println! Placeholders
+# Afficher des valeurs avec les marqueurs de formatage de println!
 
 En dehors de la accolade fermante, il ne reste plus qu'une seule ligne à discuter dans le code jusqu'à présent :
 

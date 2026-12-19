@@ -1,4 +1,4 @@
-# Sending Requests to Threads via Channels
+# Envoi de requêtes à des threads via des canaux
 
 Le prochain problème que nous allons résoudre est que les closures données à `thread::spawn` ne font absolument rien. Actuellement, nous obtenons la closure que nous voulons exécuter dans la méthode `execute`. Mais nous devons donner à `thread::spawn` une closure à exécuter lorsque nous créons chaque `Worker` lors de la création du `ThreadPool`.
 
@@ -45,7 +45,7 @@ impl ThreadPool {
 }
 ```
 
-Listing 20-16: Modifying `ThreadPool` to store the sender of a channel that transmits `Job` instances
+Exemple 20-16 — Modifier `ThreadPool` pour stocker l’émetteur d’un canal qui transmet des instances de `Job`
 
 Dans `ThreadPool::new`, nous créons notre nouveau canal \[1\] et le pool garde le sender \[2\]. Cela compilera avec succès.
 
@@ -85,7 +85,7 @@ impl Worker {
 }
 ```
 
-Listing 20-17: Passing the receiver to each `Worker`
+Exemple 20-17 — Transmettre le récepteur à chaque `Worker`
 
 Nous avons apporté quelques modifications petites et simples : nous passons le receiver à `Worker::new` \[1\], puis nous l'utilisons à l'intérieur de la closure \[2\].
 
@@ -156,7 +156,7 @@ impl Worker {
 }
 ```
 
-Listing 20-18: Sharing the receiver among the `Worker` instances using `Arc` and `Mutex`
+Exemple 20-18 — Partager le récepteur entre les instances de `Worker` avec `Arc` et `Mutex`
 
 Dans `ThreadPool::new`, nous mettons le receiver dans un `Arc` et un `Mutex` \[1\]. Pour chaque nouveau `Worker`, nous clonons l'`Arc` pour augmenter le compte de référence de sorte que les instances de `Worker` puissent partager la propriété du receiver \[2\].
 

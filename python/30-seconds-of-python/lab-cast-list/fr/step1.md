@@ -1,4 +1,4 @@
-# Cast to List
+# Défi de conversion en liste
 
 Écrivez une fonction `cast_list(val)` qui prend une valeur en argument et la renvoie sous forme de liste. Si la valeur est déjà une liste, renvoyez-la telle quelle. Si la valeur n'est pas une liste mais est itérable, renvoyez-la sous forme de liste. Si la valeur n'est pas itérable, renvoyez-la sous forme d'une liste à un seul élément.
 

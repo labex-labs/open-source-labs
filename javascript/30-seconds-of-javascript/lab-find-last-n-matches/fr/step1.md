@@ -1,4 +1,4 @@
-# Instructions to find Last N Matches
+# Trouver les n dernières correspondances
 
 Pour trouver les derniers `n` éléments qui correspondent à une certaine condition, suivez ces étapes :
 

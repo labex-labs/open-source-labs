@@ -1,4 +1,4 @@
-# Following the Pointer to the Value
+# Suivre le pointeur jusqu'à la valeur
 
 Une référence normale est un type de pointeur, et une manière de concevoir un pointeur est comme une flèche vers une valeur stockée ailleurs. Dans la Liste 15-6, nous créons une référence à une valeur `i32` puis utilisons l'opérateur de déréférence pour suivre la référence jusqu'à la valeur.
 

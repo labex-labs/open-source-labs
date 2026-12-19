@@ -1,4 +1,4 @@
-# JavaScript Function to Capitalize First Letter of a String
+# Mettre en majuscule une chaîne de caractères
 
 Pour mettre en majuscule la première lettre d'une chaîne de caractères en JavaScript, utilisez la fonction suivante :
 

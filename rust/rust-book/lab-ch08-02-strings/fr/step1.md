@@ -1,4 +1,4 @@
-# Storing UTF-8 Encoded Text with Strings
+# Stockage de texte encodé en UTF-8 avec des chaînes de caractères
 
 Nous avons parlé des chaînes de caractères au chapitre 4, mais nous allons maintenant les examiner plus en détail. Les nouveaux Rustaceans se retrouvent souvent bloqués sur les chaînes de caractères pour une combinaison de trois raisons : la tendance de Rust à exposer les erreurs possibles, les chaînes de caractères étant une structure de données plus complexe que ce que beaucoup de programmeurs pensent, et l'UTF-8. Ces facteurs se combinent de manière qui peut sembler difficile lorsqu'on vient d'autres langages de programmation.
 

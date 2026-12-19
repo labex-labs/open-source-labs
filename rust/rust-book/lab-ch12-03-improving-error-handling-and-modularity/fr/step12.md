@@ -1,4 +1,4 @@
-# Handling Errors Returned from run in main
+# Gérer les erreurs renvoyées par run dans main
 
 Nous vérifierons les erreurs et les gérerons en utilisant une technique similaire à celle que nous avons utilisée avec `Config::build` dans le Listing 12-10, mais avec une légère différence :
 

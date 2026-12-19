@@ -1,4 +1,4 @@
-# The Static Lifetime
+# La durée de vie statique
 
 Une durée de vie spéciale que nous devons discuter est `'static`, qui indique que la référence affectée _peut_ exister pendant toute la durée du programme. Tous les littéraux de chaîne de caractères ont la durée de vie `'static`, que nous pouvons annoter comme suit :
 

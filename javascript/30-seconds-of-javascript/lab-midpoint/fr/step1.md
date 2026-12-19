@@ -1,4 +1,4 @@
-# Instructions for calculating the midpoint between two pairs of (x,y) points:
+# Point milieu
 
 Pour calculer le point milieu entre deux paires de points (x,y), suivez ces étapes :
 

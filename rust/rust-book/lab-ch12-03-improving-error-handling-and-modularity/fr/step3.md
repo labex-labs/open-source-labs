@@ -1,4 +1,4 @@
-# Extracting the Argument Parser
+# Extraction de l'analyseur d'arguments
 
 Nous allons extraire la fonctionnalité d'analyse des arguments dans une fonction que `main` appellera pour préparer le déplacement de la logique d'analyse des arguments de ligne de commande vers `src/lib.rs`. Le Listing 12-5 montre le nouveau début de `main` qui appelle une nouvelle fonction `parse_config`, que nous définirons pour le moment dans `src/main.rs`.
 

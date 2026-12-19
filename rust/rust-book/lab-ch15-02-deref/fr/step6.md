@@ -1,4 +1,4 @@
-# Implicit Deref Coercions with Functions and Methods
+# Coercitions implicites de Deref avec des fonctions et des méthodes
 
 La _deref coercion_ convertit une référence à un type qui implémente le trait `Deref` en une référence à un autre type. Par exemple, la deref coercion peut convertir `&String` en `&str` car `String` implémente le trait `Deref` de manière à renvoyer `&str`. La deref coercion est une commodité que Rust applique aux arguments de fonctions et de méthodes, et ne fonctionne que sur les types qui implémentent le trait `Deref`. Elle se produit automatiquement lorsque nous passons une référence à une valeur d'un type particulier en tant qu'argument à une fonction ou à une méthode qui ne correspond pas au type de paramètre dans la définition de la fonction ou de la méthode. Une séquence d'appels à la méthode `deref` convertit le type que nous avons fourni en le type requis par le paramètre.
 

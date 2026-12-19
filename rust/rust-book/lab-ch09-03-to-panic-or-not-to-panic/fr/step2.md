@@ -1,4 +1,4 @@
-# Examples, Prototype Code, and Tests
+# Exemples, code de prototype et tests
 
 Lorsque vous écrivez un exemple pour illustrer un concept, inclure également du code de gestion robuste des erreurs peut rendre l'exemple moins clair. Dans les exemples, il est compris qu'un appel à une méthode comme `unwrap` qui peut provoquer une panique est destiné à être un emplacement réservé pour la manière dont vous voudriez que votre application gère les erreurs, ce qui peut différer selon ce que le reste de votre code fait.
 

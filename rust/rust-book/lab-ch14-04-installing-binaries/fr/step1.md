@@ -1,4 +1,4 @@
-# Installing Binaries with cargo install
+# Installer des binaires avec cargo install
 
 La commande `cargo install` vous permet d'installer et d'utiliser localement des crânes binaires. Cela n'est pas destiné à remplacer les paquets système ; il s'agit d'un moyen pratique pour les développeurs Rust d'installer des outils que d'autres ont partagés sur *https://crates.io*. Notez que vous ne pouvez installer que des packages qui ont des cibles binaires. Une _cible binaire_ est le programme exécutable qui est créé si le crâne a un fichier `src/main.rs` ou un autre fichier spécifié comme binaire, contrairement à une cible de bibliothèque qui n'est pas exécutable par elle-même mais est appropriée pour être incluse dans d'autres programmes. En général, les crânes ont des informations dans le fichier _README_ sur le fait qu'un crâne est une bibliothèque, a une cible binaire ou les deux.
 

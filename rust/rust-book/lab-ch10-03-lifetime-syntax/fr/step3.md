@@ -1,4 +1,4 @@
-# The Borrow Checker
+# Le vérificateur d'emprunt
 
 Le compilateur Rust a un _vérificateur d'emprunt_ qui compare les portées pour déterminer si tous les emprunts sont valides. La Liste 10-17 montre le même code que la Liste 10-16 mais avec des annotations montrant les durées de vie des variables.
 

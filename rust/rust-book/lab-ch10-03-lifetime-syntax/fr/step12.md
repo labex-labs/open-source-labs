@@ -1,4 +1,4 @@
-# Generic Type Parameters, Trait Bounds, and Lifetimes Together
+# Paramètres de type génériques, contraintes de trait et durées de vie ensemble
 
 Jetons un coup d'œil rapide à la syntaxe de spécification des paramètres de type générique, des contraintes de trait et des durées de vie dans une seule fonction!
 

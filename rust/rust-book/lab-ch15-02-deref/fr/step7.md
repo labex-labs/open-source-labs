@@ -1,4 +1,4 @@
-# How Deref Coercion Interacts with Mutability
+# Comment la coercition de Deref interagit avec la mutabilité
 
 De la même manière que vous utilisez le trait `Deref` pour surcharger l'opérateur `*` sur les références immuables, vous pouvez utiliser le trait `DerefMut` pour surcharger l'opérateur `*` sur les références mutables.
 

@@ -1,4 +1,4 @@
-# Creating a New String
+# Création d'une nouvelle chaîne de caractères
 
 De nombreuses opérations disponibles avec `Vec<T>` sont également disponibles avec `String` car `String` est en fait implémentée comme un wrapper autour d'un vecteur d'octets avec quelques garanties supplémentaires, restrictions et capacités. Un exemple d'une fonction qui fonctionne de la même manière avec `Vec<T>` et `String` est la fonction `new` pour créer une instance, comme montré dans la Liste 8-11.
 

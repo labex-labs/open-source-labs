@@ -1,4 +1,4 @@
-# Testing the First Part
+# Tester la première partie
 
 Testons la première partie du jeu de devinette. Exécutez-le en utilisant `cargo run` :
 

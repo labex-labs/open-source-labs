@@ -1,4 +1,4 @@
-# Concatenation with the + Operator or the format! Macro
+# Concaténation avec l'opérateur + ou la macro format!
 
 Souvent, vous voudrez combiner deux chaînes de caractères existantes. Une manière de le faire est d'utiliser l'opérateur `+`, comme montré dans la Liste 8-18.
 

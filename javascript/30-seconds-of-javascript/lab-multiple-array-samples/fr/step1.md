@@ -1,4 +1,4 @@
-# Code Practice: Getting Random Elements from an Array
+# N Éléments Aléatoires dans un Tableau
 
 Pour pratiquer la programmation, ouvrez le Terminal/SSH et tapez `node`. Le code suivant utilise l'algorithme de Fisher-Yates pour mélanger un tableau et récupérer `n` éléments aléatoires et uniques à des clés uniques dans le tableau, jusqu'à la taille du tableau.
 

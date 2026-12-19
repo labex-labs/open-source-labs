@@ -1,4 +1,4 @@
-# Using Nested Paths to Clean Up Large use Lists
+# Utilisation de chemins imbriqués pour nettoyer de longs listes use
 
 Si nous utilisons plusieurs éléments définis dans la même crate ou le même module, énumérer chaque élément sur une ligne distincte peut prendre beaucoup d'espace vertical dans nos fichiers. Par exemple, ces deux instructions `use` que nous avions dans le jeu de devinette de la Liste 2-4 amènent des éléments de `std` dans la portée :
 

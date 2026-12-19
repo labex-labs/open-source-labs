@@ -1,4 +1,4 @@
-# Starting Relative Paths with super
+# Commencer des chemins relatifs avec super
 
 Nous pouvons construire des chemins relatifs qui commencent dans le module parent, plutôt que dans le module actuel ou la racine du crate, en utilisant `super` au début du chemin. C'est comme commencer un chemin de système de fichiers avec la syntaxe `..`. Utiliser `super` nous permet de faire référence à un élément que nous savons se trouver dans le module parent, ce qui peut faciliter le réarrangement de l'arborescence de modules lorsque le module est étroitement lié au parent, mais que le parent pourrait être déplacé ailleurs dans l'arborescence de modules un jour.
 

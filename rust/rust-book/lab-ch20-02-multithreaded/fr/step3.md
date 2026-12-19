@@ -1,4 +1,4 @@
-# Improving Throughput with a Thread Pool
+# Améliorer le débit avec un pool de threads
 
 Un _thread pool_ est un groupe de threads lancés qui sont en attente et prêts à traiter une tâche. Lorsque le programme reçoit une nouvelle tâche, il attribue l'une des threads du pool à la tâche, et ce thread traitera la tâche. Les autres threads du pool sont disponibles pour traiter toute autre tâche qui arrive tandis que le premier thread est en train de traiter. Lorsque le premier thread a fini de traiter sa tâche, il est renvoyé dans le pool de threads inactifs, prêt à traiter une nouvelle tâche. Un thread pool vous permet de traiter les connexions de manière concurrente, augmentant le débit de votre serveur.
 

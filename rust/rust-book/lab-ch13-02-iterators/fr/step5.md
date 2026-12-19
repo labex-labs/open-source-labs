@@ -1,4 +1,4 @@
-# Using Closures That Capture Their Environment
+# Utilisation de closures qui capturent leur environnement
 
 Plusieurs adapteurs d'itérateur prennent des closures en arguments, et généralement les closures que nous spécifierons en tant qu'arguments pour les adapteurs d'itérateur seront des closures qui capturent leur environnement.
 

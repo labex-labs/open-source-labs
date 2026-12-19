@@ -1,4 +1,4 @@
-# Optimize the Local Repository
+# Optimiser le référentiel local
 
 Au fil du temps, votre référentiel Git peut se brouiller avec des anciennes versions de fichiers et d'autres données inutiles. Cela peut ralentir Git et rendre plus difficile de travailler avec votre référentiel. Pour optimiser votre référentiel local, vous devez supprimer ces données inutiles. Cela peut être fait en utilisant la commande `git gc`.
 

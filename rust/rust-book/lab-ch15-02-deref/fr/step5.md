@@ -1,4 +1,4 @@
-# Implementing the Deref Trait
+# Implémenter le trait Deref
 
 Comme discuté dans "Implementing a Trait on a Type", pour implémenter un trait, nous devons fournir des implémentations pour les méthodes requises du trait. Le trait `Deref`, fourni par la bibliothèque standard, nous oblige à implémenter une méthode nommée `deref` qui emprunte `self` et renvoie une référence à la donnée interne. La Liste 15-10 contient une implémentation de `Deref` à ajouter à la définition de `MyBox``<T>`.
 

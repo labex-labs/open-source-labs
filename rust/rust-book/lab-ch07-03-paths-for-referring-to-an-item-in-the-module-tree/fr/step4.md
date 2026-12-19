@@ -1,4 +1,4 @@
-# Making Structs and Enums Public
+# Rendre les structs et les enum publics
 
 Nous pouvons également utiliser `pub` pour désigner des structs et des enums comme publics, mais il y a quelques détails supplémentaires concernant l'utilisation de `pub` avec des structs et des enums. Si nous utilisons `pub` avant la définition d'un struct, nous rendons le struct public, mais les champs du struct resteront privés. Nous pouvons rendre chacun des champs publics ou non au cas par cas. Dans la Liste 7-9, nous avons défini un struct public `back_of_house::Breakfast` avec un champ public `toast` mais un champ privé `seasonal_fruit`. Cela modélise le cas dans un restaurant où le client peut choisir le type de pain qui accompagne un repas, mais le chef décide de quel fruit accompagner le repas en fonction de ce qui est de saison et en stock. Les fruits disponibles changent rapidement, donc les clients ne peuvent pas choisir le fruit ou même voir lequel fruit ils vont recevoir.
 

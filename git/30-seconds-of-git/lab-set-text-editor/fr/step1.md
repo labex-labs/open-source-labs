@@ -1,4 +1,4 @@
-# Configure the git text editor
+# Configurer l'éditeur de texte Git
 
 Pour ce laboratoire, utilisons le référentiel de `https://github.com/labex-labs/git-playground`. Vous voulez configurer l'éditeur de texte utilisé par Git pour votre éditeur préféré.
 

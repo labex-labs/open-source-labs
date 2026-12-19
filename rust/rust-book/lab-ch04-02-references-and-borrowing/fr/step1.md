@@ -1,4 +1,4 @@
-# References and Borrowing
+# Références et Emprunt
 
 Le problème avec le code de tuple dans la liste 4-5 est que nous devons renvoyer la `String` à la fonction appelante afin que nous puissions toujours utiliser la `String` après l'appel à `calculate_length`, car la `String` a été déplacée dans `calculate_length`. Au lieu de cela, nous pouvons fournir une référence à la valeur `String`. Une _référence_ est comme un pointeur dans le sens où c'est une adresse que nous pouvons suivre pour accéder aux données stockées à cette adresse ; ces données sont possédées par une autre variable. Contrairement à un pointeur, une référence est garantie pour pointer vers une valeur valide d'un type particulier pour la durée de vie de cette référence.
 

@@ -1,4 +1,4 @@
-# Where the? Operator Can Be Used
+# Où utiliser l’opérateur ?
 
 L'opérateur `?` ne peut être utilisé que dans des fonctions dont le type de retour est compatible avec la valeur sur laquelle l'opérateur `?` est utilisé. C'est parce que l'opérateur `?` est défini pour effectuer un retour anticipé d'une valeur hors de la fonction, de la même manière que l'expression `match` que nous avons définie dans la liste 9-6. Dans la liste 9-6, le `match` utilisait une valeur `Result`, et le bras de retour anticipé renvoyait une valeur `Err(e)`. Le type de retour de la fonction doit être un `Result` pour être compatible avec ce `return`.
 

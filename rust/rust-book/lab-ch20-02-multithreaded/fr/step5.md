@@ -1,4 +1,4 @@
-# Creating a Finite Number of Threads
+# Créer un nombre fini de threads
 
 Nous voulons que notre thread pool fonctionne de manière similaire et familière, de sorte que passer des threads à un thread pool ne nécessite pas de grandes modifications dans le code utilisant notre API. Le Listing 20-12 montre l'interface hypothétique d'une structure `ThreadPool` que nous souhaitons utiliser au lieu de `thread::spawn`.
 

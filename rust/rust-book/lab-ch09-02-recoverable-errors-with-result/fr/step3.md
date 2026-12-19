@@ -1,4 +1,4 @@
-# Alternatives to Using match with Result\<T, E\>
+# Alternatives à l'utilisation de match avec Result<T, E>
 
 C'est beaucoup de `match`! L'expression `match` est très utile mais également très primitive. Au chapitre 13, vous apprendrez à propos des closures, qui sont utilisées avec de nombreuses des méthodes définies sur `Result<T, E>`. Ces méthodes peuvent être plus concises que l'utilisation de `match` lorsqu'il s'agit de gérer des valeurs `Result<T, E>` dans votre code.
 

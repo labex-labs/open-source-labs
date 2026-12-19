@@ -1,4 +1,4 @@
-# Reorder Function Arguments with Flip
+# Inverser les arguments de fonction
 
 Pour inverser l'ordre des arguments d'une fonction, utilisez la fonction `flip`. Cette fonction prend une fonction en argument et renvoie une nouvelle fonction qui inverse le premier et le dernier argument.
 

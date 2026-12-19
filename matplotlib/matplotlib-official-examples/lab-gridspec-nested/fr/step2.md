@@ -1,4 +1,4 @@
-# Create the Figure and Outer GridSpec
+# Créer la figure et le GridSpec externe
 
 L'étape suivante est de créer une figure et un gridspec externe. Dans cet exemple, nous allons créer un gridspec 1 x 2.
 

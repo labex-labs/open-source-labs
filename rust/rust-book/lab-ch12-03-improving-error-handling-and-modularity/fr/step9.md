@@ -1,4 +1,4 @@
-# Calling Config::build and Handling Errors
+# Appel de Config::build et gestion des erreurs
 
 Pour gérer le cas d'erreur et afficher un message convivial pour l'utilisateur, nous devons mettre à jour `main` pour gérer le `Result` renvoyé par `Config::build`, comme montré dans le Listing 12-10. Nous prendrons également la responsabilité de quitter l'outil de ligne de commande avec un code d'erreur non nul, loin de `panic!`, et nous le mettrons en œuvre manuellement. Un statut de sortie non nul est une convention pour signaler au processus qui a appelé notre programme que le programme est sorti avec un état d'erreur.
 

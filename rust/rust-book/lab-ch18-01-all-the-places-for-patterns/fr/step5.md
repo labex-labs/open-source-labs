@@ -1,4 +1,4 @@
-# for Loops
+# Boucles for
 
 Dans une boucle `for`, la valeur qui suit directement le mot-clé `for` est un motif. Par exemple, dans `for x in y`, le `x` est le motif. Le listing 18-3 montre comment utiliser un motif dans une boucle `for` pour _déstructurer_, c'est-à-dire séparer, un tuple en tant que partie de la boucle `for`.
 
@@ -12,7 +12,7 @@ for (index, value) in v.iter().enumerate() {
 }
 ```
 
-Listing 18-3: Using a pattern in a `for` loop to destructure a tuple
+Exemple 18-3 — Déstructurer un tuple avec un motif dans une boucle `for`
 
 Le code du listing 18-3 imprimera ce qui suit :
 

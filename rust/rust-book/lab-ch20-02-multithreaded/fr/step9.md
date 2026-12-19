@@ -1,4 +1,4 @@
-# Sending Code from the ThreadPool to a Thread
+# Envoi de code du ThreadPool à un thread
 
 Nous avons laissé un commentaire dans la boucle `for` du Listing 20-14 concernant la création de threads. Ici, nous allons voir comment nous créons réellement des threads. La bibliothèque standard fournit `thread::spawn` comme moyen de créer des threads, et `thread::spawn` attend de recevoir du code que le thread devrait exécuter dès qu'il est créé. Cependant, dans notre cas, nous voulons créer les threads et les faire _attendre_ du code que nous enverrons plus tard. L'implémentation des threads de la bibliothèque standard ne comprend pas de moyen de le faire ; nous devons l'implémenter manuellement.
 
@@ -58,7 +58,7 @@ impl Worker {
 }
 ```
 
-Listing 20-15: Modifying `ThreadPool` to hold `Worker` instances instead of holding threads directly
+Exemple 20-15 — Modifier `ThreadPool` pour stocker des instances de `Worker` au lieu de stocker directement les threads
 
 Nous avons changé le nom du champ sur `ThreadPool` de `threads` en `workers` car il stocke désormais des instances de `Worker` au lieu d'instances de `JoinHandle<()>` \[1\]. Nous utilisons le compteur dans la boucle `for` \[2\] comme argument pour `Worker::new`, et nous stockons chaque nouveau `Worker` dans le vecteur nommé `workers` \[3\].
 

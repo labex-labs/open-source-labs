@@ -1,4 +1,4 @@
-# Preventing Dangling References with Lifetimes
+# Empêcher les références périssantes avec des durées de vie
 
 Le principal objectif des durées de vie est de prévenir les _références faussaires_, qui entraînent qu'un programme référence des données autres que celles qu'il est censé référencer. Considérez le programme de la Liste 10-16, qui a une portée externe et une portée interne.
 

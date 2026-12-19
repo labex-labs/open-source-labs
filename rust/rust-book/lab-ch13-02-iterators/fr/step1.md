@@ -1,4 +1,4 @@
-# Processing a Series of Items with Iterators
+# Traiter une série d'éléments avec des itérateurs
 
 Le patron d'itérateur vous permet d'effectuer une tâche sur une séquence d'éléments tour à tour. Un itérateur est responsable de la logique d'itération sur chaque élément et de la détermination du moment où la séquence est terminée. Lorsque vous utilisez des itérateurs, vous n'avez pas à réimplémenter cette logique vous-même.
 

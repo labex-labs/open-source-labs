@@ -1,4 +1,4 @@
-# Iterating Over the Values in a Vector
+# Itération sur les valeurs d'un vecteur
 
 Pour accéder à chaque élément d'un vecteur tour à tour, nous devrions parcourir tous les éléments plutôt que d'utiliser des indices pour accéder à un élément à la fois. La Liste 8-7 montre comment utiliser une boucle `for` pour obtenir des références immuables à chaque élément dans un vecteur de valeurs de type `i32` et les afficher.
 

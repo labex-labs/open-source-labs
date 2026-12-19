@@ -1,4 +1,4 @@
-# Input With Prefix
+# Input avec préfixe
 
 `index.html` et `style.css` ont déjà été fournis dans la machine virtuelle.
 

@@ -1,4 +1,4 @@
-# Déploiement d'un changement
+# Étape 5 : Déploiement d'un changement
 
 L'application "hello world!" est surestimée, mettons à jour l'application pour qu'elle dise "Hello Beautiful World!" à la place.
 
@@ -19,7 +19,7 @@ if __name__ == "__main__":
     app.run(host="0.0.0.0")' > app.py
 ```
 
-## Rebuild and Push Your Image
+## Recréer et publier votre image
 
 Maintenant que votre application est mise à jour, vous devez répéter les étapes ci-dessus pour reconstruire votre application et la pousser vers le registre Docker Hub.
 

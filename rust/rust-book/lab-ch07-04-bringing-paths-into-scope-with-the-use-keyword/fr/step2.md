@@ -1,4 +1,4 @@
-# Creating Idiomatic use Paths
+# Création de chemins use idiomatiques
 
 Dans la Liste 7-11, vous avez peut-être été curieux de savoir pourquoi nous avons spécifié `use crate::front_of_house::hosting` puis appelé `hosting::add_to_waitlist` dans `eat_at_restaurant`, plutôt que de spécifier le chemin `use` jusqu'à la fonction `add_to_waitlist` pour obtenir le même résultat, comme dans la Liste 7-13.
 

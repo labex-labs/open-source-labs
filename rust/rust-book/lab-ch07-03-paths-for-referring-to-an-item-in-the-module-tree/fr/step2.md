@@ -1,4 +1,4 @@
-# Exposing Paths with the pub Keyword
+# Exposer des chemins avec le mot clé pub
 
 Revoyons l'erreur de la Liste 7-4 qui nous a dit que le module `hosting` est privé. Nous voulons que la fonction `eat_at_restaurant` dans le module parent ait accès à la fonction `add_to_waitlist` dans le module enfant, donc nous marquons le module `hosting` avec le mot clé `pub`, comme montré dans la Liste 7-5.
 
@@ -76,7 +76,7 @@ Dans le chemin relatif, la logique est la même que pour le chemin absolu, sauf 
 
 Si vous prévoyez de partager votre crate de bibliothèque afin que d'autres projets puissent utiliser votre code, votre API publique est votre contrat avec les utilisateurs de votre crate qui détermine la manière dont ils peuvent interagir avec votre code. Il y a de nombreuses considérations autour de la gestion des modifications de votre API publique pour faciliter la dépendance des gens à votre crate. Ces considérations sont en dehors des limites de ce livre ; si vous êtes intéressé par ce sujet, consultez les Rust API Guidelines à *https://rust-lang.github.io/api-guidelines*.
 
-> **Best Practices for Packages with a Binary and a Library**
+> **Bonnes pratiques pour les paquets qui contiennent un binaire et une bibliothèque**
 >
 > Nous avons mentionné qu'un package peut contenir à la fois une racine de crate binaire `src/main.rs` ainsi qu'une racine de crate de bibliothèque `src/lib.rs`, et que les deux crates auront le nom du package par défaut. En général, les packages avec ce modèle de conteneur à la fois une bibliothèque et une crate binaire auront assez de code dans la crate binaire pour démarrer un exécutable qui appelle du code avec la crate de bibliothèque. Cela permet à d'autres projets de profiter de la plupart des fonctionnalités que le package offre car le code de la crate de bibliothèque peut être partagé.
 >

@@ -1,4 +1,4 @@
-# Creating Custom Types for Validation
+# Création de types personnalisés pour la validation
 
 Prenons l'idée d'utiliser le système de types de Rust pour nous assurer que nous avons une valeur valide et poussons un peu plus loin en créant un type personnalisé pour la validation. Rappelez-vous le jeu de devinette du Chapitre 2 où notre code demandait à l'utilisateur de deviner un nombre entre 1 et 100. Nous n'avons jamais validé que la proposition de l'utilisateur était comprise entre ces nombres avant de la comparer avec notre nombre secret ; nous n'avons vérifié que la proposition était positive. Dans ce cas, les conséquences n'étaient pas très graves : notre message de "Trop haut" ou "Trop bas" serait toujours correct. Mais il serait un renforcement utile de guider l'utilisateur vers des propositions valides et d'avoir un comportement différent lorsque l'utilisateur devine un nombre en dehors de la plage par rapport à celui où l'utilisateur tape, par exemple, des lettres au lieu de nombres.
 

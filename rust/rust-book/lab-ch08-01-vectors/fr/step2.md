@@ -1,4 +1,4 @@
-# Creating a New Vector
+# Création d'un nouveau vecteur
 
 Pour créer un nouveau vecteur vide, nous appelons la fonction `Vec::new`, comme montré dans la Liste 8-1.
 

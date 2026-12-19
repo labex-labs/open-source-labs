@@ -1,4 +1,4 @@
-# A Shortcut for Propagating Errors: The? Operator
+# Propager les erreurs avec l’opérateur ?
 
 La liste 9-7 montre une implémentation de `read_username_from_file` qui a la même fonctionnalité que celle de la liste 9-6, mais cette implémentation utilise l'opérateur `?`.
 

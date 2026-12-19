@@ -1,4 +1,4 @@
-# Treating Smart Pointers Like Regular References with Deref
+# Traiter les pointeurs intelligents comme des références normales avec Deref
 
 L'implémentation du trait `Deref` vous permet de personnaliser le comportement de l'opérateur de déréférence `*` (ne pas le confondre avec l'opérateur de multiplication ou de glisser-déposer). En implémentant `Deref` de manière à ce qu'un pointeur intelligent puisse être traité comme une référence normale, vous pouvez écrire du code qui opère sur des références et utiliser ce code avec des pointeurs intelligents également.
 

@@ -1,4 +1,4 @@
-# Instructions for Converting Map to Object in JavaScript
+# Convertir une Map en Objet
 
 Pour convertir une `Map` JavaScript en un objet, suivez ces étapes :
 

@@ -1,4 +1,4 @@
-# Building ThreadPool Using Compiler-Driven Development
+# Création d'un ThreadPool en utilisant le développement piloté par le compilateur
 
 Apportez les modifications du Listing 20-12 à `src/main.rs`, puis utilisons les erreurs du compilateur provenant de `cargo check` pour guider notre développement. Voici la première erreur que nous obtenons :
 

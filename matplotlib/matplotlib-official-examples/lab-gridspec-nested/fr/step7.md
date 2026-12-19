@@ -1,4 +1,4 @@
-# Format the Axes
+# Mettre en forme les axes
 
 Nous allons formater les axes de tous les sous-graphes à l'aide de la fonction `format_axes`. Cette fonction ajoutera une étiquette de texte à chaque sous-graphe et supprimera les étiquettes d'échelle.
 

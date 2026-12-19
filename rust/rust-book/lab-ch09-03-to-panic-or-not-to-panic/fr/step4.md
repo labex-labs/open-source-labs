@@ -1,4 +1,4 @@
-# Guidelines for Error Handling
+# Conseils pour la gestion des erreurs
 
 Il est recommandé de faire en sorte que votre code provoque une panique lorsqu'il est possible que votre code se retrouve dans un état incorrect. Dans ce contexte, un _état incorrect_ est celui où une hypothèse, une garantie, un contrat ou une invariant a été violé, par exemple lorsque des valeurs invalides, contradictoires ou manquantes sont passées à votre code - plus l'un ou plusieurs des éléments suivants :
 

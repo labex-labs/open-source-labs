@@ -1,4 +1,4 @@
-# Purge a file from history
+# Purger un fichier de l'historique
 
 Supposons que vous ayez accidentellement commis un fichier contenant des informations sensibles, telles que des clés API ou des mots de passe, dans votre référentiel Git. Vous réalisez que ce fichier n'aurait jamais dû être commis et que vous voulez le supprimer complètement de l'historique du référentiel. Cependant, simplement supprimer le fichier et commettre le changement ne le supprimera pas de l'historique du référentiel. Le fichier sera toujours accessible dans les commits précédents, ce qui pourrait représenter un risque de sécurité.
 

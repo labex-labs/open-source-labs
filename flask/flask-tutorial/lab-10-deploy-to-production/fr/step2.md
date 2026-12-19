@@ -1,4 +1,4 @@
-# Install the Application on the Server
+# Installer l'application sur le serveur
 
 Copiez le fichier wheel sur votre serveur. Une fois que vous y êtes, configurez un nouvel environnement virtuel Python et installez le fichier wheel avec pip :
 

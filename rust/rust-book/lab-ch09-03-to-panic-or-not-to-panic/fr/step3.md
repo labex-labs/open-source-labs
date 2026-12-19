@@ -1,4 +1,4 @@
-# Cases in Which You Have More Information Than the Compiler
+# Cas où vous avez plus d'informations que le compilateur
 
 Il serait également approprié d'appeler `unwrap` ou `expect` lorsque vous avez une autre logique qui assure que le `Result` aura une valeur `Ok`, mais la logique n'est pas comprise par le compilateur. Vous aurez toujours une valeur `Result` que vous devrez gérer : quelle que soit l'opération que vous appelez, elle a toujours la possibilité d'échouer en général, même si c'est logiquement impossible dans votre situation particulière. Si vous pouvez vous assurer en inspectant manuellement le code que vous n'aurez jamais une variante `Err`, il est parfaitement acceptable d'appeler `unwrap`, et il est même mieux de documenter la raison pour laquelle vous pensez que vous n'aurez jamais une variante `Err` dans le texte de `expect`. Voici un exemple :
 

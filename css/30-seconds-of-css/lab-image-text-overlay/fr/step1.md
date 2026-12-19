@@ -1,4 +1,4 @@
-# Image With Text Overlay
+# Image avec un texte superposé
 
 `index.html` et `style.css` ont déjà été fournis dans la machine virtuelle.
 

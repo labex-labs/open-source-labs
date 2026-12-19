@@ -1,4 +1,4 @@
-# Image Gallery With Vertical Scroll
+# Galerie d'images avec défilement vertical
 
 `index.html` et `style.css` ont déjà été fournis dans la machine virtuelle (VM).
 

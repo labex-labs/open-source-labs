@@ -1,4 +1,4 @@
-# JavaScript Function to Group Array Elements
+# Regrouper les éléments d'un tableau en fonction d'une fonction
 
 Pour regrouper les éléments dans des tableaux, vous pouvez utiliser la fonction `zipWith`.
 

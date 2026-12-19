@@ -1,4 +1,4 @@
-# Style Links With No Text
+# Styliser les liens sans texte
 
 `index.html` et `style.css` ont déjà été fournis dans la machine virtuelle.
 

@@ -1,4 +1,4 @@
-# Change the Remote URL
+# Changer l'URL du référentiel distant
 
 Vous avez cloné un référentiel depuis GitHub et apporté quelques modifications. Cependant, vous réalisez maintenant que vous devez modifier l'URL du référentiel distant. Cela peut être parce que le référentiel original a été déplacé vers un autre emplacement, ou parce que vous voulez pousser vos modifications vers un autre référentiel distant. Votre tâche consiste à modifier l'URL du référentiel distant à l'aide de commandes Git.
 

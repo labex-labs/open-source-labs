@@ -1,4 +1,4 @@
-# Methods That Consume the Iterator
+# Méthodes qui consomment l'itérateur
 
 Le trait `Iterator` a un certain nombre de méthodes différentes avec des implémentations par défaut fournies par la bibliothèque standard ; vous pouvez en découvrir plus sur ces méthodes en consultant la documentation de l'API de la bibliothèque standard pour le trait `Iterator`. Certaines de ces méthodes appellent la méthode `next` dans leur définition, voilà pourquoi vous êtes obligé d'implémenter la méthode `next` lors de l'implémentation du trait `Iterator`.
 

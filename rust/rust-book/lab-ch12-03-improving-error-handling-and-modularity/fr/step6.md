@@ -1,4 +1,4 @@
-# Fixing the Error Handling
+# Correction de la gestion des erreurs
 
 Maintenant, nous allons corriger notre gestion des erreurs. Rappelez-vous que tenter d'accéder aux valeurs dans le vecteur `args` à l'index 1 ou index 2 entraînera une panique du programme si le vecteur contient moins de trois éléments. Essayez d'exécuter le programme sans arguments ; cela ressemblera à ceci :
 

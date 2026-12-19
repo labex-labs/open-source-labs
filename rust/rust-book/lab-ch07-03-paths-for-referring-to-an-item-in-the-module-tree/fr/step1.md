@@ -1,4 +1,4 @@
-# Paths for Referring to an Item in the Module Tree
+# Chemins pour faire référence à un élément dans l'arborescence de modules
 
 Pour montrer à Rust où trouver un élément dans l'arborescence des modules, nous utilisons un chemin de la même manière que lorsque nous navigons dans un système de fichiers. Pour appeler une fonction, nous devons connaître son chemin.
 

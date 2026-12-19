@@ -1,4 +1,4 @@
-# Removing Duplication by Extracting a Function
+# Suppression de la duplication en extrayant une fonction
 
 Les génériques nous permettent de remplacer des types spécifiques par un placeholder qui représente plusieurs types pour éliminer la duplication de code. Avant d'approfondir la syntaxe des génériques, regardons tout d'abord comment éliminer la duplication d'une manière qui ne concerne pas les types génériques en extrayant une fonction qui remplace des valeurs spécifiques par un placeholder qui représente plusieurs valeurs. Ensuite, nous appliquerons la même technique pour extraire une fonction générique! En étudiant comment reconnaître le code dupliqué que vous pouvez extraire dans une fonction, vous commencerez à reconnaître le code dupliqué qui peut utiliser des génériques.
 

@@ -1,4 +1,4 @@
-# The Iterator Trait and the next Method
+# Le trait Itérateur et la méthode next
 
 Tous les itérateurs implémentent un trait nommé `Iterator` qui est défini dans la bibliothèque standard. La définition du trait ressemble à ceci :
 

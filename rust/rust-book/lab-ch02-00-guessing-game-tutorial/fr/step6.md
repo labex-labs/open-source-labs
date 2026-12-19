@@ -1,4 +1,4 @@
-# Handling Potential Failure with Result
+# Gérer les échecs éventuels avec Result
 
 Nous travaillons toujours sur cette ligne de code. Nous discutons maintenant d'une troisième ligne de texte, mais notez qu'il s'agit toujours d'une seule ligne logique de code. La partie suivante est cette méthode :
 

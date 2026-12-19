@@ -1,4 +1,4 @@
-# Bringing Paths into Scope with the use Keyword
+# Affecter des chemins à la portée avec le mot-clé use
 
 Devoir écrire les chemins pour appeler des fonctions peut paraître pratique et répétitif. Dans la Liste 7-7, que nous ayons choisi le chemin absolu ou relatif vers la fonction `add_to_waitlist`, chaque fois que nous avons voulu appeler `add_to_waitlist`, nous avons dû également spécifier `front_of_house` et `hosting`. Heureusement, il existe un moyen de simplifier ce processus : nous pouvons créer un raccourci pour un chemin une fois avec le mot-clé `use`, puis utiliser le nom plus court partout ailleurs dans la portée.
 

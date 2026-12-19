@@ -1,4 +1,4 @@
-# Using an Enum to Store Multiple Types
+# Utilisation d'un enum pour stocker plusieurs types
 
 Les vecteurs ne peuvent stocker que des valeurs du même type. Cela peut être gênant ; il existe certainement des cas d'utilisation où il est nécessaire de stocker une liste d'éléments de différents types. Heureusement, les variantes d'un enum sont définies sous le même type d'enum, donc lorsque nous avons besoin d'un type pour représenter des éléments de différents types, nous pouvons définir et utiliser un enum!
 

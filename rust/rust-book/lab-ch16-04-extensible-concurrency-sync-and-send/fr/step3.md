@@ -1,4 +1,4 @@
-# Allowing Access from Multiple Threads with Sync
+# Autoriser l'accès à partir de plusieurs threads avec Sync
 
 Le trait marqueur `Sync` indique qu'il est sécurisé de référencer le type implémentant `Sync` à partir de plusieurs threads. En d'autres termes, tout type `T` est `Sync` si `&T` (une référence immuable à `T`) est `Send`, ce qui signifie que la référence peut être envoyée en toute sécurité à un autre thread. De manière similaire à `Send`, les types primitifs sont `Sync`, et les types composés entièrement de types qui sont `Sync` le sont également.
 

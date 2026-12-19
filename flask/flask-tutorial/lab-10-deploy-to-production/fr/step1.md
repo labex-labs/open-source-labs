@@ -1,4 +1,4 @@
-# Build the Application
+# Construire l'application
 
 Tout d'abord, nous devons créer un fichier wheel pour notre application. Nous allons utiliser l'outil `build` à cet effet. Installez l'outil `build` avec pip si vous ne l'avez pas déjà fait :
 

@@ -1,4 +1,4 @@
-# The Glob Operator
+# L'opérateur Glob
 
 Si nous voulons amener _tous_ les éléments publics définis dans un chemin dans la portée, nous pouvons spécifier ce chemin suivi de l'opérateur `*` de type glob :
 

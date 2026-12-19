@@ -1,4 +1,4 @@
-# Re-exporting Names with pub use
+# Re-exportation de noms avec pub use
 
 Lorsque nous amenons un nom dans la portée avec le mot-clé `use`, le nom disponible dans la nouvelle portée est privé. Pour permettre au code qui appelle notre code de faire référence à ce nom comme s'il avait été défini dans la portée de ce code, nous pouvons combiner `pub` et `use`. Cette technique est appelée _re-exportation_ car nous amenons un élément dans la portée mais nous le rendons également disponible pour que les autres le rapportent dans leur portée.
 

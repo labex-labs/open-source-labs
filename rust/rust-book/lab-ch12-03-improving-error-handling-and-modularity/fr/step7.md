@@ -1,4 +1,4 @@
-# Improving the Error Message
+# Amélioration du message d'erreur
 
 Dans le Listing 12-8, nous ajoutons une vérification dans la fonction `new` qui vérifiera que la tranche est suffisamment longue avant d'accéder à l'index 1 et index 2. Si la tranche n'est pas suffisamment longue, le programme génère une panique et affiche un message d'erreur meilleur.
 

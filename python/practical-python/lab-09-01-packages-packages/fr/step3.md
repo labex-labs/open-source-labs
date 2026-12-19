@@ -1,4 +1,4 @@
-# Using a Package
+# Utilisation d'un package
 
 Un package sert de nommage pour les importations.
 

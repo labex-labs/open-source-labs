@@ -1,4 +1,4 @@
-# Using External Packages
+# Utilisation de packages externes
 
 Dans le Chapitre 2, nous avons programmé un projet de jeu de devinette qui utilisait un package externe appelé `rand` pour obtenir des nombres aléatoires. Pour utiliser `rand` dans notre projet, nous avons ajouté cette ligne à `Cargo.toml` :
 
