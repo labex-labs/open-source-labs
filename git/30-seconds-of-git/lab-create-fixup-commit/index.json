@@ -4,10 +4,10 @@
   "alias": "git-30-seconds-of-git-lab-create-fixup-commit-12717",
   "type": "lab",
   "title": "Create a Fixup Commit",
-  "description": "In this lab, you will learn how to use Git's 'fixup' commit feature to make small changes to previous commits without disrupting the work of other contributors in a collaborative project.",
+  "description": "Create a Git fixup commit for an older change, use autosquash on local history and check which commit now contains the correction.",
   "meta": {
     "title": "Mastering Git Fixup Commits: Streamline Your Workflow",
-    "description": "Learn how to create and use Git fixup commits to efficiently fix and refine your project's commit history.",
+    "description": "Create a Git fixup commit for an older change, use autosquash on local history and check which commit now contains the correction.",
     "keywords": "refine, git labs, workflow, git, commit history, git playground, fixup commit"
   },
   "difficulty": "Beginner",
@@ -22,15 +22,17 @@
         "text": "en/step1.md",
         "verify": [
           {
-            "name": "Verify for successful creation",
+            "name": "Verify the correction in the earlier commit",
             "file": "verify1-1.sh",
-            "hint": "Please make sure you have completed the required actions.",
+            "hint": "Fold hello.txt into the commit that adds file1.txt. Keep the file2.txt change separate at the tip.",
             "timeout": 0,
             "showstderr": true
           }
         ],
         "skills_v2": [
-          "git/interactive_rebases"
+          "git/commit_creation",
+          "git/interactive_rebases",
+          "git/history_inspection"
         ]
       }
     ],

@@ -1,7 +1,5 @@
 # Introduction
 
-<div class="alert alert-warning" role="alert">
-<p>🧑‍💻 New to Git or LabEx? We recommend starting with the <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/courses/quick-start-with-git" target="_blank">Quick Start with Git</a></b> course.</p>
-</div>
+Merge a feature branch into master with a merge commit. Inspect the two parents and check that the new line is present in the merged file.
 
-Git is a powerful version control system that allows developers to work collaboratively on a project. One of the key features of Git is the ability to merge branches. Merging allows developers to combine changes from one branch into another, making it easier to manage changes and keep track of different versions of a project.
+Use the prepared repository in the terminal. All history in this exercise is local to the lab. If you are new to Git, start with [Quick Start with Git](https://labex.io/courses/quick-start-with-git).

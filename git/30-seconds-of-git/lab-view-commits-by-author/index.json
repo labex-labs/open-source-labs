@@ -4,10 +4,10 @@
   "alias": "git-30-seconds-of-git-lab-view-commits-by-author-12772",
   "type": "lab",
   "title": "View Commits by Author",
-  "description": "Git is a powerful version control system that allows developers to track changes made to their codebase. One of the most useful features of Git is the ability to view commits made by a specific author. This can be helpful when trying to track down changes made by a particular team member or when reviewing code contributions.",
+  "description": "Filter Git history by author and save a report that distinguishes the person who wrote a change from the person who recorded it.",
   "meta": {
     "title": "Discover Git Commit Tracking by Author",
-    "description": "Explore the power of Git's commit history tracking by author in the git-playground repository.",
+    "description": "Filter Git history by author and save a report that distinguishes the person who wrote a change from the person who recorded it.",
     "keywords": "author tracking, version control, git labs, git, commit history, git playground"
   },
   "difficulty": "Beginner",
@@ -22,16 +22,14 @@
         "text": "en/step1.md",
         "verify": [
           {
-            "name": "Verify for successful view",
+            "name": "Verify the filtered report",
             "file": "verify1-1.sh",
-            "hint": "Please make sure you have completed the required actions.",
+            "hint": "Save only the two matching subjects in hang-subjects.txt in the project directory, newest first.",
             "timeout": 0,
             "showstderr": true
           }
         ],
-        "skills_v2": [
-          "git/history_inspection"
-        ]
+        "skills_v2": ["git/history_inspection"]
       }
     ],
     "intro": {
@@ -47,9 +45,7 @@
   "backend": {
     "imageid": "webide-ubuntu:2204"
   },
-  "contributors": [
-    "xiaoshengyunan"
-  ],
+  "contributors": ["xiaoshengyunan"],
   "license": {
     "name": "CC-BY-4.0",
     "url": "https://github.com/30-seconds/30-seconds-of-git/blob/master/LICENSE",

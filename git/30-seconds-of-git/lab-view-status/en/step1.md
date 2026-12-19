@@ -1,27 +1,39 @@
 # View Current Status
 
-As a developer, it's important to know the current status of your Git repository. This includes information about which files have been modified, which files are staged for commit, and which files are untracked. The `git status` command provides this information in an easy-to-read format.
+In this step, you will read the current branch and file states, then see how staging changes the report.
 
-Your task is to use the `git status` command to view the current status of the Git repository located at `https://github.com/labex-labs/git-playground`. You should pay attention to the output of the command and try to understand what it means.
-
-To complete this lab, you will need to clone the Git repository located at `https://github.com/labex-labs/git-playground`.
-
-1. Once you have cloned the repository, navigate to the root directory of the repository:
-
-```shell
-cd git-playground
-```
-
-2. View the current status of the Git repository:
-
-```shell
+```bash
+cd /home/labex/project/git-playground
 git status
+git status --short
 ```
 
-This will output the current status of the working tree. You should see information about which branch you are currently on, whether your branch is up to date with the remote repository, and any untracked or modified files.
+Find `master` in the long output. The short form should show a space and `M` before `README.md`, and two question marks before `notes.txt`. The first column describes the index relative to the current commit. The second describes the working tree relative to the index. The pair `??` marks a new untracked path.
 
-The output looks like this:
+## Compare the Two Columns
 
-```shell
-[object Object]
+Stage only the tracked file, then add another line to the working copy.
+
+```bash
+git add README.md
+printf 'local draft\n' >> README.md
+git status --short
+git --no-pager diff --cached
+git --no-pager diff
+```
+
+Look for `MM README.md`. The cached diff shows `hello,labex`. The unstaged diff shows `local draft`. The untracked file is absent from both diffs.
+
+## Save the Current Status
+
+```bash
+git status --porcelain=v1 > ../status.txt
+cat ../status.txt
+```
+
+The file is outside the repository, so it does not add an entry to its own report. Leave the changes in place and compare the two lines.
+
+```text
+MM README.md
+?? notes.txt
 ```

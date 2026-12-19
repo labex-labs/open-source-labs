@@ -1,23 +1,36 @@
 # Perform an Interactive Rebase
 
-You are working on a project with a team of developers, and you have made several commits to your branch. However, you realize that some of the commits are unnecessary or need to be combined. You want to clean up your commit history and make it more organized.
+In this step, you will combine the two newest commits on a private branch. Perform this rewrite only in the prepared repository.
 
-For this lab, let's use the repository from `https://github.com/labex-labs/git-playground`. Follow these steps:
+## Review the Starting Point
 
-1. Navigate to the directory:
-   ```shell
-   cd git-playground
-   ```
-2. Perform an interactive rebase of the last 2 commits:
-   ```shell
-   git rebase -i HEAD~2
-   ```
-   The interactive rebase file will open in your default text editor. You can modify the order of the commits and the action to perform for each one (pick, squash, drop, reword etc.).
-3. Change "pick" to "squash" in the commit message "Added file2.txt", press <kbd>Esc</kbd> and enter the <kbd>:wq</kbd> command, then press <kbd>Enter</kbd> to save your changes and exit the editor, change the commit message to "Added file1.txt and file2.txt" in the same way and exit.
-4. If there are merge conflicts or you need to make changes, you can continue the rebase when ready using `git rebase --continue` or abort it using `git rebase --abort`.
-
-Running `git log` will give you a result that looks like this:
-
-```shell
-[object Object]
+```bash
+cd /home/labex/project/git-playground
+git --no-pager log -3 --oneline
+git status --short
+git branch before-squash
 ```
+
+Check that the latest two subjects are `Added file2.txt` and `Added file1.txt`, in that order. Stop if the status shows changes. The branch `before-squash` preserves the original commits.
+
+## Plan the Rebase
+
+The interactive command `git rebase -i HEAD~2` lists those commits oldest first. The first line should keep `pick`. Change the second action to `squash` to combine it with the preceding commit. Git then opens a message editor.
+
+The following command performs those two editor actions for this exact history using GNU `sed`. Run it once. It changes the second action and supplies the combined subject.
+
+```bash
+GIT_SEQUENCE_EDITOR="sed -i '2s/^pick /squash /'" GIT_EDITOR="sed -i -e '1c Added file1.txt and file2.txt' -e '2,\$d'" git rebase -i HEAD~2
+```
+
+If Git stops for a conflict, inspect `git status`. After resolving and staging the affected files, use `git rebase --continue`. To abandon an in-progress rebase, use `git rebase --abort`.
+
+## Compare the Results
+
+```bash
+git --no-pager log --oneline
+git --no-pager show --name-only --format=%s HEAD
+git --no-pager diff before-squash HEAD
+```
+
+Expect just two commits, with `Added file1.txt and file2.txt` above `Start guide`. Both filenames should appear under the new subject. The last command should show no differences. Rewriting changes commit IDs, so coordinate with collaborators before rewriting shared branches.

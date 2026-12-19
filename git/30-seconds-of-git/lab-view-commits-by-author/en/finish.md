@@ -1,3 +1,3 @@
 # Summary
 
-In this lab, you learned how to retrieve all commits made by a specific author in a Git repository. This can be a useful tool for tracking changes made by team members or reviewing code contributions. Remember to use the `git log` command with the `--author` option to filter the commit history by author.
+You compared author and committer filters and saved the two subjects that matched a specific author address.

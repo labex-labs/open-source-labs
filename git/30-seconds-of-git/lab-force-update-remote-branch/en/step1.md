@@ -1,37 +1,44 @@
 # Update Remote Branch After Rewriting History
 
-When you rewrite history locally, you create a new commit with a different SHA-1 hash. This means that the commit history on your local branch is different from the commit history on the remote branch. If you try to push your changes to the remote branch, Git will reject the push because it will see the commit history as diverged. To solve this problem, you need to force an update of the remote branch.
+In this step, you will replace the last commit on an isolated practice remote. Use this procedure only for a private branch where a rewrite has been agreed. For shared history, prefer an additional correcting commit.
 
-To complete this lab, you will use the Git repository `git-playground` from your GitHub account, which comes from a fork of `https://github.com/labex-labs/git-playground.git`.
+## Identify the Expected Remote Tip
 
-1. Clone the `git-playground` repository to your local machine:
-
-```shell
-git clone https://github.com/your-username/git-playground.git
+```bash
+cd /home/labex/project/git-playground
+git remote -v
+git status --short --branch
 ```
 
-2. Update a commit with the message "Added file2.txt" to a commit with the message "Update file2.txt":
+Check that the remote is `../remote.git`, the current branch is `master` and no file changes are listed. Stop if anything differs. This exercise does not use a hosting account.
 
-```shell
-git commit --amend
+```bash
+git fetch origin
+expected=$(git rev-parse origin/master)
+git --no-pager log -1 --oneline "$expected"
+git branch before-amend
 ```
 
-3. Push changes from local branch to remote repository:
+Verify that the latest subject is `Added file2.txt`. Keep this terminal open. The variable `expected` holds the exact commit you reviewed.
 
-```shell
-git push
+## Rewrite the Subject
+
+```bash
+git commit --amend -qm "Update file2.txt"
+git --no-pager log --oneline --left-right origin/master...master
+git --no-pager diff origin/master master
 ```
 
-4. If you can't push it successfully, please force push it:
+There should be a different commit on each side and no file differences. A normal push would reject this non-fast-forward update.
 
-```shell
-git push -f origin master
+## Push with a Lease
+
+The lease requires the remote branch to remain at the reviewed ID. If it fails, stop and inspect the other changes. Do not replace the expected value or force the push just to get past a rejection.
+
+```bash
+git push --force-with-lease=refs/heads/master:"$expected" origin HEAD:refs/heads/master
+git --git-dir=../remote.git --no-pager log -1 --oneline master
+git --no-pager log -1 --oneline before-amend
 ```
 
-The `-f` flag forces Git to update the remote branch with your changes, even though the commit history has diverged.
-
-This is the final result:
-
-```shell
-[object Object]
-```
+Expect `Update file2.txt` on the remote and `Added file2.txt` on the backup. A lease checks for a changed tip. It does not decide whether the rewrite is appropriate for collaborators.

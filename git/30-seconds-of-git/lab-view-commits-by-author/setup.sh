@@ -1,3 +1,18 @@
 #!/bin/bash
+set -eu
+mkdir -p /home/labex/project
 cd /home/labex/project
-git clone https://github.com/labex-labs/git-playground
+test ! -e git-playground
+git init -q -b master git-playground
+cd git-playground
+git config user.name "Practice Author"
+git config user.email "practice@example.com"
+printf 'Practice\n' > README.md
+git add README.md
+git commit -qm "Start guide"
+printf 'one\n' > file1.txt
+git add file1.txt
+git commit -qm "Added file1.txt" --author="Hang <hang@example.com>"
+printf 'two\n' > file2.txt
+git add file2.txt
+git commit -qm "Added file2.txt" --author="Hang <hang@example.com>"

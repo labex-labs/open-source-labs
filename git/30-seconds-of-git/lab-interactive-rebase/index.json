@@ -4,10 +4,10 @@
   "alias": "git-30-seconds-of-git-lab-interactive-rebase-12735",
   "type": "lab",
   "title": "Perform an Interactive Rebase",
-  "description": "Git is a powerful version control system that allows developers to manage their codebase efficiently. One of the most useful features of Git is interactive rebase, which allows developers to modify the commit history of a branch. In this challenge, you will learn how to perform an interactive rebase using Git.",
+  "description": "Combine two related commits with an interactive Git rebase. Inspect the new message and verify that the final files have not changed.",
   "meta": {
     "title": "Mastering Git Interactive Rebase",
-    "description": "Unlock the power of Git's interactive rebase feature to streamline your commit history and optimize your development workflow.",
+    "description": "Combine two related commits with an interactive Git rebase. Inspect the new message and verify that the final files have not changed.",
     "keywords": "version control, development workflow, git labs, git, commit history, interactive rebase, git playground"
   },
   "difficulty": "Beginner",
@@ -22,15 +22,17 @@
         "text": "en/step1.md",
         "verify": [
           {
-            "name": "Verify for successful interaction",
+            "name": "Verify the combined commit",
             "file": "verify1-1.sh",
-            "hint": "Please make sure you have completed the required actions.",
+            "hint": "Keep the initial commit and one combined commit containing both files, with the subject shown in the exercise.",
             "timeout": 0,
             "showstderr": true
           }
         ],
         "skills_v2": [
-          "git/interactive_rebases"
+          "git/interactive_rebases",
+          "git/commit_messages",
+          "git/diff_inspection"
         ]
       }
     ],

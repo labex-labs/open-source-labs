@@ -1,17 +1,33 @@
 # View Commits by Author
 
-Your task is to retrieve all commits made by a specific author in the `git-playground` repository. This repository contains a collection of sample projects that you can use to practice your Git skills.
+In this step, you will find both commits by Hang and save their subjects outside the repository.
 
-To complete this lab, you will need to use the `git log` command with the `--author` option. This will allow you to filter the commit history to only show commits made by the specified author.
-
-To retrieve all commits made by the author "Hang" in the `git-playground` repository, you can use the following command:
-
-```shell
-git log --author="Hang"
+```bash
+cd /home/labex/project/git-playground
+git --no-pager log --format='%an | %cn | %s'
 ```
 
-This will output a list of all commits made by "Hang" in the repository, along with information about the commit message, date, and other details:
+The fields are author, committer and subject. Find the two rows where `Hang` wrote the change but `Practice Author` recorded it. The initial commit has a different author.
 
-```shell
-[object Object]
+## Filter by Author
+
+```bash
+git --no-pager log --author="Hang" --oneline
+git --no-pager log --committer="Hang" --oneline
+```
+
+Expect two lines from the first command and none from the second. The author filter matches a pattern in the author identity. A common name can match several people, so use a more specific pattern when necessary.
+
+## Save a Report
+
+```bash
+git log --author='<hang@example[.]com>' --format='%s' > ../hang-subjects.txt
+cat ../hang-subjects.txt
+```
+
+The brackets around the dot make it literal in the pattern. The angle brackets limit the match to the email address. Check that the newest subject appears first.
+
+```text
+Added file2.txt
+Added file1.txt
 ```

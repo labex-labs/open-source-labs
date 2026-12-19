@@ -1,2 +1,5 @@
 #!/bin/bash
-(cat ~/.zsh_history | grep -v grep | grep "git log") && (cat ~/.zsh_history | grep -v grep | grep 'author="Hang"') && echo "True"
+set -eu
+cd /home/labex/project/git-playground
+test -f ../hang-subjects.txt
+printf 'Added file2.txt\nAdded file1.txt\n' | cmp - ../hang-subjects.txt

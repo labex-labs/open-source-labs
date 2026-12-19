@@ -1,3 +1,3 @@
 # Summary
 
-In this lab, you learned how to update a remote branch after rewriting history locally. By using the `git push -f` command, you can force Git to update the remote branch with your changes, even if the commit history has diverged. It is important to use this command with caution, as it can overwrite changes made by other developers.
+You amended the latest subject and updated a local practice remote only if it still pointed to the commit you reviewed. The backup preserves the previous tip.

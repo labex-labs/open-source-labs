@@ -1,7 +1,5 @@
 # Introduction
 
-<div class="alert alert-warning" role="alert">
-<p>🧑‍💻 New to Git or LabEx? We recommend starting with the <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/courses/quick-start-with-git" target="_blank">Quick Start with Git</a></b> course.</p>
-</div>
+Filter Git history by author and save a report that distinguishes the person who wrote a change from the person who recorded it.
 
-Git is a powerful version control system that allows developers to track changes made to their codebase. One of the most useful features of Git is the ability to view commits made by a specific author. This can be helpful when trying to track down changes made by a particular team member or when reviewing code contributions.
+Use the prepared repository in the terminal. All history in this exercise is local to the lab. If you are new to Git, start with [Quick Start with Git](https://labex.io/courses/quick-start-with-git).

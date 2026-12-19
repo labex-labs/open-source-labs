@@ -1,11 +1,5 @@
 # Introduction
 
-<div class="alert alert-warning" role="alert">
-<p>🧑‍💻 New to Git or LabEx? We recommend starting with the <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/courses/quick-start-with-git" target="_blank">Quick Start with Git</a></b> course.</p>
-</div>
+Preview Git cleanup and remove one disposable untracked file while keeping a second untracked file and all committed content.
 
-When working with Git, it's common to have untracked changes in your working directory. These changes are files that Git is not currently tracking. Sometimes, you may want to discard these changes and start fresh. In this lab, you will learn how to discard all untracked changes to the current branch.
-
-<div class="text-xs text-gray-500 dark:text-gray-400 mt-4 border-t border-l-2 border-gray-300 dark:border-gray-600 pt-2 pl-4">
-This is a Guided Lab, which provides step-by-step instructions to help you learn and practice. Follow the instructions carefully to complete each step and gain hands-on experience. Historical data shows that this is a <span class="text-green-600 dark:text-green-400">beginner</span> level lab with a <span class="text-green-600 dark:text-green-400">100%</span> completion rate. It has received a <span class="text-primary-600 dark:text-primary-400">100%</span> positive review rate from learners.
-</div>
+Use the prepared repository in the terminal. All history in this exercise is local to the lab. If you are new to Git, start with [Quick Start with Git](https://labex.io/courses/quick-start-with-git).

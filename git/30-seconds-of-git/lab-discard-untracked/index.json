@@ -4,10 +4,10 @@
   "alias": "git-30-seconds-of-git-lab-discard-untracked-12730",
   "type": "lab",
   "title": "Discard Untracked Changes",
-  "description": "When working with Git, it's common to have untracked changes in your working directory. These changes are files that Git is not currently tracking. Sometimes, you may want to discard these changes and start fresh. In this lab, you will learn how to discard all untracked changes to the current branch.",
+  "description": "Preview Git cleanup and remove one disposable untracked file while keeping a second untracked file and all committed content.",
   "meta": {
     "title": "Discard Untracked Changes in Git",
-    "description": "Learn how to discard all untracked changes to the current branch in Git.",
+    "description": "Preview Git cleanup and remove one disposable untracked file while keeping a second untracked file and all committed content.",
     "keywords": "git labs, discard changes, git, clean repository, git playground, working directory, untracked changes"
   },
   "difficulty": "Beginner",
@@ -22,15 +22,16 @@
         "text": "en/step1.md",
         "verify": [
           {
-            "name": "Verify for successful discarding",
+            "name": "Verify the selected file was removed",
             "file": "verify1-1.sh",
-            "hint": "Please make sure you have completed the required actions.",
+            "hint": "Remove only new-file.txt. Keep notes.txt untracked with its original contents.",
             "timeout": 0,
             "showstderr": true
           }
         ],
         "skills_v2": [
-          "git/untracked_file_cleanup"
+          "git/untracked_file_cleanup",
+          "git/status_inspection"
         ]
       }
     ],

@@ -4,10 +4,10 @@
   "alias": "git-30-seconds-of-git-lab-reset-master-12753",
   "type": "lab",
   "title": "Reset Local Master Branch to Match Remote",
-  "description": "When working with Git, it is common to have a local branch that is out of sync with its remote counterpart. This can happen when changes are made to the remote branch that are not reflected in the local branch. In such cases, it is necessary to reset the local branch to match the remote branch. This lab will guide you through the steps to reset the local master branch to match the one on the remote.",
+  "description": "Fetch a practice remote, protect a local commit and reset the local master branch to match the fetched snapshot without changing the remote.",
   "meta": {
     "title": "Git Reset Local Master Branch | Programming Tutorials",
-    "description": "Learn how to reset your local Git master branch to match the remote branch, ensuring your local repository is up-to-date with the latest changes.",
+    "description": "Fetch a practice remote, protect a local commit and reset the local master branch to match the fetched snapshot without changing the remote.",
     "keywords": "Git, Git reset, Git master branch, Programming tutorials, Remote repository, Local repository"
   },
   "difficulty": "Beginner",
@@ -22,15 +22,17 @@
         "text": "en/step1.md",
         "verify": [
           {
-            "name": "Verify that the reset was successful",
+            "name": "Verify master and the saved local commit",
             "file": "verify1-1.sh",
-            "hint": "Please make sure you have completed the required actions.",
+            "hint": "Match master to origin/master and keep the commit containing idea.txt on saved-local.",
             "timeout": 0,
             "showstderr": true
           }
         ],
         "skills_v2": [
-          "git/reset_operations"
+          "git/reset_operations",
+          "git/fetching",
+          "git/branch_creation"
         ]
       }
     ],

@@ -4,10 +4,10 @@
   "alias": "git-30-seconds-of-git-lab-view-status-12781",
   "type": "lab",
   "title": "View Current Status",
-  "description": "Git is a popular version control system that allows developers to track changes in their codebase. One of the most important features of Git is the ability to view the current status of the working tree. In this lab, you will learn how to use the git status command to view the current status of your Git repository.",
+  "description": "Read Git status in long and short formats. Distinguish staged changes, unstaged changes and untracked files in a practice repository.",
   "meta": {
     "title": "Learn Git Status: Mastering Version Control with Ease",
-    "description": "Discover the power of Git's status command to effortlessly track changes in your codebase.",
+    "description": "Read Git status in long and short formats. Distinguish staged changes, unstaged changes and untracked files in a practice repository.",
     "keywords": "software development, version control, git status, git labs, git, git playground, code management"
   },
   "difficulty": "Beginner",
@@ -22,15 +22,17 @@
         "text": "en/step1.md",
         "verify": [
           {
-            "name": "Verify for successful view",
+            "name": "Verify the saved status and file states",
             "file": "verify1-1.sh",
-            "hint": "Please make sure you have completed the required actions.",
+            "hint": "Stage the first README.md edit only. Leave notes.txt untracked and save the two status lines in status.txt in the project directory.",
             "timeout": 0,
             "showstderr": true
           }
         ],
         "skills_v2": [
-          "git/status_inspection"
+          "git/status_inspection",
+          "git/staging_changes",
+          "git/diff_inspection"
         ]
       }
     ],

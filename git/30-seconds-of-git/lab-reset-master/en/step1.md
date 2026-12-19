@@ -1,30 +1,35 @@
 # Reset Local Master Branch to Match Remote
 
-You have been working on a project and have made changes to the local `master` branch. However, you realize that the remote `master` branch has been updated with new changes that you do not have in your local branch. You need to reset the local `master` branch to match the one on the remote.
+In this step, you will make your local `master` match `origin/master` while keeping a separate reference to your own commit. Work only in this disposable repository.
 
-1. Switch to the `master` branch:
-   ```shell
-   git checkout master
-   ```
-2. Retrieve the latest updates from the remote:
-   ```shell
-   git fetch origin
-   ```
-3. View the commit history of the current branch:
-   ```shell
-   git log
-   ```
-4. Reset the local `master` branch to match the one on the remote:
-   ```shell
-   git reset --hard origin/master
-   ```
-5. Verify that the local `master` branch is now up to date with the remote `master` branch:
-   ```shell
-   git log
-   ```
+## Check the Target
 
-This is the finished result:
-
-```shell
-[object Object]
+```bash
+cd /home/labex/project/git-playground
+git remote -v
+git status --short --branch
 ```
+
+Confirm that both addresses are `../remote.git` and the branch is `master`. Stop if there are file changes. A backup branch protects committed work only.
+
+```bash
+git fetch origin
+git --no-pager log --oneline origin/master..master
+git --no-pager log --oneline master..origin/master
+git branch saved-local
+```
+
+The local branch has `Keep a local idea`. The remote side has `Added file2.txt` and `Added file1.txt`. The branch `saved-local` now preserves your local tip. In a shared project, consider merging or rebasing if you want both lines of work together.
+
+## Match the Fetched Snapshot
+
+A hard reset discards staged and unstaged changes to tracked paths. It can also remove untracked files that are in the way. Back up any valuable work before using it.
+
+```bash
+git reset --hard origin/master
+git rev-list --left-right --count master...origin/master
+git status --short
+git --no-pager show saved-local:idea.txt
+```
+
+The two counts should both be `0`. Status should list no changed files. The working tree no longer contains `idea.txt`, but the last command still prints `local idea` from the saved commit. No push was necessary.

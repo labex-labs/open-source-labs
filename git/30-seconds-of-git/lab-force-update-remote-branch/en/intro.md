@@ -1,7 +1,5 @@
 # Introduction
 
-<div class="alert alert-warning" role="alert">
-<p>🧑‍💻 New to Git or LabEx? We recommend starting with the <b><a style="color: unset;text-decoration: underline;" href="https://labex.io/courses/quick-start-with-git" target="_blank">Quick Start with Git</a></b> course.</p>
-</div>
+Update a private practice branch after amending a local commit. Use an explicit Git lease to reject an unexpected remote tip.
 
-Git is a powerful version control system that allows developers to track changes made to their codebase. One of the key features of Git is the ability to rewrite history, which can be useful when you need to make changes to previous commits. However, rewriting history can cause issues when trying to push changes to a remote repository. In this lab, you will learn how to update a remote branch after rewriting history locally.
+Use the prepared repository in the terminal. All history in this exercise is local to the lab. If you are new to Git, start with [Quick Start with Git](https://labex.io/courses/quick-start-with-git).

@@ -1,51 +1,35 @@
 # Merge a Branch and Create a Merge Commit
 
-As a developer, you may need to merge a branch into the current branch, creating a merge commit. This can be a bit tricky if you're not familiar with Git. The problem is to merge a branch into the current branch, creating a merge commit, using the Git repository named `https://github.com/labex-labs/git-playground` directory.
+In this step, you will make one change on a feature branch and merge it into `master`. The prepared repository contains a single commit.
 
-For this challenge, let's use the repository from `https://github.com/labex-labs/git-playground`.
+## Create the Feature
 
-1. Clone a repository from `https://github.com/labex-labs/git-playground.git`:
-
-```shell
-git clone https://github.com/labex-labs/git-playground.git
+```bash
+cd /home/labex/project/git-playground
+git switch -c feature-branch
+printf 'New line\n' >> README.md
+git add README.md
+git commit -qm "Add new line to README.md"
+git --no-pager log --oneline --decorate
 ```
 
-2. Navigate to the directory and configure the identity:
+Look for `feature-branch` on the new commit. The branch `master` still points to its parent. A normal merge could advance `master` directly to the feature tip. This is called a fast-forward.
 
-```shell
-cd git-playground
-git config --global user.name "your-username"
-git config --global user.email "your-email"
+## Create a Merge Commit
+
+```bash
+git switch master
+git merge --no-ff feature-branch -m "Merge feature-branch"
+git --no-pager log --graph --oneline --decorate
+git --no-pager show -s --format='%P' HEAD
+cat README.md
 ```
 
-3. Create and switch to a branch called `feature-branch`:
+The option `--no-ff` requests a merge commit even when a fast-forward is possible. Look for two parent IDs on one line. The first is the former tip of `master` and the second is the tip of `feature-branch`. The final line of the file should be `New line`.
 
-```shell
-git checkout -b feature-branch
+```bash
+git --no-pager diff HEAD^1 HEAD -- README.md
+git --no-pager diff HEAD^2 HEAD -- README.md
 ```
 
-4. Add "This is a new line." to the `README.md` file, add it to the staging area and commit it, the commit message is "Add new line to README.md":
-
-```shell
-echo "This is a new line." >> README.md
-git add .
-git commit -am "Add new line to README.md"
-```
-
-5. Switch to the `master` branch:
-
-```shell
-git checkout master
-```
-
-6. Merge the `feature-branch` into the `master` branch,which will create a merge commit with the message "Merge feature-branch":
-
-```shell
-git merge --no-ff -m "Merge feature-branch" feature-branch
-```
-
-This is the result of running `git log`:
-
-```shell
-ADD new line to README.md
-```
+The first diff shows the added line. The second should be empty because the merged file matches the feature version.

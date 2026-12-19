@@ -1,46 +1,31 @@
 # Discard Untracked Changes
 
-You are working on a project using Git and have made some changes to your working directory. However, you realize that you don't need these changes and want to discard them. You want to discard all untracked changes to the current branch.
+In this step, you will remove one untracked file after checking exactly what Git plans to delete.
 
-To complete this lab, you will use the Git repository named `https://github.com/labex-labs/git-playground`. Follow these steps:
-
-1. Navigate to the repository directory:
-
-```shell
-cd git-playground
+```bash
+cd /home/labex/project/git-playground
+git status --short
+cat new-file.txt notes.txt
 ```
 
-2. Check the status of your working directory:
+The two question marks next to each path mean the file is untracked. The first file contains `temporary`. Keep the second file, which contains `keep this`.
 
-```shell
-git status
+## Preview the Cleanup
+
+```bash
+git clean -n -- new-file.txt
 ```
 
-You should see the following output:
+Look for `Would remove new-file.txt`. Stop if you see anything else. The option `-n` only previews removal. On your own projects, back up any valuable untracked work first. Git cannot restore a file it has never saved.
 
-```shell
-[object Object]
+## Remove Only the Practice File
+
+Run the following command only in the prepared directory, with the same path you previewed.
+
+```bash
+git clean -f -- new-file.txt
+git status --short
+cat notes.txt
 ```
 
-3. Discard all untracked changes to the current branch:
-
-```shell
-git clean -f -d
-```
-
-4. Check the status of your working directory again:
-
-```shell
-git status
-```
-
-You should see the following output:
-
-```shell
-On branch master
-Your branch is up to date with 'origin/master'.
-
-nothing to commit, working tree clean
-```
-
-The `git clean -f -d` command has discarded all untracked changes to the current branch.
+The option `-f` permits deletion. Expect `?? notes.txt` and the text `keep this`. The path after `--` limited the operation. An unrestricted cleanup could also remove other untracked files.
