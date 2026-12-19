@@ -1,3 +1,3 @@
 # Resumen
 
-¡Felicitaciones! Has completado el laboratorio de Filtrar Valores Únicos de una Matriz. Puedes practicar más laboratorios en LabEx para mejorar tus habilidades.
+Comparaste la primera y la última posición de cada valor y devolviste una sola vez cada valor repetido, conservando el orden de su primera aparición.

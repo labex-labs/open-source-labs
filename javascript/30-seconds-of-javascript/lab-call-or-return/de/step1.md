@@ -1,20 +1,34 @@
-# Eine Funktion, die eine andere Funktion aufruft oder zurückgibt
+# In JavaScript eine Funktion aufrufen oder einen Wert zurückgeben
 
-Um mit der Programmierung zu üben, öffnen Sie das Terminal/SSH und geben Sie `node` ein.
+In diesem Schritt erstellst du eine Hilfsfunktion, die entweder eine Funktion oder einen einfachen Wert annimmt. Achte auf den Unterschied zwischen einer Funktion, die `1` zurückgibt, und dem Wert `1` selbst.
 
-Hier ist eine Funktion namens `callOrReturn`, die ein Argument nimmt und es aufruft, wenn es eine Funktion ist, andernfalls gibt es es zurück. So funktioniert es:
+## Beide Eingabearten behandeln
 
-- Die Funktion nimmt zwei Parameter: `fn` und `...args`. `fn` ist das zu überprüfende Argument, und `...args` ist die Liste der Argumente, die an die Funktion übergeben werden sollen, wenn diese aufgerufen wird.
-- Sie verwendet den `typeof`-Operator, um zu überprüfen, ob das gegebene Argument eine Funktion ist.
-- Wenn das Argument tatsächlich eine Funktion ist, ruft sie die Funktion mit dem Spread-Operator (`...`) auf, um die restlichen gegebenen Argumente zu übergeben. Andernfalls gibt sie das Argument einfach zurück.
-- Hier ist ein Beispiel, wie die `callOrReturn`-Funktion verwendet werden kann:
+Erstelle die Übungsdatei `example.js` im Terminal.
 
-```js
+```bash
+cd /home/labex/project
+export PATH="$PATH:/usr/sbin/nodejs/bin:/usr/sbin/nodejs"
+cat > example.js <<'JS'
 const callOrReturn = (fn, ...args) =>
   typeof fn === "function" ? fn(...args) : fn;
 
-callOrReturn((x) => x + 1, 1); // 2
-callOrReturn(1, 1); // 1
+module.exports = callOrReturn;
+JS
 ```
 
-Im ersten Beispiel ruft `callOrReturn(x => x + 1, 1)` die Funktion `x => x + 1` mit dem Argument `1` auf, was `2` zurückgibt. Im zweiten Beispiel gibt `callOrReturn(1, 1)` einfach `1` zurück, da es keine Funktion ist.
+Der Restparameter `...args` sammelt alle Argumente nach dem ersten. Ist `fn` eine normal aufrufbare Funktion, übergibt die Spread-Syntax diese Argumente in ihrer Reihenfolge an die Funktion. Die Hilfsfunktion gibt das Ergebnis des Aufrufs zurück. Andernfalls gibt sie den ursprünglichen Wert zurück und ignoriert zusätzliche Argumente. Verwende hier gewöhnliche Funktionen. Auch ein Klassenkonstruktor hat den Typ `"function"`, lässt sich aber ohne `new` nicht so aufrufen.
+
+## Ergebnisse vergleichen
+
+```bash
+node - <<'JS'
+const callOrReturn = require('./example.js');
+console.log(callOrReturn((x) => x + 1, 1));
+console.log(callOrReturn(1, 1));
+console.log(callOrReturn((a, b) => a - b, 7, 3));
+console.log(callOrReturn(false, 1));
+JS
+```
+
+Erwarte der Reihe nach `2`, `1`, `4` und `false`. Der erste Aufruf erhöht seine Eingabe. Der zweite gibt einfach die Zahl zurück. Der dritte prüft die Reihenfolge zweier Argumente. Das letzte Beispiel zeigt, dass ein Wert `false` erhalten bleibt.

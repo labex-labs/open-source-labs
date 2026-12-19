@@ -1,3 +1,3 @@
 # Zusammenfassung
 
-Herzlichen Glückwunsch! Sie haben das Lab "Get Meridiem Suffix of Integer" abgeschlossen. Sie können in LabEx weitere Labs absolvieren, um Ihre Fähigkeiten zu verbessern.
+Du hast ganze Stunden auf einen einzelnen Tag normalisiert und getrennte Regeln für die angezeigte Stunde und ihr AM- oder PM-Suffix verwendet.

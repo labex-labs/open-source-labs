@@ -1,32 +1,48 @@
-# 如何获取整数的上午/下午后缀
+# 将整数小时转换为 am 或 pm
 
-要开始编码，请打开终端/SSH 并输入`node`。
+在这一步中，你将用 `am` 和 `pm` 格式化整点小时。午夜应显示为 `12am`，中午应显示为 `12pm`。想一想，`24` 是否也应显示为其中一个结果？
 
-以下是一个将整数转换为带有上午/下午后缀的 12 小时制格式字符串的函数。
+## 规范化小时
 
-为此，请使用取模运算符（`%`）和条件检查。
+在终端中创建练习文件 `example.js`。该函数要求输入一个安全整数，表示从午夜起经过的小时数。
 
-```js
+```bash
+cd /home/labex/project
+export PATH="$PATH:/usr/sbin/nodejs/bin:/usr/sbin/nodejs"
+cat > example.js <<'JS'
 const getMeridiemSuffixOfInteger = (num) => {
-  if (num === 0 || num === 24) {
-    return "12am";
-  } else if (num === 12) {
-    return "12pm";
-  } else if (num < 12) {
-    return num + "am";
-  } else {
-    return (num % 12) + "pm";
-  }
+  const hour = ((num % 24) + 24) % 24;
+  const suffix = hour < 12 ? "am" : "pm";
+  return (hour % 12 || 12) + suffix;
 };
+
+module.exports = getMeridiemSuffixOfInteger;
+JS
 ```
 
-以下是一些如何使用此函数的示例：
+JavaScript 的取余运算对负数可能返回负值。加上 `24` 后再次取余，可将小时规范到 `0` 至 `23`。表达式 `hour % 12` 在午夜和中午都会得到零；后备值 `|| 12` 会在这两个边界显示 `12`。
 
-```js
-getMeridiemSuffixOfInteger(0); // '12am'
-getMeridiemSuffixOfInteger(11); // '11am'
-getMeridiemSuffixOfInteger(13); // '1pm'
-getMeridiemSuffixOfInteger(25); // '1pm'
+## 检查日期边界
+
+```bash
+node - <<'JS'
+const formatHour = require('./example.js');
+for (const n of [-1, 0, 11, 12, 13, 24, 25]) {
+  console.log(n, formatHour(n));
+}
+JS
 ```
 
-此函数接受一个整数作为参数，并返回一个带有上午/下午后缀的字符串。
+逐一对照每个输入及其结果：
+
+```text
+-1 11pm
+0 12am
+11 11am
+12 12pm
+13 1pm
+24 12am
+25 1am
+```
+
+午夜前一小时显示为前一天的 `11pm`。输入 `25` 表示次日午夜后一小时，因此后缀是 `am`。此函数只格式化小时，不保留日期或时区。

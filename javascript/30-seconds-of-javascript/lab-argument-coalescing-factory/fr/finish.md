@@ -1,3 +1,3 @@
-# Sommaire
+# Résumé
 
-Félicitations ! Vous avez terminé le laboratoire sur la fabrique de coalescence d'arguments. Vous pouvez pratiquer d'autres laboratoires sur LabEx pour améliorer vos compétences.
+Vous avez créé une fonction de recherche réutilisable et utilisé une liste d’exclusion explicite pour conserver les valeurs valides qui sont fausses au sens booléen.

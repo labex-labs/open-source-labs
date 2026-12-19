@@ -1,21 +1,39 @@
-# 引数のコアレス（coalesce）ファクトリコード
+# JavaScript の判定を通過する最初の引数を見つける
 
-コーディングを始めるには、ターミナル/SSH を開いて `node` と入力します。この関数は、引数として渡された検証関数に基づいて最初の `true` と評価される引数を返します。
+このステップでは、値が未指定の場合、空文字列、`NaN` をスキップする関数を作成します。`0` や `false` もスキップするべきでしょうか？この演習では、どちらも有効な値として扱います。
 
-```js
+## 述語から関数を作る
+
+ターミナルで演習用ファイル `example.js` を作成します。
+
+```bash
+cd /home/labex/project
+export PATH="$PATH:/usr/sbin/nodejs/bin:/usr/sbin/nodejs"
+cat > example.js <<'JS'
 const coalesceFactory =
   (validator) =>
   (...args) =>
     args.find(validator);
+
+module.exports = coalesceFactory;
+JS
 ```
 
-提供された引数検証関数 `valid` から最初の `true` を返す引数を返すために、`Array.prototype.find()` を使用します。たとえば、
+外側の関数は述語を受け取り、別の関数を返します。返された関数はクロージャを通じて `validator` にアクセスできます。残余パラメーターは引数を配列にまとめます。`find` メソッドは、述語が真と評価される最初の要素を返します。一致するものがなければ `undefined` を返します。
 
-```js
+## スキップする値を選ぶ
+
+```bash
+node - <<'JS'
+const coalesceFactory = require('./example.js');
 const customCoalesce = coalesceFactory(
   (v) => ![null, undefined, "", NaN].includes(v)
 );
-customCoalesce(undefined, null, NaN, "", "Waldo"); // 'Waldo'
+console.log(customCoalesce(undefined, null, NaN, "", "Waldo"));
+console.log(customCoalesce(null, 0, 7));
+console.log(customCoalesce("", false, true));
+console.log(customCoalesce(null, NaN));
+JS
 ```
 
-ここでは、`coalesceFactory` 関数がカスタマイズされて `customCoalesce` 関数が作成されています。`customCoalesce` 関数は、提供された引数から `null`、`undefined`、`NaN`、および空の文字列をフィルタリングし、フィルタリングされなかった最初の引数を返します。`customCoalesce(undefined, null, NaN, '', 'Waldo')` の出力は `'Waldo'` です。
+別々の行に `Waldo`、`0`、`false`、`undefined` が表示されます。`includes` メソッドは `NaN` を認識できます。述語は指定した一覧にある値だけを拒否します。引数自体の truthy 判定を使うと、2つ目と3つ目の結果である `0` と `false` も誤って除外してしまいます。

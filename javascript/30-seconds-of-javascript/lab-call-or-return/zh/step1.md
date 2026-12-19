@@ -1,20 +1,34 @@
-# 一个用于调用或返回另一个函数的函数
+# 调用函数或原样返回值
 
-要开始练习编码，请打开终端/SSH 并输入 `node`。
+在这一步中，你将构建一个辅助函数，让它既能接收函数，也能接收普通值。请思考：返回 `1` 的函数与数值 `1` 本身有什么区别？
 
-这里有一个名为 `callOrReturn` 的函数，它接受一个参数，如果该参数是函数则调用它，否则返回该参数。其工作原理如下：
+## 处理这两种输入
 
-- 该函数接受两个参数：`fn` 和 `...args`。`fn` 是要检查的参数，`...args` 是如果调用该函数时要传递给它的参数列表。
-- 它使用 `typeof` 运算符检查给定的参数是否为函数。
-- 如果参数确实是函数，它会使用展开运算符 (`...`) 调用该函数，以传递其余给定的参数。否则，它直接返回该参数。
-- 以下是如何使用 `callOrReturn` 函数的示例：
+在终端中创建练习文件 `example.js`。
 
-```js
+```bash
+cd /home/labex/project
+export PATH="$PATH:/usr/sbin/nodejs/bin:/usr/sbin/nodejs"
+cat > example.js <<'JS'
 const callOrReturn = (fn, ...args) =>
   typeof fn === "function" ? fn(...args) : fn;
 
-callOrReturn((x) => x + 1, 1); // 2
-callOrReturn(1, 1); // 1
+module.exports = callOrReturn;
+JS
 ```
 
-在第一个示例中，`callOrReturn(x => x + 1, 1)` 使用参数 `1` 调用函数 `x => x + 1`，返回 `2`。在第二个示例中，`callOrReturn(1, 1)` 直接返回 `1`，因为它不是函数。
+剩余参数 `...args` 会收集第一个参数之后的所有参数。如果 `fn` 是普通的可调用函数，展开语法会按顺序将这些参数传给它。辅助函数随后返回调用结果。否则，它会原样返回输入值，并忽略其他参数。这里使用普通函数。类构造函数的类型也是 `"function"`，但不能在不使用 `new` 的情况下这样调用。
+
+## 比较结果
+
+```bash
+node - <<'JS'
+const callOrReturn = require('./example.js');
+console.log(callOrReturn((x) => x + 1, 1));
+console.log(callOrReturn(1, 1));
+console.log(callOrReturn((a, b) => a - b, 7, 3));
+console.log(callOrReturn(false, 1));
+JS
+```
+
+依次查看结果 `2`、`1`、`4` 和 `false`。第一次调用会将输入加一；第二次直接返回数值；第三次用于检查两个参数的顺序；最后一次表明 `false` 值会原样保留。

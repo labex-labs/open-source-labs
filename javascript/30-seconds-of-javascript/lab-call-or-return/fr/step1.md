@@ -1,20 +1,34 @@
-# Une fonction qui appelle ou renvoie une autre fonction
+# Appeler une fonction ou renvoyer une valeur en JavaScript
 
-Pour commencer à pratiquer la programmation, ouvrez le Terminal/SSH et tapez `node`.
+Dans cette étape, vous créerez un helper qui accepte soit une fonction, soit une valeur ordinaire. Réfléchissez à la différence entre une fonction qui renvoie `1` et le nombre `1` lui-même.
 
-Voici une fonction appelée `callOrReturn` qui prend un argument et l'appelle s'il s'agit d'une fonction, sinon, elle le renvoie. Voici comment elle fonctionne :
+## Traiter les deux types d’entrée
 
-- La fonction prend deux paramètres : `fn` et `...args`. `fn` est l'argument à vérifier, et `...args` est la liste d'arguments à passer à la fonction s'il est appelé.
-- Elle utilise l'opérateur `typeof` pour vérifier si l'argument donné est une fonction.
-- Si l'argument est effectivement une fonction, elle appelle la fonction en utilisant l'opérateur de propagation (`...`) pour passer le reste des arguments donnés. Sinon, elle renvoie simplement l'argument.
-- Voici un exemple d'utilisation de la fonction `callOrReturn` :
+Dans le terminal, créez le fichier d’exercice `example.js`.
 
-```js
+```bash
+cd /home/labex/project
+export PATH="$PATH:/usr/sbin/nodejs/bin:/usr/sbin/nodejs"
+cat > example.js <<'JS'
 const callOrReturn = (fn, ...args) =>
   typeof fn === "function" ? fn(...args) : fn;
 
-callOrReturn((x) => x + 1, 1); // 2
-callOrReturn(1, 1); // 1
+module.exports = callOrReturn;
+JS
 ```
 
-Dans le premier exemple, `callOrReturn(x => x + 1, 1)` appelle la fonction `x => x + 1` avec l'argument `1`, qui renvoie `2`. Dans le second exemple, `callOrReturn(1, 1)` renvoie simplement `1` car ce n'est pas une fonction.
+Le paramètre rest `...args` rassemble tous les arguments après le premier. Lorsque `fn` est une fonction appelable ordinaire, la syntaxe de décomposition transmet ces arguments dans leur ordre. Le helper renvoie le résultat de cet appel. Sinon, il renvoie la valeur d’origine et ignore les arguments supplémentaires. Utilisez ici des fonctions ordinaires. Un constructeur de classe a lui aussi le type `"function"`, mais ne peut pas être appelé ainsi sans `new`.
+
+## Comparer les résultats
+
+```bash
+node - <<'JS'
+const callOrReturn = require('./example.js');
+console.log(callOrReturn((x) => x + 1, 1));
+console.log(callOrReturn(1, 1));
+console.log(callOrReturn((a, b) => a - b, 7, 3));
+console.log(callOrReturn(false, 1));
+JS
+```
+
+Vérifiez que `2`, `1`, `4` et `false` apparaissent dans cet ordre. Le premier appel augmente son entrée. Le deuxième renvoie simplement le nombre. Le troisième vérifie l’ordre de deux arguments. Le dernier montre qu’une valeur `false` est conservée.

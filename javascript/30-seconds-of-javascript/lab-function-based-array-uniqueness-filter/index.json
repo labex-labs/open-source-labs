@@ -60,23 +60,23 @@
   "i18n": [
     {
       "lang": "zh",
-      "title": "基于函数过滤数组中的唯一值",
-      "description": "在本实验中，我们将学习如何在 JavaScript 中基于比较函数创建一个过滤掉重复值的数组。我们将使用 Array.prototype.filter() 和 Array.prototype.every() 方法来创建一个只包含非重复值的数组。本实验将提供使用比较函数过滤数组中重复值的实践经验。",
+      "title": "保留所有存在匹配项的数组元素",
+      "description": "使用比较函数保留数组中每个能与另一项匹配的元素，包括 ID 相同的两条记录。",
       "meta": {
-        "title": "JavaScript 数组去重 | 编码教程",
-        "description": "学习如何在 JavaScript 中基于比较函数创建一个过滤掉重复值的数组。通过 Array.prototype.filter() 和 Array.prototype.every() 实践数组去重。",
-        "keywords": "JavaScript，数组，过滤，唯一值，比较函数，Array.prototype.filter,Array.prototype.every"
+        "title": "按比较函数筛选 JavaScript 数组",
+        "description": "学习如何用比较函数找出数组中的匹配项，并保留每一条匹配记录，包括 ID 相同的记录。",
+        "keywords": "JavaScript 数组，重复记录，比较函数，filter，some，对象 ID"
       },
       "details": {
         "steps": [
           {
-            "title": "基于函数过滤数组中的唯一值",
+            "title": "保留所有存在匹配项的数组元素",
             "text": "zh/step1.md",
             "verify": [
               {
-                "name": "验证 Node 命令历史记录",
+                "name": "验证匹配记录",
                 "file": "verify1-1.sh",
-                "hint": "在终端/SSH 中，通过输入'node'并按下回车键可以运行 JavaScript。",
+                "hint": "从 example.js 导出辅助函数。使用给定的回调函数比较不同位置的元素，并按原顺序保留所有匹配项。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -95,23 +95,23 @@
     },
     {
       "lang": "es",
-      "title": "Filtrar valores únicos de una matriz basados en una función",
-      "description": "En este laboratorio, aprenderemos a crear una matriz con valores únicos filtrados según una función comparadora en JavaScript. Utilizaremos los métodos Array.prototype.filter() y Array.prototype.every() para crear una matriz que contenga solo los valores no únicos. Este laboratorio proporcionará experiencia práctica en el filtrado de valores únicos de una matriz utilizando una función comparadora.",
+      "title": "Conservar todos los elementos del array que tengan una coincidencia en JavaScript",
+      "description": "Usa una función de comparación para conservar cada elemento del array que coincida con otro elemento situado en un índice distinto, incluidos los dos registros que tienen el mismo ID.",
       "meta": {
-        "title": "Filtrado de valores únicos de una matriz | Tutorial de codificación de JavaScript",
-        "description": "Aprende a crear una matriz con valores únicos filtrados según una función comparadora en JavaScript. Experiencia práctica en el filtrado de valores únicos de una matriz utilizando Array.prototype.filter() y Array.prototype.every().",
-        "keywords": "JavaScript, Matriz, Filtrado, Valores únicos, Función comparadora, Array.prototype.filter, Array.prototype.every"
+        "title": "Conservar todos los elementos coincidentes de un array en JavaScript",
+        "description": "Usa una función de comparación para conservar cada registro que tenga una coincidencia en otro índice, incluso ambos registros con el mismo ID.",
+        "keywords": "arrays de JavaScript, registros duplicados, función de comparación, filter, some, ID de objetos"
       },
       "details": {
         "steps": [
           {
-            "title": "Filtrar valores únicos de una matriz basados en una función",
+            "title": "Conservar todos los elementos del array que tengan una coincidencia en JavaScript",
             "text": "es/step1.md",
             "verify": [
               {
-                "name": "Verificar el historial de comandos de Node",
+                "name": "Verificar los registros coincidentes",
                 "file": "verify1-1.sh",
-                "hint": "JavaScript se puede ejecutar en la Terminal/SSH escribiendo 'node' y presionando Enter.",
+                "hint": "Exporta la función auxiliar desde example.js. Compara índices distintos con la función de comparación proporcionada y conserva cada elemento coincidente en su orden.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -130,23 +130,23 @@
     },
     {
       "lang": "fr",
-      "title": "Filtrer les valeurs uniques d'un tableau en fonction d'une fonction",
-      "description": "Dans ce laboratoire, nous allons apprendre à créer un tableau avec les valeurs uniques filtrées en fonction d'une fonction de comparaison en JavaScript. Nous utiliserons les méthodes Array.prototype.filter() et Array.prototype.every() pour créer un tableau ne contenant que les valeurs non uniques. Ce laboratoire vous procurera une expérience pratique dans le filtrage des valeurs uniques d'un tableau à l'aide d'une fonction de comparaison.",
+      "title": "Conserver chaque élément de tableau ayant un correspondant en JavaScript",
+      "description": "Utilisez une fonction de comparaison pour conserver chaque élément de tableau qui correspond à un autre élément situé à un index différent, y compris les deux enregistrements partageant le même ID.",
       "meta": {
-        "title": "Filtrage des valeurs uniques du tableau | Tutoriel de codage JavaScript",
-        "description": "Apprenez à créer un tableau avec les valeurs uniques filtrées en fonction d'une fonction de comparaison en JavaScript. Expérience pratique dans le filtrage des valeurs uniques d'un tableau à l'aide de Array.prototype.filter() et Array.prototype.every().",
-        "keywords": "JavaScript, Tableau, Filtrage, Valeurs uniques, Fonction de comparaison, Array.prototype.filter, Array.prototype.every"
+        "title": "Conserver tous les éléments correspondants d’un tableau en JavaScript",
+        "description": "Filtrez un tableau avec une fonction de comparaison pour garder tous les éléments ayant un correspondant à un autre index, y compris chacun des enregistrements qui partagent un ID.",
+        "keywords": "JavaScript, tableaux, enregistrements en double, fonction de comparaison, filter, some, ID d’objet"
       },
       "details": {
         "steps": [
           {
-            "title": "Filtrer les valeurs uniques d'un tableau en fonction d'une fonction",
+            "title": "Conserver chaque élément de tableau ayant un correspondant en JavaScript",
             "text": "fr/step1.md",
             "verify": [
               {
-                "name": "Vérifier l'historique des commandes Node",
+                "name": "Vérifier les enregistrements correspondants",
                 "file": "verify1-1.sh",
-                "hint": "JavaScript peut être exécuté dans le Terminal/SSH en tapant 'node' et en appuyant sur Entrée.",
+                "hint": "Exportez le helper depuis `example.js`. Comparez des positions différentes avec la fonction de rappel fournie et conservez chaque élément correspondant dans l’ordre.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -165,23 +165,23 @@
     },
     {
       "lang": "de",
-      "title": "Filter Unique Array Values Based on Function",
-      "description": "In diesem Lab werden wir lernen, wie man in JavaScript ein Array mit eindeutigen Werten erstellt, die anhand einer Vergleichsfunktion gefiltert werden. Wir werden die Methoden Array.prototype.filter() und Array.prototype.every() verwenden, um ein Array zu erstellen, das nur die nicht-eindeutigen Werte enthält. In diesem Lab erhalten Sie praktische Erfahrungen bei der Filterung von eindeutigen Array-Werten mit einer Vergleichsfunktion.",
+      "title": "Alle Array-Elemente mit einem passenden Gegenstück in JavaScript behalten",
+      "description": "Verwende eine Vergleichsfunktion, um jedes Array-Element zu behalten, das an einem anderen Index ein passendes Element hat. Dazu gehören auch beide Datensätze mit derselben ID.",
       "meta": {
-        "title": "Unique Array Values Filtering | JavaScript Coding Tutorial",
-        "description": "Lernen Sie, wie man in JavaScript ein Array mit eindeutigen Werten erstellt, die anhand einer Vergleichsfunktion gefiltert werden. Praktische Erfahrungen bei der Filterung von eindeutigen Array-Werten mit Array.prototype.filter() und Array.prototype.every().",
-        "keywords": "JavaScript, Array, Filtering, Unique Values, Comparator Function, Array.prototype.filter, Array.prototype.every"
+        "title": "Passende Array-Elemente mit JavaScript behalten",
+        "description": "Filtere mit einer Vergleichsfunktion alle Array-Elemente heraus, zu denen an einem anderen Index ein passender Eintrag existiert.",
+        "keywords": "JavaScript, Arrays, filter, some, Vergleichsfunktion, passende Elemente"
       },
       "details": {
         "steps": [
           {
-            "title": "Filter Unique Array Values Based on Function",
+            "title": "Alle Array-Elemente mit einem passenden Gegenstück in JavaScript behalten",
             "text": "de/step1.md",
             "verify": [
               {
-                "name": "Node-Befehle im Befehlsverlauf prüfen",
+                "name": "Passende Array-Elemente prüfen",
                 "file": "verify1-1.sh",
-                "hint": "JavaScript kann im Terminal/SSH ausgeführt werden, indem man 'node' eingibt und die Enter-Taste drückt.",
+                "hint": "Exportiere die Hilfsfunktion aus `example.js`. Vergleiche mithilfe der bereitgestellten Callback-Funktion Elemente an unterschiedlichen Positionen und behalte jedes passende Element in seiner ursprünglichen Reihenfolge.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -200,23 +200,23 @@
     },
     {
       "lang": "ja",
-      "title": "関数に基づいて一意の配列値をフィルタリングする",
-      "description": "この実験では、JavaScript の比較関数に基づいて一意の値が除外された配列を作成する方法を学びます。`Array.prototype.filter()` と `Array.prototype.every()` メソッドを使用して、一意でない値のみを含む配列を作成します。この実験では、比較関数を使用して一意の配列値をフィルタリングする実践的な経験を提供します。",
+      "title": "JavaScript で一致する相手を持つ配列項目をすべて残す",
+      "description": "比較関数を使い、別の位置にある項目と一致する配列項目をすべて残します。同じ ID のレコードも両方保持します。",
       "meta": {
-        "title": "一意の配列値のフィルタリング | JavaScript コーディング チュートリアル",
-        "description": "JavaScript の比較関数に基づいて一意の値が除外された配列を作成する方法を学びます。`Array.prototype.filter()` と `Array.prototype.every()` を使用して一意の配列値をフィルタリングする実践的な経験を得ましょう。",
-        "keywords": "JavaScript, 配列，フィルタリング，一意の値，比較関数，Array.prototype.filter, Array.prototype.every"
+        "title": "JavaScript の比較関数で一致する配列項目を残す",
+        "description": "コールバックで比較する条件を定義し、別の項目と一致する配列レコードをすべて残す方法を学びます。",
+        "keywords": "JavaScript 配列, 重複レコード, 比較関数, filter, some, オブジェクト ID"
       },
       "details": {
         "steps": [
           {
-            "title": "関数に基づいて一意の配列値をフィルタリングする",
+            "title": "JavaScript で一致する相手を持つ配列項目をすべて残す",
             "text": "ja/step1.md",
             "verify": [
               {
-                "name": "Node コマンド履歴を確認する",
+                "name": "一致するレコードを確認する",
                 "file": "verify1-1.sh",
-                "hint": "ターミナル/SSH で 'node' と入力して Enter キーを押すことで、JavaScript を実行できます。",
+                "hint": "example.js からヘルパー関数をエクスポートします。指定されたコールバックで異なる位置同士を比較し、一致する項目をすべて順序どおりに残してください。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -225,7 +225,8 @@
         ],
         "intro": {
           "text": "ja/intro.md",
-          "title": "はじめに"
+          "title": "はじめに",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ja/finish.md",
@@ -235,23 +236,23 @@
     },
     {
       "lang": "ru",
-      "title": "Фильтрация уникальных значений массива на основе функции",
-      "description": "В этом практическом занятии мы узнаем, как создавать массив с уникальными значениями, отфильтрованными на основе функции-компаратора в JavaScript. Мы будем использовать методы Array.prototype.filter() и Array.prototype.every() для создания массива, содержащего только неуникальные значения. Это практическое занятие даст опыт в фильтрации уникальных значений массива с использованием функции-компаратора.",
+      "title": "Сохраните все элементы массива с совпадениями в JavaScript",
+      "description": "Используйте функцию сравнения, чтобы оставить каждый элемент массива, совпадающий с другим элементом на отдельной позиции, включая обе записи с одинаковым идентификатором.",
       "meta": {
-        "title": "Фильтрация уникальных значений массива | Руководство по программированию на JavaScript",
-        "description": "Изучите, как создавать массив с уникальными значениями, отфильтрованными на основе функции-компаратора в JavaScript. Практическое занятие по фильтрации уникальных значений массива с использованием Array.prototype.filter() и Array.prototype.every().",
-        "keywords": "JavaScript, Массив, Фильтрация, Уникальные значения, Функция-компаратор, Array.prototype.filter, Array.prototype.every"
+        "title": "Сохраните все элементы массива с совпадениями в JavaScript",
+        "description": "Узнайте, как с помощью функции сравнения оставлять все элементы массива, для которых найдено совпадение на другой позиции.",
+        "keywords": "JavaScript, массивы, повторяющиеся записи, функция сравнения, filter, some, идентификаторы объектов"
       },
       "details": {
         "steps": [
           {
-            "title": "Фильтрация уникальных значений массива на основе функции",
+            "title": "Сохраните все элементы массива с совпадениями в JavaScript",
             "text": "ru/step1.md",
             "verify": [
               {
-                "name": "Проверить историю команд Node",
+                "name": "Проверка записей с совпадениями",
                 "file": "verify1-1.sh",
-                "hint": "JavaScript можно запустить в Терминале/SSH, введя 'node' и нажав Enter.",
+                "hint": "Экспортируйте вспомогательную функцию из example.js. Сравнивайте элементы на разных позициях с помощью переданной функции обратного вызова и сохраняйте все совпавшие элементы в исходном порядке.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -260,7 +261,8 @@
         ],
         "intro": {
           "text": "ru/intro.md",
-          "title": "Введение"
+          "title": "Введение",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ru/finish.md",
@@ -270,23 +272,23 @@
     },
     {
       "lang": "ko",
-      "title": "함수를 기반으로 고유 배열 값 필터링",
-      "description": "이 랩에서는 JavaScript 에서 비교 함수를 기반으로 고유 값을 필터링하여 배열을 생성하는 방법을 배웁니다. Array.prototype.filter() 및 Array.prototype.every() 메서드를 사용하여 고유하지 않은 값만 포함하는 배열을 생성합니다. 이 랩은 비교 함수를 사용하여 고유 배열 값을 필터링하는 실질적인 경험을 제공합니다.",
+      "title": "일치하는 항목이 있는 배열 요소 모두 유지하기",
+      "description": "비교 함수를 사용해 다른 인덱스의 요소와 일치하는 배열 요소를 모두 유지합니다. ID가 같은 두 레코드도 포함합니다.",
       "meta": {
-        "title": "JavaScript 고유 배열 값 필터링 | 코딩 튜토리얼",
-        "description": "JavaScript 에서 비교 함수를 기반으로 고유 값을 필터링하여 배열을 생성하는 방법을 알아보세요. Array.prototype.filter() 및 Array.prototype.every() 를 사용하여 고유 배열 값을 필터링하는 실습 경험.",
-        "keywords": "JavaScript, 배열, 필터링, 고유 값, 비교 함수, Array.prototype.filter, Array.prototype.every, 자바스크립트 배열 필터링, 배열 중복 제거"
+        "title": "JavaScript 배열에서 일치하는 모든 요소 유지하기",
+        "description": "비교 함수로 다른 위치의 요소와 일치하는 모든 배열 항목을 찾습니다. 동일한 ID를 가진 레코드도 모두 유지합니다.",
+        "keywords": "JavaScript 배열, 중복 레코드, 비교 함수, filter, some, 객체 ID"
       },
       "details": {
         "steps": [
           {
-            "title": "함수를 기반으로 고유 배열 값 필터링",
+            "title": "일치하는 항목이 있는 배열 요소 모두 유지하기",
             "text": "ko/step1.md",
             "verify": [
               {
-                "name": "Node 명령어 기록 확인",
+                "name": "일치하는 레코드 확인",
                 "file": "verify1-1.sh",
-                "hint": "JavaScript 는 터미널/SSH 에서 'node'를 입력하고 Enter 키를 눌러 실행할 수 있습니다.",
+                "hint": "example.js에서 헬퍼를 내보내세요. 제공된 콜백으로 서로 다른 위치의 항목을 비교하고 일치하는 항목을 모두 원래 순서대로 유지하세요.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -295,7 +297,8 @@
         ],
         "intro": {
           "text": "ko/intro.md",
-          "title": "소개"
+          "title": "소개",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ko/finish.md",
@@ -305,23 +308,23 @@
     },
     {
       "lang": "pt",
-      "title": "Filtrar Valores Únicos de Array com Base em Função",
-      "description": "Neste laboratório, aprenderemos como criar um array com valores únicos filtrados com base em uma função comparadora em JavaScript. Usaremos os métodos Array.prototype.filter() e Array.prototype.every() para criar um array contendo apenas os valores não únicos. Este laboratório fornecerá experiência prática na filtragem de valores únicos de array usando uma função comparadora.",
+      "title": "Manter todos os elementos com uma correspondência no array em JavaScript",
+      "description": "Use uma função de comparação para manter cada elemento que tenha um correspondente em outro índice, inclusive os dois registros com o mesmo ID.",
       "meta": {
-        "title": "Filtragem de Valores Únicos em Array | Tutorial de Codificação JavaScript",
-        "description": "Aprenda como criar um array com valores únicos filtrados com base em uma função comparadora em JavaScript. Experiência prática na filtragem de valores únicos de array usando Array.prototype.filter() e Array.prototype.every().",
-        "keywords": "JavaScript, Array, Filtragem, Valores Únicos, Função Comparadora, Array.prototype.filter, Array.prototype.every, tutorial javascript, filtrar array, valores duplicados"
+        "title": "Manter todos os elementos com uma correspondência no array em JavaScript",
+        "description": "Use uma função de comparação para manter cada elemento que tenha um correspondente em outro índice, inclusive os dois registros com o mesmo ID.",
+        "keywords": "arrays em JavaScript, registros duplicados, função de comparação, filter, some, IDs de objetos"
       },
       "details": {
         "steps": [
           {
-            "title": "Filtrar Valores Únicos de Array com Base em Função",
+            "title": "Manter todos os elementos com uma correspondência no array em JavaScript",
             "text": "pt/step1.md",
             "verify": [
               {
-                "name": "Verificar Histórico de Comandos Node",
+                "name": "Verificar os registros correspondentes",
                 "file": "verify1-1.sh",
-                "hint": "JavaScript pode ser executado no Terminal/SSH digitando 'node' e pressionando Enter.",
+                "hint": "Exporte a função auxiliar de example.js. Compare posições diferentes com o callback fornecido e mantenha todos os elementos correspondentes na ordem original.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -330,7 +333,8 @@
         ],
         "intro": {
           "text": "pt/intro.md",
-          "title": "Introdução"
+          "title": "Introdução",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "pt/finish.md",

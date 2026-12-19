@@ -1,3 +1,3 @@
 # Introdução
 
-Neste laboratório, exploraremos como converter um inteiro em uma string com sufixo e um sufixo meridiano em JavaScript. Usaremos o operador módulo e verificações condicionais para transformar o inteiro em um formato de 12 horas com 'am' ou 'pm' adicionado com base em seu valor. Este laboratório fornecerá um exercício prático no tratamento de valores de tempo em JavaScript.
+Converta uma hora inteira em uma string de 12 horas. Use o resto da divisão em JavaScript para tratar a meia-noite, o meio-dia e valores fora do dia atual.

@@ -1,3 +1,3 @@
 # Résumé
 
-Félicitations ! Vous avez terminé le laboratoire Call or Return. Vous pouvez pratiquer d'autres laboratoires dans LabEx pour améliorer vos compétences.
+Vous avez utilisé une vérification de type pour choisir entre appeler une fonction ordinaire et renvoyer une valeur d’entrée sans la modifier.

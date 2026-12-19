@@ -1,3 +1,3 @@
 # Zusammenfassung
 
-Herzlichen Glückwunsch! Sie haben das Lab "Filter Unique Array Values Based on Function" abgeschlossen. Sie können in LabEx weitere Labs absolvieren, um Ihre Fähigkeiten zu verbessern.
+Du hast geprüft, ob jedes Element an einem anderen Index ein passendes Element hat. Die Vergleichsregel bestimmt, welche Elemente als passend gelten.

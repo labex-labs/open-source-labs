@@ -1,21 +1,39 @@
-# Код фабрики для слияния аргументов
+# Найдите первый аргумент, прошедший проверку JavaScript
 
-Для начала работы с кодом откройте Терминал/SSH и введите `node`. Эта функция возвращает первый аргумент, который оценивается как `истинно` на основе переданного валидатора в качестве аргумента.
+На этом шаге создайте функцию, которая пропускает отсутствующие значения, пустые строки и `NaN`. Должна ли она также пропускать `0` или `false`? В этом упражнении оба значения допустимы.
 
-```js
+## Создайте функцию на основе предиката
+
+В терминале создайте файл задания `example.js`.
+
+```bash
+cd /home/labex/project
+export PATH="$PATH:/usr/sbin/nodejs/bin:/usr/sbin/nodejs"
+cat > example.js <<'JS'
 const coalesceFactory =
   (validator) =>
   (...args) =>
     args.find(validator);
+
+module.exports = coalesceFactory;
+JS
 ```
 
-Используйте `Array.prototype.find()`, чтобы вернуть первый аргумент, который возвращает `истинно` из предоставленной функции проверки аргументов `valid`. Например,
+Внешняя функция получает предикат и возвращает другую функцию. Замыкание позволяет возвращённой функции обращаться к `validator`. Остаточный параметр собирает аргументы в массив. Метод `find` возвращает первый элемент, для которого предикат выдаёт истинное значение. Если подходящих элементов нет, он возвращает `undefined`.
 
-```js
+## Выберите значения, которые нужно пропускать
+
+```bash
+node - <<'JS'
+const coalesceFactory = require('./example.js');
 const customCoalesce = coalesceFactory(
   (v) => ![null, undefined, "", NaN].includes(v)
 );
-customCoalesce(undefined, null, NaN, "", "Waldo"); // 'Waldo'
+console.log(customCoalesce(undefined, null, NaN, "", "Waldo"));
+console.log(customCoalesce(null, 0, 7));
+console.log(customCoalesce("", false, true));
+console.log(customCoalesce(null, NaN));
+JS
 ```
 
-Здесь функция `coalesceFactory` настраивается для создания функции `customCoalesce`. Функция `customCoalesce` фильтрует `null`, `undefined`, `NaN` и пустые строки из предоставленных аргументов и возвращает первый аргумент, который не был отфильтрован. Результатом `customCoalesce(undefined, null, NaN, '', 'Waldo')` является `'Waldo'`.
+На отдельных строках должны появиться `Waldo`, `0`, `false` и `undefined`. Метод `includes` распознаёт `NaN`. Предикат отклоняет только значения из указанного списка. Если проверять истинность самих аргументов, второе и третье значения результата будут ошибочно отклонены.

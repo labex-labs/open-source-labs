@@ -59,23 +59,23 @@
   "i18n": [
     {
       "lang": "zh",
-      "title": "调用或返回",
-      "description": "在本实验中，我们将学习 callOrReturn 函数，它是 JavaScript 中一个很有用的实用函数。这个函数可用于判断给定的参数是否为函数。如果参数是函数，它将与其余参数一起被调用。否则，它将直接返回给定的参数。完成本实验后，你将能够使用这个函数来简化代码并提高其可读性。",
+      "title": "调用函数或原样返回值",
+      "description": "使用 typeof 判断是否应当以给定参数调用函数；如果输入不是函数，就原样返回该值。",
       "meta": {
-        "title": "掌握 JavaScript 中的 CallOrReturn 函数",
-        "description": "学习如何使用多功能的 callOrReturn 函数来简化你的 JavaScript 代码并提高可读性。",
-        "keywords": "JavaScript, JavaScript 练习，在线 JavaScript 练习，编码，JavaScript 实验，callorreturn, 函数，JavaScript 教程，实用工具"
+        "title": "在 JavaScript 中调用函数或原样返回值",
+        "description": "学习如何使用 typeof 判断输入是否为函数，并选择调用它或原样返回输入值。",
+        "keywords": "JavaScript 函数，typeof，剩余参数，展开语法，条件运算符"
       },
       "details": {
         "steps": [
           {
-            "title": "调用或返回",
+            "title": "调用函数或原样返回值",
             "text": "zh/step1.md",
             "verify": [
               {
-                "name": "在 ZSH 历史记录中验证 Node 的使用情况",
+                "name": "验证函数调用和原样返回的值",
                 "file": "verify1-1.sh",
-                "hint": "通过输入'node'并按回车键，可以在终端/SSH 中运行 JavaScript。",
+                "hint": "从 example.js 导出辅助函数。按顺序向函数传入额外参数，并保留非函数输入值。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -94,23 +94,23 @@
     },
     {
       "lang": "es",
-      "title": "Llamar o Devolver",
-      "description": "En este laboratorio, aprenderemos sobre la función callOrReturn, que es una función de utilidad útil en JavaScript. Esta función se puede utilizar para determinar si el argumento dado es una función o no. Si el argumento es una función, se llamará con el resto de los argumentos. De lo contrario, simplemente devolverá el argumento dado. Al final de este laboratorio, serás capaz de utilizar esta función para simplificar tu código y mejorar su legibilidad.",
+      "title": "Llamar a una función o devolver un valor en JavaScript",
+      "description": "Usa typeof para decidir si se debe llamar a una función con los argumentos proporcionados o devolver sin cambios el valor original.",
       "meta": {
-        "title": "Dominando la Función CallOrReturn en JavaScript",
-        "description": "Aprende cómo utilizar la versátil función callOrReturn para simplificar tu código de JavaScript y mejorar la legibilidad.",
-        "keywords": "javascript, práctica de javascript, práctica de javascript en línea, codificación, laboratorio de javascript, callorreturn, función, tutor de javascript, utilidad"
+        "title": "Llamar a una función o devolver un valor en JavaScript",
+        "description": "Comprueba con typeof si la entrada es una función: llámala con los argumentos proporcionados o devuelve el valor original sin modificarlo.",
+        "keywords": "funciones de JavaScript, typeof, parámetros rest, sintaxis de propagación, operador condicional"
       },
       "details": {
         "steps": [
           {
-            "title": "Llamar o Devolver",
+            "title": "Llamar a una función o devolver un valor en JavaScript",
             "text": "es/step1.md",
             "verify": [
               {
-                "name": "Verificar el Uso de Node en el Historial de ZSH",
+                "name": "Verificar las llamadas a funciones y los valores sin cambios",
                 "file": "verify1-1.sh",
-                "hint": "JavaScript se puede ejecutar en la Terminal/SSH escribiendo 'node' y presionando Enter.",
+                "hint": "Exporta la función auxiliar desde example.js. Pasa los argumentos adicionales a la función en orden y conserva las entradas que no sean funciones.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -129,23 +129,23 @@
     },
     {
       "lang": "fr",
-      "title": "Appeler ou Retourner",
-      "description": "Dans ce laboratoire, nous allons apprendre à utiliser la fonction callOrReturn, qui est une fonction utilitaire pratique en JavaScript. Cette fonction peut être utilisée pour déterminer si l'argument donné est une fonction ou non. Si l'argument est une fonction, elle sera appelée avec le reste des arguments. Sinon, elle retournera simplement l'argument. À la fin de ce laboratoire, vous serez capable d'utiliser cette fonction pour simplifier votre code et améliorer sa lisibilité.",
+      "title": "Appeler une fonction ou renvoyer une valeur en JavaScript",
+      "description": "Utilisez typeof pour déterminer s’il faut appeler une fonction avec les arguments fournis ou renvoyer telle quelle la valeur d’origine.",
       "meta": {
-        "title": "Maîtriser la fonction CallOrReturn en JavaScript",
-        "description": "Découvrez comment utiliser la fonction polyvalente callOrReturn pour simplifier votre code JavaScript et améliorer la lisibilité.",
-        "keywords": "javascript, pratique javascript, pratique javascript en ligne, codage, laboratoire javascript, callorreturn, fonction, tuteur javascript, utilitaire"
+        "title": "Appeler une fonction ou renvoyer une valeur en JavaScript",
+        "description": "Utilisez une vérification de type pour choisir entre appeler une fonction avec ses arguments et renvoyer une valeur non fonctionnelle sans la modifier.",
+        "keywords": "JavaScript, fonctions, typeof, paramètres rest, syntaxe de décomposition, opérateur conditionnel"
       },
       "details": {
         "steps": [
           {
-            "title": "Appeler ou Retourner",
+            "title": "Appeler une fonction ou renvoyer une valeur en JavaScript",
             "text": "fr/step1.md",
             "verify": [
               {
-                "name": "Vérifier l'utilisation de Node dans l'historique ZSH",
+                "name": "Vérifier les appels de fonction et les valeurs inchangées",
                 "file": "verify1-1.sh",
-                "hint": "JavaScript peut être exécuté dans le Terminal/SSH en tapant 'node' et en appuyant sur Entrée.",
+                "hint": "Exportez le helper depuis `example.js`. Transmettez les arguments supplémentaires à la fonction dans leur ordre et conservez les entrées qui ne sont pas des fonctions.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -164,23 +164,23 @@
     },
     {
       "lang": "de",
-      "title": "Call or Return",
-      "description": "In diesem Lab werden wir uns die Funktion callOrReturn ansehen, die eine nützliche Hilfsfunktion in JavaScript ist. Diese Funktion kann verwendet werden, um zu bestimmen, ob das angegebene Argument eine Funktion ist oder nicht. Wenn das Argument eine Funktion ist, wird es mit den restlichen Argumenten aufgerufen. Andernfalls wird das angegebene Argument einfach zurückgegeben. Am Ende dieses Labs werden Sie in der Lage sein, diese Funktion zu verwenden, um Ihren Code zu vereinfachen und seine Lesbarkeit zu verbessern.",
+      "title": "In JavaScript eine Funktion aufrufen oder einen Wert zurückgeben",
+      "description": "Verwende `typeof`, um zu entscheiden, ob eine Funktion mit den übergebenen Argumenten aufgerufen oder der ursprüngliche Wert unverändert zurückgegeben werden soll.",
       "meta": {
-        "title": "Meister der CallOrReturn-Funktion in JavaScript",
-        "description": "Lernen Sie, wie Sie die vielseitige CallOrReturn-Funktion verwenden, um Ihren JavaScript-Code zu vereinfachen und die Lesbarkeit zu verbessern.",
-        "keywords": "javascript, javascript Übung, online javascript Übung, Programmierung, javascript Lab, callorreturn, Funktion, javascript Lehrer, Hilfsmittel"
+        "title": "In JavaScript eine Funktion aufrufen oder einen Wert zurückgeben",
+        "description": "Prüfe mit `typeof`, ob eine Eingabe eine Funktion ist. Rufe sie mit den übergebenen Argumenten auf oder gib den Wert unverändert zurück.",
+        "keywords": "JavaScript, typeof, Funktionen, Argumente, Rückgabewert"
       },
       "details": {
         "steps": [
           {
-            "title": "Call or Return",
+            "title": "In JavaScript eine Funktion aufrufen oder einen Wert zurückgeben",
             "text": "de/step1.md",
             "verify": [
               {
-                "name": "Überprüfen der Verwendung von Node in der ZSH-Historie",
+                "name": "Funktionsaufruf oder Rückgabewert prüfen",
                 "file": "verify1-1.sh",
-                "hint": "JavaScript kann im Terminal/SSH ausgeführt werden, indem Sie 'node' eingeben und die Enter-Taste drücken.",
+                "hint": "Exportiere die Hilfsfunktion aus `example.js`. Übergib zusätzliche Argumente in der richtigen Reihenfolge an eine Funktion und gib Nicht-Funktionswerte unverändert zurück.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -199,23 +199,23 @@
     },
     {
       "lang": "ja",
-      "title": "Call or Return",
-      "description": "この実験では、JavaScript における便利なユーティリティ関数である callOrReturn 関数について学びます。この関数は、与えられた引数が関数であるかどうかを判断するために使用できます。引数が関数の場合、その他の引数とともに呼び出されます。それ以外の場合、与えられた引数がそのまま返されます。この実験が終了すると、この関数を使ってコードを簡略化し、読みやすさを向上させることができるようになります。",
+      "title": "JavaScript で関数を呼び出すか値を返すかを判定する",
+      "description": "typeof で入力が関数かどうかを判定し、関数なら指定の引数で呼び出し、それ以外は元の値をそのまま返します。",
       "meta": {
-        "title": "JavaScript の CallOrReturn 関数をマスターする",
-        "description": "汎用的な callOrReturn 関数を使って JavaScript コードを簡略化し、読みやすさを向上させる方法を学びましょう。",
-        "keywords": "javascript, javascript 練習，オンラインでの javascript 練習，コーディング，javascript 実験，callorreturn, 関数，javascript チューター, ユーティリティ"
+        "title": "JavaScript で関数を呼び出すか元の値を返す",
+        "description": "typeof と rest parameter、spread syntax を使って関数呼び出しと値の返却を切り替える方法を学びます。",
+        "keywords": "JavaScript 関数, typeof, 残余パラメーター, スプレッド構文, 条件演算子"
       },
       "details": {
         "steps": [
           {
-            "title": "Call or Return",
+            "title": "JavaScript で関数を呼び出すか値を返すかを判定する",
             "text": "ja/step1.md",
             "verify": [
               {
-                "name": "ZSH 履歴における Node の使用を確認する",
+                "name": "関数の呼び出しと値の保持を確認する",
                 "file": "verify1-1.sh",
-                "hint": "ターミナル/SSH で 'node' と入力して Enter キーを押すことで、JavaScript を実行できます。",
+                "hint": "example.js からヘルパー関数をエクスポートします。追加の引数は関数に順番どおり渡し、関数でない入力はそのまま保持してください。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -224,7 +224,8 @@
         ],
         "intro": {
           "text": "ja/intro.md",
-          "title": "はじめに"
+          "title": "はじめに",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ja/finish.md",
@@ -234,23 +235,23 @@
     },
     {
       "lang": "ru",
-      "title": "Call or Return",
-      "description": "В этом практическом занятии мы узнаем о функции callOrReturn, которая является полезной вспомогательной функцией в JavaScript. Эта функция может быть использована для определения, является ли заданный аргумент функцией или нет. Если аргумент является функцией, она будет вызвана с остальными аргументами. В противном случае она просто вернет заданный аргумент. В конце этого практического занятия вы сможете использовать эту функцию для упрощения своего кода и улучшения его читаемости.",
+      "title": "Вызовите функцию или верните значение в JavaScript",
+      "description": "Используйте typeof, чтобы решить, вызвать ли функцию с переданными аргументами или вернуть исходное значение без изменений.",
       "meta": {
-        "title": "Мастерство в использовании функции CallOrReturn в JavaScript",
-        "description": "Изучите, как использовать универсальную функцию callOrReturn для упрощения вашего кода на JavaScript и улучшения читаемости.",
-        "keywords": "javascript, практика javascript, онлайн-практика javascript, программирование, практическое занятие javascript, callorreturn, функция, преподаватель javascript, утилита"
+        "title": "Вызвать функцию или вернуть значение в JavaScript",
+        "description": "Узнайте, как проверить тип входного значения, вызвать обычную функцию с переданными аргументами или вернуть само значение без изменений.",
+        "keywords": "JavaScript, функции, typeof, остаточные параметры, синтаксис распространения, условный оператор"
       },
       "details": {
         "steps": [
           {
-            "title": "Call or Return",
+            "title": "Вызовите функцию или верните значение в JavaScript",
             "text": "ru/step1.md",
             "verify": [
               {
-                "name": "Проверить использование Node в истории ZSH",
+                "name": "Проверка вызова функций и неизменённых значений",
                 "file": "verify1-1.sh",
-                "hint": "JavaScript можно запустить в Терминале/SSH, введя 'node' и нажав Enter.",
+                "hint": "Экспортируйте вспомогательную функцию из example.js. Передавайте функции дополнительные аргументы по порядку и сохраняйте входные значения, не являющиеся функциями.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -259,7 +260,8 @@
         ],
         "intro": {
           "text": "ru/intro.md",
-          "title": "Введение"
+          "title": "Введение",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ru/finish.md",
@@ -269,23 +271,23 @@
     },
     {
       "lang": "ko",
-      "title": "Call or Return",
-      "description": "이 랩에서는 JavaScript 에서 유용한 유틸리티 함수인 callOrReturn 함수에 대해 배우게 됩니다. 이 함수는 주어진 인자가 함수인지 여부를 판단하는 데 사용될 수 있습니다. 인자가 함수인 경우 나머지 인자와 함께 호출됩니다. 그렇지 않으면 주어진 인자를 단순히 반환합니다. 이 랩을 마치면 이 함수를 사용하여 코드를 단순화하고 가독성을 향상시킬 수 있습니다.",
+      "title": "JavaScript에서 함수 호출 또는 값 반환하기",
+      "description": "typeof를 사용해 제공된 인수로 함수를 호출할지 원래 값을 변경 없이 반환할지 결정합니다.",
       "meta": {
-        "title": "JavaScript callOrReturn 함수 마스터하기",
-        "description": "다재다능한 callOrReturn 함수를 사용하여 JavaScript 코드를 단순화하고 가독성을 향상시키는 방법을 알아보세요.",
-        "keywords": "javascript, javascript 연습, javascript 온라인 연습, 코딩, javascript 랩, callorreturn, 함수, javascript 튜터, 유틸리티"
+        "title": "JavaScript에서 함수 호출 또는 값 반환하기",
+        "description": "typeof, 나머지 매개변수, 전개 구문과 조건 연산자로 함수 호출 또는 값 반환을 처리합니다.",
+        "keywords": "JavaScript 함수, typeof, 나머지 매개변수, 전개 구문, 조건 연산자"
       },
       "details": {
         "steps": [
           {
-            "title": "Call or Return",
+            "title": "JavaScript에서 함수 호출 또는 값 반환하기",
             "text": "ko/step1.md",
             "verify": [
               {
-                "name": "ZSH 히스토리에서 Node 사용 확인",
+                "name": "함수 호출과 값 유지 확인",
                 "file": "verify1-1.sh",
-                "hint": "'node'를 입력하고 Enter 키를 누르면 터미널/SSH 에서 JavaScript 를 실행할 수 있습니다.",
+                "hint": "example.js에서 헬퍼를 내보내세요. 추가 인수를 순서대로 함수에 전달하고 함수가 아닌 입력은 그대로 유지하세요.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -294,7 +296,8 @@
         ],
         "intro": {
           "text": "ko/intro.md",
-          "title": "소개"
+          "title": "소개",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ko/finish.md",
@@ -304,23 +307,23 @@
     },
     {
       "lang": "pt",
-      "title": "Call or Return",
-      "description": "Neste laboratório, aprenderemos sobre a função `callOrReturn`, uma função utilitária útil em JavaScript. Esta função pode ser usada para determinar se o argumento fornecido é uma função ou não. Se o argumento for uma função, ela será chamada com o restante dos argumentos. Caso contrário, ela simplesmente retornará o argumento fornecido. Ao final deste laboratório, você será capaz de usar esta função para simplificar seu código e melhorar sua legibilidade.",
+      "title": "Chamar uma função ou retornar um valor em JavaScript",
+      "description": "Use typeof para decidir se deve chamar uma função com os argumentos fornecidos ou retornar o valor original sem alterações.",
       "meta": {
-        "title": "Dominando a Função CallOrReturn em JavaScript: Guia Prático",
-        "description": "Aprenda a usar a função `callOrReturn`, versátil, para simplificar seu código JavaScript e melhorar a legibilidade. Exercícios práticos e exemplos.",
-        "keywords": "javascript, prática javascript, exercícios javascript online, codificação, laboratório javascript, callorreturn, função, tutorial javascript, utilitário, programação javascript"
+        "title": "Chamar uma função ou retornar um valor em JavaScript",
+        "description": "Use typeof para decidir se deve chamar uma função com os argumentos fornecidos ou retornar o valor original sem alterações.",
+        "keywords": "funções em JavaScript, typeof, parâmetros rest, sintaxe de espalhamento, operador condicional"
       },
       "details": {
         "steps": [
           {
-            "title": "Call or Return",
+            "title": "Chamar uma função ou retornar um valor em JavaScript",
             "text": "pt/step1.md",
             "verify": [
               {
-                "name": "Verificar Uso do Node no Histórico ZSH",
+                "name": "Verificar as chamadas de função e os valores preservados",
                 "file": "verify1-1.sh",
-                "hint": "JavaScript pode ser executado no Terminal/SSH digitando 'node' e pressionando Enter.",
+                "hint": "Exporte a função auxiliar de example.js. Passe os argumentos adicionais à função na ordem recebida e preserve as entradas que não forem funções.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -329,7 +332,8 @@
         ],
         "intro": {
           "text": "pt/intro.md",
-          "title": "Introdução"
+          "title": "Introdução",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "pt/finish.md",

@@ -1,3 +1,3 @@
 # Resumen
 
-¡Felicitaciones! Has completado el laboratorio Filtrar valores únicos de una matriz basados en una función. Puedes practicar más laboratorios en LabEx para mejorar tus habilidades.
+Comprobaste si cada elemento tenía otro elemento coincidente en un índice distinto. La regla de comparación determina qué elementos cuentan como coincidencias.

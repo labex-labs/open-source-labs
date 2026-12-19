@@ -1,3 +1,3 @@
 # Resumo
 
-Parabéns! Você concluiu o laboratório da Fábrica de Coalescência de Argumentos. Você pode praticar mais laboratórios no LabEx para aprimorar suas habilidades.
+Você criou uma função de busca reutilizável e usou uma lista explícita de exclusões para manter valores válidos que são avaliados como falsos.

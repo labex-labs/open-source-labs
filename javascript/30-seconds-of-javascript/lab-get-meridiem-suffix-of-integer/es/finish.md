@@ -1,3 +1,3 @@
 # Resumen
 
-¡Felicitaciones! Has completado el laboratorio de Obtener Sufijo Meridiano de Entero. Puedes practicar más laboratorios en LabEx para mejorar tus habilidades.
+Normalizaste las horas enteras para que quedaran dentro de un día y aplicaste reglas distintas a la hora mostrada y a su sufijo `am` o `pm`.

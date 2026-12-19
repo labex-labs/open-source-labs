@@ -1,20 +1,44 @@
-# Comment filtrer les valeurs uniques dans un tableau à l'aide de JavaScript
+# Lister une seule fois les valeurs répétées d’un tableau JavaScript
 
-Pour filtrer les valeurs uniques dans un tableau à l'aide de JavaScript, suivez ces étapes :
+Dans cette étape, vous comparerez les premières et dernières positions de chaque valeur et ne renverrez que celles dont le nombre d’occurrences est supérieur à un. Pour `[1, 2, 2, 3, 4, 4, 5]`, quelles valeurs doivent rester ?
 
-1. Ouvrez le Terminal/SSH et tapez `node` pour commencer à pratiquer le codage.
-2. Utilisez le constructeur `Set` et l'opérateur de propagation (`...`) pour créer un tableau des valeurs uniques de votre tableau original.
-3. Utilisez `Array.prototype.filter()` pour créer un tableau ne contenant que les valeurs non uniques.
-4. Définissez une fonction appelée `filterUnique` qui prend un tableau en argument et applique les étapes ci-dessus à celui-ci.
-5. Appelez la fonction `filterUnique` avec votre tableau en argument.
+## Repérer les valeurs répétées
 
-Voici un extrait de code d'exemple pour y parvenir :
+Dans le répertoire du projet, créez `example.js` dans le terminal. Ce fichier servira à l’exercice.
 
-```js
-const filterUnique = (arr) =>
-  [...new Set(arr)].filter((i) => arr.indexOf(i) !== arr.lastIndexOf(i));
+```bash
+cd /home/labex/project
+export PATH="$PATH:/usr/sbin/nodejs/bin:/usr/sbin/nodejs"
+cat > example.js <<'JS'
+const filterUnique = (arr) => {
+  return [...new Set(arr)].filter(
+    value => arr.indexOf(value) !== arr.lastIndexOf(value)
+  );
+};
 
-filterUnique([1, 2, 2, 3, 4, 4, 5]); // [2, 4]
+module.exports = filterUnique;
+JS
 ```
 
-Dans l'extrait de code ci-dessus, la fonction `filterUnique` prend un tableau et applique le constructeur `Set` et la méthode `Array.prototype.filter()` à celui-ci pour renvoyer un tableau ne contenant que les valeurs non uniques.
+Un `Set` conserve une copie de chaque valeur, dans l’ordre de sa première apparition. L’opérateur de décomposition le transforme en tableau. Pour chaque valeur, comparez `indexOf` et `lastIndexOf` dans le tableau d’origine. Des positions différentes indiquent que la valeur apparaît au moins deux fois. Cette version fonctionne avec les chaînes et les nombres finis. Elle ne détecte pas les valeurs `NaN` répétées, car les deux recherches renvoient `-1`.
+
+## Vérifier le résultat
+
+```bash
+node - <<'JS'
+const filterUnique = require('./example.js');
+console.log(filterUnique([1, 2, 2, 3, 4, 4, 5]));
+console.log(filterUnique([4, 2, 2, 4, 4]));
+console.log(filterUnique([1, 2, 3]));
+JS
+```
+
+Les tableaux suivants doivent s’afficher dans cet ordre.
+
+```text
+[ 2, 4 ]
+[ 4, 2 ]
+[]
+```
+
+Le deuxième tableau d’entrée contient trois occurrences de `4`. La sortie n’en contient qu’une, avant `2` parce que `4` apparaît d’abord dans l’entrée. Le dernier tableau ne contient aucune valeur répétée. Conservez le fichier pour la vérification.

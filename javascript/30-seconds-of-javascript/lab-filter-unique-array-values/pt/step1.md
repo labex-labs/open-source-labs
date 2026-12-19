@@ -1,20 +1,44 @@
-# Como Filtrar Valores Únicos em um Array usando JavaScript
+# Listar uma única vez cada valor repetido de um array em JavaScript
 
-Para filtrar valores únicos em um array usando JavaScript, siga estes passos:
+Nesta etapa, você vai comparar a primeira e a última posição de cada valor e retornar apenas os valores distintos que aparecem mais de uma vez. Para `[1, 2, 2, 3, 4, 4, 5]`, quais valores devem permanecer?
 
-1.  Abra o Terminal/SSH e digite `node` para começar a praticar a codificação.
-2.  Use o construtor `Set` e o operador spread (`...`) para criar um array dos valores únicos no seu array original.
-3.  Use `Array.prototype.filter()` para criar um array contendo apenas os valores não únicos.
-4.  Defina uma função chamada `filterUnique` que recebe um array como argumento e aplica os passos acima a ele.
-5.  Chame a função `filterUnique` com seu array como argumento.
+## Encontrar os valores repetidos
 
-Aqui está um trecho de código de exemplo para conseguir isso:
+No terminal, crie `example.js` no diretório do projeto. Esse arquivo será usado no exercício.
 
-```js
-const filterUnique = (arr) =>
-  [...new Set(arr)].filter((i) => arr.indexOf(i) !== arr.lastIndexOf(i));
+```bash
+cd /home/labex/project
+export PATH="$PATH:/usr/sbin/nodejs/bin:/usr/sbin/nodejs"
+cat > example.js <<'JS'
+const filterUnique = (arr) => {
+  return [...new Set(arr)].filter(
+    value => arr.indexOf(value) !== arr.lastIndexOf(value)
+  );
+};
 
-filterUnique([1, 2, 2, 3, 4, 4, 5]); // [2, 4]
+module.exports = filterUnique;
+JS
 ```
 
-No trecho de código acima, a função `filterUnique` recebe um array e aplica o construtor `Set` e o método `Array.prototype.filter()` a ele para retornar um array com apenas os valores não únicos.
+Um `Set` mantém uma cópia de cada valor na ordem da primeira ocorrência. O operador de espalhamento o transforma em um array. Para cada valor, compare os resultados de `indexOf` e `lastIndexOf` no array original. Posições diferentes indicam que o valor aparece pelo menos duas vezes. Esta versão funciona com strings e números finitos. Ela não detecta ocorrências repetidas de `NaN` porque ambas as buscas retornam `-1`.
+
+## Conferir o resultado
+
+```bash
+node - <<'JS'
+const filterUnique = require('./example.js');
+console.log(filterUnique([1, 2, 2, 3, 4, 4, 5]));
+console.log(filterUnique([4, 2, 2, 4, 4]));
+console.log(filterUnique([1, 2, 3]));
+JS
+```
+
+Você deve obter estes arrays, nesta ordem.
+
+```text
+[ 2, 4 ]
+[ 4, 2 ]
+[]
+```
+
+A segunda entrada contém três ocorrências de `4`. Esse valor aparece uma única vez na saída e vem antes de `2` porque apareceu primeiro na entrada. O último array não tem valores repetidos. Guarde o arquivo para a verificação.

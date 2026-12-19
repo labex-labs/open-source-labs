@@ -1,3 +1,3 @@
 # Introduction
 
-Dans ce laboratoire, nous allons apprendre à créer un tableau avec les valeurs uniques filtrées en fonction d'une fonction de comparaison en JavaScript. Nous utiliserons les méthodes `Array.prototype.filter()` et `Array.prototype.every()` pour créer un tableau ne contenant que les valeurs non uniques. Ce laboratoire vous procurera une expérience pratique dans le filtrage des valeurs uniques d'un tableau à l'aide d'une fonction de comparaison.
+Utilisez une fonction de comparaison pour conserver chaque élément de tableau qui correspond à un autre élément situé à un index différent, y compris les deux enregistrements partageant le même ID.

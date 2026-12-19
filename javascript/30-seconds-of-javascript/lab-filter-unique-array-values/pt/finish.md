@@ -1,3 +1,3 @@
 # Resumo
 
-Parabéns! Você concluiu o laboratório de Filtragem de Valores Únicos em Array. Você pode praticar mais laboratórios no LabEx para aprimorar suas habilidades.
+Você comparou a primeira e a última posição de cada valor e retornou cada valor repetido uma única vez, preservando a ordem da primeira ocorrência.

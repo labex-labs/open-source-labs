@@ -59,23 +59,23 @@
   "i18n": [
     {
       "lang": "zh",
-      "title": "获取整数的上午/下午后缀",
-      "description": "在本实验中，我们将探索如何在 JavaScript 中将整数转换为带有上午/下午（meridiem）后缀的带后缀字符串。我们将使用取模运算符和条件检查，根据整数值将其转换为 12 小时制格式，并添加“am”或“pm”。本实验将提供一个在 JavaScript 中处理时间值的实践练习。",
+      "title": "将整数小时转换为 am 或 pm",
+      "description": "把整数小时转换为 12 小时制字符串。使用 JavaScript 的取余运算处理午夜、中午以及超出一天范围的数值。",
       "meta": {
-        "title": "将整数转换为带上午/下午后缀的 12 小时制格式",
-        "description": "学习如何使用 JavaScript 将整数转换为带有上午/下午（am/pm）后缀的 12 小时制格式字符串。",
-        "keywords": "JavaScript, JavaScript 实践，格式，在线 JavaScript 实践，上午/下午，后缀，JavaScript 实验，时间，JavaScript 教程"
+        "title": "将整数小时转换为 am/pm 时间表示",
+        "description": "学习如何把整数小时转换为 12 小时制，并正确处理午夜、中午和跨日小时。",
+        "keywords": "JavaScript 时间格式化，小时，am 和 pm，取余运算符，整数小时"
       },
       "details": {
         "steps": [
           {
-            "title": "获取整数的上午/下午后缀",
+            "title": "将整数小时转换为 am 或 pm",
             "text": "zh/step1.md",
             "verify": [
               {
-                "name": "验证 Node 命令的用法",
+                "name": "验证 12 小时制标签",
                 "file": "verify1-1.sh",
-                "hint": "在终端/SSH 中，通过输入'node'并按回车键可以运行 JavaScript。",
+                "hint": "从 example.js 导出格式化函数。使用小写 am 和 pm，并检查中午、午夜及跨越日期边界前后的小时。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -94,23 +94,23 @@
     },
     {
       "lang": "es",
-      "title": "Obtener Sufijo Meridiano de Entero",
-      "description": "En este laboratorio, exploraremos cómo convertir un número entero en una cadena con un sufijo meridiano en JavaScript. Utilizaremos el operador módulo y comprobaciones condicionales para transformar el número entero en un formato de 12 horas con el sufijo 'am' o 'pm' agregado según su valor. Este laboratorio proporcionará un ejercicio práctico para manejar valores de tiempo en JavaScript.",
+      "title": "Convertir una hora entera a am o pm en JavaScript",
+      "description": "Convierte una hora entera en una cadena con el formato de 12 horas. Gestiona la medianoche, el mediodía y los valores que exceden un día usando el operador resto de JavaScript.",
       "meta": {
-        "title": "Convertir Entero a Formato de 12 Horas con Sufijo Meridiano",
-        "description": "Aprende cómo convertir un número entero en una cadena con un sufijo meridiano (am/pm) en un formato de 12 horas utilizando JavaScript.",
-        "keywords": "javascript, práctica de javascript, formato, práctica de javascript en línea, meridiano, sufijo, laboratorio de javascript, tiempo, tutor de javascript"
+        "title": "Convertir una hora entera al formato am/pm en JavaScript",
+        "description": "Normaliza horas enteras, incluida la medianoche, el mediodía y valores fuera de un día, y devuelve una cadena de reloj de 12 horas.",
+        "keywords": "JavaScript, formato de hora, horas enteras, am y pm, operador resto, reloj de 12 horas"
       },
       "details": {
         "steps": [
           {
-            "title": "Obtener Sufijo Meridiano de Entero",
+            "title": "Convertir una hora entera a am o pm en JavaScript",
             "text": "es/step1.md",
             "verify": [
               {
-                "name": "Verificar el Uso de Comandos de Node",
+                "name": "Verificar las etiquetas del reloj de 12 horas",
                 "file": "verify1-1.sh",
-                "hint": "JavaScript se puede ejecutar en la Terminal/SSH escribiendo 'node' y presionando Enter.",
+                "hint": "Exporta el formateador desde example.js. Usa am y pm en minúsculas, y comprueba el mediodía, la medianoche y las horas a ambos lados del límite del día.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -129,23 +129,23 @@
     },
     {
       "lang": "fr",
-      "title": "Obtenir le suffixe meridiem d'un entier",
-      "description": "Dans ce laboratoire, nous allons explorer comment convertir un entier en une chaîne de caractères suffisante avec un suffixe meridiem en JavaScript. Nous utiliserons l'opérateur modulo et des vérifications conditionnelles pour transformer l'entier en un format horaire de 12 heures avec soit 'am' soit 'pm' ajouté en fonction de sa valeur. Ce laboratoire fournira une pratique concrète pour manipuler les valeurs de temps en JavaScript.",
+      "title": "Convertir une heure entière au format am ou pm en JavaScript",
+      "description": "Convertissez une heure entière en chaîne au format 12 heures. Gérez minuit, midi et les valeurs dépassant une journée à l’aide du reste en JavaScript.",
       "meta": {
-        "title": "Convertir un entier au format horaire de 12 heures avec suffixe meridiem",
-        "description": "Découvrez comment convertir un entier en une chaîne de caractères au format horaire de 12 heures avec un suffixe meridiem (am/pm) à l'aide de JavaScript.",
-        "keywords": "javascript, pratique javascript, format, pratique javascript en ligne, meridiem, suffixe, laboratoire javascript, temps, tuteur javascript"
+        "title": "Convertir une heure entière au format am ou pm en JavaScript",
+        "description": "Formatez une heure entière en horloge de 12 heures, y compris minuit, midi et les valeurs situées avant ou après la journée en cours.",
+        "keywords": "JavaScript, format de l’heure, heures, am et pm, opérateur reste, heures entières"
       },
       "details": {
         "steps": [
           {
-            "title": "Obtenir le suffixe meridiem d'un entier",
+            "title": "Convertir une heure entière au format am ou pm en JavaScript",
             "text": "fr/step1.md",
             "verify": [
               {
-                "name": "Vérifier l'utilisation des commandes Node",
+                "name": "Vérifier les libellés de l’horloge sur 12 heures",
                 "file": "verify1-1.sh",
-                "hint": "JavaScript peut être exécuté dans le Terminal/SSH en tapant 'node' et en appuyant sur Entrée.",
+                "hint": "Exportez le formateur depuis `example.js`. Utilisez `am` et `pm` en minuscules et vérifiez midi, minuit ainsi que les heures de part et d’autre de la limite de la journée.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -164,23 +164,23 @@
     },
     {
       "lang": "de",
-      "title": "Get Meridiem Suffix of Integer",
-      "description": "In diesem Lab werden wir untersuchen, wie man in JavaScript eine Ganzzahl in einen mit einem meridiem-Suffix versehenen String umwandelt. Wir werden den Modulo-Operator und bedingte Prüfungen verwenden, um die Ganzzahl in ein 12-Stunden-Format zu transformieren, wobei je nach Wert entweder 'am' oder 'pm' hinzugefügt wird. Dieses Lab bietet eine praktische Übung zum Umgang mit Zeitwerten in JavaScript.",
+      "title": "Eine ganzzahlige Stunde in JavaScript in AM oder PM umwandeln",
+      "description": "Wandle eine ganzzahlige Stunde in eine Zeichenfolge im 12-Stunden-Format um. Behandle Mitternacht, Mittag und Werte außerhalb eines einzelnen Tages mit dem JavaScript-Restoperator.",
       "meta": {
-        "title": "Wandle Ganzzahl in 12-Stunden-Format mit meridiem-Suffix um",
-        "description": "Lernen Sie, wie Sie mit JavaScript eine Ganzzahl in einen String im 12-Stunden-Format mit einem meridiem-Suffix (am/pm) umwandeln.",
-        "keywords": "javascript, javascript Übung, Format, Online-JavaScript-Übung, meridiem, Suffix, JavaScript-Lab, Zeit, JavaScript-Tutor"
+        "title": "Ganzzahlige Stunden in JavaScript in AM oder PM umwandeln",
+        "description": "Formatiere ganze Stunden mit `am` oder `pm`. Berücksichtige Mitternacht, Mittag sowie Werte vor und nach einem einzelnen Tag.",
+        "keywords": "JavaScript, Stunde, 12-Stunden-Format, AM, PM, Restoperator"
       },
       "details": {
         "steps": [
           {
-            "title": "Get Meridiem Suffix of Integer",
+            "title": "Eine ganzzahlige Stunde in JavaScript in AM oder PM umwandeln",
             "text": "de/step1.md",
             "verify": [
               {
-                "name": "Nutzung von Node-Befehlen prüfen",
+                "name": "AM/PM-Stundenformat prüfen",
                 "file": "verify1-1.sh",
-                "hint": "JavaScript kann im Terminal/SSH ausgeführt werden, indem man 'node' eingibt und die Enter-Taste drückt.",
+                "hint": "Exportiere die Formatierungsfunktion aus `example.js`. Verwende kleingeschriebenes `am` und `pm` und prüfe Mittag, Mitternacht sowie Stunden beiderseits der Tagesgrenze.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -199,23 +199,23 @@
     },
     {
       "lang": "ja",
-      "title": "整数の午前・午後接尾辞を取得する",
-      "description": "この実験では、JavaScript で整数を午前・午後の接尾辞付きの文字列を変換する方法を探ります。剰余演算子と条件判定を使って、整数を 12 時間形式に変換し、その値に基づいて 'am' または 'pm' を付加します。この実験は、JavaScript での時間値の処理に関する実践的な演習となります。",
+      "title": "JavaScript で整数の時刻を AM または PM に変換する",
+      "description": "整数の時刻を12時間制の文字列に変換し、真夜中、正午、1日の範囲を超える値を処理します。",
       "meta": {
-        "title": "午前・午後接尾辞付きで整数を 12 時間形式に変換する",
-        "description": "JavaScript を使って、整数を午前・午後接尾辞 (am/pm) 付きの 12 時間形式の文字列に変換する方法を学びましょう。",
-        "keywords": "javascript, javascript の練習，形式，オンラインでの javascript の練習，午前・午後，接尾辞，javascript の実験，時間，javascript の指導"
+        "title": "JavaScript で整数の時刻を AM/PM 付きの12時間制に変換する",
+        "description": "JavaScript の剰余演算子を使って、整数の時刻を `am` または `pm` 付きの12時間制文字列に変換する方法を学びます。",
+        "keywords": "JavaScript, 時刻の書式設定, 時, AM, PM, 剰余演算子, 整数の時刻"
       },
       "details": {
         "steps": [
           {
-            "title": "整数の午前・午後接尾辞を取得する",
+            "title": "JavaScript で整数の時刻を AM または PM に変換する",
             "text": "ja/step1.md",
             "verify": [
               {
-                "name": "Node コマンドの使用を確認する",
+                "name": "12時間制の表示を確認する",
                 "file": "verify1-1.sh",
-                "hint": "ターミナル/SSH で 'node' と入力して Enter キーを押すことで、JavaScript を実行できます。",
+                "hint": "example.js からフォーマッターをエクスポートします。小文字の am と pm を使い、正午、真夜中、および1日の境界の前後の時刻を確認します。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -224,7 +224,8 @@
         ],
         "intro": {
           "text": "ja/intro.md",
-          "title": "はじめに"
+          "title": "はじめに",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ja/finish.md",
@@ -234,23 +235,23 @@
     },
     {
       "lang": "ru",
-      "title": "Получить суффикс времени суток для целого числа",
-      "description": "В этом практическом занятии мы изучим, как преобразовать целое число в строку с суффиксом времени суток в JavaScript. Мы будем использовать оператор модуля и условные проверки, чтобы преобразовать целое число в формат 12-часового времени с добавлением суффикса 'am' или 'pm' в зависимости от его значения. Это практическое занятие поможет вам лучше освоить обработку значений времени в JavaScript.",
+      "title": "Преобразуйте целое число часов в формат AM или PM в JavaScript",
+      "description": "Преобразуйте целое число часов в строку 12-часового формата. С помощью остатка от деления в JavaScript обработайте полночь, полдень и значения за пределами одних суток.",
       "meta": {
-        "title": "Преобразовать целое число в формат 12-часового времени с суффиксом времени суток",
-        "description": "Изучите, как преобразовать целое число в строку в формате 12-часового времени с суффиксом времени суток (am/pm) с использованием JavaScript.",
-        "keywords": "javascript, практика javascript, формат, онлайн практика javascript, время суток, суффикс, практическое занятие javascript, время, преподаватель javascript"
+        "title": "Преобразовать целое число часов в формат AM или PM в JavaScript",
+        "description": "Преобразуйте целое число часов в строку 12-часового формата, учитывая полночь, полдень и значения за границами суток.",
+        "keywords": "JavaScript, форматирование времени, часы, AM и PM, оператор остатка, целые часы"
       },
       "details": {
         "steps": [
           {
-            "title": "Получить суффикс времени суток для целого числа",
+            "title": "Преобразуйте целое число часов в формат AM или PM в JavaScript",
             "text": "ru/step1.md",
             "verify": [
               {
-                "name": "Проверить использование команд Node",
+                "name": "Проверка обозначений 12-часового формата",
                 "file": "verify1-1.sh",
-                "hint": "JavaScript можно запустить в Терминале/SSH, введя 'node' и нажав Enter.",
+                "hint": "Экспортируйте форматтер из example.js. Используйте строчные am и pm и проверьте полдень, полночь, а также часы по обе стороны границы суток.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -259,7 +260,8 @@
         ],
         "intro": {
           "text": "ru/intro.md",
-          "title": "Введение"
+          "title": "Введение",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ru/finish.md",
@@ -269,23 +271,23 @@
     },
     {
       "lang": "ko",
-      "title": "정수의 자오선 접미사 얻기",
-      "description": "이 랩에서는 JavaScript 에서 정수를 자오선 접미사가 있는 문자열로 변환하는 방법을 살펴봅니다. 모듈로 연산자와 조건 검사를 사용하여 정수를 값에 따라 'am' 또는 'pm'이 추가된 12 시간 형식으로 변환합니다. 이 랩은 JavaScript 에서 시간 값을 처리하는 실질적인 연습을 제공합니다.",
+      "title": "JavaScript에서 정수 시각을 AM 또는 PM으로 변환하기",
+      "description": "정수 시각을 12시간제 문자열로 변환하고 JavaScript 나머지 연산을 사용해 자정, 정오, 하루 범위 밖의 값도 처리합니다.",
       "meta": {
-        "title": "JavaScript 로 정수를 12 시간 형식 (am/pm) 으로 변환하는 방법",
-        "description": "JavaScript 를 사용하여 정수를 자오선 접미사 (am/pm) 가 있는 12 시간 형식 문자열로 변환하는 방법을 알아보세요.",
-        "keywords": "자바스크립트, 자바스크립트 연습, 형식, 자바스크립트 온라인 연습, 자오선, 접미사, 자바스크립트 랩, 시간, 자바스크립트 튜터"
+        "title": "JavaScript 정수 시각을 AM 또는 PM으로 변환하기",
+        "description": "JavaScript의 나머지 연산으로 하루 경계를 처리하고 정수 시각을 12시간제 AM 또는 PM 문자열로 표시합니다.",
+        "keywords": "JavaScript 시간 형식, 시각, AM과 PM, 나머지 연산자, 정수 시각"
       },
       "details": {
         "steps": [
           {
-            "title": "정수의 자오선 접미사 얻기",
+            "title": "JavaScript에서 정수 시각을 AM 또는 PM으로 변환하기",
             "text": "ko/step1.md",
             "verify": [
               {
-                "name": "Node 명령어 사용 확인",
+                "name": "12시간제 표기 확인",
                 "file": "verify1-1.sh",
-                "hint": "터미널/SSH 에서 'node'를 입력하고 Enter 키를 눌러 JavaScript 를 실행할 수 있습니다.",
+                "hint": "example.js에서 변환 함수를 내보내세요. 소문자 am과 pm을 사용하고 정오, 자정, 하루 경계 양쪽의 시각을 확인하세요.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -294,7 +296,8 @@
         ],
         "intro": {
           "text": "ko/intro.md",
-          "title": "소개"
+          "title": "소개",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ko/finish.md",
@@ -304,23 +307,23 @@
     },
     {
       "lang": "pt",
-      "title": "Obter Sufixo Meridiano de Inteiro",
-      "description": "Neste laboratório, exploraremos como converter um inteiro em uma string com sufixo meridiano em JavaScript. Usaremos o operador módulo e verificações condicionais para transformar o inteiro em um formato de 12 horas com 'am' ou 'pm' adicionado com base em seu valor. Este laboratório fornecerá um exercício prático no tratamento de valores de tempo em JavaScript.",
+      "title": "Converter uma hora inteira para o formato de 12 horas em JavaScript",
+      "description": "Converta uma hora inteira em uma string de 12 horas. Use o resto da divisão em JavaScript para tratar a meia-noite, o meio-dia e valores fora do dia atual.",
       "meta": {
-        "title": "Converter Inteiro para Formato de 12 Horas com Sufixo Meridiano (am/pm)",
-        "description": "Aprenda como converter um inteiro em uma string de formato de 12 horas com um sufixo meridiano (am/pm) usando JavaScript. Pratique e melhore suas habilidades de programação.",
-        "keywords": "javascript, prática javascript, formato de hora, exercícios javascript online, meridiano, sufixo, laboratório javascript, tempo, tutorial javascript"
+        "title": "Converter uma hora inteira para o formato de 12 horas em JavaScript",
+        "description": "Converta uma hora inteira em uma string de 12 horas. Use o resto da divisão em JavaScript para tratar a meia-noite, o meio-dia e valores fora do dia atual.",
+        "keywords": "formatação de horas em JavaScript, horas, AM e PM, operador de resto, horas inteiras"
       },
       "details": {
         "steps": [
           {
-            "title": "Obter Sufixo Meridiano de Inteiro",
+            "title": "Converter uma hora inteira para o formato de 12 horas em JavaScript",
             "text": "pt/step1.md",
             "verify": [
               {
-                "name": "Verificar Uso de Comandos Node",
+                "name": "Verificar as horas no formato de 12 horas",
                 "file": "verify1-1.sh",
-                "hint": "JavaScript pode ser executado no Terminal/SSH digitando 'node' e pressionando Enter.",
+                "hint": "Exporte a função de formatação de example.js. Use am e pm em minúsculas e confira o meio-dia, a meia-noite e as horas antes e depois da virada do dia.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -329,7 +332,8 @@
         ],
         "intro": {
           "text": "pt/intro.md",
-          "title": "Introdução"
+          "title": "Introdução",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "pt/finish.md",

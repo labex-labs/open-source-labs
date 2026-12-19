@@ -1,3 +1,3 @@
 # Resumen
 
-¡Felicitaciones! Has completado el laboratorio de Llamar o Devolver. Puedes practicar más laboratorios en LabEx para mejorar tus habilidades.
+Usaste una comprobación de tipo para elegir entre invocar una función normal y devolver un valor de entrada sin cambios.

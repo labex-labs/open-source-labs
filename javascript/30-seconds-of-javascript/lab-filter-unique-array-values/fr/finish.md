@@ -1,3 +1,3 @@
-# Sommaire
+# Résumé
 
-Félicitations ! Vous avez terminé le laboratoire sur le filtrage des valeurs uniques d'un tableau. Vous pouvez pratiquer d'autres laboratoires sur LabEx pour améliorer vos compétences.
+Vous avez comparé la première et la dernière position de chaque valeur, puis renvoyé une seule fois chaque valeur répétée en conservant l’ordre de sa première apparition.

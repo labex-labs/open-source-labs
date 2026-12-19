@@ -1,21 +1,39 @@
-# Código de la fábrica de coalescencia de argumentos
+# Encontrar el primer argumento que cumple una condición en JavaScript
 
-Para comenzar a codificar, abre la Terminal/SSH y escribe `node`. Esta función devuelve el primer argumento que evalúa a `true` según el validador pasado como argumento.
+En este paso, crearás una función que omite los valores ausentes, las cadenas vacías y `NaN`. ¿También debería omitir `0` o `false`? En este ejercicio, ambos son válidos.
 
-```js
+## Crear una función a partir de un predicado
+
+Usa la terminal para crear el archivo del ejercicio `example.js`.
+
+```bash
+cd /home/labex/project
+export PATH="$PATH:/usr/sbin/nodejs/bin:/usr/sbin/nodejs"
+cat > example.js <<'JS'
 const coalesceFactory =
   (validator) =>
   (...args) =>
     args.find(validator);
+
+module.exports = coalesceFactory;
+JS
 ```
 
-Utiliza `Array.prototype.find()` para devolver el primer argumento que devuelve `true` de la función de validación de argumentos proporcionada, `valid`. Por ejemplo,
+La función externa recibe el predicado y devuelve otra función. La función devuelta conserva el acceso a `validator` mediante una clausura. Su parámetro rest reúne los argumentos en un array. El método `find` devuelve el primer elemento para el que el predicado produce un resultado verdadero. Si ninguno coincide, devuelve `undefined`.
 
-```js
+## Elegir los valores que se omiten
+
+```bash
+node - <<'JS'
+const coalesceFactory = require('./example.js');
 const customCoalesce = coalesceFactory(
   (v) => ![null, undefined, "", NaN].includes(v)
 );
-customCoalesce(undefined, null, NaN, "", "Waldo"); // 'Waldo'
+console.log(customCoalesce(undefined, null, NaN, "", "Waldo"));
+console.log(customCoalesce(null, 0, 7));
+console.log(customCoalesce("", false, true));
+console.log(customCoalesce(null, NaN));
+JS
 ```
 
-Aquí, la función `coalesceFactory` se personaliza para crear la función `customCoalesce`. La función `customCoalesce` filtra `null`, `undefined`, `NaN` y cadenas vacías de los argumentos proporcionados y devuelve el primer argumento que no es filtrado. La salida de `customCoalesce(undefined, null, NaN, '', 'Waldo')` es `'Waldo'`.
+Espera `Waldo`, `0`, `false` y `undefined`, cada uno en una línea. El método `includes` puede reconocer `NaN`. El predicado rechaza únicamente los valores de la lista indicada. Comprobar la veracidad del argumento en sí descartaría por error el segundo y el tercer resultado.

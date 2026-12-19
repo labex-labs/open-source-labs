@@ -1,32 +1,48 @@
-# Comment obtenir le suffixe meridiem d'un entier
+# Convertir une heure entière au format am ou pm en JavaScript
 
-Pour commencer à coder, ouvrez le Terminal/SSH et tapez `node`.
+Dans cette étape, vous formaterez des heures entières avec `am` et `pm`. Minuit doit s’afficher `12am` et midi `12pm`. Réfléchissez au résultat qui doit aussi s’appliquer à `24`.
 
-Voici une fonction qui convertit un entier en une chaîne de caractères au format horaire de 12 heures avec un suffixe meridiem.
+## Normaliser l’heure
 
-Pour ce faire, utilisez l'opérateur modulo (`%`) et des vérifications conditionnelles.
+Dans le terminal, créez le fichier d’exercice `example.js`. La fonction attend un entier sûr qui représente un nombre d’heures écoulées depuis minuit.
 
-```js
+```bash
+cd /home/labex/project
+export PATH="$PATH:/usr/sbin/nodejs/bin:/usr/sbin/nodejs"
+cat > example.js <<'JS'
 const getMeridiemSuffixOfInteger = (num) => {
-  if (num === 0 || num === 24) {
-    return "12am";
-  } else if (num === 12) {
-    return "12pm";
-  } else if (num < 12) {
-    return num + "am";
-  } else {
-    return (num % 12) + "pm";
-  }
+  const hour = ((num % 24) + 24) % 24;
+  const suffix = hour < 12 ? "am" : "pm";
+  return (hour % 12 || 12) + suffix;
 };
+
+module.exports = getMeridiemSuffixOfInteger;
+JS
 ```
 
-Voici quelques exemples d'utilisation de cette fonction :
+L’opérateur de reste de JavaScript peut produire un résultat négatif pour une entrée négative. Ajouter `24`, puis reprendre le reste, normalise l’heure dans l’intervalle `0` à `23`. L’expression `hour % 12` vaut zéro à minuit et à midi. La valeur de repli `|| 12` affiche douze à ces deux limites.
 
-```js
-getMeridiemSuffixOfInteger(0); // '12am'
-getMeridiemSuffixOfInteger(11); // '11am'
-getMeridiemSuffixOfInteger(13); // '1pm'
-getMeridiemSuffixOfInteger(25); // '1pm'
+## Vérifier la limite du jour
+
+```bash
+node - <<'JS'
+const formatHour = require('./example.js');
+for (const n of [-1, 0, 11, 12, 13, 24, 25]) {
+  console.log(n, formatHour(n));
+}
+JS
 ```
 
-Cette fonction prend un entier en argument et renvoie une chaîne de caractères avec le suffixe meridiem.
+Comparez chaque entrée à son résultat.
+
+```text
+-1 11pm
+0 12am
+11 11am
+12 12pm
+13 1pm
+24 12am
+25 1am
+```
+
+Une heure avant minuit correspond à `11pm` la veille. L’entrée `25` correspond à une heure après le minuit suivant ; son suffixe est donc `am`. Cette fonction formate uniquement l’heure et ne conserve ni date ni fuseau horaire.

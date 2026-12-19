@@ -1,21 +1,39 @@
-# Code de la fabrique de coalescence d'arguments
+# Trouver le premier argument accepté par un prédicat JavaScript
 
-Pour commencer à coder, ouvrez le Terminal/SSH et tapez `node`. Cette fonction renvoie le premier argument qui évalue à `true` sur la base du validateur passé en argument.
+Dans cette étape, vous créerez une fonction qui ignore les valeurs manquantes, les chaînes vides et `NaN`. Doit-elle aussi ignorer `0` ou `false` ? Dans cet exercice, ces deux valeurs sont valides.
 
-```js
+## Créer une fonction à partir d’un prédicat
+
+Dans le terminal, créez le fichier d’exercice `example.js`.
+
+```bash
+cd /home/labex/project
+export PATH="$PATH:/usr/sbin/nodejs/bin:/usr/sbin/nodejs"
+cat > example.js <<'JS'
 const coalesceFactory =
   (validator) =>
   (...args) =>
     args.find(validator);
+
+module.exports = coalesceFactory;
+JS
 ```
 
-Utilisez `Array.prototype.find()` pour renvoyer le premier argument qui renvoie `true` à partir de la fonction de validation d'arguments fournie, `valid`. Par exemple,
+La fonction extérieure reçoit le prédicat et renvoie une autre fonction. La fonction renvoyée conserve l’accès à `validator` grâce à une fermeture. Son paramètre rest rassemble les arguments dans un tableau. La méthode `find` renvoie le premier élément accepté par le prédicat. Si aucun élément ne correspond, elle renvoie `undefined`.
 
-```js
+## Choisir les valeurs à ignorer
+
+```bash
+node - <<'JS'
+const coalesceFactory = require('./example.js');
 const customCoalesce = coalesceFactory(
   (v) => ![null, undefined, "", NaN].includes(v)
 );
-customCoalesce(undefined, null, NaN, "", "Waldo"); // 'Waldo'
+console.log(customCoalesce(undefined, null, NaN, "", "Waldo"));
+console.log(customCoalesce(null, 0, 7));
+console.log(customCoalesce("", false, true));
+console.log(customCoalesce(null, NaN));
+JS
 ```
 
-Ici, la fonction `coalesceFactory` est personnalisée pour créer la fonction `customCoalesce`. La fonction `customCoalesce` filtre `null`, `undefined`, `NaN` et les chaînes de caractères vides des arguments fournis et renvoie le premier argument qui n'est pas filtré. La sortie de `customCoalesce(undefined, null, NaN, '', 'Waldo')` est `'Waldo'`.
+Les résultats `Waldo`, `0`, `false` et `undefined` doivent s’afficher chacun sur une ligne. La méthode `includes` reconnaît `NaN`. Le prédicat rejette uniquement les valeurs de la liste indiquée. Tester directement la valeur de vérité de chaque argument rejetterait à tort les deuxième et troisième résultats.

@@ -60,23 +60,23 @@
   "i18n": [
     {
       "lang": "zh",
-      "title": "参数合并工厂",
-      "description": "在本实验中，我们将探索如何自定义一个合并函数，该函数根据给定的验证器返回第一个为 true 的参数。我们将学习使用 Array.prototype.find() 从提供的参数验证函数 valid 中返回第一个返回 true 的参数。在本实验结束时，你将能够创建一个自定义合并函数，该函数可用于从参数列表中返回第一个有效参数。",
+      "title": "查找首个通过谓词判断的参数",
+      "description": "创建一个可复用的 JavaScript 函数，让它返回第一个通过谓词判断的参数。有效值 0 和 false 也应保留。",
       "meta": {
-        "title": "通过参数验证自定义合并函数",
-        "description": "学习如何使用 Array.prototype.find() 创建一个自定义合并函数，该函数从参数列表中返回第一个有效参数。",
-        "keywords": "javascript, javascript 实践，javascript 教程，参数验证，在线 javascript 实践，编程教程，javascript 实验，数组原型查找，合并函数"
+        "title": "查找首个满足条件的 JavaScript 参数",
+        "description": "学习如何用 Array.prototype.find() 和谓词从参数列表中查找首个匹配值，同时保留 0 和 false。",
+        "keywords": "JavaScript 闭包，剩余参数，数组 find，includes，谓词函数"
       },
       "details": {
         "steps": [
           {
-            "title": "参数合并工厂",
+            "title": "查找首个通过 JavaScript 测试的参数",
             "text": "zh/step1.md",
             "verify": [
               {
-                "name": "验证 Node 命令的使用",
+                "name": "验证谓词和首个匹配值",
                 "file": "verify1-1.sh",
-                "hint": "通过在终端/SSH 中输入 'node' 并按回车键，可以运行 JavaScript。",
+                "hint": "从 example.js 导出工厂函数。使用给定谓词选出首个匹配值；没有匹配项时返回 undefined。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -95,23 +95,23 @@
     },
     {
       "lang": "es",
-      "title": "Fábrica de coalescencia de argumentos",
-      "description": "En este laboratorio, exploraremos cómo personalizar una función de coalescencia que devuelva el primer argumento que es verdadero según el validador dado. Aprenderemos a usar Array.prototype.find() para devolver el primer argumento que devuelva verdadero de la función de validación de argumentos proporcionada, valid. Al final de este laboratorio, serás capaz de crear una función de coalescencia personalizada que se puede usar para devolver el primer argumento válido de una lista de argumentos.",
+      "title": "Encontrar el primer argumento que cumple una condición en JavaScript",
+      "description": "Crea una función reutilizable de JavaScript que devuelva el primer argumento aceptado por un predicado. Conserva valores válidos como cero y false.",
       "meta": {
-        "title": "Personalizar la función de coalescencia con validación de argumentos",
-        "description": "Aprende cómo crear una función de coalescencia personalizada que devuelva el primer argumento válido de una lista de argumentos usando Array.prototype.find().",
-        "keywords": "javascript, práctica de javascript, tutor de javascript, validación de argumentos, práctica de javascript en línea, tutorial de programación, laboratorio de javascript, búsqueda de prototipo de matriz, función de coalescencia"
+        "title": "Encontrar el primer argumento que cumple un predicado en JavaScript",
+        "description": "Crea una función reutilizable que busque el primer argumento aceptado por un predicado, sin descartar valores válidos como 0 o false.",
+        "keywords": "JavaScript, clausuras, parámetros rest, Array.find, includes, predicados"
       },
       "details": {
         "steps": [
           {
-            "title": "Fábrica de coalescencia de argumentos",
+            "title": "Encontrar el primer argumento que cumple una condición en JavaScript",
             "text": "es/step1.md",
             "verify": [
               {
-                "name": "Verificar el uso del comando Node",
+                "name": "Verificar el predicado y el primer valor coincidente",
                 "file": "verify1-1.sh",
-                "hint": "Se puede ejecutar JavaScript en la Terminal/SSH escribiendo 'node' y presionando Enter.",
+                "hint": "Exporta la fábrica desde example.js. Usa el predicado proporcionado para seleccionar la primera coincidencia y devuelve undefined si no hay ninguna.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -130,23 +130,23 @@
     },
     {
       "lang": "fr",
-      "title": "Fabrique de coalescence d'arguments",
-      "description": "Dans ce laboratoire, nous allons explorer la manière de personnaliser une fonction de coalescence qui renvoie le premier argument qui est vrai sur la base du validateur donné. Nous allons apprendre à utiliser Array.prototype.find() pour renvoyer le premier argument qui renvoie vrai à partir de la fonction de validation d'arguments fournie, valid. À la fin de ce laboratoire, vous serez capable de créer une fonction de coalescence personnalisée qui peut être utilisée pour renvoyer le premier argument valide d'une liste d'arguments.",
+      "title": "Trouver le premier argument accepté par un prédicat JavaScript",
+      "description": "Créez une fonction JavaScript réutilisable qui renvoie le premier argument accepté par un prédicat. Conservez les valeurs valides comme zéro et false.",
       "meta": {
-        "title": "Personnalisation de la fonction de coalescence avec la validation d'arguments",
-        "description": "Découvrez comment créer une fonction de coalescence personnalisée qui renvoie le premier argument valide d'une liste d'arguments en utilisant Array.prototype.find().",
-        "keywords": "javascript, pratique javascript, tuteur javascript, validation d'arguments, pratique javascript en ligne, tutoriel de programmation, laboratoire javascript, recherche de prototype d'array, fonction de coalescence"
+        "title": "Trouver le premier argument qui satisfait un prédicat JavaScript",
+        "description": "Créez une fonction réutilisable qui renvoie la première valeur acceptée par un prédicat, sans rejeter des valeurs valides telles que 0 ou false.",
+        "keywords": "JavaScript, closures, paramètres rest, Array.find, includes, prédicats"
       },
       "details": {
         "steps": [
           {
-            "title": "Fabrique de coalescence d'arguments",
+            "title": "Trouver le premier argument accepté par un prédicat JavaScript",
             "text": "fr/step1.md",
             "verify": [
               {
-                "name": "Vérifier l'utilisation de la commande Node",
+                "name": "Vérifier le prédicat et la première valeur correspondante",
                 "file": "verify1-1.sh",
-                "hint": "JavaScript peut être exécuté dans le Terminal/SSH en tapant 'node' et en appuyant sur Entrée.",
+                "hint": "Exportez la fabrique depuis `example.js`. Utilisez le prédicat fourni pour sélectionner la première correspondance et renvoyez `undefined` s’il n’y en a aucune.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -165,23 +165,23 @@
     },
     {
       "lang": "de",
-      "title": "Argument Coalescing Factory",
-      "description": "In diesem Lab werden wir untersuchen, wie wir eine coalesce-Funktion anpassen können, die das erste Argument zurückgibt, das auf Grundlage des angegebenen Validators als wahr erkannt wird. Wir werden lernen, Array.prototype.find() zu verwenden, um das erste Argument zurückzugeben, das von der bereitgestellten Argument-Validierungsfunktion als wahr erkannt wird. Am Ende dieses Labs werden Sie in der Lage sein, eine benutzerdefinierte coalesce-Funktion zu erstellen, die verwendet werden kann, um das erste gültige Argument aus einer Liste von Argumenten zurückzugeben.",
+      "title": "Das erste Argument finden, das eine JavaScript-Prüfung besteht",
+      "description": "Erstelle eine wiederverwendbare JavaScript-Funktion, die das erste Argument zurückgibt, das ein Prädikat akzeptiert. Gültige Werte wie `0` und `false` bleiben erhalten.",
       "meta": {
-        "title": "Anpassen der Coalesce-Funktion mit Argumentvalidierung",
-        "description": "Lernen Sie, wie Sie eine benutzerdefinierte coalesce-Funktion erstellen, die das erste gültige Argument aus einer Liste von Argumenten zurückgibt, indem Sie Array.prototype.find() verwenden.",
-        "keywords": "javascript, javascript Übung, javascript Tutorium, Argumentvalidierung, Online-Javascript-Übung, Programmierungstutorial, Javascript-Lab, Arrayprototype-Find, Coalesce-Funktion"
+        "title": "Das erste passende Argument in JavaScript finden",
+        "description": "Erstelle eine wiederverwendbare Funktion, die das erste von einem Prädikat akzeptierte Argument findet und gültige Werte wie `0` und `false` beibehält.",
+        "keywords": "JavaScript, Argumente, Prädikat, Funktion, falsy-Werte, 0, false"
       },
       "details": {
         "steps": [
           {
-            "title": "Argument Coalescing Factory",
+            "title": "Das erste Argument finden, das eine JavaScript-Prüfung besteht",
             "text": "de/step1.md",
             "verify": [
               {
-                "name": "Verifiziere die Verwendung des Node-Befehls",
+                "name": "Erstes passendes Argument prüfen",
                 "file": "verify1-1.sh",
-                "hint": "JavaScript kann im Terminal/SSH ausgeführt werden, indem Sie 'node' eingeben und die Enter-Taste drücken.",
+                "hint": "Exportiere die Factory-Funktion aus `example.js`. Verwende das bereitgestellte Prädikat, um das erste passende Argument auszuwählen; wenn keines passt, muss `undefined` zurückgegeben werden.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -200,23 +200,23 @@
     },
     {
       "lang": "ja",
-      "title": "引数のコアレス（coalesce）ファクトリ",
-      "description": "この実験では、与えられた検証関数に基づいて最初の `true` となる引数を返すコアレス（coalesce）関数をカスタマイズする方法を探ります。提供された引数検証関数 `valid` から最初の `true` を返す引数を返すために、`Array.prototype.find()` を使用する方法を学びます。この実験が終了すると、引数のリストから最初の有効な引数を返すために使用できるカスタムコアレス関数を作成できるようになります。",
+      "title": "JavaScript の判定を通過する最初の引数を見つける",
+      "description": "述語に合格する最初の引数を返す再利用可能な JavaScript 関数を作成します。0 や false などの有効な値も残します。",
       "meta": {
-        "title": "引数検証を使ったコアレス（coalesce）関数のカスタマイズ",
-        "description": "`Array.prototype.find()` を使って、引数のリストから最初の有効な引数を返すカスタムコアレス関数を作成する方法を学びましょう。",
-        "keywords": "javascript, javascript 練習，javascript 講師，引数検証，オンライン javascript 練習，プログラミングチュートリアル，javascript 実験，配列プロトタイプ find, コアレス（coalesce）関数"
+        "title": "JavaScript で条件に合う最初の引数を見つける",
+        "description": "述語で引数を検索し、0 や false を誤って除外せずに最初の一致を返す関数の作り方を学びます。",
+        "keywords": "JavaScript クロージャ, 残余パラメーター, 配列 find, includes, 述語"
       },
       "details": {
         "steps": [
           {
-            "title": "引数のコアレス（coalesce）ファクトリ",
+            "title": "JavaScript の判定を通過する最初の引数を見つける",
             "text": "ja/step1.md",
             "verify": [
               {
-                "name": "Node コマンドの使用を確認する",
+                "name": "述語と最初の一致値を確認する",
                 "file": "verify1-1.sh",
-                "hint": "ターミナル/SSH で 'node' と入力して Enter キーを押すことで、JavaScript を実行できます。",
+                "hint": "example.js からファクトリ関数をエクスポートします。指定された述語で最初に一致する値を選び、一致する値がなければ undefined を返してください。",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -225,7 +225,8 @@
         ],
         "intro": {
           "text": "ja/intro.md",
-          "title": "はじめに"
+          "title": "はじめに",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ja/finish.md",
@@ -235,23 +236,23 @@
     },
     {
       "lang": "ru",
-      "title": "Фабрика слияния аргументов",
-      "description": "В этом практическом занятии мы изучим, как настроить функцию слияния, которая возвращает первый аргумент, который истинен на основе заданного валидатора. Мы научимся использовать Array.prototype.find(), чтобы вернуть первый аргумент, который возвращает истину из предоставленной функции проверки аргументов valid. В конце этого практического занятия вы сможете создать настраиваемую функцию слияния, которая может быть использована для возврата первого допустимого аргумента из списка аргументов.",
+      "title": "Найдите первый аргумент, прошедший проверку JavaScript",
+      "description": "Создайте повторно используемую функцию JavaScript, которая возвращает первый аргумент, принятый предикатом. Сохраняйте допустимые значения, например ноль и false.",
       "meta": {
-        "title": "Настройка функции слияния с использованием проверки аргументов",
-        "description": "Изучите, как создать настраиваемую функцию слияния, которая возвращает первый допустимый аргумент из списка аргументов с использованием Array.prototype.find().",
-        "keywords": "javascript, практика javascript, преподаватель javascript, проверка аргументов, онлайн практика javascript, учебник по программированию, практическое занятие javascript, поиск по прототипу массива, функция слияния"
+        "title": "Найти первый аргумент, прошедший проверку JavaScript",
+        "description": "Создайте повторно используемую функцию JavaScript, которая выбирает первый аргумент, принятый предикатом, сохраняя такие допустимые значения, как 0 и false.",
+        "keywords": "JavaScript, замыкания, остаточные параметры, поиск в массиве, includes, предикаты"
       },
       "details": {
         "steps": [
           {
-            "title": "Фабрика слияния аргументов",
+            "title": "Найдите первый аргумент, прошедший проверку JavaScript",
             "text": "ru/step1.md",
             "verify": [
               {
-                "name": "Проверить использование команды Node",
+                "name": "Проверка предиката и первого подходящего значения",
                 "file": "verify1-1.sh",
-                "hint": "JavaScript можно запустить в Терминале/SSH, введя 'node' и нажав Enter.",
+                "hint": "Экспортируйте фабрику из example.js. Используйте переданный предикат, чтобы выбрать первое совпадение; если совпадений нет, верните undefined.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -260,7 +261,8 @@
         ],
         "intro": {
           "text": "ru/intro.md",
-          "title": "Введение"
+          "title": "Введение",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ru/finish.md",
@@ -270,23 +272,23 @@
     },
     {
       "lang": "ko",
-      "title": "인수 Coalescing 팩토리",
-      "description": "이 랩에서는 주어진 검증기를 기반으로 true 인 첫 번째 인수를 반환하는 coalesce 함수를 사용자 정의하는 방법을 살펴봅니다. Array.prototype.find() 를 사용하여 제공된 인수 검증 함수에서 true 를 반환하는 첫 번째 인수를 반환하는 방법을 배우게 됩니다. 이 랩을 마치면 인수 목록에서 첫 번째 유효한 인수를 반환하는 데 사용할 수 있는 사용자 정의 coalesce 함수를 만들 수 있습니다.",
+      "title": "JavaScript 조건에 맞는 첫 번째 인수 찾기",
+      "description": "조건 함수가 허용하는 첫 번째 인수를 반환하는 재사용 가능한 JavaScript 함수를 만듭니다. 0과 false 같은 유효한 값도 유지합니다.",
       "meta": {
-        "title": "인수 검증을 사용한 Coalesce 함수 사용자 정의 - JavaScript 튜토리얼",
-        "description": "Array.prototype.find() 를 사용하여 인수 목록에서 첫 번째 유효한 인수를 반환하는 사용자 정의 coalesce 함수를 만드는 방법을 알아보세요. JavaScript 실습, 코딩 튜토리얼",
-        "keywords": "자바스크립트, 자바스크립트 실습, 자바스크립트 튜터, 인수 검증, 자바스크립트 온라인 실습, 프로그래밍 튜토리얼, 자바스크립트 랩, array prototype find, coalesce 함수, JavaScript 튜토리얼"
+        "title": "JavaScript 조건을 통과하는 첫 번째 인수 찾기",
+        "description": "클로저, 나머지 매개변수, 배열의 find를 사용해 조건을 통과하는 첫 번째 인수를 찾습니다.",
+        "keywords": "JavaScript 클로저, 나머지 매개변수, 배열 find, includes, 조건 함수"
       },
       "details": {
         "steps": [
           {
-            "title": "인수 Coalescing 팩토리",
+            "title": "JavaScript 조건에 맞는 첫 번째 인수 찾기",
             "text": "ko/step1.md",
             "verify": [
               {
-                "name": "Node 명령어 사용 확인",
+                "name": "조건 함수와 첫 번째 일치 값 확인",
                 "file": "verify1-1.sh",
-                "hint": "터미널/SSH 에서 'node'를 입력하고 Enter 키를 눌러 JavaScript 를 실행할 수 있습니다.",
+                "hint": "example.js에서 팩토리를 내보내세요. 제공된 조건 함수로 첫 번째 일치 값을 선택하고 일치 항목이 없으면 undefined를 반환하세요.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -295,7 +297,8 @@
         ],
         "intro": {
           "text": "ko/intro.md",
-          "title": "소개"
+          "title": "소개",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "ko/finish.md",
@@ -305,23 +308,23 @@
     },
     {
       "lang": "pt",
-      "title": "Fábrica de Coalescência de Argumentos",
-      "description": "Neste laboratório, exploraremos como personalizar uma função de coalescência que retorna o primeiro argumento que é verdadeiro com base no validador fornecido. Aprenderemos a usar Array.prototype.find() para retornar o primeiro argumento que retorna verdadeiro da função de validação de argumento fornecida, valid. Ao final deste laboratório, você será capaz de criar uma função de coalescência personalizada que pode ser usada para retornar o primeiro argumento válido de uma lista de argumentos.",
+      "title": "Encontrar o primeiro argumento que satisfaz uma condição em JavaScript",
+      "description": "Crie uma função reutilizável em JavaScript que retorne o primeiro argumento aceito por um predicado. Preserve valores válidos como zero e false.",
       "meta": {
-        "title": "Personalizando a Função de Coalescência com Validação de Argumentos",
-        "description": "Aprenda a criar uma função de coalescência personalizada que retorna o primeiro argumento válido de uma lista de argumentos usando Array.prototype.find().",
-        "keywords": "javascript, prática javascript, tutorial javascript, validação de argumentos, prática javascript online, tutorial de programação, laboratório javascript, array prototype find, função de coalescência"
+        "title": "Encontrar o primeiro argumento que satisfaz uma condição em JavaScript",
+        "description": "Crie uma função reutilizável em JavaScript que retorne o primeiro argumento aceito por um predicado. Preserve valores válidos como zero e false.",
+        "keywords": "JavaScript, closures, parâmetros rest, método find de arrays, includes, predicados"
       },
       "details": {
         "steps": [
           {
-            "title": "Fábrica de Coalescência de Argumentos",
+            "title": "Encontrar o primeiro argumento que satisfaz uma condição em JavaScript",
             "text": "pt/step1.md",
             "verify": [
               {
-                "name": "Verificar Uso do Comando Node",
+                "name": "Verificar o predicado e o primeiro valor correspondente",
                 "file": "verify1-1.sh",
-                "hint": "JavaScript pode ser executado no Terminal/SSH digitando 'node' e pressionando Enter.",
+                "hint": "Exporte a função fábrica de example.js. Use o predicado fornecido para selecionar a primeira correspondência e retorne undefined se não encontrar nenhuma.",
                 "timeout": 0,
                 "showstderr": true
               }
@@ -330,7 +333,8 @@
         ],
         "intro": {
           "text": "pt/intro.md",
-          "title": "Introdução"
+          "title": "Introdução",
+          "background": "setup.sh"
         },
         "finish": {
           "text": "pt/finish.md",

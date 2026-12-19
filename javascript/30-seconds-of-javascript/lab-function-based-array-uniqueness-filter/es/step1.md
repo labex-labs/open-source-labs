@@ -1,27 +1,49 @@
-# Filtrar valores únicos de una matriz basados en una función
+# Conservar todos los elementos del array que tengan una coincidencia en JavaScript
 
-Aquí está cómo crear una matriz que contiene solo los valores no únicos al filtrar los valores únicos basados en una función comparadora, `fn`:
+En este paso, conservarás los objetos cuyo `id` aparezca más de una vez. Dos objetos pueden compartir un ID y tener valores distintos. Necesitas conservar ambos registros.
 
-```js
+## Comparar posiciones distintas
+
+En la terminal, guarda la función auxiliar en el archivo del ejercicio `example.js`.
+
+```bash
+cd /home/labex/project
+export PATH="$PATH:/usr/sbin/nodejs/bin:/usr/sbin/nodejs"
+cat > example.js <<'JS'
 const filterUniqueBy = (arr, fn) =>
-  arr.filter((v, i) => arr.some((x, j) => (i !== j) === fn(v, x, i, j)));
+  arr.filter((v, i) =>
+    arr.some((x, j) => i !== j && fn(v, x, i, j))
+  );
+
+module.exports = filterUniqueBy;
+JS
 ```
 
-Para usar esta función, llame a `filterUniqueBy()` con dos argumentos: la matriz que desea filtrar y la función comparadora. La función comparadora debe tomar cuatro argumentos: los valores de los dos elementos que se están comparando y sus índices.
+Para cada elemento, `some` busca al menos una coincidencia. La condición `i !== j` impide que un elemento coincida consigo mismo. La función de comparación recibe los dos valores y, después, sus índices. El `filter` externo conserva cada elemento que tiene una coincidencia.
 
-Por ejemplo, si tiene una matriz de objetos y desea filtrar los objetos con valores únicos de `id`, puede hacer lo siguiente:
+## Comparar por ID
 
-```js
-filterUniqueBy(
-  [
-    { id: 0, value: "a" },
-    { id: 1, value: "b" },
-    { id: 2, value: "c" },
-    { id: 3, value: "d" },
-    { id: 0, value: "e" }
-  ],
-  (a, b) => a.id == b.id
-); // [ { id: 0, value: 'a' }, { id: 0, value: 'e' } ]
+```bash
+node - <<'JS'
+const filterUniqueBy = require('./example.js');
+const rows = [
+  { id: 0, value: 'a' },
+  { id: 1, value: 'b' },
+  { id: 2, value: 'c' },
+  { id: 3, value: 'd' },
+  { id: 0, value: 'e' }
+];
+const byId = (a, b) => a.id === b.id;
+console.log(filterUniqueBy(rows, byId));
+console.log(filterUniqueBy(rows.slice(0, 4), byId));
+JS
 ```
 
-Para comenzar a practicar la codificación, abra la Terminal/SSH y escriba `node`.
+Busca los dos registros con ID `0`, en su orden original. La entrada más corta excluye el último objeto, por lo que cada ID restante aparece una sola vez.
+
+```text
+[ { id: 0, value: 'a' }, { id: 0, value: 'e' } ]
+[]
+```
+
+La función conserva todos los registros que coinciden; no reduce un grupo coincidente a un solo objeto. Para una entrada grande, las búsquedas repetidas pueden requerir un número cuadrático de comparaciones.

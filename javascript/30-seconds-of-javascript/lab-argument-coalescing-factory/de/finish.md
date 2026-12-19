@@ -1,3 +1,3 @@
 # Zusammenfassung
 
-Herzlichen Glückwunsch! Sie haben das Argument Coalescing Factory Lab abgeschlossen. Sie können in LabEx weitere Labs ausprobieren, um Ihre Fähigkeiten zu verbessern.
+Du hast eine wiederverwendbare Suchfunktion erstellt und mit einer expliziten Ausschlussliste gültige falsy-Werte beibehalten.

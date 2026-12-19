@@ -1,3 +1,3 @@
 # Resumo
 
-Parabéns! Você concluiu o laboratório Filtrar Valores Únicos de Array com Base em Função. Você pode praticar mais laboratórios no LabEx para aprimorar suas habilidades.
+Você testou se cada elemento tem um correspondente em outro índice. A regra de comparação determina quais elementos correspondem entre si.
