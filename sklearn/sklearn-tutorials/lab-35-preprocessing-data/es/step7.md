@@ -24,4 +24,4 @@ X_transformed = transformer.transform(X)
 print
 ```
 
-需要注意的是，你提供的原始英文内容中最后一个`print`语句后面缺少参数，这可能会导致代码运行出错。翻译后的内容保留了原始代码的问题。
+**Nota sobre la salida.** En Python 3, la última línea, `print`, solo hace referencia a la función y no la llama. La transformación guarda el resultado en `X_transformed`, pero esa línea no muestra el contenido de la matriz.
