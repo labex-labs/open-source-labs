@@ -21,7 +21,5 @@ X = np.array([[0, 1],
 X_transformed = transformer.transform(X)
 
 # Imprime los datos transformados
-print
+print(X_transformed)
 ```
-
-**Nota sobre la salida.** En Python 3, la última línea, `print`, solo hace referencia a la función y no la llama. La transformación guarda el resultado en `X_transformed`, pero esa línea no muestra el contenido de la matriz.

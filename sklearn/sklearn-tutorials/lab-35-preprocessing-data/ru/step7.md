@@ -21,5 +21,5 @@ X = np.array([[0, 1],
 X_transformed = transformer.transform(X)
 
 # Print the transformed data
-print
+print(X_transformed)
 ```
