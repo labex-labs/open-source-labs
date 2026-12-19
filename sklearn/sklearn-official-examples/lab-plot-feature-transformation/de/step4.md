@@ -1,4 +1,4 @@
-# Transforming Features with Random Forest and Gradient Boosting
+# Transformation von Features mit Random Forest und Gradient Boosting
 
 Jetzt werden wir zwei Pipelines erstellen, die die obige Embedding als Vorverarbeitungsschritt verwenden. Die Feature-Transformation wird durch Aufruf der Methode `apply` erfolgen. Anschließend werden wir Random Forest oder Gradient Boosting mit einer logistischen Regression in eine Pipeline packen. Allerdings erwartet die Pipeline in scikit-learn einen Aufruf von `transform`. Daher haben wir den Aufruf von `apply` in einem `FunctionTransformer` eingeschlossen.
 

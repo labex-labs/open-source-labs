@@ -1,4 +1,4 @@
-# Using Message Passing to Transfer Data Between Threads
+# Uso del paso de mensajes para transferir datos entre hilos
 
 Una forma cada vez más popular de garantizar una concurrencia segura es el _paso de mensajes_, donde los hilos o actores se comunican enviándose unos a otros mensajes que contienen datos. Aquí está la idea en un eslogan de la documentación de Go en *https://golang.org/doc/effective_go.html#concurrency*: "No comiences a comunicarte compartiendo memoria; en su lugar, comparte memoria comunicándote".
 

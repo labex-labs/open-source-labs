@@ -1,4 +1,4 @@
-# Filtering Non-Unique Array Values with a Function
+# Filtere nicht eindeutige Array-Werte basierend auf einer Funktion
 
 Um mit der Programmierung zu üben, öffnen Sie das Terminal/SSH und geben Sie `node` ein.
 

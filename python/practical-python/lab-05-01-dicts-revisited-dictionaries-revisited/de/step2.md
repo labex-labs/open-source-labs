@@ -1,4 +1,4 @@
-# Dicts and Modules
+# Wörterbücher und Module
 
 Innerhalb eines Moduls enthält ein Wörterbuch alle globalen Variablen und Funktionen.
 

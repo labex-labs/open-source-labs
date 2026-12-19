@@ -1,8 +1,8 @@
-# Deploying a Change
+# Schritt 5: Implementieren einer Änderung
 
 Die "Hello World!"-Anwendung wird überbewertet. Lassen Sie uns die App aktualisieren, sodass sie stattdessen "Hello Beautiful World!" sagt.
 
-## Update `app.py`
+## `app.py` aktualisieren
 
 Ersetzen Sie die Zeichenfolge "Hello World" durch "Hello Beautiful World!" in `app.py`. Sie können die Datei mit dem folgenden Befehl aktualisieren. (Kopieren und Einfügen des gesamten Codeblocks)
 
@@ -19,7 +19,7 @@ if __name__ == "__main__":
     app.run(host="0.0.0.0")' > app.py
 ```
 
-## Rebuild and Push Your Image
+## Image neu erstellen und hochladen
 
 Jetzt, da Ihre App aktualisiert ist, müssen Sie die obigen Schritte wiederholen, um Ihre App neu zu bauen und sie an den Docker Hub-Registrierungsdienst zu pushen.
 

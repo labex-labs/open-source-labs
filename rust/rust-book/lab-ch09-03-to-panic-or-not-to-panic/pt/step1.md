@@ -1,4 +1,4 @@
-# To panic or Not to panic
+# Usar Panic ou Não Usar Panic
 
 Então, como você decide quando deve chamar `panic!` e quando deve retornar `Result`? Quando o código entra em pânico, não há como se recuperar. Você pode chamar `panic!` para qualquer situação de erro, seja ela recuperável ou não, mas então você está tomando a decisão de que uma situação é irrecuperável em nome do código que faz a chamada. Quando você opta por retornar um valor `Result`, você dá opções ao código que faz a chamada. O código que faz a chamada pode optar por tentar se recuperar de uma maneira apropriada para sua situação, ou pode decidir que um valor `Err` neste caso é irrecuperável, então ele pode chamar `panic!` e transformar seu erro recuperável em um irrecuperável. Portanto, retornar `Result` é uma boa escolha padrão ao definir uma função que pode falhar.
 

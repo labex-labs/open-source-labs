@@ -1,4 +1,4 @@
-# Creating a New Thread with spawn
+# Creando un nuevo hilo con spawn
 
 Para crear un nuevo hilo, llamamos a la función `thread::spawn` y le pasamos una clausura (hablamos de clausuras en el Capítulo 13) que contiene el código que queremos ejecutar en el nuevo hilo. El ejemplo de la Lista 16-1 imprime algunos textos desde el hilo principal y otros textos desde un nuevo hilo.
 

@@ -1,4 +1,4 @@
-# Waiting for All Threads to Finish Using join Handles
+# Esperando a que todos los hilos terminen usando los manejadores join
 
 El código de la Lista 16-1 no solo detiene el hilo creado prematuramente la mayoría de las veces debido a que el hilo principal finaliza, sino que también, dado que no hay garantía sobre el orden en el que se ejecutan los hilos, no podemos garantizar que el hilo creado se ejecute en absoluto.
 

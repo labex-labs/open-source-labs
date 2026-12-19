@@ -1,4 +1,4 @@
-# References and Borrowing
+# Referenzen und Entleihen
 
 Das Problem mit dem Tupel-Code in Listing 4-5 besteht darin, dass wir die `String` an die aufrufende Funktion zurückgeben müssen, damit wir die `String` auch nach dem Aufruf von `calculate_length` noch verwenden können, da die `String` in `calculate_length` bewegt wurde. Stattdessen können wir eine Referenz auf den `String`-Wert bereitstellen. Eine _Referenz_ ist wie ein Zeiger, insofern es eine Adresse ist, die wir folgen können, um auf die an dieser Adresse gespeicherten Daten zuzugreifen; diese Daten werden von einer anderen Variable besessen. Im Gegensatz zu einem Zeiger ist garantiert, dass eine Referenz während ihrer Lebensdauer auf einen gültigen Wert eines bestimmten Typs zeigt.
 

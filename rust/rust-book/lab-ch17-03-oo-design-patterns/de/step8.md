@@ -1,4 +1,4 @@
-# Encoding States and Behavior as Types
+# Codieren von Zuständen und Verhalten als Typen
 
 Wir werden Ihnen zeigen, wie Sie das State-Pattern neu denken, um eine andere Reihe von Vor- und Nachteilen zu erhalten. Anstatt die Zustände und Übergänge vollständig zu kapseln, sodass der externe Code nichts von ihnen weiß, werden wir die Zustände in verschiedene Typen kodieren. Folglich wird das Typprüfsystem von Rust Compilerfehler ausgeben, um Versuche zu verhindern, Entwurfsbeiträge zu verwenden, wo nur veröffentlichte Beiträge erlaubt sind.
 

@@ -1,4 +1,4 @@
-# Dicts and Objects
+# Wörterbücher und Objekte
 
 Benutzerdefinierte Objekte verwenden ebenfalls Wörterbücher für Instanzdaten und Klassen. Tatsächlich besteht das gesamte Objektsystem größtenteils aus einer zusätzlichen Schicht, die auf Wörterbüchern aufgesetzt ist.
 

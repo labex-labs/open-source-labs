@@ -1,4 +1,4 @@
-# Requesting a Review Changes the Post's State
+# Das Anfordern einer Überprüfung ändert den Status des Posts
 
 Als nächstes müssen wir Funktionalität hinzufügen, um eine Überprüfung eines Beitrags anzufordern, was seinen Zustand von `Draft` in `PendingReview` ändern sollte. Listing 17-15 zeigt diesen Code.
 

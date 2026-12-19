@@ -1,4 +1,4 @@
-# Comparing Pcolor with Similar Functions
+# Comparando Pcolor con Funciones Similares
 
 El segundo paso es comparar Pcolor con funciones similares, como Pcolormesh, Imshow y Pcolorfast. Esto te ayudará a entender las diferencias entre estas funciones y cuándo utilizar cada una.
 

@@ -1,4 +1,4 @@
-# The Static Lifetime
+# Die statische Lebenszeit
 
 Eine besondere Lebenszeit, über die wir sprechen müssen, ist `'static`, die angibt, dass die betroffene Referenz _kann_ für die gesamte Laufzeit des Programms existieren. Alle String-Literale haben die Lebenszeit `'static`, die wir wie folgt annotieren können:
 

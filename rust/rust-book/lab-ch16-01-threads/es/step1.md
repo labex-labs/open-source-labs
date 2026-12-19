@@ -1,4 +1,4 @@
-# Using Threads to Run Code Simultaneously
+# Usando hilos para ejecutar código simultáneamente
 
 En la mayoría de los sistemas operativos actuales, el código de un programa ejecutado se ejecuta en un _proceso_, y el sistema operativo gestionará múltiples procesos a la vez. Dentro de un programa, también puede haber partes independientes que se ejecutan simultáneamente. Las características que ejecutan estas partes independientes se llaman _hilos_. Por ejemplo, un servidor web podría tener múltiples hilos para que pudiera responder a más de una solicitud al mismo tiempo.
 

@@ -1,4 +1,4 @@
-# Using Trait Bounds to Conditionally Implement Methods
+# Verwendung von Trait-Bounds, um Methoden bedingt zu implementieren
 
 Indem wir einen Trait Bound mit einem `impl`-Block verwenden, der generische Typparameter verwendet, können wir Methoden bedingt für Typen implementieren, die das angegebene Trait implementieren. Beispielsweise implementiert der Typ `Pair<T>` in Listing 10-15 immer die `new`-Funktion, um eine neue Instanz von `Pair<T>` zurückzugeben (denken Sie an "Defining Methods", dass `Self` ein Typalias für den Typ des `impl`-Blocks ist, was in diesem Fall `Pair<T>` ist). Aber im nächsten `impl`-Block implementiert `Pair<T>` nur die `cmp_display`-Methode, wenn sein innerer Typ `T` das `PartialOrd`-Trait implementiert, das das Vergleichen ermöglicht, _und_ das `Display`-Trait, das das Drucken ermöglicht.
 

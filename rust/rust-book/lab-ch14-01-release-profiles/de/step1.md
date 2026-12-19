@@ -1,4 +1,4 @@
-# Customizing Builds with Release Profiles
+# Anpassen von Builds mit Releaseprofilen
 
 In Rust sind _Releaseprofile_ vordefinierte und anpassbare Profile mit unterschiedlichen Konfigurationen, die es einem Programmierer ermöglichen, mehr Kontrolle über verschiedene Optionen für die Codekompilierung zu haben. Jedes Profil wird unabhängig voneinander konfiguriert.
 

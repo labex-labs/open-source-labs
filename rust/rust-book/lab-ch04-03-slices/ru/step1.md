@@ -44,12 +44,12 @@ fn first_word(s: &String) -> usize {
     fn main() {
         let mut s = String::from("hello world");
 
-        let word = first_word(&s); // word получит значение 5
+        let word = first_word(&s); // word will get the value 5
 
-        s.clear(); // это очищает String, делая его равным ""
+        s.clear(); // this empties the String, making it equal to ""
 
-        // word по-прежнему имеет значение 5 здесь, но больше нет строки,
-        // с которой мы могли бы смыслfully использовать значение 5. word теперь совершенно недействителен!
+        // word still has the value 5 here, but there's no more string that
+        // we could meaningfully use the value 5 with. word is now totally invalid!
     }
 
 Листинг 4-8: Сохранение результата вызова функции `first_word` и затем изменение содержимого `String`

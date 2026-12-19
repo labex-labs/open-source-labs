@@ -1,4 +1,4 @@
-# Validating References with Lifetimes
+# Referenzen mit Lebenszeiten validieren
 
 Lebenszeiten sind eine weitere Art von Generics, die wir bereits verwendet haben. Anstatt sicherzustellen, dass ein Typ das Verhalten hat, das wir wollen, gewährleisten Lebenszeiten, dass Referenzen so lange gültig sind, wie wir sie benötigen.
 

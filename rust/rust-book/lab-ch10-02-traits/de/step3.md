@@ -1,4 +1,4 @@
-# Implementing a Trait on a Type
+# Implementieren eines Traits für einen Typ
 
 Jetzt, nachdem wir die gewünschten Signaturen der Methoden des `Summary`-Traits definiert haben, können wir es auf die Typen in unserem Medienaggregator implementieren. Listing 10-13 zeigt eine Implementierung des `Summary`-Traits auf der `NewsArticle`-Struktur, die die Überschrift, den Autor und den Ort verwendet, um den Rückgabewert von `summarize` zu erstellen. Für die `Tweet`-Struktur definieren wir `summarize` als Benutzernamen gefolgt vom gesamten Text des Tweets, unter der Annahme, dass der Tweetinhalt bereits auf 280 Zeichen begrenzt ist.
 

@@ -1,4 +1,4 @@
-# Storing the Text of the Post Content
+# Speichern des Textes des Post-Inhalts
 
 Wir haben in Listing 17-11 gesehen, dass wir eine Methode namens `add_text` aufrufen können und ihr einen `&str` übergeben, der dann als Textinhalt des Blog-Beitrags hinzugefügt wird. Wir implementieren dies als Methode, anstatt das `content`-Feld als `pub` zu exponieren, damit wir später eine Methode implementieren können, die steuert, wie die Daten des `content`-Felds gelesen werden. Die `add_text`-Methode ist ziemlich einfach, daher fügen wir in Listing 17-13 die Implementierung zum `impl Post`-Block hinzu.
 

@@ -1,4 +1,4 @@
-# Controlling How Tests Are Run
+# Testausführung steuern
 
 Genau wie `cargo run` deinen Code kompiliert und dann die resultierende Binärdatei ausführt, kompiliert `cargo test` deinen Code im Testmodus und führt die resultierende Testbinärdatei aus. Das Standardverhalten der von `cargo test` erzeugten Binärdatei besteht darin, alle Tests parallel auszuführen und die während der Testläufe erzeugte Ausgabe zu erfassen, wodurch die Ausgabe nicht angezeigt wird und es einfacher ist, die Ausgabe in Bezug auf die Testergebnisse zu lesen. Du kannst jedoch Befehlszeilenoptionen angeben, um dieses Standardverhalten zu ändern.
 

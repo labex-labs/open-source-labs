@@ -1,4 +1,4 @@
-# The Borrow Checker
+# Der Entleiheprüfer
 
 Der Rust-Compiler hat einen _Borrow-Checker_, der die Bereiche vergleicht, um zu bestimmen, ob alle Entleihen gültig sind. Listing 10-17 zeigt denselben Code wie Listing 10-16, aber mit Anmerkungen, die die Lebenszeiten der Variablen anzeigen.
 

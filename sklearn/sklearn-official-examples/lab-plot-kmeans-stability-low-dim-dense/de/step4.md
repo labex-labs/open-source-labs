@@ -1,4 +1,4 @@
-# Qualitative Visual Inspection of the Convergence
+# Qualitative visuelle Untersuchung der Konvergenz
 
 Wir werden einen einzelnen Durchlauf des `MiniBatchKMeans`-Schätzers mit `init="random"` und `n_init=1` demonstrieren. Dieser Durchlauf führt zu einer schlechten Konvergenz (lokales Optimum), wobei die geschätzten Zentren zwischen den wahren Clustern stecken bleiben.
 

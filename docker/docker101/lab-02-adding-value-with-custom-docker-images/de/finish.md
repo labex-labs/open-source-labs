@@ -1,4 +1,4 @@
-# Summary
+# Zusammenfassung
 
 In diesem Lab haben Sie begonnen, Wert zu schaffen, indem Sie Ihre eigenen benutzerdefinierten Docker-Container erstellt haben.
 

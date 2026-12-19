@@ -1,4 +1,4 @@
-# Pcolor with a Log Scale
+# Pcolor con una escala logarítmica
 
 El tercer paso es crear un gráfico de Pcolor con una escala logarítmica. Esto es útil cuando tienes datos con una amplia gama de valores.
 

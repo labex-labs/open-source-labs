@@ -1,4 +1,4 @@
-# Defining Post and Creating a New Instance in the Draft State
+# Definition von Post und Erstellung einer neuen Instanz im Entwurfszustand
 
 Lassen Sie uns mit der Implementierung der Bibliothek beginnen! Wir wissen, dass wir eine öffentliche `Post`-Struktur benötigen, die etwas Inhalt enthält, daher werden wir mit der Definition der Struktur und einer zugehörigen öffentlichen `new`-Funktion beginnen, um eine Instanz von `Post` zu erstellen, wie in Listing 17-12 gezeigt. Wir werden auch ein privates `State`-Trait definieren, das das Verhalten definieren wird, das alle Zustandsobjekte für einen `Post` haben müssen.
 

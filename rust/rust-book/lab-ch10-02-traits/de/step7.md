@@ -1,4 +1,4 @@
-# Specifying Multiple Trait Bounds with the + Syntax
+# Angabe mehrerer Trait-Bounds mit der +-Syntax
 
 Wir können auch mehrere Trait Bounds angeben. Nehmen wir an, dass wir möchten, dass `notify` sowohl die Anzeigeformatierung als auch `summarize` auf `item` verwenden: Wir geben in der `notify`-Definition an, dass `item` sowohl `Display` als auch `Summary` implementieren muss. Wir können dies mit der `+`-Syntax tun:
 

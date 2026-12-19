@@ -1,4 +1,4 @@
-# Generic Type Parameters, Trait Bounds, and Lifetimes Together
+# Verallgemeinerte Typparameter, Trait-Beschränkungen und Lebenszeiten zusammen
 
 Schauen wir uns kurz die Syntax an, um generische Typparameter, Trait-Bounds und Lebenszeiten in einer Funktion anzugeben!
 

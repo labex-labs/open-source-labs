@@ -1,4 +1,4 @@
-# Trade-offs of the State Pattern
+# Gelegenheitsentscheidungen des Zustandsmusters
 
 Wir haben gezeigt, dass Rust in der Lage ist, das objektorientierte State-Pattern zu implementieren, um die verschiedenen Arten von Verhalten zu kapseln, die ein Beitrag in jedem Zustand haben sollte. Die Methoden auf `Post` wissen nichts über die verschiedenen Verhaltensweisen. Mit der Art, wie wir den Code organisiert haben, müssen wir an nur einem Ort schauen, um zu wissen, auf welche verschiedenen Arten ein veröffentlichter Beitrag verhalten kann: die Implementierung des `State`-Traits auf der `Published`-Struktur.
 

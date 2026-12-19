@@ -1,4 +1,4 @@
-# Using move Closures with Threads
+# Usando closures move con hilos
 
 A menudo usaremos la palabra clave `move` con las clausuras pasadas a `thread::spawn` porque entonces la clausura tomará la propiedad de los valores que utiliza del entorno, transferiendo así la propiedad de esos valores de un hilo a otro. En "Capturing the Environment with Closures", discutimos `move` en el contexto de las clausuras. Ahora nos centraremos más en la interacción entre `move` y `thread::spawn`.
 

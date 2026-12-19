@@ -1,4 +1,4 @@
-# Preventing Dangling References with Lifetimes
+# Verhindern von hängenden Referenzen mit Lebenszeiten
 
 Das Hauptziel von Lebenszeiten ist es, _dangling references_ (verhängende Referenzen) zu vermeiden, die dazu führen, dass ein Programm auf Daten verweist, die nicht die Daten sind, auf die es verweisen soll. Betrachten Sie das Programm in Listing 10-16, das einen äußeren und einen inneren Bereich hat.
 

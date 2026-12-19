@@ -1,4 +1,4 @@
-# Implementing an Object-Oriented Design Pattern
+# Implementierung eines objektorientierten Entwurfsmusters
 
 Das _State-Pattern_ ist ein objektorientiertes Entwurfsmuster. Der Kern des Musters ist, dass wir intern eine Menge von Zuständen definieren, die ein Wert annehmen kann. Die Zustände werden durch eine Menge von _Zustandsobjekten_ repräsentiert, und das Verhalten des Werts ändert sich basierend auf seinem Zustand. Wir werden anhand eines Beispiels eines Blog-Beitrags-Structs arbeiten, das ein Feld hat, um seinen Zustand zu speichern, der ein Zustandsobjekt aus der Menge "Entwurf", "Überprüfung" oder "veröffentlicht" sein wird.
 

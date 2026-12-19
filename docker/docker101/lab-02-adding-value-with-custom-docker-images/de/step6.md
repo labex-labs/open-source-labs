@@ -1,4 +1,4 @@
-# Understanding Image Layers
+# Schritt 6: Das Verständnis von Image-Layern
 
 Eine der wichtigsten Designmerkmale von Docker ist die Verwendung des Union-Dateisystems.
 

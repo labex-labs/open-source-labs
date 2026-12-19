@@ -1,4 +1,4 @@
-# Clearer Trait Bounds with where Clauses
+# Klarere Trait-Bounds mit where-Klauseln
 
 Das Verwenden zu vieler Trait Bounds hat Nachteile. Jeder Generic-Typ hat seine eigenen Trait Bounds, sodass Funktionen mit mehreren generischen Typparametern zwischen dem Funktionsnamen und seiner Parameterliste viel Trait-Bound-Information enthalten können, was die Funktionssignatur schwer lesbar macht. Aus diesem Grund hat Rust eine alternative Syntax zum Angeben von Trait Bounds innerhalb einer `where`-Klausel nach der Funktionssignatur. Anstatt also das folgende zu schreiben:
 

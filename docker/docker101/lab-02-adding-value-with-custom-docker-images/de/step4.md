@@ -1,4 +1,4 @@
-# Push to a Central Registry
+# Schritt 4: Push an einen zentralen Registrierungsdienst
 
 Navigieren Sie zu [Docker Hub](https://hub.docker.com) und erstellen Sie ein Konto, wenn Sie es noch nicht getan haben. Alternativ können Sie auch [https://quay.io](https://quay.io) verwenden, zum Beispiel.
 

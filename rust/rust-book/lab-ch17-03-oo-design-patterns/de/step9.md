@@ -1,4 +1,4 @@
-# Implementing Transitions as Transformations into Different Types
+# Implementierung von Übergängen als Transformationen in verschiedene Typen
 
 Wie bekommen wir dann einen veröffentlichten Beitrag? Wir möchten die Regel durchsetzen, dass ein Entwurfszustand eines Beitrags überprüft und genehmigt werden muss, bevor er veröffentlicht werden kann. Ein Beitrag im Zustand „Wartet auf Überprüfung“ sollte immer noch keinen Inhalt anzeigen. Lassen Sie uns diese Beschränkungen implementieren, indem wir eine weitere Struktur, `PendingReviewPost`, hinzufügen, die `request_review`-Methode auf `DraftPost` definieren, um eine `PendingReviewPost` zurückzugeben, und eine `approve`-Methode auf `PendingReviewPost` definieren, um eine `Post` zurückzugeben, wie in Listing 17-20 gezeigt.
 

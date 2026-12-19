@@ -1,4 +1,4 @@
-# Adding approve to Change the Behavior of content
+# Hinzufügen von Genehmigen, um das Verhalten des Inhalts zu ändern
 
 Die `approve`-Methode wird ähnlich zur `request_review`-Methode sein: Sie wird `state` auf den Wert setzen, den der aktuelle Zustand angibt, wenn dieser Zustand genehmigt wird, wie in Listing 17-16 gezeigt.
 
