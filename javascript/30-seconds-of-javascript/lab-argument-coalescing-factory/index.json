@@ -3,12 +3,12 @@
   "id": "28136",
   "alias": "javascript-30-seconds-of-javascript-lab-argument-coalescing-factory-28136",
   "type": "lab",
-  "title": "Argument Coalescing Factory",
-  "description": "In this lab, we will explore how to customize a coalesce function that returns the first argument which is true based on the given validator. We will learn to use Array.prototype.find() to return the first argument that returns true from the provided argument validation function, valid. By the end of this lab, you will be able to create a custom coalesce function that can be used to return the first valid argument from a list of arguments.",
+  "title": "Find the First Argument That Passes a JavaScript Test",
+  "description": "Create a reusable JavaScript function that returns the first argument accepted by a predicate. Keep valid values such as zero and false.",
   "meta": {
-    "title": "Customizing Coalesce Function with Argument Validation",
-    "description": "Learn how to create a custom coalesce function that returns the first valid argument from a list of arguments using Array.prototype.find().",
-    "keywords": "javascript, javascript practice, javascript tutor, argument validation, javascript practice online, programming tutorial, javascript lab, array prototype find, coalesce function"
+    "title": "Find the First Argument That Passes a JavaScript Test",
+    "description": "Create a reusable JavaScript function that returns the first argument accepted by a predicate. Keep valid values such as zero and false.",
+    "keywords": "JavaScript closures, rest parameters, array find, includes, predicates"
   },
   "difficulty": "Beginner",
   "time": 5,
@@ -18,19 +18,21 @@
   "details": {
     "steps": [
       {
-        "title": "Argument Coalescing Factory",
+        "title": "Find the First Argument That Passes a JavaScript Test",
         "text": "en/step1.md",
         "verify": [
           {
-            "name": "Verify Node Command Usage",
+            "name": "Verify the predicate and the first matching value",
             "file": "verify1-1.sh",
-            "hint": "JavaScript can be run in the Terminal/SSH by typing 'node' and pressing Enter.",
+            "hint": "Export the factory from example.js. Use the supplied predicate to select the first match and return undefined when there is none.",
             "timeout": 0,
             "showstderr": true
           }
         ],
         "skills_v2": [
-          "javascript/functions"
+          "javascript/closures",
+          "javascript/functions",
+          "javascript/arrays"
         ]
       }
     ],

@@ -3,12 +3,12 @@
   "id": "28336",
   "alias": "javascript-30-seconds-of-javascript-lab-function-based-array-uniqueness-filter-28336",
   "type": "lab",
-  "title": "Filter Unique Array Values Based on Function",
-  "description": "In this lab, we will learn how to create an array with unique values filtered out based on a comparator function in JavaScript. We will use the Array.prototype.filter() and Array.prototype.every() methods to create an array containing only the non-unique values. This lab will provide hands-on experience in filtering unique array values using a comparator function.",
+  "title": "Keep All Array Items with a Matching Peer in JavaScript",
+  "description": "Use a comparison function to keep every array item that matches another item at a different index, including both records with the same ID.",
   "meta": {
-    "title": "Unique Array Values Filtering | JavaScript Coding Tutorial",
-    "description": "Learn how to create an array with unique values filtered out based on a comparator function in JavaScript. Hands-on experience in filtering unique array values using Array.prototype.filter() and Array.prototype.every().",
-    "keywords": "JavaScript, Array, Filtering, Unique Values, Comparator Function, Array.prototype.filter, Array.prototype.every"
+    "title": "Keep All Array Items with a Matching Peer in JavaScript",
+    "description": "Use a comparison function to keep every array item that matches another item at a different index, including both records with the same ID.",
+    "keywords": "JavaScript arrays, duplicate records, comparator function, filter, some, object IDs"
   },
   "difficulty": "Beginner",
   "time": 5,
@@ -18,19 +18,21 @@
   "details": {
     "steps": [
       {
-        "title": "Filter Unique Array Values Based on Function",
+        "title": "Keep All Array Items with a Matching Peer in JavaScript",
         "text": "en/step1.md",
         "verify": [
           {
-            "name": "Verify Node Commands History",
+            "name": "Verify the matching records",
             "file": "verify1-1.sh",
-            "hint": "JavaScript can be run in the Terminal/SSH by typing 'node' and pressing Enter.",
+            "hint": "Export the helper from example.js. Compare different positions with the supplied callback and keep every matching item in order.",
             "timeout": 0,
             "showstderr": true
           }
         ],
         "skills_v2": [
-          "javascript/arrays"
+          "javascript/arrays",
+          "javascript/functions",
+          "javascript/arrow_functions"
         ]
       }
     ],

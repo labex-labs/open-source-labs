@@ -3,12 +3,12 @@
   "id": "28355",
   "alias": "javascript-30-seconds-of-javascript-lab-get-meridiem-suffix-of-integer-28355",
   "type": "lab",
-  "title": "Get Meridiem Suffix of Integer",
-  "description": "In this lab, we will explore how to convert an integer to a suffixed string with a meridiem suffix in JavaScript. We will use the modulo operator and conditional checks to transform the integer into a 12-hour format with either 'am' or 'pm' added based on its value. This lab will provide a practical exercise in handling time values in JavaScript.",
+  "title": "Convert an Integer Hour to AM or PM in JavaScript",
+  "description": "Convert an integer hour to a 12-hour clock string. Handle midnight, noon and values outside a single day using JavaScript remainders.",
   "meta": {
-    "title": "Convert Integer to 12-Hour Format with Meridiem Suffix",
-    "description": "Learn how to convert an integer to a 12-hour format string with a meridiem suffix (am/pm) using JavaScript.",
-    "keywords": "javascript, javascript practice, format, javascript practice online, meridiem, suffix, javascript lab, time, javascript tutor"
+    "title": "Convert an Integer Hour to AM or PM in JavaScript",
+    "description": "Convert an integer hour to a 12-hour clock string. Handle midnight, noon and values outside a single day using JavaScript remainders.",
+    "keywords": "JavaScript time formatting, hours, AM and PM, remainder operator, integer hours"
   },
   "difficulty": "Beginner",
   "time": 5,
@@ -18,19 +18,20 @@
   "details": {
     "steps": [
       {
-        "title": "Get Meridiem Suffix of Integer",
+        "title": "Convert an Integer Hour to AM or PM in JavaScript",
         "text": "en/step1.md",
         "verify": [
           {
-            "name": "Verify Node Commands Usage",
+            "name": "Verify the 12-hour clock labels",
             "file": "verify1-1.sh",
-            "hint": "JavaScript can be run in the Terminal/SSH by typing 'node' and pressing Enter.",
+            "hint": "Export the formatter from example.js. Use lowercase am and pm, and check noon, midnight and the hours on either side of the day boundary.",
             "timeout": 0,
             "showstderr": true
           }
         ],
         "skills_v2": [
-          "javascript/expressions_operators"
+          "javascript/expressions_operators",
+          "javascript/control_flow"
         ]
       }
     ],

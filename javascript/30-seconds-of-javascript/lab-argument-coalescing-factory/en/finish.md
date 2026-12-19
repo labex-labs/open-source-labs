@@ -1,3 +1,3 @@
 # Summary
 
-Congratulations! You have completed the Argument Coalescing Factory lab. You can practice more labs in LabEx to improve your skills.
+You created a reusable search function and used an explicit exclusion list to keep valid falsy values.

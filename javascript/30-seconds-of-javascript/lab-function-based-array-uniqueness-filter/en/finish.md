@@ -1,3 +1,3 @@
 # Summary
 
-Congratulations! You have completed the Filter Unique Array Values Based on Function lab. You can practice more labs in LabEx to improve your skills.
+You tested whether each item has a matching item at another index. The comparison rule determines which items count as matches.

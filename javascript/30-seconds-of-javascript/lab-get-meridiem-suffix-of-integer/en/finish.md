@@ -1,3 +1,3 @@
 # Summary
 
-Congratulations! You have completed the Get Meridiem Suffix of Integer lab. You can practice more labs in LabEx to improve your skills.
+You normalized whole hours to a single day and used separate rules for the displayed hour and its AM or PM suffix.

@@ -1,3 +1,3 @@
 # Summary
 
-Congratulations! You have completed the Filter Unique Array Values lab. You can practice more labs in LabEx to improve your skills.
+You compared first and last positions and returned each repeated value once, preserving the order of first appearance.

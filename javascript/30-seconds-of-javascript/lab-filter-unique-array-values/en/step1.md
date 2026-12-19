@@ -1,20 +1,44 @@
-# How to Filter Unique Values in an Array using JavaScript
+# List Repeated Array Values Once in JavaScript
 
-To filter unique values in an array using JavaScript, follow these steps:
+In this step, you will compare the first and last positions of each value and return just the distinct values with a count above one. For `[1, 2, 2, 3, 4, 4, 5]`, which values should remain?
 
-1. Open the Terminal/SSH and type `node` to start practicing coding.
-2. Use the `Set` constructor and the spread operator (`...`) to create an array of the unique values in your original array.
-3. Use `Array.prototype.filter()` to create an array containing only the non-unique values.
-4. Define a function called `filterUnique` that takes in an array as an argument and applies the above steps to it.
-5. Call the `filterUnique` function with your array as the argument.
+## Find Repeated Values
 
-Here is an example code snippet to achieve this:
+In the terminal, create `example.js` in the project directory. This file is for the exercise.
 
-```js
-const filterUnique = (arr) =>
-  [...new Set(arr)].filter((i) => arr.indexOf(i) !== arr.lastIndexOf(i));
+```bash
+cd /home/labex/project
+export PATH="$PATH:/usr/sbin/nodejs/bin:/usr/sbin/nodejs"
+cat > example.js <<'JS'
+const filterUnique = (arr) => {
+  return [...new Set(arr)].filter(
+    value => arr.indexOf(value) !== arr.lastIndexOf(value)
+  );
+};
 
-filterUnique([1, 2, 2, 3, 4, 4, 5]); // [2, 4]
+module.exports = filterUnique;
+JS
 ```
 
-In the above code snippet, the `filterUnique` function takes in an array and applies the `Set` constructor and `Array.prototype.filter()` method to it to return an array with only the non-unique values.
+A `Set` gives you one copy of every value in first-appearance order. The spread operator turns it into an array. For each value, compare `indexOf` and `lastIndexOf` in the original array. Different positions mean the value occurs at least twice. This version works for strings and finite numbers. It cannot detect repeated `NaN` values because both searches return `-1`.
+
+## Check the Result
+
+```bash
+node - <<'JS'
+const filterUnique = require('./example.js');
+console.log(filterUnique([1, 2, 2, 3, 4, 4, 5]));
+console.log(filterUnique([4, 2, 2, 4, 4]));
+console.log(filterUnique([1, 2, 3]));
+JS
+```
+
+Expect these arrays in order.
+
+```text
+[ 2, 4 ]
+[ 4, 2 ]
+[]
+```
+
+The second input has three copies of `4`. It appears once in the output and precedes `2` because it appeared first in the input. The last array has no repeated values. Keep the file for verification.

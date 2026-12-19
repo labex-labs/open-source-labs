@@ -1,3 +1,3 @@
 # Summary
 
-Congratulations! You have completed the Call or Return lab. You can practice more labs in LabEx to improve your skills.
+You used a type check to select between invoking an ordinary function and returning an input value unchanged.
