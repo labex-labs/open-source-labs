@@ -1,3 +1,3 @@
-# Sommaire
+# Résumé
 
-Félicitations ! Vous avez terminé le laboratoire sur la congélation complète d'un objet. Vous pouvez pratiquer d'autres laboratoires sur LabEx pour améliorer vos compétences.
+Vous avez figé les données imbriquées en place et vérifié que les écritures échouent aux deux niveaux. Le suivi des objets visités permet également à la fonction de gérer les cycles.
