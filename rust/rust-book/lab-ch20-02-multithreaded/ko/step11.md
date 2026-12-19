@@ -1,4 +1,4 @@
-# execute 메서드 구현하기
+# execute 메서드 구현
 
 마침내 `ThreadPool`에서 `execute` 메서드를 구현해 보겠습니다. 또한 `Job`을 구조체에서 `execute`가 받는 클로저의 타입을 보유하는 트레이트 객체에 대한 타입 별칭으로 변경합니다. "타입 별칭으로 타입 동의어 만들기"에서 설명했듯이, 타입 별칭을 사용하면 긴 타입을 사용 편의성을 위해 더 짧게 만들 수 있습니다. Listing 20-19 를 살펴보세요.
 
@@ -69,7 +69,41 @@ Listing 20-20: `Worker` 인스턴스의 스레드에서 작업 수신 및 실행
 이제 스레드 풀이 작동 상태입니다! `cargo run`을 실행하고 몇 가지 요청을 해보세요.
 
 ```bash
-[object Object]
+$ cargo run
+   Compiling hello v0.1.0 (file:///projects/hello)
+warning: field is never read: `workers`
+ --> src/lib.rs:7:5
+  |
+7 |     workers: Vec<Worker>,
+  |     ^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` on by default
+
+warning: field is never read: `id`
+  --> src/lib.rs:48:5
+   |
+48 |     id: usize,
+   |     ^^^^^^^^^
+
+warning: field is never read: `thread`
+  --> src/lib.rs:49:5
+   |
+49 |     thread: thread::JoinHandle<()>,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `hello` (lib) generated 3 warnings
+    Finished dev [unoptimized + debuginfo] target(s) in 1.40s
+     Running `target/debug/hello`
+Worker 0 got a job; executing.
+Worker 2 got a job; executing.
+Worker 1 got a job; executing.
+Worker 3 got a job; executing.
+Worker 0 got a job; executing.
+Worker 2 got a job; executing.
+Worker 1 got a job; executing.
+Worker 3 got a job; executing.
+Worker 0 got a job; executing.
+Worker 2 got a job; executing.
 ```
 
 성공! 이제 연결을 비동기적으로 실행하는 스레드 풀이 있습니다. 4 개 이상의 스레드가 생성되지 않으므로 서버가 많은 요청을 받더라도 시스템이 과부하되지 않습니다. */sleep*에 대한 요청을 하면 서버는 다른 스레드가 실행하도록 하여 다른 요청을 처리할 수 있습니다.

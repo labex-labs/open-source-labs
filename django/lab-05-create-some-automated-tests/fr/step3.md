@@ -15,9 +15,9 @@ python manage.py shell
 >>> import datetime
 >>> from django.utils import timezone
 >>> from polls.models import Question
->>> # créez une instance de Question avec pub_date dans 30 jours
+>>> # create a Question instance with pub_date 30 days in the future
 >>> future_question = Question(pub_date=timezone.now() + datetime.timedelta(days=30))
->>> # a-t-elle été publiée récemment?
+>>> # was it published recently?
 >>> future_question.was_published_recently()
 True
 ```
@@ -38,14 +38,14 @@ import datetime
 from django.test import TestCase
 from django.utils import timezone
 
-from.models import Question
+from .models import Question
 
 
 class QuestionModelTests(TestCase):
     def test_was_published_recently_with_future_question(self):
         """
-        was_published_recently() renvoie False pour les questions dont le pub_date
-        est dans l'avenir.
+        was_published_recently() returns False for questions whose pub_date
+        is in the future.
         """
         time = timezone.now() + datetime.timedelta(days=30)
         future_question = Question(pub_date=time)
@@ -65,7 +65,22 @@ python manage.py test polls
 Et vous verrez quelque chose comme :
 
 ```shell
-[object Object]
+Creating test database for alias 'default'...
+System check identified no issues (0 silenced).
+F
+======================================================================
+FAIL: test_was_published_recently_with_future_question (polls.tests.QuestionModelTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/path/to/mysite/polls/tests.py", line 16, in test_was_published_recently_with_future_question
+    self.assertIs(future_question.was_published_recently(), False)
+AssertionError: True is not False
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+Destroying test database for alias 'default'...
 ```
 
 > Erreur différente?
@@ -96,14 +111,14 @@ def was_published_recently(self):
 Et exécutez le test à nouveau :
 
 ```bash
-Création de la base de données de test pour l'alias 'default'...
-La vérification systématique n'a identifié aucun problème (0 silencés).
+Creating test database for alias 'default'...
+System check identified no issues (0 silenced).
 .
 ----------------------------------------------------------------------
-1 test exécuté en 0,001s
+Ran 1 test in 0.001s
 
 OK
-Destruction de la base de données de test pour l'alias 'default'...
+Destroying test database for alias 'default'...
 ```
 
 Après avoir identifié un bogue, nous avons écrit un test qui le démasque et corrigé le bogue dans le code de sorte que notre test passe.
@@ -119,8 +134,8 @@ Ajoutez deux autres méthodes de test à la même classe pour tester le comporte
 ```python
 def test_was_published_recently_with_old_question(self):
     """
-    was_published_recently() renvoie False pour les questions dont le pub_date
-    est antérieur à 1 jour.
+    was_published_recently() returns False for questions whose pub_date
+    is older than 1 day.
     """
     time = timezone.now() - datetime.timedelta(days=1, seconds=1)
     old_question = Question(pub_date=time)
@@ -129,8 +144,8 @@ def test_was_published_recently_with_old_question(self):
 
 def test_was_published_recently_with_recent_question(self):
     """
-    was_published_recently() renvoie True pour les questions dont le pub_date
-    est dans le dernier jour.
+    was_published_recently() returns True for questions whose pub_date
+    is within the last day.
     """
     time = timezone.now() - datetime.timedelta(hours=23, minutes=59, seconds=59)
     recent_question = Question(pub_date=time)

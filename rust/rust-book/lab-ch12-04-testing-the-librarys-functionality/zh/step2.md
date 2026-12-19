@@ -1,4 +1,4 @@
-# 编写一个会失败的测试
+# 编写一个失败的测试
 
 因为我们不再需要它们了，所以让我们从 `src/lib.rs` 和 `src/main.rs` 中删除我们之前用来检查程序行为的 `println!` 语句。然后，在 `src/lib.rs` 中，我们将像在第 11 章中那样添加一个带有测试函数的 `tests` 模块。这个测试函数指定了我们希望 `search` 函数具有的行为：它将接受一个查询和要搜索的文本，并只返回文本中包含该查询的行。清单 12-15 展示了这个测试，它目前还无法编译。
 
@@ -79,7 +79,30 @@ Rust 不可能知道我们需要两个参数中的哪一个，所以我们需要
 现在让我们运行测试：
 
 ```bash
-[object Object]
+$ cargo test
+   Compiling minigrep v0.1.0 (file:///projects/minigrep)
+    Finished test [unoptimized + debuginfo] target(s) in 0.97s
+     Running unittests src/lib.rs (target/debug/deps/minigrep-9cd200e5fac0fc94)
+
+running 1 test
+test tests::one_result ... FAILED
+
+failures:
+
+---- tests::one_result stdout ----
+thread 'tests::one_result' panicked at 'assertion failed: `(left == right)`
+  left: `["safe, fast, productive."]`,
+ right: `[]`', src/lib.rs:47:9
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::one_result
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out;
+finished in 0.00s
+
+error: test failed, to rerun pass '--lib'
 ```
 
 很好，测试失败了，正如我们所期望的。让我们让测试通过！

@@ -22,23 +22,43 @@ foo
 `cargo`は自然に、すべてのテストを実行する簡単な方法を提供します！
 
 ```shell
-$ cargo test
+cargo test
 ```
 
 以下のような出力が表示されるはずです。
 
 ```shell
-[object Object]
+$ cargo test
+   Compiling blah v0.1.0 (file:///nobackup/blah)
+    Finished dev [unoptimized + debuginfo] target(s) in 0.89 secs
+     Running target/debug/deps/blah-d3b32b97275ec472
+
+running 4 tests
+test test_bar ... ok
+test test_baz ... ok
+test test_foo_bar ... ok
+test test_foo ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
 ```
 
 また、名前がパターンに一致するテストを実行することもできます。
 
 ```shell
-$ cargo test test_foo
+cargo test test_foo
 ```
 
 ```shell
-[object Object]
+$ cargo test test_foo
+   Compiling blah v0.1.0 (file:///nobackup/blah)
+    Finished dev [unoptimized + debuginfo] target(s) in 0.35 secs
+     Running target/debug/deps/blah-d3b32b97275ec472
+
+running 2 tests
+test test_foo ... ok
+test test_foo_bar ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out
 ```
 
 注意点として 1 つだけ：Cargo は複数のテストを同時に実行する場合があるので、互いに競合しないようにしてください。
@@ -48,41 +68,41 @@ $ cargo test test_foo
 ```rust
 #[cfg(test)]
 mod tests {
-    // 必要なモジュールをインポート
+    // Import the necessary modules
     use std::fs::OpenOptions;
     use std::io::Write;
 
-    // このテストはファイルに書き込みます
+    // This test writes to a file
     #[test]
     fn test_file() {
-        // ferris.txt を開き、存在しない場合は作成します。
+        // Opens the file ferris.txt or creates one if it doesn't exist.
         let mut file = OpenOptions::new()
-         .append(true)
-         .create(true)
-         .open("ferris.txt")
-         .expect("Failed to open ferris.txt");
+            .append(true)
+            .create(true)
+            .open("ferris.txt")
+            .expect("Failed to open ferris.txt");
 
-        // "Ferris"を 5 回表示します。
+        // Print "Ferris" 5 times.
         for _ in 0..5 {
             file.write_all("Ferris\n".as_bytes())
-             .expect("Could not write to ferris.txt");
+                .expect("Could not write to ferris.txt");
         }
     }
 
-    // このテストは同じファイルに書き込もうとします
+    // This test tries to write to the same file
     #[test]
     fn test_file_also() {
-        // ferris.txt を開き、存在しない場合は作成します。
+        // Opens the file ferris.txt or creates one if it doesn't exist.
         let mut file = OpenOptions::new()
-         .append(true)
-         .create(true)
-         .open("ferris.txt")
-         .expect("Failed to open ferris.txt");
+            .append(true)
+            .create(true)
+            .open("ferris.txt")
+            .expect("Failed to open ferris.txt");
 
-        // "Corro"を 5 回表示します。
+        // Print "Corro" 5 times.
         for _ in 0..5 {
             file.write_all("Corro\n".as_bytes())
-             .expect("Could not write to ferris.txt");
+                .expect("Could not write to ferris.txt");
         }
     }
 }
@@ -104,10 +124,10 @@ Corro
 Corro
 ```
 
-実際に`ferris.txt`に入るのはこれです。
+2つのファイルテストを実行した後、共有ファイルを確認します。これは考えられる出力順の一例です。実際の順序は実行によって変わることがあります。
 
 ```shell
-$ cargo test test_foo
+$ cat ferris.txt
 Corro
 Ferris
 Corro

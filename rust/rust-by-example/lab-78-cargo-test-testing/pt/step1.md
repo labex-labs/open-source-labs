@@ -22,23 +22,43 @@ O capítulo de Testes detalha os três estilos de teste diferentes: Unitário, D
 O `cargo` fornece naturalmente uma maneira fácil de executar todos os seus testes!
 
 ```shell
-$ cargo test
+cargo test
 ```
 
 Você deve ver uma saída como esta:
 
 ```shell
-[objeto Objeto]
+$ cargo test
+   Compiling blah v0.1.0 (file:///nobackup/blah)
+    Finished dev [unoptimized + debuginfo] target(s) in 0.89 secs
+     Running target/debug/deps/blah-d3b32b97275ec472
+
+running 4 tests
+test test_bar ... ok
+test test_baz ... ok
+test test_foo_bar ... ok
+test test_foo ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
 ```
 
 Você também pode executar testes cujos nomes correspondem a um padrão:
 
 ```shell
-$ cargo test test_foo
+cargo test test_foo
 ```
 
 ```shell
-[objeto Objeto]
+$ cargo test test_foo
+   Compiling blah v0.1.0 (file:///nobackup/blah)
+    Finished dev [unoptimized + debuginfo] target(s) in 0.35 secs
+     Running target/debug/deps/blah-d3b32b97275ec472
+
+running 2 tests
+test test_foo ... ok
+test test_foo_bar ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out
 ```
 
 Um aviso importante: o Cargo pode executar vários testes simultaneamente, portanto, certifique-se de que eles não entrem em conflito uns com os outros.
@@ -48,41 +68,41 @@ Um exemplo de como essa concorrência pode causar problemas é se dois testes es
 ```rust
 #[cfg(test)]
 mod tests {
-    // Importar os módulos necessários
+    // Import the necessary modules
     use std::fs::OpenOptions;
     use std::io::Write;
 
-    // Este teste escreve em um arquivo
+    // This test writes to a file
     #[test]
     fn test_file() {
-        // Abre o arquivo ferris.txt ou cria um se ele não existir.
+        // Opens the file ferris.txt or creates one if it doesn't exist.
         let mut file = OpenOptions::new()
             .append(true)
             .create(true)
             .open("ferris.txt")
-            .expect("Falha ao abrir ferris.txt");
+            .expect("Failed to open ferris.txt");
 
-        // Imprime "Ferris" 5 vezes.
+        // Print "Ferris" 5 times.
         for _ in 0..5 {
             file.write_all("Ferris\n".as_bytes())
-                .expect("Não foi possível escrever em ferris.txt");
+                .expect("Could not write to ferris.txt");
         }
     }
 
-    // Este teste tenta escrever no mesmo arquivo
+    // This test tries to write to the same file
     #[test]
     fn test_file_also() {
-        // Abre o arquivo ferris.txt ou cria um se ele não existir.
+        // Opens the file ferris.txt or creates one if it doesn't exist.
         let mut file = OpenOptions::new()
             .append(true)
             .create(true)
             .open("ferris.txt")
-            .expect("Falha ao abrir ferris.txt");
+            .expect("Failed to open ferris.txt");
 
-        // Imprime "Corro" 5 vezes.
+        // Print "Corro" 5 times.
         for _ in 0..5 {
             file.write_all("Corro\n".as_bytes())
-                .expect("Não foi possível escrever em ferris.txt");
+                .expect("Could not write to ferris.txt");
         }
     }
 }
@@ -104,10 +124,10 @@ Corro
 Corro
 ```
 
-O que realmente é colocado em `ferris.txt` é isto:
+Depois de executar os dois testes que escrevem no arquivo, confira o conteúdo de `ferris.txt`. A saída abaixo mostra uma das ordens possíveis. A ordem das linhas pode variar a cada execução.
 
 ```shell
-$ cargo test test_foo
+$ cat ferris.txt
 Corro
 Ferris
 Corro

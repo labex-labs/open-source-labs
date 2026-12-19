@@ -1,13 +1,13 @@
-# 설명 문서 테스트
+# 문서 테스트
 
 Rust 프로젝트를 문서화하는 주요 방법은 소스 코드에 주석을 추가하는 것입니다. 설명 문서 주석은 CommonMark Markdown 사양으로 작성되며 코드 블록을 포함할 수 있습니다. Rust 는 정확성을 관리하므로 이러한 코드 블록은 컴파일되어 설명 문서 테스트로 사용됩니다.
 
 ````rust
-/// 함수를 설명하는 간략한 요약입니다.
+/// First line is a short summary describing function.
 ///
-/// 다음 줄은 자세한 설명입니다. 코드 블록은
-/// 3 개의 백틱으로 시작하며 내부에 암시적인 `fn main()`과 `extern crate <cratename>`이 있습니다.
-/// `doccomments` 크레이트를 테스트한다고 가정합니다.
+/// The next lines present detailed documentation. Code blocks start with
+/// triple backquotes and have implicit `fn main()` inside
+/// and `extern crate <cratename>`. Assume we're testing `doccomments` crate:
 ///
 /// ```
 /// let result = doccomments::add(2, 3);
@@ -17,23 +17,23 @@ pub fn add(a: i32, b: i32) -> i32 {
     a + b
 }
 
-/// 일반적으로 설명 문서 주석에는 "예제", "예외 발생", "실패" 섹션이 포함될 수 있습니다.
+/// Usually doc comments may include sections "Examples", "Panics" and "Failures".
 ///
-/// 다음 함수는 두 수를 나눕니다.
+/// The next function divides two numbers.
 ///
-/// # 예제
+/// # Examples
 ///
 /// ```
 /// let result = doccomments::div(10, 2);
 /// assert_eq!(result, 5);
 /// ```
 ///
-/// # 예외 발생
+/// # Panics
 ///
-/// 두 번째 인수가 0 이면 함수가 예외를 발생시킵니다.
+/// The function panics if the second argument is zero.
 ///
-/// ```rust
-/// // 0 으로 나눌 경우 예외 발생
+/// ```should_panic
+/// // panics on division by zero
 /// doccomments::div(10, 0);
 /// ```
 pub fn div(a: i32, b: i32) -> i32 {
@@ -48,7 +48,19 @@ pub fn div(a: i32, b: i32) -> i32 {
 설명 문서의 코드 블록은 정기적인 `cargo test` 명령을 실행할 때 자동으로 테스트됩니다.
 
 ```shell
-[object Object]
+$ cargo test
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+
+   Doc-tests doccomments
+
+running 3 tests
+test src/lib.rs - add (line 7) ... ok
+test src/lib.rs - div (line 21) ... ok
+test src/lib.rs - div (line 30) ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
 ```
 
 ## 설명 문서 테스트의 동기
@@ -56,17 +68,17 @@ pub fn div(a: i32, b: i32) -> i32 {
 설명 문서 테스트의 주요 목적은 기능을 연습하는 예제 역할을 하는 것입니다. 이는 중요한 지침 중 하나입니다. 문서에서 예제를 완전한 코드 스니펫으로 사용할 수 있도록 합니다. 하지만 `?`를 사용하면 `main`이 `unit`을 반환하기 때문에 컴파일이 실패합니다. 설명 문서에서 일부 소스 줄을 숨길 수 있는 기능이 도움이 됩니다. `fn try_main() -> Result<(), ErrorType>`을 작성하고 숨기고 숨겨진 `main`에서 `unwrap`할 수 있습니다. 복잡해 보이나요? 예제를 보겠습니다.
 
 ````rust
-/// doc 테스트에서 숨겨진 `try_main` 사용.
+/// Using hidden `try_main` in doc tests.
 ///
 /// ```
-/// # // 숨겨진 줄은 `#` 기호로 시작하지만 여전히 컴파일 가능합니다!
-/// # fn try_main() -> Result<(), String> { // doc 에 표시된 본문을 감싸는 줄
+/// # // hidden lines start with `#` symbol, but they're still compilable!
+/// # fn try_main() -> Result<(), String> { // line that wraps the body shown in doc
 /// let res = doccomments::try_div(10, 2)?;
-/// # Ok(()) // try_main 에서 반환
+/// # Ok(()) // returning from try_main
 /// # }
-/// # fn main() { // main 시작
-/// #    try_main().unwrap(); // try_main 호출 및 unwrap
-/// #                         // 따라서 오류 발생 시 테스트가 예외를 발생시킵니다.
+/// # fn main() { // starting main that'll unwrap()
+/// #    try_main().unwrap(); // calling try_main and unwrapping
+/// #                         // so that test will panic in case of error
 /// # }
 /// ```
 pub fn try_div(a: i32, b: i32) -> Result<i32, String> {

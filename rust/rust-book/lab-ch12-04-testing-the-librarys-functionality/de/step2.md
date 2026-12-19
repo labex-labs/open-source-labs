@@ -1,4 +1,4 @@
-# Schreiben eines fehlschlagenden Tests
+# Schreiben eines fehlgeschlagenen Tests
 
 Da wir sie nicht mehr benötigen, entfernen wir die `println!`-Anweisungen aus `src/lib.rs` und `src/main.rs`, die wir früher verwendet haben, um das Verhalten des Programms zu überprüfen. Dann fügen wir in `src/lib.rs` ein `tests`-Modul mit einer Testfunktion hinzu, wie wir es im Kapitel 11 getan haben. Die Testfunktion definiert das Verhalten, das wir von der `search`-Funktion erwarten: Sie nimmt eine Abfrage und den Text, in dem gesucht werden soll, und gibt nur die Zeilen aus dem Text zurück, die die Abfrage enthalten. Listing 12-15 zeigt diesen Test, der noch nicht kompilieren wird.
 
@@ -79,7 +79,30 @@ Andere Programmiersprachen erfordern es nicht, Argumente mit Rückgabewerten in 
 Lassen Sie uns jetzt den Test ausführen:
 
 ```bash
-[object Object]
+$ cargo test
+   Compiling minigrep v0.1.0 (file:///projects/minigrep)
+    Finished test [unoptimized + debuginfo] target(s) in 0.97s
+     Running unittests src/lib.rs (target/debug/deps/minigrep-9cd200e5fac0fc94)
+
+running 1 test
+test tests::one_result ... FAILED
+
+failures:
+
+---- tests::one_result stdout ----
+thread 'tests::one_result' panicked at 'assertion failed: `(left == right)`
+  left: `["safe, fast, productive."]`,
+ right: `[]`', src/lib.rs:47:9
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::one_result
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out;
+finished in 0.00s
+
+error: test failed, to rerun pass '--lib'
 ```
 
 Super, der Test fehlschlägt, genau wie wir es erwartet haben. Lassen Sie uns den Test erfolgreich machen!

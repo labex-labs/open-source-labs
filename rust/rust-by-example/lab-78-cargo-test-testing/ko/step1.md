@@ -22,23 +22,43 @@ foo
 `cargo`는 자연스럽게 모든 테스트를 실행하는 쉬운 방법을 제공합니다!
 
 ```shell
-$ cargo test
+cargo test
 ```
 
 다음과 같은 출력을 볼 수 있습니다.
 
 ```shell
-[object Object]
+$ cargo test
+   Compiling blah v0.1.0 (file:///nobackup/blah)
+    Finished dev [unoptimized + debuginfo] target(s) in 0.89 secs
+     Running target/debug/deps/blah-d3b32b97275ec472
+
+running 4 tests
+test test_bar ... ok
+test test_baz ... ok
+test test_foo_bar ... ok
+test test_foo ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
 ```
 
 패턴과 일치하는 테스트를 실행할 수도 있습니다.
 
 ```shell
-$ cargo test test_foo
+cargo test test_foo
 ```
 
 ```shell
-[object Object]
+$ cargo test test_foo
+   Compiling blah v0.1.0 (file:///nobackup/blah)
+    Finished dev [unoptimized + debuginfo] target(s) in 0.35 secs
+     Running target/debug/deps/blah-d3b32b97275ec472
+
+running 2 tests
+test test_foo ... ok
+test test_foo_bar ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out
 ```
 
 주의 사항: Cargo 는 여러 테스트를 동시에 실행할 수 있으므로 서로 경쟁하지 않도록 해야 합니다.
@@ -48,38 +68,38 @@ $ cargo test test_foo
 ```rust
 #[cfg(test)]
 mod tests {
-    // 필요한 모듈 가져오기
+    // Import the necessary modules
     use std::fs::OpenOptions;
     use std::io::Write;
 
-    // 파일로 출력하는 테스트
+    // This test writes to a file
     #[test]
     fn test_file() {
-        // ferris.txt 파일을 열거나 존재하지 않으면 생성합니다.
+        // Opens the file ferris.txt or creates one if it doesn't exist.
         let mut file = OpenOptions::new()
             .append(true)
             .create(true)
             .open("ferris.txt")
             .expect("Failed to open ferris.txt");
 
-        // "Ferris"를 5 번 출력합니다.
+        // Print "Ferris" 5 times.
         for _ in 0..5 {
             file.write_all("Ferris\n".as_bytes())
                 .expect("Could not write to ferris.txt");
         }
     }
 
-    // 동일한 파일로 출력하는 테스트
+    // This test tries to write to the same file
     #[test]
     fn test_file_also() {
-        // ferris.txt 파일을 열거나 존재하지 않으면 생성합니다.
+        // Opens the file ferris.txt or creates one if it doesn't exist.
         let mut file = OpenOptions::new()
             .append(true)
             .create(true)
             .open("ferris.txt")
             .expect("Failed to open ferris.txt");
 
-        // "Corro"를 5 번 출력합니다.
+        // Print "Corro" 5 times.
         for _ in 0..5 {
             file.write_all("Corro\n".as_bytes())
                 .expect("Could not write to ferris.txt");
@@ -104,10 +124,10 @@ Corro
 Corro
 ```
 
-그러나 실제로 `ferris.txt`에 저장되는 내용은 다음과 같습니다.
+다음은 가능한 순서 중 하나입니다. 실제 순서는 실행할 때마다 달라질 수 있습니다.
 
 ```shell
-$ cargo test test_foo
+$ cat ferris.txt
 Corro
 Ferris
 Corro

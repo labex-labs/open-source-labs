@@ -10,7 +10,7 @@ Créons un nouveau projet de bibliothèque appelé `adder` qui additionnera deux
 
 ```bash
 $ cargo new adder --lib
-Créé le projet de bibliothèque $(adder)
+Created library $(adder) project
 $ cd adder
 ```
 
@@ -38,7 +38,24 @@ Le corps d'exemple de fonction utilise la macro `assert_eq!` \[2\] pour affirmer
 La commande `cargo test` exécute tous les tests de notre projet, comme indiqué dans la liste 11-2.
 
 ```bash
-[object Object]
+$ cargo test
+   Compiling adder v0.1.0 (file:///projects/adder)
+    Finished test [unoptimized + debuginfo] target(s) in 0.57s
+     Running unittests src/lib.rs (target/debug/deps/adder-
+92948b65e88960b4)
+
+1 running 1 test
+2 test tests::it_works ... ok
+
+3 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0
+filtered out; finished in 0.00s
+
+  4 Doc-tests adder
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0
+filtered out; finished in 0.00s
 ```
 
 Liste 11-2 : La sortie de l'exécution du test généré automatiquement
@@ -88,7 +105,7 @@ mod tests {
 
     #[test]
     fn another() {
-        panic!("Faites échouer ce test");
+        panic!("Make this test fail");
     }
 }
 ```

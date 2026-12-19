@@ -3,10 +3,11 @@
 A principal forma de documentar um projeto Rust é através da anotação do código-fonte. Os comentários de documentação são escritos na especificação CommonMark Markdown e suportam blocos de código. O Rust garante a correção, então esses blocos de código são compilados e usados como testes de documentação.
 
 ````rust
-/// Primeira linha é um breve resumo descrevendo a função.
+/// First line is a short summary describing function.
 ///
-/// As linhas seguintes apresentam documentação detalhada. Blocos de código começam com triplas aspas e têm `fn main()` implícito
-/// e `extern crate <nome_do_crate>`. Suponha que estamos testando o crate `doccomments`:
+/// The next lines present detailed documentation. Code blocks start with
+/// triple backquotes and have implicit `fn main()` inside
+/// and `extern crate <cratename>`. Assume we're testing `doccomments` crate:
 ///
 /// ```
 /// let result = doccomments::add(2, 3);
@@ -16,11 +17,11 @@ pub fn add(a: i32, b: i32) -> i32 {
     a + b
 }
 
-/// Normalmente, os comentários de documentação podem incluir seções "Exemplos", "Panics" e "Falhas".
+/// Usually doc comments may include sections "Examples", "Panics" and "Failures".
 ///
-/// A função seguinte divide dois números.
+/// The next function divides two numbers.
 ///
-/// # Exemplos
+/// # Examples
 ///
 /// ```
 /// let result = doccomments::div(10, 2);
@@ -29,15 +30,15 @@ pub fn add(a: i32, b: i32) -> i32 {
 ///
 /// # Panics
 ///
-/// A função gera uma exceção (panic) se o segundo argumento for zero.
+/// The function panics if the second argument is zero.
 ///
-/// ```rust
-/// // gera uma exceção em caso de divisão por zero
+/// ```should_panic
+/// // panics on division by zero
 /// doccomments::div(10, 0);
 /// ```
 pub fn div(a: i32, b: i32) -> i32 {
     if b == 0 {
-        panic!("Erro de divisão por zero");
+        panic!("Divide-by-zero error");
     }
 
     a / b
@@ -47,7 +48,19 @@ pub fn div(a: i32, b: i32) -> i32 {
 Os blocos de código na documentação são testados automaticamente ao executar o comando `cargo test` normal:
 
 ```shell
-[object Object]
+$ cargo test
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+
+   Doc-tests doccomments
+
+running 3 tests
+test src/lib.rs - add (line 7) ... ok
+test src/lib.rs - div (line 21) ... ok
+test src/lib.rs - div (line 30) ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
 ```
 
 ## Motivação por trás dos testes de documentação
@@ -55,22 +68,22 @@ Os blocos de código na documentação são testados automaticamente ao executar
 O principal objetivo dos testes de documentação é servir como exemplos que exercitam a funcionalidade, o que é um dos princípios mais importantes. Permite usar exemplos da documentação como trechos de código completos. Mas usar `?` faz com que a compilação falhe, pois `main` retorna `unit`. A capacidade de ocultar algumas linhas de código da documentação vem em auxílio: pode-se escrever `fn try_main() -> Result<(), ErrorType>`, ocultá-la e `unwrap`-la em `main` oculto. Parece complicado? Aqui está um exemplo:
 
 ````rust
-/// Usando `try_main` oculto em testes de documentação.
+/// Using hidden `try_main` in doc tests.
 ///
 /// ```
-/// # // Linhas ocultas começam com o símbolo '#', mas ainda são compiláveis!
-/// # fn try_main() -> Result<(), String> { // linha que envolve o corpo mostrado na documentação
+/// # // hidden lines start with `#` symbol, but they're still compilable!
+/// # fn try_main() -> Result<(), String> { // line that wraps the body shown in doc
 /// let res = doccomments::try_div(10, 2)?;
-/// # Ok(()) // retornando de try_main
+/// # Ok(()) // returning from try_main
 /// # }
-/// # fn main() { // iniciando main que irá unwrap()
-/// #    try_main().unwrap(); // chamando try_main e unwrapping
-/// #                         // para que o teste gere uma exceção (panic) em caso de erro
+/// # fn main() { // starting main that'll unwrap()
+/// #    try_main().unwrap(); // calling try_main and unwrapping
+/// #                         // so that test will panic in case of error
 /// # }
 /// ```
 pub fn try_div(a: i32, b: i32) -> Result<i32, String> {
     if b == 0 {
-        Err(String::from("Divisão por zero"))
+        Err(String::from("Divide-by-zero"))
     } else {
         Ok(a / b)
     }

@@ -1,4 +1,4 @@
-# 失敗するテストを書く
+# 失敗するテストの作成
 
 もはや必要ないので、`src/lib.rs`と`src/main.rs`から、プログラムの動作を確認するために使っていた`println!`文を削除しましょう。そして、`src/lib.rs`では、11 章でやったように、テスト関数を持つ`tests`モジュールを追加します。このテスト関数は、`search`関数が持つべき動作を指定します。つまり、クエリと検索対象のテキストを受け取り、テキストからクエリに一致する行のみを返すでしょう。リスト 12-15 にこのテストを示しますが、まだコンパイルされません。
 
@@ -79,7 +79,30 @@ Rust は、2 つの引数のどちらが必要かを知ることができませ�
 さて、テストを実行しましょう。
 
 ```bash
-[object Object]
+$ cargo test
+   Compiling minigrep v0.1.0 (file:///projects/minigrep)
+    Finished test [unoptimized + debuginfo] target(s) in 0.97s
+     Running unittests src/lib.rs (target/debug/deps/minigrep-9cd200e5fac0fc94)
+
+running 1 test
+test tests::one_result ... FAILED
+
+failures:
+
+---- tests::one_result stdout ----
+thread 'tests::one_result' panicked at 'assertion failed: `(left == right)`
+  left: `["safe, fast, productive."]`,
+ right: `[]`', src/lib.rs:47:9
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::one_result
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out;
+finished in 0.00s
+
+error: test failed, to rerun pass '--lib'
 ```
 
 素晴らしい！テストは、予想通りに失敗しました。テストを通過させましょう！

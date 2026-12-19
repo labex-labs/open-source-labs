@@ -1,4 +1,4 @@
-# 실패하는 테스트 작성하기
+# 실패하는 테스트 작성
 
 더 이상 필요하지 않으므로 프로그램의 동작을 확인하는 데 사용했던 `src/lib.rs` 및 `src/main.rs`에서 `println!` 문을 제거하겠습니다. 그런 다음, 11 장에서 했던 것처럼 `src/lib.rs`에 테스트 함수가 있는 `tests` 모듈을 추가합니다. 테스트 함수는 `search` 함수가 가져야 할 동작을 지정합니다. 즉, 쿼리와 검색할 텍스트를 가져와 쿼리를 포함하는 텍스트의 줄만 반환합니다. 목록 12-15 는 아직 컴파일되지 않는 이 테스트를 보여줍니다.
 
@@ -79,7 +79,30 @@ Rust 는 두 인수 중 어느 것이 필요한지 알 수 없으므로 명시�
 이제 테스트를 실행해 보겠습니다.
 
 ```bash
-[object Object]
+$ cargo test
+   Compiling minigrep v0.1.0 (file:///projects/minigrep)
+    Finished test [unoptimized + debuginfo] target(s) in 0.97s
+     Running unittests src/lib.rs (target/debug/deps/minigrep-9cd200e5fac0fc94)
+
+running 1 test
+test tests::one_result ... FAILED
+
+failures:
+
+---- tests::one_result stdout ----
+thread 'tests::one_result' panicked at 'assertion failed: `(left == right)`
+  left: `["safe, fast, productive."]`,
+ right: `[]`', src/lib.rs:47:9
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::one_result
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out;
+finished in 0.00s
+
+error: test failed, to rerun pass '--lib'
 ```
 
 훌륭합니다. 예상대로 테스트가 실패했습니다. 테스트를 통과시켜 봅시다!

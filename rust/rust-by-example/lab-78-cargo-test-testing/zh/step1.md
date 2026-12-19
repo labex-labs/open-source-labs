@@ -22,23 +22,43 @@ foo
 `cargo` 自然提供了一种简单的方法来运行你所有的测试！
 
 ```shell
-$ cargo test
+cargo test
 ```
 
 你应该会看到如下输出：
 
 ```shell
-[object Object]
+$ cargo test
+   Compiling blah v0.1.0 (file:///nobackup/blah)
+    Finished dev [unoptimized + debuginfo] target(s) in 0.89 secs
+     Running target/debug/deps/blah-d3b32b97275ec472
+
+running 4 tests
+test test_bar ... ok
+test test_baz ... ok
+test test_foo_bar ... ok
+test test_foo ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
 ```
 
 你也可以运行名称匹配某个模式的测试：
 
 ```shell
-$ cargo test test_foo
+cargo test test_foo
 ```
 
 ```shell
-[object Object]
+$ cargo test test_foo
+   Compiling blah v0.1.0 (file:///nobackup/blah)
+    Finished dev [unoptimized + debuginfo] target(s) in 0.35 secs
+     Running target/debug/deps/blah-d3b32b97275ec472
+
+running 2 tests
+test test_foo ... ok
+test test_foo_bar ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out
 ```
 
 需要注意的一点是：Cargo 可能会并发运行多个测试，所以要确保它们不会相互竞争。
@@ -48,41 +68,41 @@ $ cargo test test_foo
 ```rust
 #[cfg(test)]
 mod tests {
-    // 导入必要的模块
+    // Import the necessary modules
     use std::fs::OpenOptions;
     use std::io::Write;
 
-    // 这个测试写入一个文件
+    // This test writes to a file
     #[test]
     fn test_file() {
-        // 打开文件 ferris.txt，如果不存在则创建一个。
+        // Opens the file ferris.txt or creates one if it doesn't exist.
         let mut file = OpenOptions::new()
-         .append(true)
-         .create(true)
-         .open("ferris.txt")
-         .expect("Failed to open ferris.txt");
+            .append(true)
+            .create(true)
+            .open("ferris.txt")
+            .expect("Failed to open ferris.txt");
 
-        // 打印 "Ferris" 5 次。
+        // Print "Ferris" 5 times.
         for _ in 0..5 {
             file.write_all("Ferris\n".as_bytes())
-             .expect("Could not write to ferris.txt");
+                .expect("Could not write to ferris.txt");
         }
     }
 
-    // 这个测试尝试写入同一个文件
+    // This test tries to write to the same file
     #[test]
     fn test_file_also() {
-        // 打开文件 ferris.txt，如果不存在则创建一个。
+        // Opens the file ferris.txt or creates one if it doesn't exist.
         let mut file = OpenOptions::new()
-         .append(true)
-         .create(true)
-         .open("ferris.txt")
-         .expect("Failed to open ferris.txt");
+            .append(true)
+            .create(true)
+            .open("ferris.txt")
+            .expect("Failed to open ferris.txt");
 
-        // 打印 "Corro" 5 次。
+        // Print "Corro" 5 times.
         for _ in 0..5 {
             file.write_all("Corro\n".as_bytes())
-             .expect("Could not write to ferris.txt");
+                .expect("Could not write to ferris.txt");
         }
     }
 }
@@ -104,10 +124,10 @@ Corro
 Corro
 ```
 
-但实际写入 `ferris.txt` 的内容却是这样：
+运行两个测试后，再查看 `ferris.txt`。以下是一种可能的输出顺序；测试并行执行时，行的顺序可能变化：
 
 ```shell
-$ cargo test test_foo
+$ cat ferris.txt
 Corro
 Ferris
 Corro

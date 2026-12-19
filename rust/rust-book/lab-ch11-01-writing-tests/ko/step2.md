@@ -38,7 +38,24 @@ Listing 11-1: `cargo new`에 의해 자동으로 생성된 테스트 모듈 및 
 `cargo test` 명령은 Listing 11-2 와 같이 프로젝트의 모든 테스트를 실행합니다.
 
 ```bash
-[object Object]
+$ cargo test
+   Compiling adder v0.1.0 (file:///projects/adder)
+    Finished test [unoptimized + debuginfo] target(s) in 0.57s
+     Running unittests src/lib.rs (target/debug/deps/adder-
+92948b65e88960b4)
+
+1 running 1 test
+2 test tests::it_works ... ok
+
+3 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0
+filtered out; finished in 0.00s
+
+  4 Doc-tests adder
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0
+filtered out; finished in 0.00s
 ```
 
 Listing 11-2: 자동으로 생성된 테스트를 실행한 결과

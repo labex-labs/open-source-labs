@@ -69,10 +69,44 @@ A chamada para `recv` bloqueia, então, se ainda não houver uma tarefa, a threa
 Nosso pool de threads agora está em um estado de funcionamento! Dê um `cargo run` e faça algumas solicitações:
 
 ```bash
-[object Object]
+$ cargo run
+   Compiling hello v0.1.0 (file:///projects/hello)
+warning: field is never read: `workers`
+ --> src/lib.rs:7:5
+  |
+7 |     workers: Vec<Worker>,
+  |     ^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` on by default
+
+warning: field is never read: `id`
+  --> src/lib.rs:48:5
+   |
+48 |     id: usize,
+   |     ^^^^^^^^^
+
+warning: field is never read: `thread`
+  --> src/lib.rs:49:5
+   |
+49 |     thread: thread::JoinHandle<()>,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `hello` (lib) generated 3 warnings
+    Finished dev [unoptimized + debuginfo] target(s) in 1.40s
+     Running `target/debug/hello`
+Worker 0 got a job; executing.
+Worker 2 got a job; executing.
+Worker 1 got a job; executing.
+Worker 3 got a job; executing.
+Worker 0 got a job; executing.
+Worker 2 got a job; executing.
+Worker 1 got a job; executing.
+Worker 3 got a job; executing.
+Worker 0 got a job; executing.
+Worker 2 got a job; executing.
 ```
 
-Sucesso! Agora temos um pool de threads que executa conexões de forma assíncrona. Nunca há mais de quatro threads criadas, então nosso sistema não ficará sobrecarregado se o servidor receber muitas solicitações. Se fizermos uma solicitação para _/sleep_, o servidor poderá atender outras solicitações fazendo com que outra thread as execute.
+A ordem das mensagens e os números dos workers podem variar entre as execuções. Agora temos um pool de threads que executa conexões de forma assíncrona. Nunca há mais de quatro threads criadas, então nosso sistema não ficará sobrecarregado se o servidor receber muitas solicitações. Se fizermos uma solicitação para _/sleep_, o servidor poderá atender outras solicitações fazendo com que outra thread as execute.
 
 > Nota: Se você abrir _/sleep_ em várias janelas do navegador simultaneamente, elas poderão carregar uma de cada vez em intervalos de cinco segundos. Alguns navegadores da web executam várias instâncias da mesma solicitação sequencialmente por motivos de cache. Essa limitação não é causada pelo nosso servidor web.
 

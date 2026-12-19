@@ -3,11 +3,11 @@
 Die primäre Methode der Dokumentation eines Rust-Projekts ist die Annotation des Quellcodes. Dokumentationskommentare werden in der CommonMark Markdown-Spezifikation geschrieben und unterstützen darin Codeblöcke. Rust kümmert sich um die Korrektheit, sodass diese Codeblöcke kompiliert und als Dokumentationstests verwendet werden.
 
 ````rust
-/// Die erste Zeile ist eine kurze Zusammenfassung, die die Funktion beschreibt.
+/// First line is a short summary describing function.
 ///
-/// Die nächsten Zeilen enthalten detaillierte Dokumentation. Codeblöcke beginnen mit
-/// drei Anführungszeichen und haben implizit `fn main()` darin
-/// und `extern crate <cratename>`. Nehmen wir an, dass wir das `doccomments`-Kratzer testen:
+/// The next lines present detailed documentation. Code blocks start with
+/// triple backquotes and have implicit `fn main()` inside
+/// and `extern crate <cratename>`. Assume we're testing `doccomments` crate:
 ///
 /// ```
 /// let result = doccomments::add(2, 3);
@@ -17,11 +17,11 @@ pub fn add(a: i32, b: i32) -> i32 {
     a + b
 }
 
-/// Normalerweise können Dokumentationskommentare Abschnitte wie "Beispiele", "Panics" und "Fehlschläge" enthalten.
+/// Usually doc comments may include sections "Examples", "Panics" and "Failures".
 ///
-/// Die nächste Funktion teilt zwei Zahlen.
+/// The next function divides two numbers.
 ///
-/// # Beispiele
+/// # Examples
 ///
 /// ```
 /// let result = doccomments::div(10, 2);
@@ -30,10 +30,10 @@ pub fn add(a: i32, b: i32) -> i32 {
 ///
 /// # Panics
 ///
-/// Die Funktion stürzt ab, wenn der zweite Argument null ist.
+/// The function panics if the second argument is zero.
 ///
-/// ```rust
-/// // stürzt bei Division durch null ab
+/// ```should_panic
+/// // panics on division by zero
 /// doccomments::div(10, 0);
 /// ```
 pub fn div(a: i32, b: i32) -> i32 {
@@ -48,7 +48,19 @@ pub fn div(a: i32, b: i32) -> i32 {
 Codeblöcke in der Dokumentation werden automatisch getestet, wenn der reguläre Befehl `cargo test` ausgeführt wird:
 
 ```shell
-[object Object]
+$ cargo test
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+
+   Doc-tests doccomments
+
+running 3 tests
+test src/lib.rs - add (line 7) ... ok
+test src/lib.rs - div (line 21) ... ok
+test src/lib.rs - div (line 30) ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
 ```
 
 ## Motivation hinter den Dokumentationstests
@@ -56,17 +68,17 @@ Codeblöcke in der Dokumentation werden automatisch getestet, wenn der reguläre
 Der Hauptzweck von Dokumentationstests ist, als Beispiele zu dienen, die die Funktionalität testen, was eine der wichtigsten Richtlinien ist. Es ermöglicht, Beispiele aus der Dokumentation als vollständige Codeausschnitte zu verwenden. Aber das Verwenden von `?` führt zum Kompilierungsfehler, da `main` `unit` zurückgibt. Die Möglichkeit, einige Quellzeilen von der Dokumentation zu verstecken, kommt uns entgegen: Man kann `fn try_main() -> Result<(), ErrorType>` schreiben, es verstecken und es in verstecktem `main` `unwrap`en. Klingt kompliziert? Hier ist ein Beispiel:
 
 ````rust
-/// Verwenden von verstecktem `try_main` in Dokumentationstests.
+/// Using hidden `try_main` in doc tests.
 ///
 /// ```
-/// # // versteckte Zeilen beginnen mit `#`-Symbol, aber sie sind dennoch compilierbar!
-/// # fn try_main() -> Result<(), String> { // Zeile, die den im Dokument gezeigten Körper umschließt
+/// # // hidden lines start with `#` symbol, but they're still compilable!
+/// # fn try_main() -> Result<(), String> { // line that wraps the body shown in doc
 /// let res = doccomments::try_div(10, 2)?;
-/// # Ok(()) // Rückgabe von try_main
+/// # Ok(()) // returning from try_main
 /// # }
-/// # fn main() { // Beginn von main, das `unwrap()` aufruft
-/// #    try_main().unwrap(); // Aufruf von try_main und Entpacken
-/// #                         // sodass der Test bei einem Fehler abstürzt
+/// # fn main() { // starting main that'll unwrap()
+/// #    try_main().unwrap(); // calling try_main and unwrapping
+/// #                         // so that test will panic in case of error
 /// # }
 /// ```
 pub fn try_div(a: i32, b: i32) -> Result<i32, String> {

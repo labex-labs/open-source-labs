@@ -1,4 +1,4 @@
-# Структура тестовой функции
+# Анатомия тестовой функции
 
 В самом простом случае тест в Rust — это функция, помеченная атрибутом `test`. Атрибуты — это метаданные о частях кода Rust; примером является атрибут `derive`, который мы использовали с структурами в главе 5. Чтобы превратить функцию в тестовую функцию, добавьте `#[test]` на строке перед `fn`. Когда вы запускаете свои тесты с помощью команды `cargo test`, Rust создает бинарный файл тестового исполнителя, который запускает помеченные функции и сообщает, пройден ли каждый тестовый метод или нет.
 
@@ -38,7 +38,24 @@ mod tests {
 Команда `cargo test` запускает все тесты в нашем проекте, как показано в Листинге 11-2.
 
 ```bash
-[object Object]
+$ cargo test
+   Compiling adder v0.1.0 (file:///projects/adder)
+    Finished test [unoptimized + debuginfo] target(s) in 0.57s
+     Running unittests src/lib.rs (target/debug/deps/adder-
+92948b65e88960b4)
+
+1 running 1 test
+2 test tests::it_works ... ok
+
+3 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0
+filtered out; finished in 0.00s
+
+  4 Doc-tests adder
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0
+filtered out; finished in 0.00s
 ```
 
 Листинг 11-2: Вывод при запуске автоматически сгенерированного теста

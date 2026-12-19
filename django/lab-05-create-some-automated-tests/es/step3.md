@@ -15,9 +15,9 @@ python manage.py shell
 >>> import datetime
 >>> from django.utils import timezone
 >>> from polls.models import Question
->>> # crea una instancia de Question con pub_date 30 días en el futuro
+>>> # create a Question instance with pub_date 30 days in the future
 >>> future_question = Question(pub_date=timezone.now() + datetime.timedelta(days=30))
->>> # ¿se publicó recientemente?
+>>> # was it published recently?
 >>> future_question.was_published_recently()
 True
 ```
@@ -38,14 +38,14 @@ import datetime
 from django.test import TestCase
 from django.utils import timezone
 
-from.models import Question
+from .models import Question
 
 
 class QuestionModelTests(TestCase):
     def test_was_published_recently_with_future_question(self):
         """
-        was_published_recently() devuelve False para preguntas cuya pub_date
-        está en el futuro.
+        was_published_recently() returns False for questions whose pub_date
+        is in the future.
         """
         time = timezone.now() + datetime.timedelta(days=30)
         future_question = Question(pub_date=time)
@@ -65,7 +65,22 @@ python manage.py test polls
 y verá algo como:
 
 ```shell
-[object Object]
+Creating test database for alias 'default'...
+System check identified no issues (0 silenced).
+F
+======================================================================
+FAIL: test_was_published_recently_with_future_question (polls.tests.QuestionModelTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/path/to/mysite/polls/tests.py", line 16, in test_was_published_recently_with_future_question
+    self.assertIs(future_question.was_published_recently(), False)
+AssertionError: True is not False
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+Destroying test database for alias 'default'...
 ```
 
 > ¿Error diferente?
@@ -119,8 +134,8 @@ Agregue dos métodos de prueba más a la misma clase para probar el comportamien
 ```python
 def test_was_published_recently_with_old_question(self):
     """
-    was_published_recently() devuelve False para preguntas cuya pub_date
-    es anterior a 1 día.
+    was_published_recently() returns False for questions whose pub_date
+    is older than 1 day.
     """
     time = timezone.now() - datetime.timedelta(days=1, seconds=1)
     old_question = Question(pub_date=time)
@@ -129,8 +144,8 @@ def test_was_published_recently_with_old_question(self):
 
 def test_was_published_recently_with_recent_question(self):
     """
-    was_published_recently() devuelve True para preguntas cuya pub_date
-    está dentro del último día.
+    was_published_recently() returns True for questions whose pub_date
+    is within the last day.
     """
     time = timezone.now() - datetime.timedelta(hours=23, minutes=59, seconds=59)
     recent_question = Question(pub_date=time)

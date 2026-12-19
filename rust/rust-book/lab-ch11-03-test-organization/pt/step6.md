@@ -32,7 +32,33 @@ Cada arquivo no diretório `tests` é um crate separado, então precisamos traze
 Não precisamos anotar nenhum código em `tests/integration_test.rs` com `#[cfg(test)]`. O Cargo trata o diretório `tests` de forma especial e compila arquivos neste diretório somente quando executamos `cargo test`. Execute `cargo test` agora:
 
 ```bash
-[object Object]
+$ cargo test
+   Compiling adder v0.1.0 (file:///projects/adder)
+    Finished test [unoptimized + debuginfo] target(s) in 1.31s
+     Running unittests src/lib.rs (target/debug/deps/adder-
+1082c4b063a8fbe6)
+
+1 running 1 test
+test tests::internal ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0
+filtered out; finished in 0.00s
+
+   2 Running tests/integration_test.rs
+(target/debug/deps/integration_test-1082c4b063a8fbe6)
+
+running 1 test
+3 test it_adds_two ... ok
+
+4 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0
+filtered out; finished in 0.00s
+
+   Doc-tests adder
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0
+filtered out; finished in 0.00s
 ```
 
 As três seções da saída incluem os testes unitários, o teste de integração e os testes de documentação. Observe que se algum teste em uma seção falhar, as seções seguintes não serão executadas. Por exemplo, se um teste unitário falhar, não haverá nenhuma saída para testes de integração e documentação, porque esses testes só serão executados se todos os testes unitários passarem.
@@ -46,7 +72,16 @@ Cada arquivo de teste de integração tem sua própria seção, então, se adici
 Ainda podemos executar uma função de teste de integração específica especificando o nome da função de teste como um argumento para `cargo test`. Para executar todos os testes em um arquivo de teste de integração específico, use o argumento `--test` do `cargo test` seguido pelo nome do arquivo:
 
 ```bash
-[object Object]
+$ cargo test --test integration_test
+    Finished test [unoptimized + debuginfo] target(s) in 0.64s
+     Running tests/integration_test.rs
+(target/debug/deps/integration_test-82e7799c1bc62298)
+
+running 1 test
+test it_adds_two ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0
+filtered out; finished in 0.00s
 ```
 
 Este comando executa apenas os testes no arquivo `tests/integration_test.rs`.

@@ -1,4 +1,4 @@
-# Die Struktur einer Testfunktion
+# Die Anatomie einer Testfunktion
 
 Im einfachsten Fall ist ein Test in Rust eine Funktion, die mit dem `test`-Attribut annotiert ist. Attribute sind Metadaten zu Teilen von Rust-Code; ein Beispiel ist das `derive`-Attribut, das wir in Kapitel 5 mit Structs verwendet haben. Um eine Funktion in eine Testfunktion umzuwandeln, fügen Sie `#[test]` in der Zeile vor `fn` hinzu. Wenn Sie Ihre Tests mit dem Befehl `cargo test` ausführen, baut Rust einen Testrunner-Binär aus, der die annotierten Funktionen ausführt und meldet, ob jede Testfunktion erfolgreich abgeschlossen oder fehlschlägt.
 
@@ -38,7 +38,24 @@ Der Beispiel-Funktionskörper verwendet die `assert_eq!`-Makro \[2\], um zu übe
 Der Befehl `cargo test` führt alle Tests in unserem Projekt aus, wie in Listing 11-2 gezeigt.
 
 ```bash
-[object Object]
+$ cargo test
+   Compiling adder v0.1.0 (file:///projects/adder)
+    Finished test [unoptimized + debuginfo] target(s) in 0.57s
+     Running unittests src/lib.rs (target/debug/deps/adder-
+92948b65e88960b4)
+
+1 running 1 test
+2 test tests::it_works ... ok
+
+3 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0
+filtered out; finished in 0.00s
+
+  4 Doc-tests adder
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0
+filtered out; finished in 0.00s
 ```
 
 Listing 11-2: Die Ausgabe bei der Ausführung des automatisch generierten Tests

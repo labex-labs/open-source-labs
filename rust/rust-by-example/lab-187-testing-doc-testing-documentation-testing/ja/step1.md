@@ -3,11 +3,11 @@
 Rust プロジェクトを文書化する主な方法は、ソースコードに注釈を付けることです。ドキュメントコメントは CommonMark Markdown 仕様で書かれ、コードブロックをサポートしています。Rust は正確性を保証するので、これらのコードブロックはコンパイルされ、ドキュメントテストとして使用されます。
 
 ````rust
-/// 最初の行は関数を説明する短い概要です。
+/// First line is a short summary describing function.
 ///
-/// 次の行は詳細なドキュメントを示しています。コードブロックは
-/// 3 つの逆クォートで始まり、内部に暗黙的な `fn main()` と
-/// `extern crate <cratename>` があります。`doccomments` クレートをテストしていると仮定します:
+/// The next lines present detailed documentation. Code blocks start with
+/// triple backquotes and have implicit `fn main()` inside
+/// and `extern crate <cratename>`. Assume we're testing `doccomments` crate:
 ///
 /// ```
 /// let result = doccomments::add(2, 3);
@@ -17,9 +17,9 @@ pub fn add(a: i32, b: i32) -> i32 {
     a + b
 }
 
-/// 通常、ドキュメントコメントには "Examples"、"Panics"、"Failures" のセクションが含まれます。
+/// Usually doc comments may include sections "Examples", "Panics" and "Failures".
 ///
-/// 次の関数は 2 つの数を割ります。
+/// The next function divides two numbers.
 ///
 /// # Examples
 ///
@@ -30,10 +30,10 @@ pub fn add(a: i32, b: i32) -> i32 {
 ///
 /// # Panics
 ///
-/// 2 番目の引数が 0 の場合、関数はパニックを起こします。
+/// The function panics if the second argument is zero.
 ///
-/// ```rust
-/// // 0 での割り算でパニックを起こします
+/// ```should_panic
+/// // panics on division by zero
 /// doccomments::div(10, 0);
 /// ```
 pub fn div(a: i32, b: i32) -> i32 {
@@ -48,7 +48,19 @@ pub fn div(a: i32, b: i32) -> i32 {
 ドキュメント内のコードブロックは、通常の `cargo test` コマンドを実行すると自動的にテストされます:
 
 ```shell
-[object Object]
+$ cargo test
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+
+   Doc-tests doccomments
+
+running 3 tests
+test src/lib.rs - add (line 7) ... ok
+test src/lib.rs - div (line 21) ... ok
+test src/lib.rs - div (line 30) ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
 ```
 
 ## ドキュメントテストの目的
@@ -56,17 +68,17 @@ pub fn div(a: i32, b: i32) -> i32 {
 ドキュメントテストの主な目的は、機能をテストするための例として機能することです。これは、最も重要なガイドラインの 1 つです。これにより、ドキュメントからの例を完全なコードスニペットとして使用できます。ただし、`?` を使用するとコンパイルが失敗します。なぜなら `main` は `unit` を返すからです。ドキュメントから一部のソース行を非表示にする機能が役に立ちます。`fn try_main() -> Result<(), ErrorType>` を書き、非表示にして、非表示の `main` で `unwrap` します。難しそうですか？ 以下に例があります:
 
 ````rust
-/// ドキュメントテストで非表示の `try_main` を使用する。
+/// Using hidden `try_main` in doc tests.
 ///
 /// ```
-/// # // 非表示の行は `#` 記号で始まりますが、まだコンパイル可能です！
-/// # fn try_main() -> Result<(), String> { // ドキュメントに表示される本体をラップする行
+/// # // hidden lines start with `#` symbol, but they're still compilable!
+/// # fn try_main() -> Result<(), String> { // line that wraps the body shown in doc
 /// let res = doccomments::try_div(10, 2)?;
-/// # Ok(()) // try_main からの返却
+/// # Ok(()) // returning from try_main
 /// # }
-/// # fn main() { // unwrap() する main を開始
-/// #    try_main().unwrap(); // try_main を呼び出して unwrap
-/// #                         // エラーの場合にテストがパニックを起こすように
+/// # fn main() { // starting main that'll unwrap()
+/// #    try_main().unwrap(); // calling try_main and unwrapping
+/// #                         // so that test will panic in case of error
 /// # }
 /// ```
 pub fn try_div(a: i32, b: i32) -> Result<i32, String> {

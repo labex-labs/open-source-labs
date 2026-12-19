@@ -15,9 +15,9 @@ python manage.py shell
 >>> import datetime
 >>> from django.utils import timezone
 >>> from polls.models import Question
->>> # 创建一个发布时间在未来 30 天的 Question 实例
+>>> # create a Question instance with pub_date 30 days in the future
 >>> future_question = Question(pub_date=timezone.now() + datetime.timedelta(days=30))
->>> # 它是最近发布的吗？
+>>> # was it published recently?
 >>> future_question.was_published_recently()
 True
 ```
@@ -38,13 +38,14 @@ import datetime
 from django.test import TestCase
 from django.utils import timezone
 
-from.models import Question
+from .models import Question
 
 
 class QuestionModelTests(TestCase):
     def test_was_published_recently_with_future_question(self):
         """
-        对于发布时间在未来的问题，was_published_recently() 返回 False。
+        was_published_recently() returns False for questions whose pub_date
+        is in the future.
         """
         time = timezone.now() + datetime.timedelta(days=30)
         future_question = Question(pub_date=time)
@@ -64,7 +65,22 @@ python manage.py test polls
 你会看到类似这样的内容：
 
 ```shell
-[object Object]
+Creating test database for alias 'default'...
+System check identified no issues (0 silenced).
+F
+======================================================================
+FAIL: test_was_published_recently_with_future_question (polls.tests.QuestionModelTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/path/to/mysite/polls/tests.py", line 16, in test_was_published_recently_with_future_question
+    self.assertIs(future_question.was_published_recently(), False)
+AssertionError: True is not False
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+Destroying test database for alias 'default'...
 ```
 
 > 不同的错误？
@@ -118,7 +134,8 @@ Destroying test database for alias 'default'...
 ```python
 def test_was_published_recently_with_old_question(self):
     """
-    对于发布时间早于 1 天的问题，was_published_recently() 返回 False。
+    was_published_recently() returns False for questions whose pub_date
+    is older than 1 day.
     """
     time = timezone.now() - datetime.timedelta(days=1, seconds=1)
     old_question = Question(pub_date=time)
@@ -127,7 +144,8 @@ def test_was_published_recently_with_old_question(self):
 
 def test_was_published_recently_with_recent_question(self):
     """
-    对于发布时间在过去一天内的问题，was_published_recently() 返回 True。
+    was_published_recently() returns True for questions whose pub_date
+    is within the last day.
     """
     time = timezone.now() - datetime.timedelta(hours=23, minutes=59, seconds=59)
     recent_question = Question(pub_date=time)

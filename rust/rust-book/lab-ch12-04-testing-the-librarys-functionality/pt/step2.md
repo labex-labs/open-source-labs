@@ -1,4 +1,4 @@
-# Escrevendo um Teste que Falha
+# Escrevendo um Teste Falho
 
 Como não precisamos mais deles, vamos remover as instruções `println!` de `src/lib.rs` e `src/main.rs` que usamos para verificar o comportamento do programa. Em seguida, em `src/lib.rs`, adicionaremos um módulo `tests` com uma função de teste, como fizemos no Capítulo 11. A função de teste especifica o comportamento que queremos que a função `search` tenha: ela receberá uma consulta e o texto a ser pesquisado e retornará apenas as linhas do texto que contêm a consulta. A Listagem 12-15 mostra este teste, que ainda não compilará.
 
@@ -79,7 +79,30 @@ Outras linguagens de programação não exigem que você conecte argumentos a va
 Agora vamos executar o teste:
 
 ```bash
-[object Object]
+$ cargo test
+   Compiling minigrep v0.1.0 (file:///projects/minigrep)
+    Finished test [unoptimized + debuginfo] target(s) in 0.97s
+     Running unittests src/lib.rs (target/debug/deps/minigrep-9cd200e5fac0fc94)
+
+running 1 test
+test tests::one_result ... FAILED
+
+failures:
+
+---- tests::one_result stdout ----
+thread 'tests::one_result' panicked at 'assertion failed: `(left == right)`
+  left: `["safe, fast, productive."]`,
+ right: `[]`', src/lib.rs:47:9
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::one_result
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out;
+finished in 0.00s
+
+error: test failed, to rerun pass '--lib'
 ```
 
 Ótimo, o teste falha, exatamente como esperávamos. Vamos fazer o teste passar!

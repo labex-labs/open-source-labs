@@ -1,4 +1,4 @@
-# tests 디렉토리
+# 테스트 디렉토리 (The tests Directory) - 테스트 폴더
 
 프로젝트 디렉토리의 최상위 레벨에 `src` 옆에 `tests` 디렉토리를 생성합니다. Cargo 는 이 디렉토리에서 통합 테스트 파일을 찾도록 되어 있습니다. 그런 다음 원하는 만큼 많은 테스트 파일을 만들 수 있으며, Cargo 는 각 파일을 개별 크레이트 (crate) 로 컴파일합니다.
 
@@ -32,7 +32,33 @@ Listing 11-13: `adder` 크레이트의 함수에 대한 통합 테스트
 `tests/integration_test.rs`의 어떤 코드에도 `#[cfg(test)]`를 주석 처리할 필요가 없습니다. Cargo 는 `tests` 디렉토리를 특별하게 취급하며, `cargo test`를 실행할 때만 이 디렉토리의 파일을 컴파일합니다. 지금 `cargo test`를 실행하십시오.
 
 ```bash
-[object Object]
+$ cargo test
+   Compiling adder v0.1.0 (file:///projects/adder)
+    Finished test [unoptimized + debuginfo] target(s) in 1.31s
+     Running unittests src/lib.rs (target/debug/deps/adder-
+1082c4b063a8fbe6)
+
+1 running 1 test
+test tests::internal ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0
+filtered out; finished in 0.00s
+
+   2 Running tests/integration_test.rs
+(target/debug/deps/integration_test-1082c4b063a8fbe6)
+
+running 1 test
+3 test it_adds_two ... ok
+
+4 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0
+filtered out; finished in 0.00s
+
+   Doc-tests adder
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0
+filtered out; finished in 0.00s
 ```
 
 출력의 세 섹션에는 단위 테스트, 통합 테스트 및 문서 테스트가 포함됩니다. 섹션의 테스트가 실패하면 다음 섹션은 실행되지 않습니다. 예를 들어, 단위 테스트가 실패하면 모든 단위 테스트가 통과하는 경우에만 해당 테스트가 실행되므로 통합 및 문서 테스트에 대한 출력이 없습니다.
@@ -46,7 +72,16 @@ Listing 11-13: `adder` 크레이트의 함수에 대한 통합 테스트
 `cargo test`에 테스트 함수의 이름을 인수로 지정하여 특정 통합 테스트 함수를 계속 실행할 수 있습니다. 특정 통합 테스트 파일의 모든 테스트를 실행하려면 `cargo test`의 `--test` 인수를 파일 이름과 함께 사용하십시오.
 
 ```bash
-[object Object]
+$ cargo test --test integration_test
+    Finished test [unoptimized + debuginfo] target(s) in 0.64s
+     Running tests/integration_test.rs
+(target/debug/deps/integration_test-82e7799c1bc62298)
+
+running 1 test
+test it_adds_two ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0
+filtered out; finished in 0.00s
 ```
 
 이 명령은 `tests/integration_test.rs` 파일의 테스트만 실행합니다.
