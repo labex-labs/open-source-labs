@@ -1,6 +1,6 @@
-# numpy 配列を Pillow 画像に保存する
+# Save the Numpy Array to a Pillow Image
 
-numpy 配列ができたので、それを Pillow に渡して、Pillow がサポートする任意の形式で保存することができます。この例では、グラフを BMP 画像として保存します。
+Pass the `rgba` array to Pillow to create an image. You can save it in a format supported by Pillow. Here, the `.bmp` extension selects the BMP format.
 
 ```python
 from PIL import Image

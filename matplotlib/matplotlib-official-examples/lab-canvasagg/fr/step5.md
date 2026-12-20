@@ -1,6 +1,6 @@
-# Enregistrer le tableau numpy sous forme d'image Pillow
+# Enregistrer le tableau Numpy sous forme d'image Pillow
 
-Maintenant que nous avons le tableau numpy, nous pouvons le passer à Pillow et l'enregistrer au format pris en charge par Pillow. Dans cet exemple, nous allons enregistrer le tracé sous forme d'image BMP.
+Passez le tableau `rgba` à Pillow pour créer une image et l’enregistrer dans un format pris en charge. Ici, l’extension `.bmp` sélectionne le format BMP.
 
 ```python
 from PIL import Image

@@ -29,7 +29,7 @@ fig, ax = plt.subplots(figsize=(8, 2))
 setup(ax, "Tick Formatters")
 ```
 
-# 示例中的坐标轴通用参数设置
+## 示例中的坐标轴通用参数设置
 
 1. **仅显示底部脊柱线**：将 y 轴的主定位器设置为 NullLocator，隐藏左、右、上脊柱线。
 2. **定义刻度位置**：

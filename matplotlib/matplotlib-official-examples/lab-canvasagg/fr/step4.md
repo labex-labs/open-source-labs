@@ -1,6 +1,6 @@
-# Extraire le tampon du render dans un tableau numpy
+# Extraire le tampon du rendu dans un tableau Numpy
 
-La deuxième option pour enregistrer le tracé est d'extraire le tampon du render dans un tableau numpy. Cela nous permet d'utiliser Matplotlib dans un script cgi sans avoir besoin d'écrire une figure sur le disque. Dans cet exemple, nous allons extraire le tampon du render et le convertir en un tableau numpy.
+Vous pouvez aussi lire les pixels directement en mémoire, ce qui évite de créer un fichier image intermédiaire dans un script CGI. Appelez d’abord `canvas.draw()` pour actualiser le tampon de rendu. Utilisez ensuite NumPy pour lire les valeurs des canaux rouge, vert, bleu et alpha (RGBA) sous forme de tableau.
 
 ```python
 import numpy as np

@@ -1,6 +1,6 @@
-# レンダラーバッファを numpy 配列に抽出する
+# Extract the Renderer Buffer to a Numpy Array
 
-グラフを保存する 2 番目のオプションは、レンダラーバッファを numpy 配列に抽出することです。これにより、cgi スクリプト内で Matplotlib を使用して、グラフをディスクに書き込む必要なく済みます。この例では、レンダラーバッファを抽出して numpy 配列に変換します。
+You can also read the rendered pixels directly from memory, which is useful in a CGI script that does not need an intermediate image file. Call `canvas.draw()` first so the renderer has an up-to-date buffer. Then use NumPy to view the red, green, blue and alpha (RGBA) values as an array.
 
 ```python
 import numpy as np

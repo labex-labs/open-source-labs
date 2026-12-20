@@ -1,6 +1,6 @@
 # Extraer el búfer del renderizador a una matriz de numpy
 
-La segunda opción para guardar la trama es extraer el búfer del renderizador a una matriz de numpy. Esto nos permite utilizar Matplotlib dentro de un script cgi sin necesidad de escribir una figura en el disco. En este ejemplo, extraeremos el búfer del renderizador y lo convertiremos en una matriz de numpy.
+También puedes leer los píxeles directamente de la memoria, algo útil en un script CGI que no necesita archivos de imagen intermedios. Llama primero a `canvas.draw()` para actualizar el búfer del renderizador. Luego usa NumPy para acceder a los valores de rojo, verde, azul y alfa (RGBA) como una matriz.
 
 ```python
 import numpy as np

@@ -1,6 +1,6 @@
-# Extrair o Buffer do Renderizador para um Array NumPy
+# Extrair o Buffer do Renderer para um Array Numpy
 
-A segunda opção para salvar o gráfico é extrair o buffer do renderizador para um array NumPy. Isso permite que você use o Matplotlib em um script cgi sem precisar escrever o gráfico no disco. Neste exemplo, extrairemos o buffer do renderizador e o converteremos em um array NumPy.
+Também é possível ler os pixels diretamente da memória, o que evita criar um arquivo de imagem intermediário em um script CGI. Primeiro, chame `canvas.draw()` para atualizar o buffer do renderizador. Em seguida, use o NumPy para ler os valores de vermelho, verde, azul e alfa (RGBA) como um array.
 
 ```python
 import numpy as np

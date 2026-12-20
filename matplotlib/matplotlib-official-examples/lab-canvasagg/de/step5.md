@@ -1,6 +1,6 @@
-# Speichern des numpy-Arrays als Pillow-Bild
+# Speichere das Numpy-Array als Pillow-Bild
 
-Jetzt, nachdem wir das numpy-Array haben, können wir es an Pillow weitergeben und es im von Pillow unterstützten Format speichern. In diesem Beispiel speichern wir den Plot als BMP-Bild.
+Übergib das Array `rgba` an Pillow, um ein Bild zu erstellen. Du kannst es in einem von Pillow unterstützten Format speichern. Hier legt die Dateiendung `.bmp` das BMP-Format fest.
 
 ```python
 from PIL import Image

@@ -1,6 +1,6 @@
-# Extrahieren des Renderer-Puffers zu einem numpy-Array
+# Extrahiere den Renderer-Puffer in ein Numpy-Array
 
-Die zweite Option, um den Plot zu speichern, besteht darin, den Renderer-Puffer in ein numpy-Array zu extrahieren. Dies ermöglicht es uns, Matplotlib innerhalb eines CGI-Skripts zu verwenden, ohne dass wir ein Diagramm auf die Festplatte schreiben müssen. In diesem Beispiel extrahieren wir den Renderer-Puffer und konvertieren ihn in ein numpy-Array.
+Du kannst die gerenderten Pixel auch direkt aus dem Speicher lesen. So benötigt ein CGI-Skript keine temporäre Bilddatei. Aktualisiere zuerst mit `canvas.draw()` den Puffer des Renderers. Lies dann die Werte für Rot, Grün, Blau und Alpha (RGBA) mit NumPy als Array aus.
 
 ```python
 import numpy as np

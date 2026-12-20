@@ -1,6 +1,6 @@
 # 将 NumPy 数组保存为 Pillow 图像
 
-既然我们已经有了 NumPy 数组，就可以将其传递给 Pillow，并以 Pillow 支持的任何格式保存。在这个例子中，我们将把绘图保存为 BMP 图像。
+将 `rgba` 数组传给 Pillow 来创建图像。可以选择 Pillow 支持的格式保存图像。这里的 `.bmp` 扩展名表示使用 BMP 格式。
 
 ```python
 from PIL import Image

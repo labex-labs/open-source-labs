@@ -1,6 +1,6 @@
-# Salvar o Array NumPy em uma Imagem Pillow
+# Salvar o Array Numpy em uma Imagem Pillow
 
-Agora que temos o array NumPy, podemos passá-lo para o Pillow e salvá-lo em qualquer formato suportado pelo Pillow. Neste exemplo, salvaremos o gráfico como uma imagem BMP.
+Passe o array `rgba` ao Pillow para criar uma imagem. Você pode salvá-la em um dos formatos compatíveis com o Pillow. Neste exemplo, a extensão `.bmp` seleciona o formato BMP.
 
 ```python
 from PIL import Image
