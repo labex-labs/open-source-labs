@@ -9,10 +9,10 @@ n_components = 10
 n_top_words = 20
 init = "nndsvda"
 
-# Ajustar o modelo NMF
+# Fit the NMF model
 print(
-    "Ajustando o modelo NMF (norma de Frobenius) com recursos tf-idf, "
-    "n_samples=%d e n_features=%d..." % (n_samples, n_features)
+    "Fitting the NMF model (Frobenius norm) with tf-idf features, "
+    "n_samples=%d and n_features=%d..." % (n_samples, n_features)
 )
 nmf = NMF(
     n_components=n_components,
@@ -24,7 +24,7 @@ nmf = NMF(
     l1_ratio=1,
 ).fit(tfidf)
 
-# Plotar as palavras principais para o modelo NMF
+# Plot the top words for the NMF model
 def plot_top_words(model, feature_names, n_top_words, title):
     fig, axes = plt.subplots(2, 5, figsize=(30, 15), sharex=True)
     axes = axes.flatten()
@@ -35,7 +35,7 @@ def plot_top_words(model, feature_names, n_top_words, title):
 
         ax = axes[topic_idx]
         ax.barh(top_features, weights, height=0.7)
-        ax.set_title(f"Tópico {topic_idx +1}", fontdict={"fontsize": 30})
+        ax.set_title(f"Topic {topic_idx +1}", fontdict={"fontsize": 30})
         ax.invert_yaxis()
         ax.tick_params(axis="both", which="major", labelsize=20)
         for i in "top right left".split():
@@ -47,14 +47,14 @@ def plot_top_words(model, feature_names, n_top_words, title):
 
 tfidf_feature_names = tfidf_vectorizer.get_feature_names_out()
 plot_top_words(
-    nmf, tfidf_feature_names, n_top_words, "Tópicos no modelo NMF (norma de Frobenius)"
+    nmf, tfidf_feature_names, n_top_words, "Topics in NMF model (Frobenius norm)"
 )
 
-# Ajustar o modelo NMF com a divergência generalizada de Kullback-Leibler
+# Fit the NMF model with the generalized Kullback-Leibler divergence
 print(
     "\n" * 2,
-    "Ajustando o modelo NMF (divergência generalizada de Kullback-Leibler "
-    "com recursos tf-idf, n_samples=%d e n_features=%d..."
+    "Fitting the NMF model (generalized Kullback-Leibler "
+    "divergence) with tf-idf features, n_samples=%d and n_features=%d..."
     % (n_samples, n_features),
 )
 nmf = NMF(
@@ -69,25 +69,72 @@ nmf = NMF(
     l1_ratio=0.5,
 ).fit(tfidf)
 
-# Plotar as palavras principais para o modelo NMF com a divergência generalizada de Kullback-Leibler
+# Plot the top words for the NMF model with the generalized Kullback-Leibler divergence
 tfidf_feature_names = tfidf_vectorizer.get_feature_names_out()
 plot_top_words(
     nmf,
     tfidf_feature_names,
     n_top_words,
-    "Tópicos no modelo NMF (divergência generalizada de Kullback-Leibler)",
+    "Topics in NMF model (generalized Kullback-Leibler divergence)",
 )
 
-# Ajustar o modelo MiniBatchNMF
+# Fit the MiniBatchNMF model
 from sklearn.decomposition import MiniBatchNMF
 
 batch_size = 128
 
 print(
     "\n" * 2,
-    "Ajustando o modelo MiniBatchNMF (norma de Frobenius) com recursos tf-idf "
-    "n_samples=%d e n_features=%d, batch_size=%d..."
+    "Fitting the MiniBatchNMF model (Frobenius norm) with tf-idf "
+    "features, n_samples=%d and n_features=%d, batch_size=%d..."
     % (n_samples, n_features, batch_size),
 )
-# ... (restante do código)
+mbnmf = MiniBatchNMF(
+    n_components=n_components,
+    random_state=1,
+    batch_size=batch_size,
+    init=init,
+    beta_loss="frobenius",
+    alpha_W=0.00005,
+    alpha_H=0.00005,
+    l1_ratio=0.5,
+).fit(tfidf)
+
+# Plot the top words for the MiniBatchNMF model with the Frobenius norm
+tfidf_feature_names = tfidf_vectorizer.get_feature_names_out()
+plot_top_words(
+    mbnmf,
+    tfidf_feature_names,
+    n_top_words,
+    "Topics in MiniBatchNMF model (Frobenius norm)",
+)
+
+# Fit the MiniBatchNMF model with the generalized Kullback-Leibler divergence
+print(
+    "\n" * 2,
+    "Fitting the MiniBatchNMF model (generalized Kullback-Leibler "
+    "divergence) with tf-idf features, n_samples=%d and n_features=%d, "
+    "batch_size=%d..." % (n_samples, n_features, batch_size),
+)
+mbnmf = MiniBatchNMF(
+    n_components=n_components,
+    random_state=1,
+    batch_size=batch_size,
+    init=init,
+    beta_loss="kullback-leibler",
+    alpha_W=0.00005,
+    alpha_H=0.00005,
+    l1_ratio=0.5,
+).fit(tfidf)
+
+# Plot the top words for the MiniBatchNMF model with the generalized Kullback-Leibler divergence
+tfidf_feature_names = tfidf_vectorizer.get_feature_names_out()
+plot_top_words(
+    mbnmf,
+    tfidf_feature_names,
+    n_top_words,
+    "Topics in MiniBatchNMF model (generalized Kullback-Leibler divergence)",
+)
+
+
 ```

@@ -1,4 +1,4 @@
-#Constantes
+# Constantes
 
 Comme les variables immuables, les **constantes** sont des valeurs qui sont liées à un nom et ne sont pas autorisées à changer, mais il existe quelques différences entre les constantes et les variables.
 

@@ -1,4 +1,4 @@
-#Comparer différentes approches pour définir le paramètre de régularisation
+# Comparer différentes approches pour définir le paramètre de régularisation
 
 Nous comparons trois approches pour définir le paramètre de régularisation : la validation croisée, Ledoit-Wolf et OAS.
 

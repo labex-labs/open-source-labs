@@ -15,16 +15,16 @@ fn main() {
 这使读者既能运行你的代码示例，又能对其进行修改和调整。关键在于在代码围栏块中添加单词 `editable`，并用逗号分隔。
 
 ````markdown
-```rust
-//...将你的代码放在这里
+```rust,editable
+// ...place your code here
 ```
 ````
 
 此外，如果你希望 `mdbook` 在构建和测试时跳过你的代码，可以添加 `ignore`。
 
 ````markdown
-```rust
-//...将你的代码放在这里
+```rust,ignore
+// ...place your code here
 ```
 ````
 

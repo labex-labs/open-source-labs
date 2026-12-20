@@ -1,4 +1,4 @@
-#Comparer les scores avec et sans arrêt précoce
+# Comparer les scores avec et sans arrêt précoce
 
 Nous allons maintenant comparer les scores des deux modèles.
 
@@ -6,10 +6,10 @@ Nous allons maintenant comparer les scores des deux modèles.
 plt.figure(figsize=(9, 5))
 
 bar1 = plt.bar(
-    index, score_gb, bar_width, label="Sans arrêt précoce", color="crimson"
+    index, score_gb, bar_width, label="Without early stopping", color="crimson"
 )
 bar2 = plt.bar(
-    index + bar_width, score_gbes, bar_width, label="Avec arrêt précoce", color="coral"
+    index + bar_width, score_gbes, bar_width, label="With early stopping", color="coral"
 )
 
 plt.xticks(index + bar_width, names)
@@ -22,8 +22,8 @@ plt.ylim([0, 1.3])
 plt.legend(loc="best")
 plt.grid(True)
 
-plt.xlabel("Ensembles de données")
-plt.ylabel("Score de test")
+plt.xlabel("Datasets")
+plt.ylabel("Test score")
 
 plt.show()
 ```

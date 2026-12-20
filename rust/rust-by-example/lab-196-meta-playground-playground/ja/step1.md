@@ -15,16 +15,16 @@ fn main() {
 これにより、読者はコードサンプルを実行するだけでなく、変更して調整することもできます。ここでのキーは、コードフェンスブロックに `editable` という単語をカンマで区切って追加することです。
 
 ````markdown
-```rust
-//...place your code here
+```rust,editable
+// ...place your code here
 ```
 ````
 
 また、`mdbook` がビルドおよびテスト時にコードをスキップする場合は、`ignore` を追加できます。
 
 ````markdown
-```rust
-//...place your code here
+```rust,ignore
+// ...place your code here
 ```
 ````
 

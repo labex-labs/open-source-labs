@@ -15,16 +15,16 @@ fn main() {
 This allows the reader to both run your code sample, but also modify and tweak it. The key here is the adding the word `editable` to your codefence block separated by a comma.
 
 ````markdown
-```rust
-//...place your code here
+```rust,editable
+// ...place your code here
 ```
 ````
 
 Additionally, you can add `ignore` if you want `mdbook` to skip your code when it builds and tests.
 
 ````markdown
-```rust
-//...place your code here
+```rust,ignore
+// ...place your code here
 ```
 ````
 

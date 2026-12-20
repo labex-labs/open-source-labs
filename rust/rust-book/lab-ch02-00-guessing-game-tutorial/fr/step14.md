@@ -1,4 +1,4 @@
-#Comparer la proposition avec le nombre secret
+# Comparer la proposition avec le nombre secret
 
 Maintenant que nous avons une entrée utilisateur et un nombre aléatoire, nous pouvons les comparer. Cette étape est montrée dans la Liste 2-4. Notez que ce code ne compilera pas encore, comme nous allons l'expliquer.
 

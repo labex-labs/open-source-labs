@@ -1,4 +1,4 @@
-#Comparer le comportement de "symlog" et "asinh" sur un graphique d'échantillonnage y=x
+# Comparer symlog et asinh sur le graphique de y = x
 
 Nous allons comparer le comportement de "symlog" et "asinh" sur un graphique d'échantillonnage y=x. Nous allons tracer le même graphique deux fois, une fois avec "symlog" et une fois avec "asinh".
 

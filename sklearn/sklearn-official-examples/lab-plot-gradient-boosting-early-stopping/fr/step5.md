@@ -1,4 +1,4 @@
-#Comparer les scores avec et sans arrêt précoce
+# Comparer les scores avec et sans arrêt précoce
 
 Nous allons maintenant comparer les scores des deux modèles.
 

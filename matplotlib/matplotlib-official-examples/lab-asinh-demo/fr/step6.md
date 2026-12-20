@@ -1,4 +1,4 @@
-#Comparer les mises à l'échelle "symlog" et "asinh" sur des nombres aléatoires à distribution de Cauchy en 2D
+# Comparer symlog et asinh sur des données en deux dimensions suivant une loi de Cauchy
 
 Enfin, nous allons comparer les mises à l'échelle "symlog" et "asinh" sur des nombres aléatoires à distribution de Cauchy en 2D. Nous allons tracer le même graphique deux fois, une fois avec "symlog" et une fois avec "asinh".
 

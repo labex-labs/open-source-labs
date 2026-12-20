@@ -1,4 +1,4 @@
-#Comparer les distances de Mahalanobis MLE et MCD
+# Comparer les distances de Mahalanobis MLE et MCD
 
 Nous mettrons en évidence la capacité des distances de Mahalanobis basées sur MCD à distinguer les données aberrantes. Nous prenons la racine cubique des distances de Mahalanobis, ce qui donne des distributions approximativement normales. Ensuite, nous traçons les valeurs des échantillons de données valides et des échantillons aberrants avec des diagrammes en boîte. La distribution des échantillons aberrants est plus séparée de la distribution des échantillons de données valides pour les distances de Mahalanobis basées sur MCD robuste.
 

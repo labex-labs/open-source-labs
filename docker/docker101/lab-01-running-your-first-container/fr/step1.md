@@ -3,7 +3,31 @@
 Ouvrez un terminal sur la machine virtuelle LabEx et exécutez `docker -h`, qui vous montrera la page d'aide de l'interface de ligne de commande (CLI) Docker.
 
 ```bash
-VOLUME Gérer les volumes
+$ docker -h
+Flag shorthand -h has been deprecated, please use --help
+
+Usage: docker [OPTIONS] COMMAND
+
+A self-sufficient runtime for containers
+
+...
+
+Management Commands:
+builder Manage builds
+config Manage Docker configs
+container Manage containers
+engine Manage the docker engine
+image Manage images
+network Manage networks
+node Manage Swarm nodes
+plugin Manage plugins
+secret Manage Docker secrets
+service Manage services
+stack Manage Docker stacks
+swarm Manage Swarm
+system Manage Docker
+trust Manage trust on Docker images
+volume Manage volumes
 ```
 
 La ligne de commande Docker peut être utilisée pour gérer plusieurs fonctionnalités du moteur Docker. Dans ce laboratoire, nous nous concentrerons principalement sur la commande `container`.

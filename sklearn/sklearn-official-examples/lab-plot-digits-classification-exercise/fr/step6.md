@@ -1,4 +1,4 @@
-#Comparer la précision des deux classifieurs
+# Comparer la précision des deux classifieurs
 
 Enfin, nous allons comparer la précision des deux classifieurs en affichant les scores de précision des deux classifieurs.
 

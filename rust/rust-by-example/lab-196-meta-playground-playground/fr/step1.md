@@ -15,16 +15,16 @@ fn main() {
 Cela permet au lecteur de lancer l'échantillon de code, mais également de le modifier et d'ajuster. Le point clé ici est d'ajouter le mot `editable` à votre bloc de code séparé par une virgule.
 
 ````markdown
-```rust
-//...place your code here
+```rust,editable
+// ...place your code here
 ```
 ````
 
 De plus, vous pouvez ajouter `ignore` si vous voulez que `mdbook` saute votre code lors de la construction et des tests.
 
 ````markdown
-```rust
-//...place your code here
+```rust,ignore
+// ...place your code here
 ```
 ````
 

@@ -15,16 +15,16 @@ fn main() {
 Это позволяет читателям не только запускать ваш пример кода, но и модифицировать и настраивать его. Главное - добавить слово `editable` в блок с кодом, разделенный запятой.
 
 ````markdown
-```rust
-//...place your code here
+```rust,editable
+// ...place your code here
 ```
 ````
 
-此外，如果您希望 `mdbook` 在构建和测试时跳过您的代码，可以添加 `ignore`。
+Чтобы `mdbook` пропустил этот пример при тестировании, добавьте к языку через запятую атрибут `ignore`.
 
 ````markdown
-```rust
-//...place your code here
+```rust,ignore
+// ...place your code here
 ```
 ````
 

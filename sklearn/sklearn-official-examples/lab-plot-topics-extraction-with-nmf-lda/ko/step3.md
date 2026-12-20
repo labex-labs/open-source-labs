@@ -9,9 +9,10 @@ n_components = 10
 n_top_words = 20
 init = "nndsvda"
 
-# NMF 모델 적합
+# Fit the NMF model
 print(
-    "tf-idf 특징, n_samples=%d 및 n_features=%d를 사용하여 NMF 모델 (Frobenius 노름) 을 맞추는 중..." % (n_samples, n_features)
+    "Fitting the NMF model (Frobenius norm) with tf-idf features, "
+    "n_samples=%d and n_features=%d..." % (n_samples, n_features)
 )
 nmf = NMF(
     n_components=n_components,
@@ -23,7 +24,7 @@ nmf = NMF(
     l1_ratio=1,
 ).fit(tfidf)
 
-# NMF 모델의 상위 단어 플롯
+# Plot the top words for the NMF model
 def plot_top_words(model, feature_names, n_top_words, title):
     fig, axes = plt.subplots(2, 5, figsize=(30, 15), sharex=True)
     axes = axes.flatten()
@@ -46,13 +47,14 @@ def plot_top_words(model, feature_names, n_top_words, title):
 
 tfidf_feature_names = tfidf_vectorizer.get_feature_names_out()
 plot_top_words(
-    nmf, tfidf_feature_names, n_top_words, "NMF 모델 (Frobenius 노름) 의 주제"
+    nmf, tfidf_feature_names, n_top_words, "Topics in NMF model (Frobenius norm)"
 )
 
-# 일반화된 Kullback-Leibler 발산을 사용하여 NMF 모델 적합
+# Fit the NMF model with the generalized Kullback-Leibler divergence
 print(
     "\n" * 2,
-    "tf-idf 특징, n_samples=%d 및 n_features=%d를 사용하여 NMF 모델 (일반화된 Kullback-Leibler 발산) 을 맞추는 중..."
+    "Fitting the NMF model (generalized Kullback-Leibler "
+    "divergence) with tf-idf features, n_samples=%d and n_features=%d..."
     % (n_samples, n_features),
 )
 nmf = NMF(
@@ -67,24 +69,72 @@ nmf = NMF(
     l1_ratio=0.5,
 ).fit(tfidf)
 
-# 일반화된 Kullback-Leibler 발산을 사용한 NMF 모델의 상위 단어 플롯
+# Plot the top words for the NMF model with the generalized Kullback-Leibler divergence
 tfidf_feature_names = tfidf_vectorizer.get_feature_names_out()
 plot_top_words(
     nmf,
     tfidf_feature_names,
     n_top_words,
-    "NMF 모델 (일반화된 Kullback-Leibler 발산) 의 주제",
+    "Topics in NMF model (generalized Kullback-Leibler divergence)",
 )
 
-# MiniBatchNMF 모델 적합
+# Fit the MiniBatchNMF model
 from sklearn.decomposition import MiniBatchNMF
 
 batch_size = 128
 
 print(
     "\n" * 2,
-    "tf-idf 특징, n_samples=%d 및 n_features=%d, batch_size=%d를 사용하여 MiniBatchNMF 모델 (Frobenius 노름) 을 맞추는 중..."
+    "Fitting the MiniBatchNMF model (Frobenius norm) with tf-idf "
+    "features, n_samples=%d and n_features=%d, batch_size=%d..."
     % (n_samples, n_features, batch_size),
 )
-# ... (나머지 코드 생략)
+mbnmf = MiniBatchNMF(
+    n_components=n_components,
+    random_state=1,
+    batch_size=batch_size,
+    init=init,
+    beta_loss="frobenius",
+    alpha_W=0.00005,
+    alpha_H=0.00005,
+    l1_ratio=0.5,
+).fit(tfidf)
+
+# Plot the top words for the MiniBatchNMF model with the Frobenius norm
+tfidf_feature_names = tfidf_vectorizer.get_feature_names_out()
+plot_top_words(
+    mbnmf,
+    tfidf_feature_names,
+    n_top_words,
+    "Topics in MiniBatchNMF model (Frobenius norm)",
+)
+
+# Fit the MiniBatchNMF model with the generalized Kullback-Leibler divergence
+print(
+    "\n" * 2,
+    "Fitting the MiniBatchNMF model (generalized Kullback-Leibler "
+    "divergence) with tf-idf features, n_samples=%d and n_features=%d, "
+    "batch_size=%d..." % (n_samples, n_features, batch_size),
+)
+mbnmf = MiniBatchNMF(
+    n_components=n_components,
+    random_state=1,
+    batch_size=batch_size,
+    init=init,
+    beta_loss="kullback-leibler",
+    alpha_W=0.00005,
+    alpha_H=0.00005,
+    l1_ratio=0.5,
+).fit(tfidf)
+
+# Plot the top words for the MiniBatchNMF model with the generalized Kullback-Leibler divergence
+tfidf_feature_names = tfidf_vectorizer.get_feature_names_out()
+plot_top_words(
+    mbnmf,
+    tfidf_feature_names,
+    n_top_words,
+    "Topics in MiniBatchNMF model (generalized Kullback-Leibler divergence)",
+)
+
+
 ```

@@ -15,16 +15,16 @@ fn main() {
 Esto permite que el lector ejecute su muestra de código, pero también la modifique y ajuste. La clave aquí es agregar la palabra `editable` a su bloque de código separado por una coma.
 
 ````markdown
-```rust
-//...coloca tu código aquí
+```rust,editable
+// ...place your code here
 ```
 ````
 
 Además, puede agregar `ignore` si desea que `mdbook` omita su código cuando se construye y se prueba.
 
 ````markdown
-```rust
-//...coloca tu código aquí
+```rust,ignore
+// ...place your code here
 ```
 ````
 
