@@ -110,10 +110,9 @@ y crearemos una función atajo para crear preguntas así como una nueva clase de
 ```python
 def create_question(question_text, days):
     """
-    Crea una pregunta con el `question_text` dado y publicada el
-    número dado de `días` desplazado hacia ahora (negativo para preguntas
-    publicadas en el pasado, positivo para preguntas que aún no se han
-    publicado).
+    Create a question with the given `question_text` and published the
+    given number of `days` offset to now (negative for questions published
+    in the past, positive for questions that have yet to be published).
     """
     time = timezone.now() + datetime.timedelta(days=days)
     return Question.objects.create(question_text=question_text, pub_date=time)
@@ -122,7 +121,7 @@ def create_question(question_text, days):
 class QuestionIndexViewTests(TestCase):
     def test_no_questions(self):
         """
-        Si no existen preguntas, se muestra un mensaje adecuado.
+        If no questions exist, an appropriate message is displayed.
         """
         response = self.client.get(reverse("polls:index"))
         self.assertEqual(response.status_code, 200)
@@ -131,8 +130,8 @@ class QuestionIndexViewTests(TestCase):
 
     def test_past_question(self):
         """
-        Las preguntas con un pub_date en el pasado se muestran en la
-        página de índice.
+        Questions with a pub_date in the past are displayed on the
+        index page.
         """
         question = create_question(question_text="Past question.", days=-30)
         response = self.client.get(reverse("polls:index"))
@@ -143,8 +142,8 @@ class QuestionIndexViewTests(TestCase):
 
     def test_future_question(self):
         """
-        Las preguntas con un pub_date en el futuro no se muestran en
-        la página de índice.
+        Questions with a pub_date in the future aren't displayed on
+        the index page.
         """
         create_question(question_text="Future question.", days=30)
         response = self.client.get(reverse("polls:index"))
@@ -153,8 +152,8 @@ class QuestionIndexViewTests(TestCase):
 
     def test_future_question_and_past_question(self):
         """
-        Incluso si existen preguntas pasadas y futuras, solo se muestran
-        las preguntas pasadas.
+        Even if both past and future questions exist, only past questions
+        are displayed.
         """
         question = create_question(question_text="Past question.", days=-30)
         create_question(question_text="Future question.", days=30)
@@ -166,7 +165,7 @@ class QuestionIndexViewTests(TestCase):
 
     def test_two_past_questions(self):
         """
-        La página de índice de preguntas puede mostrar múltiples preguntas.
+        The questions index page may display multiple questions.
         """
         question1 = create_question(question_text="Past question 1.", days=-30)
         question2 = create_question(question_text="Past question 2.", days=-5)
@@ -195,11 +194,12 @@ Lo que tenemos funciona bien; sin embargo, aunque las preguntas futuras no apare
 
 ```python
 class DetailView(generic.DetailView):
-  ...
+    model = Question
+    template_name = "polls/detail.html"
 
     def get_queryset(self):
         """
-        Excluye cualquier pregunta que aún no se haya publicado.
+        Excludes any questions that aren't published yet.
         """
         return Question.objects.filter(pub_date__lte=timezone.now())
 ```
@@ -210,8 +210,8 @@ Luego deberíamos agregar algunas pruebas para comprobar que una `Question` cuya
 class QuestionDetailViewTests(TestCase):
     def test_future_question(self):
         """
-        La vista detallada de una pregunta con un pub_date en el futuro
-        devuelve un 404 no encontrado.
+        The detail view of a question with a pub_date in the future
+        returns a 404 not found.
         """
         future_question = create_question(question_text="Future question.", days=5)
         url = reverse("polls:detail", args=(future_question.id,))
@@ -220,8 +220,8 @@ class QuestionDetailViewTests(TestCase):
 
     def test_past_question(self):
         """
-        La vista detallada de una pregunta con un pub_date en el pasado
-        muestra el texto de la pregunta.
+        The detail view of a question with a pub_date in the past
+        displays the question's text.
         """
         past_question = create_question(question_text="Past Question.", days=-5)
         url = reverse("polls:detail", args=(past_question.id,))

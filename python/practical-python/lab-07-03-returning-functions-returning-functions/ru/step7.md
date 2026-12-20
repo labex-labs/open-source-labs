@@ -8,7 +8,7 @@ class Stock:
         self.name = name
         self.shares = shares
         self.price = price
-  ...
+    ...
     @property
     def shares(self):
         return self._shares
@@ -18,7 +18,7 @@ class Stock:
         if not isinstance(value, int):
             raise TypeError('Expected int')
         self._shares = value
-  ...
+    ...
 ```
 
 Вместо того, чтобы многократно повторять этот код, вы можете автоматически создавать его с использованием замыкания.
@@ -66,6 +66,6 @@ class Stock:
 >>> s.name
 'IBM'
 >>> s.shares = '100'
-... должен получиться TypeError...
+... should get a TypeError ...
 >>>
 ```

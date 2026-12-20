@@ -16,7 +16,7 @@ class Stock:
     @shares.setter
     def shares(self, value):
         if not isinstance(value, int):
-            raise TypeError('Erwartet int')
+            raise TypeError('Expected int')
         self._shares = value
 ```
 
@@ -30,21 +30,24 @@ Der normale Attribut-Zugriff löst jetzt die Getter- und Setter-Methoden unter `
 >>>
 ```
 
-Mit diesem Muster sind _keine Änderungen_ am Quellcode erforderlich. Der neue _Setter_ wird auch aufgerufen, wenn innerhalb der Klasse eine Zuweisung erfolgt, einschließlich innerhalb der `__init__()`-Methode.
+Code, der `s.shares` verwendet, kann unverändert bleiben. Jede Zuweisung an `self.shares` ruft den Setter auf, auch die in `__init__()`.
 
 ```python
 class Stock:
     def __init__(self, name, shares, price):
-       ...
-        # Diese Zuweisung ruft den unten stehenden Setter auf
+        self.name = name
+        # This assignment calls the setter below.
         self.shares = shares
-       ...
+        self.price = price
 
-  ...
+    @property
+    def shares(self):
+        return self._shares
+
     @shares.setter
     def shares(self, value):
         if not isinstance(value, int):
-            raise TypeError('Erwartet int')
+            raise TypeError('Expected int')
         self._shares = value
 ```
 
@@ -62,16 +65,16 @@ class Stock:
     @property
     def cost(self):
         return self.shares * self.price
-  ...
+    ...
 ```
 
 Dies ermöglicht es Ihnen, die zusätzlichen Klammern zu weglassen und die Tatsache zu verbergen, dass es tatsächlich eine Methode ist:
 
 ```python
 >>> s = Stock('GOOG', 100, 490.1)
->>> s.shares # Instanzvariable
+>>> s.shares # Instance variable
 100
->>> s.cost   # Berechneter Wert
+>>> s.cost   # Computed Value
 49010.0
 >>>
 ```

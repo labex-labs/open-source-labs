@@ -110,9 +110,9 @@ et nous créerons une fonction raccourcie pour créer des questions ainsi qu'une
 ```python
 def create_question(question_text, days):
     """
-    Crée une question avec le `question_text` donné et publiée avec un décalage
-    de `days` par rapport à maintenant (négatif pour les questions publiées
-    dans le passé, positif pour les questions qui n'ont pas encore été publiées).
+    Create a question with the given `question_text` and published the
+    given number of `days` offset to now (negative for questions published
+    in the past, positive for questions that have yet to be published).
     """
     time = timezone.now() + datetime.timedelta(days=days)
     return Question.objects.create(question_text=question_text, pub_date=time)
@@ -121,19 +121,19 @@ def create_question(question_text, days):
 class QuestionIndexViewTests(TestCase):
     def test_no_questions(self):
         """
-        Si aucune question n'existe, un message approprié est affiché.
+        If no questions exist, an appropriate message is displayed.
         """
         response = self.client.get(reverse("polls:index"))
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Aucun sondage n'est disponible.")
+        self.assertContains(response, "No polls are available.")
         self.assertQuerySetEqual(response.context["latest_question_list"], [])
 
     def test_past_question(self):
         """
-        Les questions avec une pub_date dans le passé sont affichées sur
-        la page d'accueil.
+        Questions with a pub_date in the past are displayed on the
+        index page.
         """
-        question = create_question(question_text="Question passée.", days=-30)
+        question = create_question(question_text="Past question.", days=-30)
         response = self.client.get(reverse("polls:index"))
         self.assertQuerySetEqual(
             response.context["latest_question_list"],
@@ -142,21 +142,21 @@ class QuestionIndexViewTests(TestCase):
 
     def test_future_question(self):
         """
-        Les questions avec une pub_date dans l'avenir ne sont pas affichées sur
-        la page d'accueil.
+        Questions with a pub_date in the future aren't displayed on
+        the index page.
         """
-        create_question(question_text="Question future.", days=30)
+        create_question(question_text="Future question.", days=30)
         response = self.client.get(reverse("polls:index"))
-        self.assertContains(response, "Aucun sondage n'est disponible.")
+        self.assertContains(response, "No polls are available.")
         self.assertQuerySetEqual(response.context["latest_question_list"], [])
 
     def test_future_question_and_past_question(self):
         """
-        Même si des questions passées et futures existent, seule la question passée
-        est affichée.
+        Even if both past and future questions exist, only past questions
+        are displayed.
         """
-        question = create_question(question_text="Question passée.", days=-30)
-        create_question(question_text="Question future.", days=30)
+        question = create_question(question_text="Past question.", days=-30)
+        create_question(question_text="Future question.", days=30)
         response = self.client.get(reverse("polls:index"))
         self.assertQuerySetEqual(
             response.context["latest_question_list"],
@@ -165,10 +165,10 @@ class QuestionIndexViewTests(TestCase):
 
     def test_two_past_questions(self):
         """
-        La page d'accueil des questions peut afficher plusieurs questions.
+        The questions index page may display multiple questions.
         """
-        question1 = create_question(question_text="Question passée 1.", days=-30)
-        question2 = create_question(question_text="Question passée 2.", days=-5)
+        question1 = create_question(question_text="Past question 1.", days=-30)
+        question2 = create_question(question_text="Past question 2.", days=-5)
         response = self.client.get(reverse("polls:index"))
         self.assertQuerySetEqual(
             response.context["latest_question_list"],
@@ -180,7 +180,7 @@ Regardons de plus près certains d'entre eux.
 
 Tout d'abord, il y a une fonction raccourcie pour les questions, `create_question`, pour éviter de répéter le processus de création de questions.
 
-`test_no_questions` ne crée pas de questions, mais vérifie le message : "Aucun sondage n'est disponible." et vérifie que `latest_question_list` est vide. Notez que la classe `django.test.TestCase` fournit quelques méthodes d'assertion supplémentaires. Dans ces exemples, nous utilisons `~django.test.SimpleTestCase.assertContains()` et `~django.test.TransactionTestCase.assertQuerySetEqual()`.
+`test_no_questions` ne crée pas de questions, mais vérifie le message : "No polls are available." et vérifie que `latest_question_list` est vide. Notez que la classe `django.test.TestCase` fournit quelques méthodes d'assertion supplémentaires. Dans ces exemples, nous utilisons `~django.test.SimpleTestCase.assertContains()` et `~django.test.TransactionTestCase.assertQuerySetEqual()`.
 
 Dans `test_past_question`, nous créons une question et vérifions qu'elle apparaît dans la liste.
 
@@ -194,11 +194,12 @@ Ce que nous avons fonctionne bien ; cependant, même si les questions futures n'
 
 ```python
 class DetailView(generic.DetailView):
-  ...
+    model = Question
+    template_name = "polls/detail.html"
 
     def get_queryset(self):
         """
-        Exclut toute question qui n'est pas encore publiée.
+        Excludes any questions that aren't published yet.
         """
         return Question.objects.filter(pub_date__lte=timezone.now())
 ```
@@ -209,20 +210,20 @@ Nous devrions ensuite ajouter quelques tests pour vérifier qu'une `Question` do
 class QuestionDetailViewTests(TestCase):
     def test_future_question(self):
         """
-        La vue détaillée d'une question avec une pub_date dans l'avenir
-        renvoie une erreur 404 non trouvée.
+        The detail view of a question with a pub_date in the future
+        returns a 404 not found.
         """
-        future_question = create_question(question_text="Question future.", days=5)
+        future_question = create_question(question_text="Future question.", days=5)
         url = reverse("polls:detail", args=(future_question.id,))
         response = self.client.get(url)
         self.assertEqual(response.status_code, 404)
 
     def test_past_question(self):
         """
-        La vue détaillée d'une question avec une pub_date dans le passé
-        affiche le texte de la question.
+        The detail view of a question with a pub_date in the past
+        displays the question's text.
         """
-        past_question = create_question(question_text="Question passée.", days=-5)
+        past_question = create_question(question_text="Past Question.", days=-5)
         url = reverse("polls:detail", args=(past_question.id,))
         response = self.client.get(url)
         self.assertContains(response, past_question.question_text)

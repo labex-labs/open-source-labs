@@ -1,17 +1,21 @@
 # Class Scoping
 
-Classes do not define a scope of names.
+A class has its own namespace. Inside a method, a bare name like `move` does not automatically refer to another method of the class. Use `self.move` to call it on the current instance.
 
 ```python
 class Player:
-    ...
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+        self.health = 100
+
     def move(self, dx, dy):
         self.x += dx
         self.y += dy
 
     def left(self, amt):
-        move(-amt, 0)       # NO. Calls a global `move` function
-        self.move(-amt, 0)  # YES. Calls method `move` from above.
+        # move(-amt, 0) would look for a function outside the class.
+        self.move(-amt, 0)
 ```
 
 If you want to operate on an instance, you always refer to it explicitly (e.g., `self`).

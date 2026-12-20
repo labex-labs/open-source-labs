@@ -5,8 +5,7 @@
 ```python
 def read_portfolio(filename, **opts):
     '''
-    Считывает файл портфеля акций в список словарей с ключами
-    name, shares и price.
+    Read a CSV file and return a Portfolio of Stock instances.
     '''
     with open(filename) as lines:
         portdicts = fileparse.parse_csv(lines,
@@ -24,7 +23,7 @@ def read_portfolio(filename, **opts):
 class Portfolio:
     def __init__(self, holdings):
         self._holdings = holdings
-  ...
+    ...
 ```
 
 Честно говоря, цепочка ответственности несколько запутана, потому что код рассеян. Если класс `Portfolio` должен содержать список экземпляров `Stock`, возможно, стоит изменить класс, чтобы он был более понятным. Так:
@@ -42,7 +41,7 @@ class Portfolio:
         if not isinstance(holding, stock.Stock):
             raise TypeError('Expected a Stock instance')
         self._holdings.append(holding)
-  ...
+    ...
 ```
 
 Если вы хотите прочитать портфель из CSV-файла, возможно, стоит сделать для этого метод класса:

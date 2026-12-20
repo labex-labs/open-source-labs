@@ -7,7 +7,7 @@ _Tipp: Stellen Sie sicher, dass Sie `repr()` verwenden._
 ```python
 def spam(x):
     print('DEBUG:', repr(x))
-   ...
+    ...
 ```
 
 `repr()` zeigt Ihnen eine genaue Darstellung eines Werts. Nicht die _schöne_ Ausgabedruckform.
@@ -15,10 +15,10 @@ def spam(x):
 ```python
 >>> from decimal import Decimal
 >>> x = Decimal('3.4')
-# OHNE `repr`
+# NO `repr`
 >>> print(x)
 3.4
-# MIT `repr`
+# WITH `repr`
 >>> print(repr(x))
 Decimal('3.4')
 >>>

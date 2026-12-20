@@ -4,9 +4,9 @@
 
 ```python
 def some_function():
- ...
-    breakpoint()      # デバッガに入る (Python 3.7 以降)
- ...
+    ...
+    breakpoint()      # Enter the debugger (Python 3.7+)
+    ...
 ```
 
 これにより、`breakpoint()` の呼び出し箇所でデバッガが起動します。
@@ -16,6 +16,6 @@ def some_function():
 ```python
 import pdb
 ...
-pdb.set_trace()       # `breakpoint()` の代わり
+pdb.set_trace()       # Instead of `breakpoint()`
 ...
 ```

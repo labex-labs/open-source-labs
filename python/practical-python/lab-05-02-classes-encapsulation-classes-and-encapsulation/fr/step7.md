@@ -24,23 +24,26 @@ L'accès aux attributs normaux déclenche désormais les méthodes getter et set
 
 ```python
 >>> s = Stock('IBM', 50, 91.1)
->>> s.shares         # Décenche @property
+>>> s.shares         # Triggers @property
 50
->>> s.shares = 75    # Décenche @shares.setter
+>>> s.shares = 75    # Triggers @shares.setter
 >>>
 ```
 
-Avec ce modèle, il n'est _pas nécessaire_ d'apporter de modifications au code source. Le nouveau _setter_ est également appelé lorsqu'il y a une affectation à l'intérieur de la classe, y compris à l'intérieur de la méthode `__init__()`.
+Le code qui utilise `s.shares` peut rester tel quel. Toute affectation à `self.shares` appelle le setter, y compris celle effectuée dans `__init__()`.
 
 ```python
 class Stock:
     def __init__(self, name, shares, price):
-     ...
-        # Cette affectation appelle le setter ci-dessous
+        self.name = name
+        # This assignment calls the setter below.
         self.shares = shares
-     ...
+        self.price = price
 
-  ...
+    @property
+    def shares(self):
+        return self._shares
+
     @shares.setter
     def shares(self, value):
         if not isinstance(value, int):
@@ -62,16 +65,16 @@ class Stock:
     @property
     def cost(self):
         return self.shares * self.price
-  ...
+    ...
 ```
 
 Cela vous permet d'omettre les parenthèses supplémentaires, cachant le fait qu'il s'agit en réalité d'une méthode :
 
 ```python
 >>> s = Stock('GOOG', 100, 490.1)
->>> s.shares # Variable d'instance
+>>> s.shares # Instance variable
 100
->>> s.cost   # Valeur calculée
+>>> s.cost   # Computed Value
 49010.0
 >>>
 ```

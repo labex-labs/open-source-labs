@@ -24,23 +24,26 @@ class Stock:
 
 ```python
 >>> s = Stock('IBM', 50, 91.1)
->>> s.shares         # 触发 @property
+>>> s.shares         # Triggers @property
 50
->>> s.shares = 75    # 触发 @shares.setter
+>>> s.shares = 75    # Triggers @shares.setter
 >>>
 ```
 
-使用这种模式，无需对源代码进行任何更改。当在类内部进行赋值时，包括在 `__init__()` 方法内部，新的 **setter** 也会被调用。
+使用 `s.shares` 的代码无需改动。每次给 `self.shares` 赋值都会调用 setter，包括在 `__init__()` 中的那次赋值。
 
 ```python
 class Stock:
     def __init__(self, name, shares, price):
-     ...
-        # 此赋值会调用下面的 setter
+        self.name = name
+        # This assignment calls the setter below.
         self.shares = shares
-     ...
+        self.price = price
 
-  ...
+    @property
+    def shares(self):
+        return self._shares
+
     @shares.setter
     def shares(self, value):
         if not isinstance(value, int):
@@ -62,16 +65,16 @@ class Stock:
     @property
     def cost(self):
         return self.shares * self.price
-  ...
+    ...
 ```
 
 这使你可以省略额外的括号，隐藏它实际上是一个方法的事实：
 
 ```python
 >>> s = Stock('GOOG', 100, 490.1)
->>> s.shares # 实例变量
+>>> s.shares # Instance variable
 100
->>> s.cost   # 计算值
+>>> s.cost   # Computed Value
 49010.0
 >>>
 ```

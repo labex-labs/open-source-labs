@@ -1,17 +1,21 @@
 # Escopo de Classe (Class Scoping)
 
-Classes não definem um escopo de nomes.
+Uma classe tem seu próprio espaço de nomes. Dentro de um método, o nome `move` sozinho não se refere automaticamente a outro método da classe. Use `self.move` para chamá-lo na instância atual.
 
 ```python
 class Player:
-    ...
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+        self.health = 100
+
     def move(self, dx, dy):
         self.x += dx
         self.y += dy
 
     def left(self, amt):
-        move(-amt, 0)       # NÃO. Chama uma função global `move`
-        self.move(-amt, 0)  # SIM. Chama o método `move` de cima.
+        # move(-amt, 0) would look for a function outside the class.
+        self.move(-amt, 0)
 ```
 
 Se você deseja operar em uma instância, você sempre se refere a ela explicitamente (por exemplo, `self`).

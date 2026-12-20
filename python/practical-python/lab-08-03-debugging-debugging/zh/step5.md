@@ -4,9 +4,9 @@
 
 ```python
 def some_function():
- ...
-    breakpoint()      # 进入调试器（Python 3.7+）
- ...
+    ...
+    breakpoint()      # Enter the debugger (Python 3.7+)
+    ...
 ```
 
 这会在`breakpoint()`调用处启动调试器。
@@ -16,6 +16,6 @@ def some_function():
 ```python
 import pdb
 ...
-pdb.set_trace()       # 代替 `breakpoint()`
+pdb.set_trace()       # Instead of `breakpoint()`
 ...
 ```

@@ -3,17 +3,14 @@
 Генераторы тесно связаны с различными формами _задач производителя - потребителя_.
 
 ```python
-# Производитель
-def follow(f):
-  ...
-    while True:
-      ...
-        yield line        # Генерирует значение в `line` ниже
-      ...
+# Producer
+def produce_lines(lines):
+    for line in lines:
+        yield line
 
-# Потребитель
-for line in follow(f):    # Потребляет значение из `yield` выше
-  ...
+# Consumer
+for line in produce_lines(["first", "second"]):
+    print(line)
 ```
 
 `yield` генерирует значения, которые `for` потребляет.

@@ -30,17 +30,20 @@ class Stock:
 >>>
 ```
 
-При этом паттерне изменения в исходном коде не требуются. Новый _setter_ также вызывается при присваивании внутри класса, включая внутри метода `__init__()`.
+Код, который использует `s.shares`, можно оставить без изменений. Каждое присваивание значения `self.shares` вызывает сеттер, в том числе внутри `__init__()`.
 
 ```python
 class Stock:
     def __init__(self, name, shares, price):
-        ...
-        # This assignment calls the setter below
+        self.name = name
+        # This assignment calls the setter below.
         self.shares = shares
-        ...
+        self.price = price
 
-    ...
+    @property
+    def shares(self):
+        return self._shares
+
     @shares.setter
     def shares(self, value):
         if not isinstance(value, int):

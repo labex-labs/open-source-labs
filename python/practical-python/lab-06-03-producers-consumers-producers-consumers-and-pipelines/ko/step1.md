@@ -4,16 +4,13 @@
 
 ```python
 # Producer
-def follow(f):
-    ...
-    while True:
-        ...
-        yield line        # Produces value in `line` below
-        ...
+def produce_lines(lines):
+    for line in lines:
+        yield line
 
 # Consumer
-for line in follow(f):    # Consumes value from `yield` above
-    ...
+for line in produce_lines(["first", "second"]):
+    print(line)
 ```
 
 `yield`는 `for`가 소비하는 값을 생성합니다.

@@ -1,11 +1,11 @@
 # Catching All Errors
 
-To catch any exception, use `Exception` like this:
+An `except Exception` handler catches most application errors, including `ValueError`. Exceptions such as `KeyboardInterrupt` and `SystemExit` fall outside this group.
 
 ```python
 try:
-    ...
-except Exception:       # DANGER. See below
+    int("not a number")
+except Exception:       # Too broad for a conversion error
     print('An error occurred')
 ```
 

@@ -4,9 +4,9 @@
 
 ```python
 def some_function():
- ...
-    breakpoint()      # Войти в отладчик (Python 3.7+)
- ...
+    ...
+    breakpoint()      # Enter the debugger (Python 3.7+)
+    ...
 ```
 
 Это запускает отладчик при вызове `breakpoint()`.
@@ -16,6 +16,6 @@ def some_function():
 ```python
 import pdb
 ...
-pdb.set_trace()       # Вместо `breakpoint()`
+pdb.set_trace()       # Instead of `breakpoint()`
 ...
 ```

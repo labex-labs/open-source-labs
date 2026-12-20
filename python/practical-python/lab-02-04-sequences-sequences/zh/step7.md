@@ -4,10 +4,10 @@
 
 ```python
 for line in lines:
-    if line == '\n':    # 跳过空行
+    if line == '\n':    # Skip blank lines
         continue
-    # 更多语句
- ...
+    # More statements
+    ...
 ```
 
 当当前项目不感兴趣或在处理过程中需要忽略时，这很有用。

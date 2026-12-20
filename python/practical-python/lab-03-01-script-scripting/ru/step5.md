@@ -3,11 +3,9 @@
 Функция - это именованная последовательность инструкций.
 
 ```python
-def funcname(args):
-  statement
-  statement
-  ...
-  return result
+def double(number):
+    result = number * 2
+    return result
 ```
 
 _Любая_ инструкция Python может использоваться внутри.

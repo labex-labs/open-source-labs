@@ -4,11 +4,11 @@
 
 ```python
 # prog.py
-...
+def main():
+    print("Running as the main program")
+
 if __name__ == '__main__':
-    # Running as the main program ...
-    statements
-    ...
+    main()
 ```
 
 As instruções contidas dentro da declaração `if` se tornam o programa _main_.

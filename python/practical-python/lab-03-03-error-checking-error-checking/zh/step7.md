@@ -1,11 +1,11 @@
 # 捕获所有错误
 
-要捕获任何异常，可以像这样使用 `Exception`：
+`except Exception` 能捕获包括 `ValueError` 在内的大多数应用程序异常，但不会捕获 `KeyboardInterrupt` 和 `SystemExit`。
 
 ```python
 try:
-  ...
-except Exception:       # 危险。请见下文
+    int("not a number")
+except Exception:       # Too broad for a conversion error
     print('An error occurred')
 ```
 

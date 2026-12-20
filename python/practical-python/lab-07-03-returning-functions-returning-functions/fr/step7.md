@@ -8,7 +8,7 @@ class Stock:
         self.name = name
         self.shares = shares
         self.price = price
-  ...
+    ...
     @property
     def shares(self):
         return self._shares
@@ -18,7 +18,7 @@ class Stock:
         if not isinstance(value, int):
             raise TypeError('Expected int')
         self._shares = value
-  ...
+    ...
 ```
 
 Au lieu de taper répétitivement ce code à l'infini, vous pouvez le créer automatiquement à l'aide d'une closure.
@@ -66,6 +66,6 @@ Essayez de créer une instance et de vérifier que la vérification de type fonc
 >>> s.name
 'IBM'
 >>> s.shares = '100'
-... devrait générer un TypeError...
+... should get a TypeError ...
 >>>
 ```

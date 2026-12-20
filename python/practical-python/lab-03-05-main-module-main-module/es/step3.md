@@ -4,11 +4,11 @@ Es una práctica estándar para los módulos que se ejecutan como un script prin
 
 ```python
 # prog.py
-...
+def main():
+    print("Running as the main program")
+
 if __name__ == '__main__':
-    # Ejecutándose como el programa principal...
-    declaraciones
-  ...
+    main()
 ```
 
 Las declaraciones incluidas dentro de la instrucción `if` se convierten en el _programa principal_.

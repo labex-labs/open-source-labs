@@ -1,17 +1,21 @@
 # 클래스 스코핑 (Class Scoping)
 
-클래스는 이름의 스코프를 정의하지 않습니다.
+클래스에는 자체 네임스페이스가 있습니다. 메서드 안에서 `move`만 쓰면 같은 클래스의 다른 메서드를 자동으로 참조하지 않습니다. 현재 인스턴스에서 호출하려면 `self.move`를 사용하세요.
 
 ```python
 class Player:
-    ...
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+        self.health = 100
+
     def move(self, dx, dy):
         self.x += dx
         self.y += dy
 
     def left(self, amt):
-        move(-amt, 0)       # NO. 전역 `move` 함수를 호출합니다.
-        self.move(-amt, 0)  # YES. 위의 메서드 `move` 를 호출합니다.
+        # move(-amt, 0) would look for a function outside the class.
+        self.move(-amt, 0)
 ```
 
 인스턴스에 대해 작업을 수행하려면 항상 명시적으로 참조해야 합니다 (예: `self`).

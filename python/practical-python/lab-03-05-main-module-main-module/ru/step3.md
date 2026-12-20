@@ -4,11 +4,11 @@
 
 ```python
 # prog.py
-...
+def main():
+    print("Running as the main program")
+
 if __name__ == '__main__':
-    # Запускается как основная программа...
-    statements
-  ...
+    main()
 ```
 
 Инструкции, помещенные внутри инструкции `if`, становятся _основной программой_.

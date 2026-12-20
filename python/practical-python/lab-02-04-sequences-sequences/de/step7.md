@@ -4,10 +4,10 @@ Um ein Element zu überspringen und zum nächsten zu gelangen, verwenden Sie die
 
 ```python
 for line in lines:
-    if line == '\n':    # Überspringe leere Zeilen
+    if line == '\n':    # Skip blank lines
         continue
-    # Weitere Anweisungen
- ...
+    # More statements
+    ...
 ```
 
 Dies ist nützlich, wenn das aktuelle Element nicht von Interesse ist oder bei der Verarbeitung ignoriert werden muss.

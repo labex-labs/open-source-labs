@@ -3,11 +3,9 @@
 Eine Funktion ist eine benannte Folge von Anweisungen.
 
 ```python
-def funcname(args):
-  Anweisung
-  Anweisung
-...
-  return Ergebnis
+def double(number):
+    result = number * 2
+    return result
 ```
 
 _Alle_ Python-Anweisungen können darin verwendet werden.

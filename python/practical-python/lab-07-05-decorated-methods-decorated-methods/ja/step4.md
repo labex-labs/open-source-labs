@@ -5,7 +5,7 @@
 ```python
 def read_portfolio(filename, **opts):
     '''
-    株式ポートフォリオファイルを、name、shares、および price というキーを持つ辞書のリストに読み込みます。
+    Read a CSV file and return a Portfolio of Stock instances.
     '''
     with open(filename) as lines:
         portdicts = fileparse.parse_csv(lines,
@@ -23,7 +23,7 @@ def read_portfolio(filename, **opts):
 class Portfolio:
     def __init__(self, holdings):
         self._holdings = holdings
-  ...
+    ...
 ```
 
 正直なところ、責任の所在が少し混乱しています。なぜならコードが散らばっているからです。もし `Portfolio` クラスが `Stock` インスタンスのリストを含むはずなら、多分クラスをもう少し明確にする必要があります。このように：
@@ -41,7 +41,7 @@ class Portfolio:
         if not isinstance(holding, stock.Stock):
             raise TypeError('Expected a Stock instance')
         self._holdings.append(holding)
-  ...
+    ...
 ```
 
 もし CSV ファイルからポートフォリオを読み込みたいなら、多分そのためのクラスメソッドを作るべきです：

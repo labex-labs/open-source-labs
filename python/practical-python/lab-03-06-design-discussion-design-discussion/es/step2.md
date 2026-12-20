@@ -4,34 +4,36 @@
 
 > Si parece un pato, nada como un pato y cuac como un pato, entonces probablemente es un pato.
 
-En la segunda versión de `read_data()` arriba, la función espera cualquier objeto iterable. No solo las líneas de un archivo.
+La segunda versión de `read_data()` acepta cualquier iterable que proporcione líneas CSV como cadenas de texto. Pueden proceder de un archivo o de otra fuente.
 
 ```python
+import csv
+
 def read_data(lines):
     records = []
-    for line in lines:
-     ...
-        records.append(r)
+    for row in csv.reader(lines):
+        records.append(row)
     return records
 ```
 
-Esto significa que podemos utilizarlo con otras _líneas_.
+Prueba los dos archivos de la cartera y una lista de cadenas. Los tres proporcionan líneas de texto CSV. El ejemplo comentado lee la entrada estándar hasta el final del flujo.
 
 ```python
-# Un archivo CSV
-lines = open('data.csv')
-data = read_data(lines)
+import gzip
+import sys
 
-# Un archivo comprimido
-lines = gzip.open('data.csv.gz','rt')
-data = read_data(lines)
+# Try each input separately with a matching data source.
+with open('portfolio.csv', newline='') as lines:
+    data = read_data(lines)
 
-# La Entrada Estándar
-lines = sys.stdin
-data = read_data(lines)
+with gzip.open('portfolio.csv.gz', 'rt', newline='') as lines:
+    data = read_data(lines)
 
-# Una lista de cadenas
-lines = ['ACME,50,91.1','IBM,75,123.45',...]
+# Read standard input until end-of-file.
+# data = read_data(sys.stdin)
+
+# A list of strings works too.
+lines = ['ACME,50,91.1', 'IBM,75,123.45']
 data = read_data(lines)
 ```
 

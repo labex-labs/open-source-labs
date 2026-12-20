@@ -5,8 +5,7 @@ Nos seus arquivos `report.py` e `portfolio.py`, a criação de um objeto `Portfo
 ```python
 def read_portfolio(filename, **opts):
     '''
-    Read a stock portfolio file into a list of dictionaries with keys
-    name, shares, and price.
+    Read a CSV file and return a Portfolio of Stock instances.
     '''
     with open(filename) as lines:
         portdicts = fileparse.parse_csv(lines,

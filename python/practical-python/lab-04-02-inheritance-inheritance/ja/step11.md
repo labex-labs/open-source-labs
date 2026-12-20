@@ -4,13 +4,13 @@
 
 ```python
 class Mother:
-...
+    ...
 
 class Father:
-...
+    ...
 
 class Child(Mother, Father):
-...
+    ...
 ```
 
 `Child` クラスは両親の特徴を継承します。いくつかかなり厄介な詳細があります。何をしているかを知っている場合を除いてはやめてください。次のセクションでさらに情報を提供しますが、このコースでは多重継承をさらに利用しません。
@@ -20,7 +20,7 @@ class Child(Mother, Father):
 ```python
 def print_report(reportdata):
     '''
-    (名前，株数，価格，変動) のタプルのリストから、見やすくフォーマットされたテーブルを表示します。
+    Print a nicely formatted table from a list of (name, shares, price, change) tuples.
     '''
     headers = ('Name','Shares','Price','Change')
     print('%10s %10s %10s %10s' % headers)

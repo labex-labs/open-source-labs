@@ -4,10 +4,14 @@ You can restrict the set of attributes names.
 
 ```python
 class Stock:
-    __slots__ = ('name','_shares','price')
+    __slots__ = ('name', '_shares', 'price')
+
     def __init__(self, name, shares, price):
         self.name = name
-        ...
+        self._shares = shares
+        self.price = price
+
+s = Stock('IBM', 50, 91.1)
 ```
 
 It will raise an error for other attributes.

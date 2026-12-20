@@ -4,34 +4,36 @@
 
 > Если оно выглядит как утка, плавает как утка и крякает как утка, то, вероятно, это утка.
 
-Во второй версии `read_data()` выше функция ожидает любого итерируемого объекта. Не только строки файла.
+Вторая версия `read_data()` принимает любой итерируемый объект, который выдаёт строки CSV в виде текста. Их источником может быть файл или другой объект.
 
 ```python
+import csv
+
 def read_data(lines):
     records = []
-    for line in lines:
-     ...
-        records.append(r)
+    for row in csv.reader(lines):
+        records.append(row)
     return records
 ```
 
-Это означает, что мы можем использовать его с другими _строками_.
+Попробуйте прочитать оба файла портфеля и список строк. Каждый источник выдаёт строки в формате CSV. Закомментированный пример читает стандартный ввод до конца потока.
 
 ```python
-# CSV-файл
-lines = open('data.csv')
-data = read_data(lines)
+import gzip
+import sys
 
-# Архивированный файл
-lines = gzip.open('data.csv.gz','rt')
-data = read_data(lines)
+# Try each input separately with a matching data source.
+with open('portfolio.csv', newline='') as lines:
+    data = read_data(lines)
 
-# Стандартный ввод
-lines = sys.stdin
-data = read_data(lines)
+with gzip.open('portfolio.csv.gz', 'rt', newline='') as lines:
+    data = read_data(lines)
 
-# Список строк
-lines = ['ACME,50,91.1','IBM,75,123.45',...]
+# Read standard input until end-of-file.
+# data = read_data(sys.stdin)
+
+# A list of strings works too.
+lines = ['ACME,50,91.1', 'IBM,75,123.45']
 data = read_data(lines)
 ```
 

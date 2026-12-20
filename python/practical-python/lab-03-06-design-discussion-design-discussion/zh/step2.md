@@ -4,34 +4,36 @@
 
 > 如果它看起来像鸭子，游泳方式像鸭子，叫声也像鸭子，那么它很可能就是一只鸭子。
 
-在上述 `read_data()` 的第二个版本中，该函数期望的是任何可迭代对象，而不仅仅是文件的各行。
+第二版 `read_data()` 接受任何能逐行提供 CSV 字符串的可迭代对象。这些行可以来自文件，也可以来自其他数据源。
 
 ```python
+import csv
+
 def read_data(lines):
     records = []
-    for line in lines:
-     ...
-        records.append(r)
+    for row in csv.reader(lines):
+        records.append(row)
     return records
 ```
 
-这意味着我们可以将它用于其他的“行”。
+试着读取两个投资组合文件和一个字符串列表。它们都能逐行提供 CSV 文本。注释中的示例会从标准输入读取，直到输入流结束。
 
 ```python
-# 一个 CSV 文件
-lines = open('data.csv')
-data = read_data(lines)
+import gzip
+import sys
 
-# 一个压缩文件
-lines = gzip.open('data.csv.gz','rt')
-data = read_data(lines)
+# Try each input separately with a matching data source.
+with open('portfolio.csv', newline='') as lines:
+    data = read_data(lines)
 
-# 标准输入
-lines = sys.stdin
-data = read_data(lines)
+with gzip.open('portfolio.csv.gz', 'rt', newline='') as lines:
+    data = read_data(lines)
 
-# 一个字符串列表
-lines = ['ACME,50,91.1','IBM,75,123.45',... ]
+# Read standard input until end-of-file.
+# data = read_data(sys.stdin)
+
+# A list of strings works too.
+lines = ['ACME,50,91.1', 'IBM,75,123.45']
 data = read_data(lines)
 ```
 

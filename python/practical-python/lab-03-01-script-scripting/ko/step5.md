@@ -3,11 +3,9 @@
 함수는 이름이 지정된 일련의 구문 (statement) 입니다.
 
 ```python
-def funcname(args):
-  statement
-  statement
-  ...
-  return result
+def double(number):
+    result = number * 2
+    return result
 ```
 
 _어떤_ Python 구문이든 내부에 사용할 수 있습니다.

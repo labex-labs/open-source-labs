@@ -5,8 +5,7 @@ Dans vos fichiers `report.py` et `portfolio.py`, la création d'un objet `Portfo
 ```python
 def read_portfolio(filename, **opts):
     '''
-    Lit un fichier de portefeuille d'actions dans une liste de dictionnaires avec les clés
-    name, shares et price.
+    Read a CSV file and return a Portfolio of Stock instances.
     '''
     with open(filename) as lines:
         portdicts = fileparse.parse_csv(lines,
@@ -24,7 +23,7 @@ et le fichier `portfolio.py` définit `Portfolio()` avec un initialisateur étra
 class Portfolio:
     def __init__(self, holdings):
         self._holdings = holdings
-  ...
+    ...
 ```
 
 Franchement, la chaîne de responsabilité est un peu confuse car le code est dispersé. Si une classe `Portfolio` est supposée contenir une liste d'instances `Stock`, peut-être devriez-vous modifier la classe pour qu'elle soit un peu plus claire. Comme ceci :
@@ -42,7 +41,7 @@ class Portfolio:
         if not isinstance(holding, stock.Stock):
             raise TypeError('Expected a Stock instance')
         self._holdings.append(holding)
-  ...
+    ...
 ```
 
 Si vous voulez lire un portefeuille à partir d'un fichier CSV, peut-être devriez-vous en faire une méthode de classe :

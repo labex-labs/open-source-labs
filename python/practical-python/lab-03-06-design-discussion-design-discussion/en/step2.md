@@ -4,34 +4,36 @@
 
 > If it looks like a duck, swims like a duck, and quacks like a duck, then it probably is a duck.
 
-In the second version of `read_data()` above, the function expects any iterable object. Not just the lines of a file.
+The second version of `read_data()` accepts any iterable that yields CSV lines as strings. The lines can come from a file or another source.
 
 ```python
+import csv
+
 def read_data(lines):
     records = []
-    for line in lines:
-        ...
-        records.append(r)
+    for row in csv.reader(lines):
+        records.append(row)
     return records
 ```
 
-This means that we can use it with other _lines_.
+Try the two portfolio files and a list of strings. Each supplies lines of CSV text. The commented example reads standard input until the end of the stream.
 
 ```python
-# A CSV file
-lines = open('data.csv')
-data = read_data(lines)
+import gzip
+import sys
 
-# A zipped file
-lines = gzip.open('data.csv.gz','rt')
-data = read_data(lines)
+# Try each input separately with a matching data source.
+with open('portfolio.csv', newline='') as lines:
+    data = read_data(lines)
 
-# The Standard Input
-lines = sys.stdin
-data = read_data(lines)
+with gzip.open('portfolio.csv.gz', 'rt', newline='') as lines:
+    data = read_data(lines)
 
-# A list of strings
-lines = ['ACME,50,91.1','IBM,75,123.45', ... ]
+# Read standard input until end-of-file.
+# data = read_data(sys.stdin)
+
+# A list of strings works too.
+lines = ['ACME,50,91.1', 'IBM,75,123.45']
 data = read_data(lines)
 ```
 

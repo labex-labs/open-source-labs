@@ -8,7 +8,7 @@ class Stock:
         self.name = name
         self.shares = shares
         self.price = price
-  ...
+    ...
     @property
     def shares(self):
         return self._shares
@@ -18,7 +18,7 @@ class Stock:
         if not isinstance(value, int):
             raise TypeError('Expected int')
         self._shares = value
-  ...
+    ...
 ```
 
 そのコードを何度も何度も繰り返して入力する代わりに、クロージャを使って自動的に生成することができます。
@@ -66,6 +66,6 @@ class Stock:
 >>> s.name
 'IBM'
 >>> s.shares = '100'
-... 型エラーが発生するはずです...
+... should get a TypeError ...
 >>>
 ```

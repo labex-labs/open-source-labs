@@ -2,60 +2,54 @@
 
 Sie können diesen Aspekt von Generatoren nutzen, um Verarbeitungs-Pipelines aufzubauen (ähnlich wie Unix-Pipes).
 
-_producer_ → _Verarbeitung_ → _Verarbeitung_ → _Verbraucher_
+_Produzent_ → _Verarbeitung_ → _Verbraucher_
 
 Verarbeitungs-Pipelines haben einen initialen Datenproduzenten, eine Reihe von Zwischenverarbeitungsstufen und einen Endverbraucher.
 
-**produzent** → _Verarbeitung_ → _Verarbeitung_ → _Verbraucher_
+**Produzent** → _Verarbeitung_ → _Verbraucher_
 
 ```python
 def producer():
- ...
-    yield item
- ...
+    for item in (1, 2, 3):
+        yield item
 ```
 
-Der Produzent ist typischerweise ein Generator. Obwohl es auch eine Liste oder eine andere Sequenz sein könnte. `yield` liefert Daten in die Pipeline.
+Als Produzent eignet sich ein Generator, eine Liste oder ein anderes iterierbares Objekt. Hier übergibt `yield` jeweils eine Zahl an die nächste Stufe.
 
-_producer_ → _Verarbeitung_ → _Verarbeitung_ → **Verbraucher**
+_Produzent_ → _Verarbeitung_ → **Verbraucher**
 
 ```python
 def consumer(s):
     for item in s:
- ...
+        print(item)
 ```
 
 Der Verbraucher ist eine for-Schleife. Er bekommt Elemente und verarbeitet sie.
 
-_producer_ → **Verarbeitung** → **Verarbeitung** → _Verbraucher_
+_Produzent_ → **Verarbeitung** → _Verbraucher_
 
 ```python
 def processing(s):
     for item in s:
- ...
-        yield newitem
- ...
+        yield item * 2
 ```
 
 Zwischenverarbeitungsstufen konsumieren und produzieren Elemente gleichzeitig. Sie können den Datenstrom modifizieren. Sie können auch filtern (Elemente ausschließen).
 
-_producer_ → _Verarbeitung_ → _Verarbeitung_ → _Verbraucher_
+_Produzent_ → _Verarbeitung_ → _Verbraucher_
 
 ```python
 def producer():
- ...
-    yield item          # liefert das Element, das von der `Verarbeitung` empfangen wird
- ...
+    for item in (1, 2, 3):
+        yield item
 
 def processing(s):
-    for item in s:      # kommt vom `producer`
- ...
-        yield newitem   # liefert ein neues Element
- ...
+    for item in s:
+        yield item * 2
 
 def consumer(s):
-    for item in s:      # kommt von der `Verarbeitung`
- ...
+    for item in s:
+        print(item)
 ```
 
 Code, um die Pipeline aufzusetzen
@@ -63,7 +57,7 @@ Code, um die Pipeline aufzusetzen
 ```python
 a = producer()
 b = processing(a)
-c = consumer(b)
+consumer(b)  # Prints 2, 4, and 6 on separate lines
 ```
 
 Sie werden feststellen, dass die Daten sukzessive durch die verschiedenen Funktionen fließen.

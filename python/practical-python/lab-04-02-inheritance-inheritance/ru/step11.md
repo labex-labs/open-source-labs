@@ -4,13 +4,13 @@
 
 ```python
 class Mother:
-...
+    ...
 
 class Father:
-...
+    ...
 
 class Child(Mother, Father):
-...
+    ...
 ```
 
 Класс `Child` наследует свойства от обоих родителей. Здесь есть несколько довольно запутанных деталей. Не делайте это, если не знаете, что делаете. В следующем разделе будет дано дополнительно информация, но мы не будем дальше использовать множественное наследование в этом курсе.
@@ -20,11 +20,11 @@ class Child(Mother, Father):
 ```python
 def print_report(reportdata):
     '''
-    Выводит красиво отформатированную таблицу из списка кортежей (имя, количество акций, цена, изменение).
+    Print a nicely formatted table from a list of (name, shares, price, change) tuples.
     '''
     headers = ('Name','Shares','Price','Change')
     print('%10s %10s %10s %10s' % headers)
-    print(('-'*10 +' ')*len(headers))
+    print(('-'*10 + ' ')*len(headers))
     for row in reportdata:
         print('%10s %10d %10.2f %10.2f' % row)
 ```

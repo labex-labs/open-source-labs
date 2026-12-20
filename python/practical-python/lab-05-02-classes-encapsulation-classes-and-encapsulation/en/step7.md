@@ -30,17 +30,20 @@ Normal attribute access now triggers the getter and setter methods under `@prope
 >>>
 ```
 
-With this pattern, there are _no changes_ needed to the source code. The new _setter_ is also called when there is an assignment within the class, including inside the `__init__()` method.
+Code that uses `s.shares` can stay the same. Every assignment to `self.shares` calls the setter, including the one in `__init__()`.
 
 ```python
 class Stock:
     def __init__(self, name, shares, price):
-        ...
-        # This assignment calls the setter below
+        self.name = name
+        # This assignment calls the setter below.
         self.shares = shares
-        ...
+        self.price = price
 
-    ...
+    @property
+    def shares(self):
+        return self._shares
+
     @shares.setter
     def shares(self, value):
         if not isinstance(value, int):

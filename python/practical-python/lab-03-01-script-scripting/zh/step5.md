@@ -3,11 +3,9 @@
 函数是一系列有名称的语句。
 
 ```python
-def funcname(args):
-  statement
-  statement
-  ...
-  return result
+def double(number):
+    result = number * 2
+    return result
 ```
 
 任何 Python 语句都可以用在函数内部。

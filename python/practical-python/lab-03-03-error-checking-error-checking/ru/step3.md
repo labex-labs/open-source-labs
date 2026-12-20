@@ -4,23 +4,23 @@
 
 ```python
 def grok():
-  ...
-    raise RuntimeError('Whoa!')   # Исключение возникает здесь
+    ...
+    raise RuntimeError('Whoa!')   # Exception raised here
 
 def spam():
-    grok()                        # Вызов, который вызовет исключение
+    grok()                        # Call that will raise exception
 
 def bar():
     try:
-       spam()
-    except RuntimeError as e:     # Исключение поймано здесь
-      ...
+        spam()
+    except RuntimeError as e:     # Exception caught here
+        print("Handled in bar:", e)
 
 def foo():
     try:
-         bar()
-    except RuntimeError as e:     # Исключение НЕ приходит сюда
-      ...
+        bar()
+    except RuntimeError as e:     # Exception does NOT arrive here
+        print("Handled in foo:", e)
 
 foo()
 ```
@@ -28,16 +28,14 @@ foo()
 Для обработки исключения поместите инструкции в блок `except`. Вы можете добавить любые инструкции, чтобы обработать ошибку.
 
 ```python
-def grok():...
+def grok():
     raise RuntimeError('Whoa!')
 
 def bar():
     try:
-      grok()
-    except RuntimeError as e:   # Исключение поймано здесь
-        statements              # Используйте эти инструкции
-        statements
-     ...
+        grok()
+    except RuntimeError as e:
+        print("Caught:", e)
 
 bar()
 ```
@@ -45,19 +43,15 @@ bar()
 После обработки выполнение продолжается с первой инструкции после `try-except`.
 
 ```python
-def grok():...
+def grok():
     raise RuntimeError('Whoa!')
 
 def bar():
     try:
-      grok()
-    except RuntimeError as e:   # Исключение поймано здесь
-        statements
-        statements
-     ...
-    statements                  # Продолжает выполнение здесь
-    statements                  # И продолжает здесь
- ...
+        grok()
+    except RuntimeError as e:
+        print("Caught:", e)
+    print("Continuing after the handler")
 
 bar()
 ```

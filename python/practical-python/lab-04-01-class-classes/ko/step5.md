@@ -4,8 +4,11 @@
 
 ```python
 class Player:
-    ...
-    # `move` 는 메서드입니다.
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+        self.health = 100
+
     def move(self, dx, dy):
         self.x += dx
         self.y += dy
@@ -14,12 +17,9 @@ class Player:
 객체 자체는 항상 첫 번째 인수로 전달됩니다.
 
 ```python
->>> a.move(1, 2)
-
-# `a` 를 `self` 에 매칭
-# `1` 을 `dx` 에 매칭
-# `2` 를 `dy` 에 매칭
-def move(self, dx, dy):
+a = Player(2, 3)
+a.move(1, 2)  # self is a, dx is 1, and dy is 2
+print(a.x, a.y)  # 3 5
 ```
 
 관례적으로, 인스턴스는 `self`라고 불립니다. 하지만 실제로 사용되는 이름은 중요하지 않습니다. 객체는 항상 첫 번째 인수로 전달됩니다. 이 인수를 `self`라고 부르는 것은 단지 파이썬 프로그래밍 스타일일 뿐입니다.

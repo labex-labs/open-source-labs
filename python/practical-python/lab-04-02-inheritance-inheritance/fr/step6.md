@@ -4,14 +4,14 @@ Parfois, une classe étend une méthode existante, mais elle veut utiliser l'imp
 
 ```python
 class Stock:
-  ...
+    ...
     def cost(self):
         return self.shares * self.price
-  ...
+    ...
 
 class MyStock(Stock):
     def cost(self):
-        # Vérifiez l'appel à `super`
+        # Check the call to `super`
         actual_cost = super().cost()
         return 1.25 * actual_cost
 ```

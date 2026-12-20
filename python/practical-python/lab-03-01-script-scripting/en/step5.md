@@ -3,11 +3,9 @@
 A function is a named sequence of statements.
 
 ```python
-def funcname(args):
-  statement
-  statement
-  ...
-  return result
+def double(number):
+    result = number * 2
+    return result
 ```
 
 _Any_ Python statement can be used inside.

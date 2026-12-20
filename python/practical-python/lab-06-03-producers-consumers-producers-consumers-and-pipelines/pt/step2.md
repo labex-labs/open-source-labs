@@ -2,60 +2,54 @@
 
 Você pode usar este aspecto dos geradores para configurar pipelines de processamento (como pipes do Unix).
 
-_produtor_ → _processamento_ → _processamento_ → _consumidor_
+_produtor_ → _processamento_ → _consumidor_
 
 Pipes de processamento têm um produtor de dados inicial, um conjunto de estágios de processamento intermediários e um consumidor final.
 
-**produtor** → _processamento_ → _processamento_ → _consumidor_
+**produtor** → _processamento_ → _consumidor_
 
 ```python
 def producer():
-    ...
-    yield item
-    ...
+    for item in (1, 2, 3):
+        yield item
 ```
 
-O produtor é tipicamente um gerador. Embora também possa ser uma lista ou alguma outra sequência. `yield` alimenta dados no pipeline.
+O produtor pode ser um gerador, uma lista ou outro iterável. Aqui, `yield` envia um número por vez para a próxima etapa.
 
-_produtor_ → _processamento_ → _processamento_ → **consumidor**
+_produtor_ → _processamento_ → **consumidor**
 
 ```python
 def consumer(s):
     for item in s:
-        ...
+        print(item)
 ```
 
 O consumidor é um loop for. Ele recebe itens e faz algo com eles.
 
-_produtor_ → **processamento** → **processamento** → _consumidor_
+_produtor_ → **processamento** → _consumidor_
 
 ```python
 def processing(s):
     for item in s:
-        ...
-        yield newitem
-        ...
+        yield item * 2
 ```
 
 Estágios de processamento intermediários consomem e produzem itens simultaneamente. Eles podem modificar o fluxo de dados. Eles também podem filtrar (descartando itens).
 
-_produtor_ → _processamento_ → _processamento_ → _consumidor_
+_produtor_ → _processamento_ → _consumidor_
 
 ```python
 def producer():
-    ...
-    yield item          # yields the item that is received by the `processing`
-    ...
+    for item in (1, 2, 3):
+        yield item
 
 def processing(s):
-    for item in s:      # Comes from the `producer`
-        ...
-        yield newitem   # yields a new item
-        ...
+    for item in s:
+        yield item * 2
 
 def consumer(s):
-    for item in s:      # Comes from the `processing`
-        ...
+    for item in s:
+        print(item)
 ```
 
 Código para configurar o pipeline
@@ -63,7 +57,7 @@ Código para configurar o pipeline
 ```python
 a = producer()
 b = processing(a)
-c = consumer(b)
+consumer(b)  # Prints 2, 4, and 6 on separate lines
 ```
 
 Você notará que os dados fluem incrementalmente através das diferentes funções.

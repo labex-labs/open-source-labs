@@ -3,11 +3,9 @@
 Una función es una secuencia nombrada de instrucciones.
 
 ```python
-def funcname(args):
-  instrucción
-  instrucción
- ...
-  return resultado
+def double(number):
+    result = number * 2
+    return result
 ```
 
 _Cualquier_ instrucción de Python se puede utilizar dentro.

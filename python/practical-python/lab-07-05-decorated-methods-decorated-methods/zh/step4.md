@@ -5,8 +5,7 @@
 ```python
 def read_portfolio(filename, **opts):
     '''
-    将股票投资组合文件读入一个字典列表，字典的键为
-    name、shares 和 price。
+    Read a CSV file and return a Portfolio of Stock instances.
     '''
     with open(filename) as lines:
         portdicts = fileparse.parse_csv(lines,
@@ -24,7 +23,7 @@ def read_portfolio(filename, **opts):
 class Portfolio:
     def __init__(self, holdings):
         self._holdings = holdings
-  ...
+    ...
 ```
 
 坦率地说，责任链有点混乱，因为代码很分散。如果一个 `Portfolio` 类应该包含一个 `Stock` 实例列表，也许你应该把这个类改得更清晰一些。像这样：
@@ -42,7 +41,7 @@ class Portfolio:
         if not isinstance(holding, stock.Stock):
             raise TypeError('Expected a Stock instance')
         self._holdings.append(holding)
-  ...
+    ...
 ```
 
 如果你想从 CSV 文件中读取一个投资组合，也许你应该为它创建一个类方法：

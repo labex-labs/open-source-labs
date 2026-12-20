@@ -7,7 +7,7 @@
 ```python
 def spam(x):
     print('DEBUG:', repr(x))
- ...
+    ...
 ```
 
 `repr()` は値の正確な表現を表示します。見やすい印刷出力ではありません。
@@ -15,10 +15,10 @@ def spam(x):
 ```python
 >>> from decimal import Decimal
 >>> x = Decimal('3.4')
-# `repr` なし
+# NO `repr`
 >>> print(x)
 3.4
-# `repr` あり
+# WITH `repr`
 >>> print(repr(x))
 Decimal('3.4')
 >>>

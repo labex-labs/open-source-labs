@@ -5,8 +5,7 @@ In Ihren Dateien `report.py` und `portfolio.py` ist die Erstellung eines `Portfo
 ```python
 def read_portfolio(filename, **opts):
     '''
-    Liest eine Datei mit einem Aktienportfolio in eine Liste von Wörterbüchern mit den Schlüsseln
-    name, shares und price ein.
+    Read a CSV file and return a Portfolio of Stock instances.
     '''
     with open(filename) as lines:
         portdicts = fileparse.parse_csv(lines,
@@ -24,7 +23,7 @@ und die `portfolio.py` -Datei definiert `Portfolio()` mit einem eigenartigen Ini
 class Portfolio:
     def __init__(self, holdings):
         self._holdings = holdings
-  ...
+    ...
 ```
 
 Ehrlich gesagt ist die Verantwortungsabfolge ein bisschen verwirrend, weil der Code verteilt ist. Wenn eine `Portfolio` -Klasse eine Liste von `Stock` -Instanzen enthalten soll, sollten Sie vielleicht die Klasse etwas klarer gestalten. So:
@@ -42,7 +41,7 @@ class Portfolio:
         if not isinstance(holding, stock.Stock):
             raise TypeError('Expected a Stock instance')
         self._holdings.append(holding)
-  ...
+    ...
 ```
 
 Wenn Sie ein Portfolio aus einer CSV -Datei lesen möchten, sollten Sie vielleicht eine Klassenmethode dafür erstellen:

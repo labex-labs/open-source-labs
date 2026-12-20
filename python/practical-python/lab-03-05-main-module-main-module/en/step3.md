@@ -4,11 +4,11 @@ It is standard practice for modules that run as a main script to use this conven
 
 ```python
 # prog.py
-...
+def main():
+    print("Running as the main program")
+
 if __name__ == '__main__':
-    # Running as the main program ...
-    statements
-    ...
+    main()
 ```
 
 Statements enclosed inside the `if` statement become the _main_ program.

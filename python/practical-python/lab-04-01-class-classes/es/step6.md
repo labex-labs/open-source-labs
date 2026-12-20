@@ -1,17 +1,21 @@
 # Alcance de clase
 
-Las clases no definen un ámbito de nombres.
+Una clase tiene su propio espacio de nombres. Dentro de un método, el nombre `move` por sí solo no hace referencia automática a otro método de la clase. Usa `self.move` para llamarlo en la instancia actual.
 
 ```python
 class Player:
- ...
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+        self.health = 100
+
     def move(self, dx, dy):
         self.x += dx
         self.y += dy
 
     def left(self, amt):
-        move(-amt, 0)       # NO. Llama a una función global `move`
-        self.move(-amt, 0)  # SI. Llama al método `move` de arriba.
+        # move(-amt, 0) would look for a function outside the class.
+        self.move(-amt, 0)
 ```
 
 Si quieres operar sobre una instancia, siempre la referenciar explícitamente (por ejemplo, `self`).

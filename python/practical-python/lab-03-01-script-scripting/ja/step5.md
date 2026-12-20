@@ -3,11 +3,9 @@
 関数は、名前付きの文のシーケンスです。
 
 ```python
-def funcname(args):
-  statement
-  statement
-  ...
-  return result
+def double(number):
+    result = number * 2
+    return result
 ```
 
 内部では、Python の「任意の」文を使用できます。

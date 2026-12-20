@@ -8,7 +8,7 @@ class Stock:
         self.name = name
         self.shares = shares
         self.price = price
-  ...
+    ...
     @property
     def shares(self):
         return self._shares
@@ -18,7 +18,7 @@ class Stock:
         if not isinstance(value, int):
             raise TypeError('Expected int')
         self._shares = value
-  ...
+    ...
 ```
 
 Anstatt diesen Code immer wieder zu tippen, können Sie ihn mithilfe eines Closures automatisch erstellen.
@@ -66,6 +66,6 @@ Versuchen Sie, eine Instanz zu erstellen und zu überprüfen, ob die Typüberpr�
 >>> s.name
 'IBM'
 >>> s.shares = '100'
-... sollte einen TypeError erzeugen...
+... should get a TypeError ...
 >>>
 ```

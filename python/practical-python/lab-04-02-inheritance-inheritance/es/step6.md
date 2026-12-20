@@ -4,14 +4,14 @@ A veces una clase extiende un método existente, pero desea utilizar la implemen
 
 ```python
 class Stock:
-  ...
+    ...
     def cost(self):
         return self.shares * self.price
-  ...
+    ...
 
 class MyStock(Stock):
     def cost(self):
-        # Comprueba la llamada a `super`
+        # Check the call to `super`
         actual_cost = super().cost()
         return 1.25 * actual_cost
 ```

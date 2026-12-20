@@ -3,17 +3,14 @@
 Los generadores están estrechamente relacionados con diversas formas de problemas de _productor-consumidor_.
 
 ```python
-# Productor
-def follow(f):
- ...
-    while True:
-     ...
-        yield line        # Produce el valor en `line` a continuación
-     ...
+# Producer
+def produce_lines(lines):
+    for line in lines:
+        yield line
 
-# Consumidor
-for line in follow(f):    # Consume el valor del `yield` anterior
- ...
+# Consumer
+for line in produce_lines(["first", "second"]):
+    print(line)
 ```
 
 `yield` produce valores que `for` consume.

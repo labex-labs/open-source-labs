@@ -4,11 +4,11 @@
 
 ```python
 # prog.py
-...
+def main():
+    print("Running as the main program")
+
 if __name__ == '__main__':
-    # 作为主程序运行时……
-    语句
-  ...
+    main()
 ```
 
 `if` 语句内包含的语句将成为主程序。

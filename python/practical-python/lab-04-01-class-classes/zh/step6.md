@@ -1,17 +1,21 @@
 # 类作用域
 
-类并不定义名称作用域。
+类有自己的命名空间。在方法内部，直接写 `move` 不会自动引用同一个类的方法。要在当前实例上调用它，请写 `self.move`。
 
 ```python
 class Player:
- ...
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+        self.health = 100
+
     def move(self, dx, dy):
         self.x += dx
         self.y += dy
 
     def left(self, amt):
-        move(-amt, 0)       # 错误。调用全局 `move` 函数
-        self.move(-amt, 0)  # 正确。调用上面的方法 `move`。
+        # move(-amt, 0) would look for a function outside the class.
+        self.move(-amt, 0)
 ```
 
 如果你想对实例进行操作，你总是要显式地引用它（例如，`self`）。

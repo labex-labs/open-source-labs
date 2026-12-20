@@ -30,17 +30,20 @@ class Stock:
 >>>
 ```
 
-이 패턴을 사용하면 소스 코드에 _변경 사항이 필요하지 않습니다_. 새로운 *setter*는 `__init__()` 메서드 내부를 포함하여 클래스 내에서 할당이 있을 때도 호출됩니다.
+`s.shares`를 사용하는 코드는 그대로 두어도 됩니다. `__init__()` 안에서 할당할 때를 포함해 `self.shares`에 값을 할당할 때마다 세터가 호출됩니다.
 
 ```python
 class Stock:
     def __init__(self, name, shares, price):
-        ...
-        # This assignment calls the setter below
+        self.name = name
+        # This assignment calls the setter below.
         self.shares = shares
-        ...
+        self.price = price
 
-    ...
+    @property
+    def shares(self):
+        return self._shares
+
     @shares.setter
     def shares(self, value):
         if not isinstance(value, int):

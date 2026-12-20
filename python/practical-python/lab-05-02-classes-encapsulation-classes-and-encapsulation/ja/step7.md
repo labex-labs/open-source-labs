@@ -24,23 +24,26 @@ class Stock:
 
 ```python
 >>> s = Stock('IBM', 50, 91.1)
->>> s.shares         # @property をトリガー
+>>> s.shares         # Triggers @property
 50
->>> s.shares = 75    # @shares.setter をトリガー
+>>> s.shares = 75    # Triggers @shares.setter
 >>>
 ```
 
-このパターンでは、ソースコードに変更は必要ありません。新しいセッターは、クラス内での代入時、`__init__()` メソッド内を含めても呼び出されます。
+`s.shares` を使うコードはそのまま利用できます。`__init__()` 内での代入も含め、`self.shares` に値を代入するたびにセッターが呼び出されます。
 
 ```python
 class Stock:
     def __init__(self, name, shares, price):
-     ...
-        # この代入は下のセッターを呼び出します
+        self.name = name
+        # This assignment calls the setter below.
         self.shares = shares
-     ...
+        self.price = price
 
-  ...
+    @property
+    def shares(self):
+        return self._shares
+
     @shares.setter
     def shares(self, value):
         if not isinstance(value, int):
@@ -62,16 +65,16 @@ class Stock:
     @property
     def cost(self):
         return self.shares * self.price
-  ...
+    ...
 ```
 
 これにより、余分な丸括弧を省略でき、実際にはメソッドであることを隠すことができます。
 
 ```python
 >>> s = Stock('GOOG', 100, 490.1)
->>> s.shares # インスタンス変数
+>>> s.shares # Instance variable
 100
->>> s.cost   # 計算された値
+>>> s.cost   # Computed Value
 49010.0
 >>>
 ```

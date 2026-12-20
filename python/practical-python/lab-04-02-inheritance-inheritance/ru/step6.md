@@ -4,14 +4,14 @@
 
 ```python
 class Stock:
- ...
+    ...
     def cost(self):
         return self.shares * self.price
- ...
+    ...
 
 class MyStock(Stock):
     def cost(self):
-        # Проверьте вызов `super`
+        # Check the call to `super`
         actual_cost = super().cost()
         return 1.25 * actual_cost
 ```

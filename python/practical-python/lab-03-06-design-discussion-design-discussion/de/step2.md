@@ -4,34 +4,36 @@
 
 > Wenn es wie eine Ente aussieht, schwimmt wie eine Ente und quakt wie eine Ente, dann ist es wahrscheinlich eine Ente.
 
-In der zweiten Version von `read_data()` oben erwartet die Funktion jedes iterierbare Objekt. Nicht nur die Zeilen einer Datei.
+Die zweite Version von `read_data()` akzeptiert jedes iterierbare Objekt, das CSV-Zeilen als Zeichenketten liefert. Diese können aus einer Datei oder einer anderen Quelle stammen.
 
 ```python
+import csv
+
 def read_data(lines):
     records = []
-    for line in lines:
-     ...
-        records.append(r)
+    for row in csv.reader(lines):
+        records.append(row)
     return records
 ```
 
-Das bedeutet, dass wir es mit anderen _Zeilen_ verwenden können.
+Probiere die beiden Portfoliodateien und eine Liste von Zeichenketten aus. Alle drei liefern CSV-Zeilen. Das auskommentierte Beispiel liest die Standardeingabe bis zum Ende des Datenstroms.
 
 ```python
-# Eine CSV-Datei
-lines = open('data.csv')
-data = read_data(lines)
+import gzip
+import sys
 
-# Eine komprimierte Datei
-lines = gzip.open('data.csv.gz','rt')
-data = read_data(lines)
+# Try each input separately with a matching data source.
+with open('portfolio.csv', newline='') as lines:
+    data = read_data(lines)
 
-# Die Standard-Eingabe
-lines = sys.stdin
-data = read_data(lines)
+with gzip.open('portfolio.csv.gz', 'rt', newline='') as lines:
+    data = read_data(lines)
 
-# Eine Liste von Zeichenketten
-lines = ['ACME,50,91.1','IBM,75,123.45',...]
+# Read standard input until end-of-file.
+# data = read_data(sys.stdin)
+
+# A list of strings works too.
+lines = ['ACME,50,91.1', 'IBM,75,123.45']
 data = read_data(lines)
 ```
 

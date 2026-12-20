@@ -4,13 +4,13 @@ Puedes heredar de múltiples clases especificándolas en la definición de la cl
 
 ```python
 class Mother:
-...
+    ...
 
 class Father:
-...
+    ...
 
 class Child(Mother, Father):
-...
+    ...
 ```
 
 La clase `Child` hereda características de ambos padres. Hay algunos detalles bastante complicados. No lo hagas a menos que sepas lo que estás haciendo. Se dará más información en la siguiente sección, pero no vamos a utilizar la herencia múltiple más adelante en este curso.
@@ -20,11 +20,11 @@ Un uso principal de la herencia es escribir código que se pretende extender o p
 ```python
 def print_report(reportdata):
     '''
-    Imprime una tabla bien formateada a partir de una lista de tuplas (nombre, acciones, precio, cambio).
+    Print a nicely formatted table from a list of (name, shares, price, change) tuples.
     '''
-    headers = ('Nombre','Acciones','Precio','Cambio')
+    headers = ('Name','Shares','Price','Change')
     print('%10s %10s %10s %10s' % headers)
-    print(('-'*10 +' ')*len(headers))
+    print(('-'*10 + ' ')*len(headers))
     for row in reportdata:
         print('%10s %10d %10.2f %10.2f' % row)
 ```
@@ -34,7 +34,7 @@ Cuando ejecutes tu programa de informe, deberías obtener una salida como esta:
 ```python
 >>> import report
 >>> report.portfolio_report('portfolio.csv', 'prices.csv')
-      Nombre     Acciones      Precio     Cambio
+      Name     Shares      Price     Change
 ---------- ---------- ---------- ----------
         AA        100       9.22     -22.98
        IBM         50     106.28      15.18

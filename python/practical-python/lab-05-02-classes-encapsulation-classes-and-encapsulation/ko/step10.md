@@ -4,10 +4,14 @@
 
 ```python
 class Stock:
-    __slots__ = ('name','_shares','price')
+    __slots__ = ('name', '_shares', 'price')
+
     def __init__(self, name, shares, price):
         self.name = name
-        ...
+        self._shares = shares
+        self.price = price
+
+s = Stock('IBM', 50, 91.1)
 ```
 
 다른 속성에 대해서는 오류를 발생시킵니다.

@@ -4,34 +4,36 @@
 
 > 見た目がアヒルで、泳ぎ方がアヒルで、鳴き声がアヒルなら、おそらくそれはアヒルです。
 
-上の `read_data()` の 2 番目のバージョンでは、関数は任意の反復可能オブジェクトを期待します。ファイルの行だけでなくです。
+2 番目の `read_data()` は、CSV の各行を文字列として返すイテラブルを受け取ります。行はファイルからでも、ほかのデータソースからでも取得できます。
 
 ```python
+import csv
+
 def read_data(lines):
     records = []
-    for line in lines:
-     ...
-        records.append(r)
+    for row in csv.reader(lines):
+        records.append(row)
     return records
 ```
 
-これは、他の _行_ と一緒に使用できることを意味します。
+ポートフォリオの 2 つのファイルと文字列のリストを試してください。いずれも CSV のテキストを 1 行ずつ渡せます。コメントにした例は、標準入力をストリームの末尾まで読み取ります。
 
 ```python
-# CSV ファイル
-lines = open('data.csv')
-data = read_data(lines)
+import gzip
+import sys
 
-# 圧縮ファイル
-lines = gzip.open('data.csv.gz','rt')
-data = read_data(lines)
+# Try each input separately with a matching data source.
+with open('portfolio.csv', newline='') as lines:
+    data = read_data(lines)
 
-# 標準入力
-lines = sys.stdin
-data = read_data(lines)
+with gzip.open('portfolio.csv.gz', 'rt', newline='') as lines:
+    data = read_data(lines)
 
-# 文字列のリスト
-lines = ['ACME,50,91.1','IBM,75,123.45',... ]
+# Read standard input until end-of-file.
+# data = read_data(sys.stdin)
+
+# A list of strings works too.
+lines = ['ACME,50,91.1', 'IBM,75,123.45']
 data = read_data(lines)
 ```
 

@@ -4,34 +4,36 @@
 
 > 만약 그것이 오리처럼 보이고, 오리처럼 헤엄치고, 오리처럼 꽥꽥거린다면, 아마도 그것은 오리일 것이다.
 
-위의 `read_data()`의 두 번째 버전에서, 함수는 모든 이터러블 (iterable) 객체를 예상합니다. 파일의 줄뿐만 아니라.
+두 번째 `read_data()`는 CSV의 각 줄을 문자열로 제공하는 이터러블을 받습니다. 파일이나 다른 데이터 소스에서 줄을 읽어 올 수 있습니다.
 
 ```python
+import csv
+
 def read_data(lines):
     records = []
-    for line in lines:
-        ...
-        records.append(r)
+    for row in csv.reader(lines):
+        records.append(row)
     return records
 ```
 
-이는 다른 *lines*와 함께 사용할 수 있음을 의미합니다.
+포트폴리오 파일 두 개와 문자열 리스트를 사용해 보세요. 세 가지 모두 CSV 텍스트를 한 줄씩 제공합니다. 주석 처리된 예제는 표준 입력을 스트림 끝까지 읽습니다.
 
 ```python
-# A CSV file
-lines = open('data.csv')
-data = read_data(lines)
+import gzip
+import sys
 
-# A zipped file
-lines = gzip.open('data.csv.gz','rt')
-data = read_data(lines)
+# Try each input separately with a matching data source.
+with open('portfolio.csv', newline='') as lines:
+    data = read_data(lines)
 
-# The Standard Input
-lines = sys.stdin
-data = read_data(lines)
+with gzip.open('portfolio.csv.gz', 'rt', newline='') as lines:
+    data = read_data(lines)
 
-# A list of strings
-lines = ['ACME,50,91.1','IBM,75,123.45', ... ]
+# Read standard input until end-of-file.
+# data = read_data(sys.stdin)
+
+# A list of strings works too.
+lines = ['ACME,50,91.1', 'IBM,75,123.45']
 data = read_data(lines)
 ```
 

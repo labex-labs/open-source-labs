@@ -1,11 +1,11 @@
 # すべてのエラーをキャッチする
 
-任意の例外をキャッチするには、次のように `Exception` を使用します。
+`except Exception` は `ValueError` など、アプリケーションで起きる例外の多くを捕捉します。`KeyboardInterrupt` や `SystemExit` は対象外です。
 
 ```python
 try:
-...
-except Exception:       # 注意。以下を参照のこと
+    int("not a number")
+except Exception:       # Too broad for a conversion error
     print('An error occurred')
 ```
 

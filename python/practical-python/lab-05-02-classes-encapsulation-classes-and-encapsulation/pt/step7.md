@@ -30,17 +30,20 @@ O acesso normal ao atributo agora aciona os métodos getter e setter sob `@prope
 >>>
 ```
 
-Com este padrão, _não há alterações_ necessárias no código-fonte. O novo _setter_ também é chamado quando há uma atribuição dentro da classe, inclusive dentro do método `__init__()`.
+O código que usa `s.shares` pode permanecer igual. Toda atribuição a `self.shares` chama o setter, inclusive a que ocorre em `__init__()`.
 
 ```python
 class Stock:
     def __init__(self, name, shares, price):
-        ...
-        # This assignment calls the setter below
+        self.name = name
+        # This assignment calls the setter below.
         self.shares = shares
-        ...
+        self.price = price
 
-    ...
+    @property
+    def shares(self):
+        return self._shares
+
     @shares.setter
     def shares(self, value):
         if not isinstance(value, int):

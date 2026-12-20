@@ -194,7 +194,8 @@ What we have works well; however, even though future questions don't appear in t
 
 ```python
 class DetailView(generic.DetailView):
-    ...
+    model = Question
+    template_name = "polls/detail.html"
 
     def get_queryset(self):
         """

@@ -4,11 +4,11 @@ Es ist üblich, dass Module, die als Hauptskript ausgeführt werden, diese Konve
 
 ```python
 # prog.py
-...
+def main():
+    print("Running as the main program")
+
 if __name__ == '__main__':
-    # Wird als Hauptprogramm ausgeführt...
-    Anweisungen
-  ...
+    main()
 ```
 
 Die Anweisungen, die innerhalb der `if`-Anweisung eingeschlossen sind, werden zum `main`-Programm.

@@ -1,11 +1,11 @@
 # Capturando todos los errores
 
-Para capturar cualquier excepción, use `Exception` de la siguiente manera:
+`except Exception` captura la mayoría de los errores de la aplicación, incluido `ValueError`. Algunas excepciones, como `KeyboardInterrupt` y `SystemExit`, quedan fuera de este grupo.
 
 ```python
 try:
- ...
-except Exception:       # PELIGRO. Ver abajo
+    int("not a number")
+except Exception:       # Too broad for a conversion error
     print('An error occurred')
 ```
 

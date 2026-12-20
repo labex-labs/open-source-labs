@@ -1,11 +1,11 @@
 # 모든 오류 잡기 (Catching All Errors)
 
-모든 예외를 잡으려면 다음과 같이 `Exception`을 사용하십시오.
+`except Exception`은 `ValueError`를 비롯한 대부분의 애플리케이션 오류를 처리합니다. `KeyboardInterrupt`와 `SystemExit`는 여기에 포함되지 않습니다.
 
 ```python
 try:
-    ...
-except Exception:       # DANGER. See below
+    int("not a number")
+except Exception:       # Too broad for a conversion error
     print('An error occurred')
 ```
 

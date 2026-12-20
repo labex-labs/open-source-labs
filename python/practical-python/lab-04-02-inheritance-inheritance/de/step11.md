@@ -4,13 +4,13 @@ Du kannst von mehreren Klassen erben, indem du sie in der Klassendefinition angi
 
 ```python
 class Mother:
-...
+    ...
 
 class Father:
-...
+    ...
 
 class Child(Mother, Father):
-...
+    ...
 ```
 
 Die Klasse `Child` erbt Eigenschaften von beiden Elternklassen. Es gibt einige recht knifflige Details. Mach es nicht, es sei denn, du weißt, was du tust. In der nächsten Abschnitt werden einige weitere Informationen gegeben, aber wir werden in diesem Kurs nicht weiter auf Mehrfachvererbung zurückgreifen.
@@ -20,11 +20,11 @@ Ein wichtiger Einsatz von Vererbung besteht darin, Code zu schreiben, der auf ve
 ```python
 def print_report(reportdata):
     '''
-    Druckt eine schön formattierte Tabelle aus einer Liste von (Name, Anteile, Preis, Änderung) - Tupeln.
+    Print a nicely formatted table from a list of (name, shares, price, change) tuples.
     '''
-    headers = ('Name','Anteile','Preis','Änderung')
+    headers = ('Name','Shares','Price','Change')
     print('%10s %10s %10s %10s' % headers)
-    print(('-'*10 +' ')*len(headers))
+    print(('-'*10 + ' ')*len(headers))
     for row in reportdata:
         print('%10s %10d %10.2f %10.2f' % row)
 ```
