@@ -8,8 +8,8 @@ import plotly.express as px
 import math
 
 def shorten_param(param_name):
-    """Elimina los prefijos de los componentes en param_name."""
-    if "__" está en param_name:
+    """Remove components' prefixes in param_name."""
+    if "__" in param_name:
         return param_name.rsplit("__", 1)[1]
     return param_name
 
@@ -18,8 +18,8 @@ cv_results = cv_results.rename(shorten_param, axis=1)
 
 param_names = [shorten_param(name) for name in parameter_grid.keys()]
 labels = {
-    "mean_score_time": "Tiempo de puntuación CV (s)",
-    "mean_test_score": "Puntuación CV (precision)",
+    "mean_score_time": "CV Score time (s)",
+    "mean_test_score": "CV score (accuracy)",
 }
 fig = px.scatter(
     cv_results,
@@ -33,7 +33,7 @@ fig = px.scatter(
 
 fig.update_layout(
     title={
-        "text": "equilibrio entre el tiempo de puntuación y la puntuación promedio de prueba",
+        "text": "trade-off between scoring time and mean test score",
         "y": 0.95,
         "x": 0.5,
         "xanchor": "center",
@@ -44,11 +44,11 @@ fig.update_layout(
 column_results = param_names + ["mean_test_score", "mean_score_time"]
 
 transform_funcs = dict.fromkeys(column_results, lambda x: x)
-# Usando una escala logarítmica para alpha
+# Using a logarithmic scale for alpha
 transform_funcs["alpha"] = math.log10
-# Las normas L1 se asignan al índice 1 y las normas L2 al índice 2
-transform_funcs["norm"] = lambda x: 2 si x == "l2" else 1
-# Los unigramas se asignan al índice 1 y los bigramas al índice 2
+# L1 norms are mapped to index 1, and L2 norms to index 2
+transform_funcs["norm"] = lambda x: 2 if x == "l2" else 1
+# Unigrams are mapped to index 1 and bigrams to index 2
 transform_funcs["ngram_range"] = lambda x: x[1]
 
 fig = px.parallel_coordinates(
@@ -59,7 +59,7 @@ fig = px.parallel_coordinates(
 )
 fig.update_layout(
     title={
-        "text": "Diagrama de coordenadas paralelas de la canalización de clasificador de texto",
+        "text": "Parallel coordinates plot of text classifier pipeline",
         "y": 0.99,
         "x": 0.5,
         "xanchor": "center",

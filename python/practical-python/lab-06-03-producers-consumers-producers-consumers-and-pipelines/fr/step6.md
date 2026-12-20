@@ -6,21 +6,21 @@
 # ticker.py
 ...
 
-def filtrer_symboles(lignes, noms):
-    for ligne in lignes:
-        if ligne['GOOG'] in noms:
-            yield ligne
+def filter_symbols(rows, names):
+    for row in rows:
+        if row['name'] in names:
+            yield row
 ```
 
 Utilisez cela pour filtrer les actions uniquement celles de votre portefeuille :
 
 ```python
-import rapport
-import cotation
-import suivre
-portefeuille = rapport.lire_portefeuille('portefeuille.csv')
-lignes = cotation.parser_données_boursières(suivre.suivre('stocklog.csv'))
-lignes = cotation.filtrer_symboles(lignes, portefeuille)
-for ligne in lignes:
-    print(ligne)
+import report
+import ticker
+import follow
+portfolio = report.read_portfolio('portfolio.csv')
+rows = ticker.parse_stock_data(follow.follow('stocklog.csv'))
+rows = ticker.filter_symbols(rows, {stock.name for stock in portfolio})
+for row in rows:
+    print(row)
 ```

@@ -15,16 +15,16 @@ with plt.xkcd():
     data[70:] -= np.arange(30)
 
     ax.annotate(
-        'LE JOUR OÙ J\'AI COMPRIS QUE JE POUVAIS\nCUISINER DU BACON\nQUAND JE VEUX',
+        'THE DAY I REALIZED\nI COULD COOK BACON\nWHENEVER I WANTED',
         xy=(70, 1), arrowprops=dict(arrowstyle='->'), xytext=(15, -10))
 
     ax.plot(data)
 
     ax.set_xlabel('time')
-    ax.set_ylabel('ma santé globale')
+    ax.set_ylabel('my overall health')
     fig.text(
         0.5, 0.05,
-        '"Propriété d'un fourneau" de xkcd par Randall Munroe',
+        '"Stove Ownership" from xkcd by Randall Munroe',
         ha='center')
 
 plt.show()

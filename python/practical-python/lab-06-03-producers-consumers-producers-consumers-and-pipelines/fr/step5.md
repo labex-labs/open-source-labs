@@ -5,33 +5,32 @@
 ```python
 # ticker.py
 
-from suivre import suivre
+from follow import follow
 import csv
 
-def parser_données_boursières(lignes):
-    lignes_csv = csv.reader(lignes)
-    return lignes_csv
+def parse_stock_data(lines):
+    rows = csv.reader(lines)
+    return rows
 
 if __name__ == '__main__':
-    lignes = suivre('stocklog.csv')
-    lignes_csv = parser_données_boursières(lignes)
-    for ligne_csv in lignes_csv:
-        print(ligne_csv)
+    lines = follow('stocklog.csv')
+    rows = parse_stock_data(lines)
+    for row in rows:
+        print(row)
 ```
 
 Écrivez une nouvelle fonction qui sélectionne des colonnes spécifiques :
 
     # ticker.py
-
-...
-def sélectionner_colonnes(lignes_csv, indices):
-for ligne_csv in lignes_csv:
-yield [ligne_csv[index] for index in indices]
-...
-def parser_données_boursières(lignes):
-lignes_csv = csv.reader(lignes)
-lignes_csv = sélectionner_colonnes(lignes_csv, [0, 1, 4])
-return lignes_csv
+    ...
+    def select_columns(rows, indices):
+        for row in rows:
+            yield [row[index] for index in indices]
+    ...
+    def parse_stock_data(lines):
+        rows = csv.reader(lines)
+        rows = select_columns(rows, [0, 1, 4])
+        return rows
 
 Exécutez votre programme à nouveau. Vous devriez voir une sortie réduite comme ceci :
 
@@ -40,8 +39,7 @@ Exécutez votre programme à nouveau. Vous devriez voir une sortie réduite comm
     ['GOOG', '1503.07', '2.82']
     ['AAPL', '253.32', '2.82']
     ['GOOG', '1503.08', '2.83']
-
-...
+    ...
 
 Écrivez des fonctions génératrices qui convertissent les types de données et construisent des dictionnaires. Par exemple :
 
@@ -49,30 +47,29 @@ Exécutez votre programme à nouveau. Vous devriez voir une sortie réduite comm
 # ticker.py
 ...
 
-def convertir_types(lignes_csv, types):
-    for ligne_csv in lignes_csv:
-        yield [func(val) for func, val in zip(types, ligne_csv)]
+def convert_types(rows, types):
+    for row in rows:
+        yield [func(val) for func, val in zip(types, row)]
 
-def créer_dictionnaires(lignes_csv, en-têtes):
-    for ligne_csv in lignes_csv:
-        yield dict(zip(en-têtes, ligne_csv))
+def make_dicts(rows, headers):
+    for row in rows:
+        yield dict(zip(headers, row))
 ...
-def parser_données_boursières(lignes):
-    lignes_csv = csv.reader(lignes)
-    lignes_csv = sélectionner_colonnes(lignes_csv, [0, 1, 4])
-    lignes_csv = convertir_types(lignes_csv, [str, float, float])
-    lignes_csv = créer_dictionnaires(lignes_csv, ['nom', 'prix', 'variation'])
-    return lignes_csv
+def parse_stock_data(lines):
+    rows = csv.reader(lines)
+    rows = select_columns(rows, [0, 1, 4])
+    rows = convert_types(rows, [str, float, float])
+    rows = make_dicts(rows, ['name', 'price', 'change'])
+    return rows
 ...
 ```
 
 Exécutez votre programme à nouveau. Vous devriez maintenant avoir un flux de dictionnaires comme ceci :
 
-    {'nom': 'GOOG', 'prix': 1503.4, 'variation': 3.15}
-    {'nom': 'AAPL', 'prix': 253.65, 'variation': 3.15}
-    {'nom': 'GOOG', 'prix': 1503.41, 'variation': 3.16}
-    {'nom': 'AAPL', 'prix': 253.66, 'variation': 3.16}
-    {'nom': 'GOOG', 'prix': 1503.42, 'variation': 3.17}
-    {'nom': 'AAPL', 'prix': 253.67, 'variation': 3.17}
-
-...
+    {'name': 'GOOG', 'price': 1503.4, 'change': 3.15}
+    {'name': 'AAPL', 'price': 253.65, 'change': 3.15}
+    {'name': 'GOOG', 'price': 1503.41, 'change': 3.16}
+    {'name': 'AAPL', 'price': 253.66, 'change': 3.16}
+    {'name': 'GOOG', 'price': 1503.42, 'change': 3.17}
+    {'name': 'AAPL', 'price': 253.67, 'change': 3.17}
+    ...

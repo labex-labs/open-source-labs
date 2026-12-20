@@ -5,32 +5,32 @@ In diesem Schritt erstellen wir die vollständige Figur mit dem Matplotlib-Logo.
 ```python
 def make_logo(height_px, lw_bars, lw_grid, lw_border, rgrid, with_text=False):
     """
-    Erstellt eine vollständige Figur mit dem Matplotlib-Logo.
+    Create a full figure with the Matplotlib logo.
 
-    Parameter
+    Parameters
     ----------
     height_px : int
-        Höhe der Figur in Pixeln.
+        Height of the figure in pixel.
     lw_bars : float
-        Die Linienstärke der Balkengrenzen.
+        The linewidth of the bar border.
     lw_grid : float
-        Die Linienstärke des Gitters.
+        The linewidth of the grid.
     lw_border : float
-        Die Linienstärke der Icon-Grenze.
-    rgrid : Folge von float
-        Die Positionen des radialen Gitters.
+        The linewidth of icon border.
+    rgrid : sequence of float
+        The radial grid positions.
     with_text : bool
-        Ob nur das Icon gezeichnet werden soll oder 'matplotlib' als Text enthalten sein soll.
+        Whether to draw only the icon or to include 'matplotlib' as text.
     """
     dpi = 100
     height = height_px / dpi
-    figsize = (5 * height, height) wenn with_text sonst (height, height)
+    figsize = (5 * height, height) if with_text else (height, height)
     fig = plt.figure(figsize=figsize, dpi=dpi)
     fig.patch.set_alpha(0)
 
-    Wenn with_text:
+    if with_text:
         create_text_axes(fig, height_px)
-    ax_pos = (0.535, 0.12,.17, 0.75) wenn with_text sonst (0.03, 0.03,.94,.94)
+    ax_pos = (0.535, 0.12, .17, 0.75) if with_text else (0.03, 0.03, .94, .94)
     ax = create_icon_axes(fig, ax_pos, lw_bars, lw_grid, lw_border, rgrid)
 
     return fig, ax

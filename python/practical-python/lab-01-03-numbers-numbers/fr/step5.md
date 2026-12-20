@@ -11,14 +11,14 @@ Les opérateurs de comparaison / relationnels suivants fonctionnent avec les nom
 
 Vous pouvez former des expressions booléennes plus complexes en utilisant
 
-`et`, `ou`, `non`
+`and` (et), `or` (ou), `not` (non)
 
 Voici quelques exemples :
 
 ```python
-if b >= a et b <= c:
-    print('b est compris entre a et c')
+if b >= a and b <= c:
+    print('b is between a and c')
 
-if non (b < a ou b > c):
-    print('b est toujours compris entre a et c')
+if not (b < a or b > c):
+    print('b is still between a and c')
 ```

@@ -11,55 +11,55 @@ Wir werden eine Funktion definieren, um ein Histogramm als gestuftes Patch zu ze
 ```python
 def filled_hist(ax, edges, values, bottoms=None, orientation='v', **kwargs):
     """
-    Zeichnet ein Histogramm als gestuftes Patch.
+    Draw a histogram as a stepped patch.
 
-    Parameter
+    Parameters
     ----------
-    ax : Achsen
-        Die Achsen, auf denen geplottet werden soll
+    ax : Axes
+        The axes to plot to
 
-    Kanten : Array
-        Ein Array der Länge n+1, das die linken Kanten jedes Bins und die
-        rechte Kante des letzten Bins angibt.
+    edges : array
+        A length n+1 array giving the left edges of each bin and the
+        right edge of the last bin.
 
-    Werte : Array
-        Ein Array der Länge n mit den Häufigkeiten oder Werten der Bins
+    values : array
+        A length n array of bin counts or values
 
-    Unterkanten : float oder Array, optional
-        Ein Array der Länge n mit der unteren Grenze der Balken. Wenn None, wird Null verwendet.
+    bottoms : float or array, optional
+        A length n array of the bottom of the bars.  If None, zero is used.
 
-    Orientierung : {'v', 'h'}
-        Ausrichtung des Histogramms. 'v' (Standard) hat
-        die Balken in die positive y-Richtung zunehmend.
+    orientation : {'v', 'h'}
+       Orientation of the histogram.  'v' (default) has
+       the bars increasing in the positive y-direction.
 
     **kwargs
-        Zusätzliche Schlüsselwortargumente werden an `.fill_between` weitergeleitet.
+        Extra keyword arguments are passed through to `.fill_between`.
 
-    Rückgabe
+    Returns
     -------
     ret : PolyCollection
-        Künstler, der zur Achse hinzugefügt wird
+        Artist added to the Axes
     """
     if orientation not in 'hv':
-        raise ValueError(f"Orientierung muss in {{'h', 'v'}} sein, nicht {orientation}")
+        raise ValueError(f"orientation must be in {{'h', 'v'}} not {orientation}")
 
     kwargs.setdefault('step', 'post')
     kwargs.setdefault('alpha', 0.7)
-    Kanten = np.asarray(Kanten)
-    Werte = np.asarray(Werte)
-    if len(Kanten) - 1!= len(Werte):
-        raise ValueError(f'Muss eine Bin-Kante mehr als Wert angeben, nicht: {len(Kanten)=} {len(Werte)=}')
+    edges = np.asarray(edges)
+    values = np.asarray(values)
+    if len(edges) - 1 != len(values):
+        raise ValueError(f'Must provide one more bin edge than value not: {len(edges)=} {len(values)=}')
 
-    if Unterkanten ist None:
-        Unterkanten = 0
-    Unterkanten = np.broadcast_to(Unterkanten, Werte.shape)
+    if bottoms is None:
+        bottoms = 0
+    bottoms = np.broadcast_to(bottoms, values.shape)
 
-    Werte = np.append(Werte, Werte[-1])
-    Unterkanten = np.append(Unterkanten, Unterkanten[-1])
-    if Orientierung == 'h':
-        return ax.fill_betweenx(Kanten, Werte, Unterkanten, **kwargs)
-    elif Orientierung == 'v':
-        return ax.fill_between(Kanten, Werte, Unterkanten, **kwargs)
+    values = np.append(values, values[-1])
+    bottoms = np.append(bottoms, bottoms[-1])
+    if orientation == 'h':
+        return ax.fill_betweenx(edges, values, bottoms, **kwargs)
+    elif orientation == 'v':
+        return ax.fill_between(edges, values, bottoms, **kwargs)
     else:
-        raise AssertionError("Du solltest nie hier sein")
+        raise AssertionError("you should never be here")
 ```

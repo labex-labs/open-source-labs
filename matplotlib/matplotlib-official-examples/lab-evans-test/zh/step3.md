@@ -6,8 +6,8 @@
 class FooConverter(units.ConversionInterface):
     @staticmethod
     def axisinfo(unit, axis):
-        """返回 Foo 轴信息。"""
-        if unit == 1.0 或 unit == 2.0:
+        """Return the Foo AxisInfo."""
+        if unit == 1.0 or unit == 2.0:
             return units.AxisInfo(
                 majloc=ticker.IndexLocator(8, 0),
                 majfmt=ticker.FormatStrFormatter("VAL: %s"),
@@ -20,9 +20,9 @@ class FooConverter(units.ConversionInterface):
     @staticmethod
     def convert(obj, unit, axis):
         """
-        使用 *unit* 转换 *obj*。
+        Convert *obj* using *unit*.
 
-        如果 *obj* 是一个序列，返回转换后的序列。
+        If *obj* is a sequence, return the converted sequence.
         """
         if np.iterable(obj):
             return [o.value(unit) for o in obj]
@@ -31,7 +31,7 @@ class FooConverter(units.ConversionInterface):
 
     @staticmethod
     def default_units(x, axis):
-        """返回 *x* 的默认单位或 None。"""
+        """Return the default unit for *x* or None."""
         if np.iterable(x):
             for thisx in x:
                 return thisx.unit

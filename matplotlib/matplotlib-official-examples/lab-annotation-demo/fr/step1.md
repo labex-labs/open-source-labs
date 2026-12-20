@@ -29,45 +29,45 @@ import numpy as np
 from matplotlib.patches import Ellipse
 from matplotlib.text import OffsetFrom
 
-# Créez notre figure et les données que nous utiliserons pour tracer
+# Create our figure and data we'll use for plotting
 fig, ax = plt.subplots(figsize=(4, 4))
 
 t = np.arange(0.0, 5.0, 0.01)
 s = np.cos(2*np.pi*t)
 
-# Tracez une ligne et ajoutez quelques annotations simples
+# Plot a line and add some simple annotations
 line, = ax.plot(t, s)
-ax.annotate('pixels de figure',
-            xy=(10, 10), xycoords='pixels de figure')
-ax.annotate('points de figure',
-            xy=(107, 110), xycoords='points de figure',
+ax.annotate('figure pixels',
+            xy=(10, 10), xycoords='figure pixels')
+ax.annotate('figure points',
+            xy=(107, 110), xycoords='figure points',
             fontsize=12)
-ax.annotate('fraction de figure',
-            xy=(.025,.975), xycoords='fraction de figure',
+ax.annotate('figure fraction',
+            xy=(.025, .975), xycoords='figure fraction',
             horizontalalignment='left', verticalalignment='top',
             fontsize=20)
 
-# Les exemples suivants montrent comment ces flèches sont dessinées.
+# The following examples show off how these arrows are drawn.
 
-ax.annotate('décalage de point à partir des données',
+ax.annotate('point offset from data',
             xy=(3, 1), xycoords='data',
-            xytext=(-10, 90), textcoords='points d'offset',
+            xytext=(-10, 90), textcoords='offset points',
             arrowprops=dict(facecolor='black', shrink=0.05),
             horizontalalignment='center', verticalalignment='bottom')
 
-ax.annotate('fraction d'axes',
+ax.annotate('axes fraction',
             xy=(2, 1), xycoords='data',
-            xytext=(0.36, 0.68), textcoords='fraction d'axes',
+            xytext=(0.36, 0.68), textcoords='axes fraction',
             arrowprops=dict(facecolor='black', shrink=0.05),
             horizontalalignment='right', verticalalignment='top')
 
-# Vous pouvez également utiliser des points ou des pixels négatifs pour spécifier à partir de (droite, haut).
-# Par exemple, (-10, 10) est 10 points à gauche du côté droit des axes et 10
-# points au-dessus du bas
+# You may also use negative points or pixels to specify from (right, top).
+# E.g., (-10, 10) is 10 points to the left of the right side of the axes and 10
+# points above the bottom
 
-ax.annotate('décalage de pixel à partir de la fraction d'axes',
-            xy=(1, 0), xycoords='fraction d'axes',
-            xytext=(-20, 20), textcoords='pixels d'offset',
+ax.annotate('pixel offset from axes fraction',
+            xy=(1, 0), xycoords='axes fraction',
+            xytext=(-20, 20), textcoords='offset pixels',
             horizontalalignment='right',
             verticalalignment='bottom')
 

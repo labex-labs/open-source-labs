@@ -6,5 +6,5 @@
 from sklearn.linear_model import Ridge
 
 # Train the Ridge regression model
-модель = Ridge(alpha = 1e - 2).fit(X_train, y_train)
+model = Ridge(alpha=1e-2).fit(X_train, y_train)
 ```

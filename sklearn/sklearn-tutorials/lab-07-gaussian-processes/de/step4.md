@@ -17,19 +17,19 @@ y_prob = model.predict_proba(X_test)
 Veranschaulichung von GPC auf dem XOR-Datensatz: In diesem Beispiel wird die Verwendung von GPC auf dem XOR-Datensatz demonstriert. Wir vergleichen die Ergebnisse der Verwendung eines stationären, isotropen Kerns (RBF) und eines nicht-stationären Kerns (DotProduct).
 
 ```python
-# Erstellen von GPC-Modellen mit verschiedenen Kernen
-isotropischer_kernel = RBF(length_scale=1.0)
-nicht-stationärer_kernel = DotProduct(sigma_0=1.0)
+# Create GPC models with different kernels
+isotropic_kernel = RBF(length_scale=1.0)
+non_stationary_kernel = DotProduct(sigma_0=1.0)
 
-# Anpassen der Modelle an den XOR-Datensatz
-isotropisches_model = GaussianProcessClassifier(kernel=isotropischer_kernel)
-nicht-stationäres_model = GaussianProcessClassifier(kernel=nicht-stationärer_kernel)
-isotropisches_model.fit(X_xor, y_xor)
-nicht-stationäres_model.fit(X_xor, y_xor)
+# Fit the models to the XOR dataset
+isotropic_model = GaussianProcessClassifier(kernel=isotropic_kernel)
+non_stationary_model = GaussianProcessClassifier(kernel=non_stationary_kernel)
+isotropic_model.fit(X_xor, y_xor)
+non_stationary_model.fit(X_xor, y_xor)
 
-# Vorhersagen mit den trainierten Modellen
-isotropische_y_pred = isotropisches_model.predict(X_test)
-nicht-stationäre_y_pred = nicht-stationäres_model.predict(X_test)
+# Predict using the trained models
+isotropic_y_pred = isotropic_model.predict(X_test)
+non_stationary_y_pred = non_stationary_model.predict(X_test)
 ```
 
 GPC auf dem iris-Datensatz: In diesem Beispiel wird GPC auf dem iris-Datensatz mit einem isotropen RBF-Kern und einem anisotropen RBF-Kern veranschaulicht. Es wird gezeigt, wie verschiedene Auswahlmöglichkeiten von Hyperparametern die vorhergesagte Wahrscheinlichkeit beeinflussen können.

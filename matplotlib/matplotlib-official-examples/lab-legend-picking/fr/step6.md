@@ -4,14 +4,14 @@ Nous allons définir la fonction d'événement de sélection qui bascule la visi
 
 ```python
 def on_pick(event):
-    # Lors de l'événement de sélection, trouver la ligne d'origine correspondant à la
-    # ligne de proxy de la légende, et basculer sa visibilité.
+    # On the pick event, find the original line corresponding to the legend
+    # proxy line, and toggle its visibility.
     legline = event.artist
     origline = lined[legline]
     visible = not origline.get_visible()
     origline.set_visible(visible)
-    # Changer l'opacité de la ligne dans la légende, afin que l'on puisse voir quelles
-    # lignes ont été basculées.
-    legline.set_alpha(1.0 si visible sinon 0.2)
+    # Change the alpha on the line in the legend, so we can see what lines
+    # have been toggled.
+    legline.set_alpha(1.0 if visible else 0.2)
     fig.canvas.draw()
 ```

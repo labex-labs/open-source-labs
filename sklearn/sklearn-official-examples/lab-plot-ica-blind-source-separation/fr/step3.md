@@ -9,18 +9,18 @@ plt.figure()
 
 models = [X, S, S_, H]
 names = [
-    "Observations (signal mixte)",
-    "Véritables sources",
-    "Signaux récupérés par l'ICA",
-    "Signaux récupérés par la PCA",
+    "Observations (mixed signal)",
+    "True Sources",
+    "ICA recovered signals",
+    "PCA recovered signals",
 ]
-couleurs = ["rouge", "bleu acier", "orange"]
+colors = ["red", "steelblue", "orange"]
 
-Pour ii, (modèle, nom) dans enumerate(zip(models, names), 1):
+for ii, (model, name) in enumerate(zip(models, names), 1):
     plt.subplot(4, 1, ii)
-    plt.title(nom)
-    Pour sig, couleur dans zip(model.T, couleurs):
-        plt.plot(sig, couleur=couleur)
+    plt.title(name)
+    for sig, color in zip(model.T, colors):
+        plt.plot(sig, color=color)
 
 plt.tight_layout()
 plt.show()

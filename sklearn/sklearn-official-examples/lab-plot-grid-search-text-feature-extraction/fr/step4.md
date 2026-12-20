@@ -8,8 +8,8 @@ import plotly.express as px
 import math
 
 def shorten_param(param_name):
-    """Supprime les préfixes des composants dans param_name."""
-    if "__" est dans param_name:
+    """Remove components' prefixes in param_name."""
+    if "__" in param_name:
         return param_name.rsplit("__", 1)[1]
     return param_name
 
@@ -18,8 +18,8 @@ cv_results = cv_results.rename(shorten_param, axis=1)
 
 param_names = [shorten_param(name) for name in parameter_grid.keys()]
 labels = {
-    "mean_score_time": "Temps de notation CV (s)",
-    "mean_test_score": "Score CV (précision)",
+    "mean_score_time": "CV Score time (s)",
+    "mean_test_score": "CV score (accuracy)",
 }
 fig = px.scatter(
     cv_results,
@@ -33,7 +33,7 @@ fig = px.scatter(
 
 fig.update_layout(
     title={
-        "text": "Compromis entre le temps de notation et la moyenne du score de test",
+        "text": "trade-off between scoring time and mean test score",
         "y": 0.95,
         "x": 0.5,
         "xanchor": "center",
@@ -44,11 +44,11 @@ fig.update_layout(
 column_results = param_names + ["mean_test_score", "mean_score_time"]
 
 transform_funcs = dict.fromkeys(column_results, lambda x: x)
-# Utilisation d'une échelle logarithmique pour alpha
+# Using a logarithmic scale for alpha
 transform_funcs["alpha"] = math.log10
-# Les normes L1 sont mappées à l'index 1 et les normes L2 à l'index 2
+# L1 norms are mapped to index 1, and L2 norms to index 2
 transform_funcs["norm"] = lambda x: 2 if x == "l2" else 1
-# Les unigrammes sont mappés à l'index 1 et les bigrammes à l'index 2
+# Unigrams are mapped to index 1 and bigrams to index 2
 transform_funcs["ngram_range"] = lambda x: x[1]
 
 fig = px.parallel_coordinates(
@@ -59,7 +59,7 @@ fig = px.parallel_coordinates(
 )
 fig.update_layout(
     title={
-        "text": "Représentation en coordonnées parallèles du pipeline de classification de texte",
+        "text": "Parallel coordinates plot of text classifier pipeline",
         "y": 0.99,
         "x": 0.5,
         "xanchor": "center",

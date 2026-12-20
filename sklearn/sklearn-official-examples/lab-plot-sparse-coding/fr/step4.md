@@ -3,7 +3,7 @@
 Nous allons calculer un dictionnaire d'ondelettes et le visualiser à l'aide de Matplotlib.
 
 ```python
-# Calculer un dictionnaire d'ondelettes
+# Compute a wavelet dictionary
 D_fixed = ricker_matrix(width=width, resolution=resolution, n_components=n_components)
 D_multi = np.r_[
     tuple(
@@ -12,12 +12,12 @@ D_multi = np.r_[
     )
 ]
 
-# Visualiser le dictionnaire d'ondelettes
+# Visualize the wavelet dictionary
 plt.figure(figsize=(10, 5))
 for i, D in enumerate((D_fixed, D_multi)):
     plt.subplot(1, 2, i + 1)
     plt.imshow(D, cmap=plt.cm.gray, interpolation="nearest")
-    plt.title("Dictionnaire d'ondelettes (%s)" % ("largeur fixe" si i == 0 else "plusieurs largeurs"))
+    plt.title("Wavelet Dictionary (%s)" % ("fixed width" if i == 0 else "multiple widths"))
     plt.axis("off")
 plt.show()
 ```

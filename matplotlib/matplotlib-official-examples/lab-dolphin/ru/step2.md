@@ -7,7 +7,7 @@ from matplotlib.path import Path
 from matplotlib.patches import PathPatch
 import numpy as np
 
-дельфин = """
+dolphin = """
 M -0.59739425,160.18173 C -0.62740401,160.18885 -0.57867129,160.11183
 -0.57867129,160.11183 C -0.57867129,160.11183 -0.5438361,159.89315
 -0.39514638,159.81496 C -0.24645668,159.73678 -0.18316813,159.71981
@@ -33,28 +33,28 @@ M -0.59739425,160.18173 C -0.62740401,160.18885 -0.57867129,160.11183
 -0.59739425,160.18173
 """
 
-вершины = []
-коды = []
-части = дельфин.split()
+vertices = []
+codes = []
+parts = dolphin.split()
 i = 0
-карта_кодов = {
+code_map = {
     'M': Path.MOVETO,
     'C': Path.CURVE4,
     'L': Path.LINETO,
 }
 
-Пока i < len(частей):
-    код_пути = карта_кодов[частей[i]]
-    npoints = Path.NUM_VERTICES_FOR_CODE[код_пути]
-    коды.extend([код_пути] * npoints)
-    вершины.extend([[*map(float, y.split(','))]
-                     for y in части[i + 1:][:npoints]])
+while i < len(parts):
+    path_code = code_map[parts[i]]
+    npoints = Path.NUM_VERTICES_FOR_CODE[path_code]
+    codes.extend([path_code] * npoints)
+    vertices.extend([[*map(float, y.split(','))]
+                     for y in parts[i + 1:][:npoints]])
     i += npoints + 1
-вершины = np.array(вершины)
-вершины[:, 1] -= 160
+vertices = np.array(vertices)
+vertices[:, 1] -= 160
 
-путь_дельфина = Path(вершины, коды)
-патч_дельфина = PathPatch(путь_дельфина, facecolor=(0.6, 0.6, 0.6),
+dolphin_path = Path(vertices, codes)
+dolphin_patch = PathPatch(dolphin_path, facecolor=(0.6, 0.6, 0.6),
                           edgecolor=(0.0, 0.0, 0.0))
-ax.add_patch(патч_дельфина)
+ax.add_patch(dolphin_patch)
 ```

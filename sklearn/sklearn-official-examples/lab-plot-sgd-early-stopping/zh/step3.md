@@ -19,14 +19,14 @@ for estimator_name, estimator in estimator_dict.items():
         )
     print("")
 
-# 将结果转换为 pandas 数据框以便于绘图
+# Transform the results in a pandas dataframe for easy plotting
 columns = [
-    "停止标准",
+    "Stopping criterion",
     "max_iter",
-    "拟合时间（秒）",
+    "Fit time (sec)",
     "n_iter_",
-    "训练分数",
-    "测试分数",
+    "Train score",
+    "Test score",
 ]
 results_df = pd.DataFrame(results, columns=columns)
 ```

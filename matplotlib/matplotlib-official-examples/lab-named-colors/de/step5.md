@@ -5,23 +5,23 @@ Wir können Matplotlib auch verwenden, um ein Balkendiagramm zu erstellen. In di
 ```python
 import matplotlib.pyplot as plt
 
-# Daten zum Plotten
-äpfel = 10
-bananen = 15
-orangen = 5
+# data to plot
+apples = 10
+bananas = 15
+oranges = 5
 
-# Erstellen des Balkendiagramms
-plt.bar(["Äpfel", "Bananen", "Orangen"], [äpfel, bananen, oran gen])
+# creating the bar plot
+plt.bar(["Apples", "Bananas", "Oranges"], [apples, bananas, oranges])
 
-# Festlegen des Titels
-plt.title("Einfaches Balkendiagramm")
+# setting the title
+plt.title("Simple Bar Plot")
 
-# Festlegen der x-Achsenbeschriftung
-plt.xlabel("Früchte")
+# setting the x-axis label
+plt.xlabel("Fruits")
 
-# Festlegen der y-Achsenbeschriftung
-plt.ylabel("Menge")
+# setting the y-axis label
+plt.ylabel("Quantity")
 
-# Anzeigen des Diagramms
+# displaying the plot
 plt.show()
 ```

@@ -4,8 +4,8 @@ Dans cette étape, nous allons personnaliser l'histogramme en ajoutant des étiq
 
 ```python
 ax.set_xlabel('Smarts')
-ax.set_ylabel('Probabilité de densité')
-ax.set_title(r'Histogramme de l'IQ : $\mu=100$, $\sigma=15$')
+ax.set_ylabel('Probability density')
+ax.set_title(r'Histogram of IQ: $\mu=100$, $\sigma=15$')
 fig.tight_layout()
 plt.show()
 ```

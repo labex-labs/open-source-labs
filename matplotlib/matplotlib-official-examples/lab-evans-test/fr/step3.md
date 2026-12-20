@@ -6,8 +6,8 @@ Dans cette étape, nous allons créer une classe de convertisseur - `FooConverte
 class FooConverter(units.ConversionInterface):
     @staticmethod
     def axisinfo(unit, axis):
-        """Retourne les informations sur l'axe Foo."""
-        if unit == 1.0 ou unit == 2.0:
+        """Return the Foo AxisInfo."""
+        if unit == 1.0 or unit == 2.0:
             return units.AxisInfo(
                 majloc=ticker.IndexLocator(8, 0),
                 majfmt=ticker.FormatStrFormatter("VAL: %s"),
@@ -20,9 +20,9 @@ class FooConverter(units.ConversionInterface):
     @staticmethod
     def convert(obj, unit, axis):
         """
-        Convertit *obj* à l'aide de *unit*.
+        Convert *obj* using *unit*.
 
-        Si *obj* est une séquence, retourne la séquence convertie.
+        If *obj* is a sequence, return the converted sequence.
         """
         if np.iterable(obj):
             return [o.value(unit) for o in obj]
@@ -31,7 +31,7 @@ class FooConverter(units.ConversionInterface):
 
     @staticmethod
     def default_units(x, axis):
-        """Retourne l'unité par défaut pour *x* ou None."""
+        """Return the default unit for *x* or None."""
         if np.iterable(x):
             for thisx in x:
                 return thisx.unit

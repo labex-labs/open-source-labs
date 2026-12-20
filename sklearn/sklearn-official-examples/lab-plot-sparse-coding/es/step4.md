@@ -3,7 +3,7 @@
 Calculemos un diccionario de ondas y visualicémoslo utilizando Matplotlib.
 
 ```python
-# Calcular un diccionario de ondas
+# Compute a wavelet dictionary
 D_fixed = ricker_matrix(width=width, resolution=resolution, n_components=n_components)
 D_multi = np.r_[
     tuple(
@@ -12,12 +12,12 @@ D_multi = np.r_[
     )
 ]
 
-# Visualizar el diccionario de ondas
+# Visualize the wavelet dictionary
 plt.figure(figsize=(10, 5))
 for i, D in enumerate((D_fixed, D_multi)):
     plt.subplot(1, 2, i + 1)
     plt.imshow(D, cmap=plt.cm.gray, interpolation="nearest")
-    plt.title("Diccionario de ondas (%s)" % ("ancho fijo" si i == 0 else "varios anchos"))
+    plt.title("Wavelet Dictionary (%s)" % ("fixed width" if i == 0 else "multiple widths"))
     plt.axis("off")
 plt.show()
 ```

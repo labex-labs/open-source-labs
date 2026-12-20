@@ -10,7 +10,7 @@ from matplotlib.patches import Circle, PathPatch
 from matplotlib.path import Path
 from matplotlib.transforms import Affine2D
 
-# Фиксация случайного состояния для воспроизводимости
+# Fixing random state for reproducibility
 np.random.seed(19680801)
 
 r = np.random.rand(50)
@@ -19,28 +19,28 @@ x = r * np.cos(t)
 y = r * np.sin(t)
 
 fig, ax = plt.subplots(figsize=(6, 6))
-круг = Circle((0, 0), 1, facecolor='none',
+circle = Circle((0, 0), 1, facecolor='none',
                 edgecolor=(0, 0.8, 0.8), linewidth=3, alpha=0.5)
-ax.add_patch(круг)
+ax.add_patch(circle)
 
 im = plt.imshow(np.random.random((100, 100)),
                 origin='lower', cmap=cm.winter,
                 interpolation='spline36',
                 extent=([-1, 1, -1, 1]))
-im.set_clip_path(круг)
+im.set_clip_path(circle)
 
 plt.plot(x, y, 'o', color=(0.9, 0.9, 1.0), alpha=0.8)
 
-путь_дельфина = Path(вершины, коды)
-патч_дельфина = PathPatch(путь_дельфина, facecolor=(0.6, 0.6, 0.6),
+dolphin_path = Path(vertices, codes)
+dolphin_patch = PathPatch(dolphin_path, facecolor=(0.6, 0.6, 0.6),
                           edgecolor=(0.0, 0.0, 0.0))
-ax.add_patch(патч_дельфина)
+ax.add_patch(dolphin_patch)
 
-вершины = Affine2D().rotate_deg(60).transform(вершины)
-путь_дельфина2 = Path(вершины, коды)
-патч_дельфина2 = PathPatch(путь_дельфина2, facecolor=(0.5, 0.5, 0.5),
+vertices = Affine2D().rotate_deg(60).transform(vertices)
+dolphin_path2 = Path(vertices, codes)
+dolphin_patch2 = PathPatch(dolphin_path2, facecolor=(0.5, 0.5, 0.5),
                            edgecolor=(0.0, 0.0, 0.0))
-ax.add_patch(патч_дельфина2)
+ax.add_patch(dolphin_patch2)
 
 plt.show()
 ```

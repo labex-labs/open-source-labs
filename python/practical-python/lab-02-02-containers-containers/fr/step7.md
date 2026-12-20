@@ -4,9 +4,9 @@ Presque tout type de valeur peut être utilisé comme clé d'un dictionnaire en 
 
 ```python
 holidays = {
-  (1, 1) : 'Jour de l'an',
-  (3, 14) : 'Jour de Pi',
-  (9, 13) : "Jour du programmeur",
+  (1, 1) : 'New Years',
+  (3, 14) : 'Pi day',
+  (9, 13) : "Programmer's day",
 }
 ```
 

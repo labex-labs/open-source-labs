@@ -10,16 +10,16 @@ with plt.xkcd():
     ax.spines[['top', 'right']].set_visible(False)
     ax.xaxis.set_ticks_position('bottom')
     ax.set_xticks([0, 1])
-    ax.set_xticklabels(['CONFIRMÉ PAR\nEXPÉRIENCE', 'RÉFUTÉ PAR\nEXPÉRIENCE'])
+    ax.set_xticklabels(['CONFIRMED BY\nEXPERIMENT', 'REFUTED BY\nEXPERIMENT'])
     ax.set_xlim([-0.5, 1.5])
     ax.set_yticks([])
     ax.set_ylim([0, 110])
 
-    ax.set_title("PRÉTENTIONS DE POUVOIRS SURNATURELS")
+    ax.set_title("CLAIMS OF SUPERNATURAL POWERS")
 
     fig.text(
         0.5, 0.05,
-        '"Les données jusqu'à présent" de xkcd par Randall Munroe',
+        '"The Data So Far" from xkcd by Randall Munroe',
         ha='center')
 
 plt.show()

@@ -5,19 +5,19 @@ In diesem Schritt werden wir die Ergebnisse des Feature-Diskretisierungsprozesse
 ```python
 plt.tight_layout()
 
-# Fügen Sie Überschriften über der Abbildung hinzu
+# Add suptitles above the figure
 plt.subplots_adjust(top=0.90)
-Überschriften = [
-    "Lineare Klassifizierer",
-    "Feature-Diskretisierung und lineare Klassifizierer",
-    "Nicht-lineare Klassifizierer",
+suptitles = [
+    "Linear classifiers",
+    "Feature discretization and linear classifiers",
+    "Non-linear classifiers",
 ]
-für i, Überschrift in zip([1, 3, 5], Überschriften):
+for i, suptitle in zip([1, 3, 5], suptitles):
     ax = axes[0, i]
     ax.text(
         1.05,
         1.25,
-        Überschrift,
+        suptitle,
         transform=ax.transAxes,
         horizontalalignment="center",
         size="x-large",
