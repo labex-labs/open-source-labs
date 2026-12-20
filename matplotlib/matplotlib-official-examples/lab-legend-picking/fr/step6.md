@@ -1,6 +1,8 @@
-# Définir la fonction d'événement de sélection
+# Définir la fonction d'événement On Pick
 
 Nous allons définir la fonction d'événement de sélection qui bascule la visibilité de la ligne d'origine correspondant à la ligne de proxy de la légende.
+
+Dans `on_pick`, l’expression `1.0 if visible else 0.2` rend le trait de la légende opaque quand la courbe est visible et l’estompe quand la courbe est masquée.
 
 ```python
 def on_pick(event):

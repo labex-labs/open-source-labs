@@ -1,6 +1,6 @@
 # Fehlerbalkendiagramm
 
-Das Fehlerbalkendiagramm ist ein Diagramm, das Fehlerbalken für jeden Datenpunkt anzeigt. Wenn ein Datenpunkt einen negativen Wert hat, wird er auf 0,1 abgeschnitten.
+Jeder Punkt hat horizontale und vertikale Fehlerbalken. Auf der logarithmischen y-Achse legt `ax4.set_ylim(bottom=0.1)` die untere Anzeigegrenze fest. Teile der Fehlerbalken unterhalb dieser Grenze bleiben unsichtbar. Die Daten bleiben unverändert.
 
 ```python
 import matplotlib.pyplot as plt

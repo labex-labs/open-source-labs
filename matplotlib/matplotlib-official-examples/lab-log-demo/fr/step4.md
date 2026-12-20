@@ -1,6 +1,6 @@
-# Tracé avec barre d'erreur (Errorbars Plot)
+# Tracé avec barre d'erreur
 
-Le tracé avec barre d'erreur est un tracé qui montre les barres d'erreur pour chaque point de données. Si un point de données a une valeur négative, il sera tronqué à 0,1.
+Chaque point comporte des barres d’erreur horizontales et verticales. Sur l’axe logarithmique des ordonnées, `ax4.set_ylim(bottom=0.1)` fixe la limite inférieure visible. La partie de la barre située sous cette limite est masquée sans modifier les données.
 
 ```python
 import matplotlib.pyplot as plt

@@ -1,4 +1,4 @@
-# Definiere die gestapelte Histogrammfunktion
+# Definiere die Funktion für das gestapelte Histogramm
 
 Wir werden eine Funktion definieren, um ein gestapeltes Histogramm zu erstellen. Die Funktion nimmt die folgenden Parameter:
 
@@ -10,6 +10,8 @@ Wir werden eine Funktion definieren, um ein gestapeltes Histogramm zu erstellen.
 - `labels`: Eine Liste von Strings, optional, das Label für jede Menge. Wenn nicht angegeben und `stacked_data` ein Array ist, standardmäßig 'default set {n}'. Wenn `stacked_data` ein Mapping ist und `labels` None ist, standardmäßig die Schlüssel. Wenn `stacked_data` ein Mapping ist und `labels` angegeben ist, werden nur die aufgelisteten Spalten geplottet
 - `plot_func`: Ein aufrufbares Objekt, optional, Funktion, die aufgerufen wird, um das Histogramm zu zeichnen. Muss die Signatur `ret = plot_func(ax, edges, top, bottoms=bottoms, label=label, **kwargs)` haben
 - `plot_kwargs`: Ein Dictionary, optional, alle zusätzlichen Schlüsselwortargumente, die an die Plotfunktion weitergeleitet werden sollen. Dies wird für alle Aufrufe der Plotfunktion gleich sein und wird die Werte in `sty_cycle` überschreiben
+
+Im `try`-Block liest `stack_hist` die Schlüssel von `stacked_data`. Fehlt die Methode `keys()`, behandelt der `except AttributeError`-Block die Daten als Folge ohne Schlüssel.
 
 ```python
 def stack_hist(ax, stacked_data, sty_cycle, bottoms=None, hist_func=None, labels=None, plot_func=None, plot_kwargs=None):

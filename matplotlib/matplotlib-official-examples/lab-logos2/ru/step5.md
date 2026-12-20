@@ -2,6 +2,8 @@
 
 В этом шаге мы создадим полную фигуру с логотипом Matplotlib.
 
+При `with_text=True` ширина рисунка в пять раз больше высоты. Без надписи выражение для `figsize` задаёт квадратную область.
+
 ```python
 def make_logo(height_px, lw_bars, lw_grid, lw_border, rgrid, with_text=False):
     """

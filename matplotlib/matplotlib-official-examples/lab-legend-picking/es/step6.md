@@ -1,6 +1,8 @@
-# Definir la función del evento de selección
+# Definir la función del evento On Pick
 
 Definiremos la función del evento de selección que cambiará la visibilidad de la línea original correspondiente a la línea proxy de la leyenda.
+
+En `on_pick`, la expresión `1.0 if visible else 0.2` mantiene opaca la línea de la leyenda cuando la curva es visible y la atenúa cuando se oculta.
 
 ```python
 def on_pick(event):

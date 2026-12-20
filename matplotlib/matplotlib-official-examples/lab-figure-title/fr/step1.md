@@ -2,6 +2,8 @@
 
 Tout d'abord, nous allons créer une figure avec deux sous-graphiques, l'un pour une oscillation amortie et l'autre pour une oscillation non amortie. Nous utiliserons la fonction `np.linspace()` pour créer un tableau de valeurs de temps puis tracer les valeurs d'amplitude correspondantes pour chaque type d'oscillation à l'aide des fonctions `np.cos()` et `np.exp()`.
 
+Le titre commun est défini par `fig.suptitle()`. Repérez ensuite les titres `damped` (oscillation amortie) et `undamped` (oscillation non amortie) au-dessus des deux graphiques.
+
 ```python
 import matplotlib.pyplot as plt
 import numpy as np

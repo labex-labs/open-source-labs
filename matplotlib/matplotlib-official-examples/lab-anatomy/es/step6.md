@@ -2,6 +2,8 @@
 
 Finalmente, anotaremos la figura para mostrar los nombres de varios elementos de Matplotlib usando los métodos `text()` y `Circle()`. También usaremos el método `withStroke()` para agregar un contorno blanco al texto y a los marcadores para una mejor visibilidad.
 
+La función `annotate` dibuja primero el contorno blanco y después el texto en color. En la segunda pasada, `path_effects` es una lista vacía y la expresión condicional elige el color del texto.
+
 ```python
 # Annotate the figure
 from matplotlib.patches import Circle
@@ -49,5 +51,3 @@ annotate(0.65, 0.01, "x Axis", "ax.xaxis")
 annotate(0, 0.36, "y Axis", "ax.yaxis")
 annotate(4.0, 0.7, "Spine", "ax.spines")
 ```
-
-**Nota**: En el código original, los nombres de los atributos y métodos de Matplotlib se mantienen en inglés para una consistencia técnica. En la traducción, se han mantenido en inglés donde era necesario para evitar confusiones en el contexto de la programación. Además, se han corregido algunos términos en la traducción para que tengan un mejor sentido en español, como "submarcador" en lugar de "minor tick" y "marcador principal" en lugar de "major tick".

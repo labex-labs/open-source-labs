@@ -1,6 +1,6 @@
-# Gráfico de barras de error
+# Gráfico con Barras de Error
 
-El gráfico de barras de error es un gráfico que muestra barras de error para cada punto de datos. Si un punto de datos tiene un valor negativo, se recortará a 0,1.
+Cada punto tiene barras de error horizontales y verticales. En el eje y logarítmico, `ax4.set_ylim(bottom=0.1)` fija el límite inferior visible. La parte de la barra que queda por debajo se oculta sin modificar los datos.
 
 ```python
 import matplotlib.pyplot as plt

@@ -1,6 +1,8 @@
-# Benutzereigene Klassen schreiben, um Legenden zu stylisieren
+# Benutzerdefinierte Klassen schreiben, um Legenden zu stylisieren
 
 In diesem Schritt werden wir benutzereigene Klassen schreiben, um Legenden zu stylisieren.
+
+Für jede Linie liest `HandlerDashedLines` Farbe, Strichmuster und Linienbreite aus. Fehlt der Eintrag am Index `i`, verwendet der jeweilige `except IndexError`-Block den ersten Wert der entsprechenden Liste.
 
 ```python
 # Define data for the chart

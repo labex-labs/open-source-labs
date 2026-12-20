@@ -2,6 +2,8 @@
 
 在这一步中，我们将创建一个转换器类——`FooConverter`。这个类将定义三个静态方法——`axisinfo`、`convert` 和 `default_units`。
 
+在 `unit == 1.0 or unit == 2.0` 中，`or` 连接两个完整的比较表达式。只要其中一个成立，`axisinfo` 就会返回一个 `AxisInfo` 对象。
+
 ```python
 class FooConverter(units.ConversionInterface):
     @staticmethod

@@ -1,6 +1,6 @@
 # Errorbars Plot
 
-The errorbars plot is a plot that shows error bars for each data point. If a data point has a negative value, it will be clipped to 0.1.
+Each point has horizontal and vertical error bars. On the logarithmic y-axis, `ax4.set_ylim(bottom=0.1)` sets the lower edge of the visible range. An error bar can extend below it without changing the data.
 
 ```python
 import matplotlib.pyplot as plt

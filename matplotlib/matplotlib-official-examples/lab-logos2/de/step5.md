@@ -2,6 +2,8 @@
 
 In diesem Schritt erstellen wir die vollständige Figur mit dem Matplotlib-Logo.
 
+Mit `with_text=True` ist die Abbildung fünfmal so breit wie hoch. Ohne Schriftzug wählt `figsize` eine quadratische Fläche.
+
 ```python
 def make_logo(height_px, lw_bars, lw_grid, lw_border, rgrid, with_text=False):
     """

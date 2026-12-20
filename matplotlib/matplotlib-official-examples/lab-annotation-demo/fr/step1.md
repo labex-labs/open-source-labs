@@ -2,15 +2,15 @@
 
 Vous devez spécifier un point d'annotation `xy=(x, y)` pour annoter ce point. De plus, vous pouvez spécifier un point de texte `xytext=(x, y)` pour la position du texte de cette annotation. Facultativement, vous pouvez spécifier le système de coordonnées de `xy` et `xytext` avec l'une des chaînes suivantes pour `xycoords` et `textcoords` (valeur par défaut : 'data') :
 
-- 'points de figure' : points à partir du coin inférieur gauche de la figure
-- 'pixels de figure' : pixels à partir du coin inférieur gauche de la figure
-- 'fraction de figure' : (0, 0) est le coin inférieur gauche de la figure et (1, 1) est le coin supérieur droit
-- 'points d'axes' : points à partir du coin inférieur gauche des axes
-- 'pixels d'axes' : pixels à partir du coin inférieur gauche des axes
-- 'fraction d'axes' : (0, 0) est le coin inférieur gauche des axes et (1, 1) est le coin supérieur droit
-- 'points d'offset' : Spécifiez un décalage (en points) à partir de la valeur xy
-- 'pixels d'offset' : Spécifiez un décalage (en pixels) à partir de la valeur xy
-- 'data' : utiliser le système de coordonnées de données des axes
+- `figure points` : points à partir du coin inférieur gauche de la figure
+- `figure pixels` : pixels à partir du coin inférieur gauche de la figure
+- `figure fraction` : (0, 0) est le coin inférieur gauche de la figure et (1, 1) est le coin supérieur droit
+- `axes points` : points à partir du coin inférieur gauche des axes
+- `axes pixels` : pixels à partir du coin inférieur gauche des axes
+- `axes fraction` : (0, 0) est le coin inférieur gauche des axes et (1, 1) est le coin supérieur droit
+- `offset points` : Spécifiez un décalage (en points) à partir de la valeur xy
+- `offset pixels` : Spécifiez un décalage (en pixels) à partir de la valeur xy
+- `data` : utiliser le système de coordonnées de données des axes
 
 Remarque : pour les systèmes de coordonnées physiques (points ou pixels), l'origine est le (bas, gauche) de la figure ou des axes.
 
@@ -20,7 +20,7 @@ Facultativement, vous pouvez spécifier les propriétés de la flèche qui trace
 - `frac` : la fraction de la longueur de la flèche occupée par la tête
 - `headwidth` : la largeur de la base de la tête de flèche en points
 - `shrink` : déplacer l'extrémité et la base d'un certain pourcentage loin du point annoté et du texte
-- `n'importe quelle clé pour matplotlib.patches.polygon` (par exemple, facecolor)
+- les propriétés de `matplotlib.patches.Polygon`, par exemple `facecolor`
 
 ```python
 import matplotlib.pyplot as plt

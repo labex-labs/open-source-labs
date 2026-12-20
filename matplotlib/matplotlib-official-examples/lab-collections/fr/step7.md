@@ -1,4 +1,6 @@
-# Créez des décalages de données successifs
+# Créer des décalages de données successifs
+
+Dans `LineCollection`, le décalage `offs = (0.1, 0.0)` sépare les profils successifs. Le facteur `0.02` règle l’amplitude du bruit aléatoire ajouté aux données.
 
 ```python
 # Simulate a series of ocean current profiles, successively

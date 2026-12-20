@@ -8,6 +8,8 @@ Wir werden eine Funktion definieren, um ein Histogramm als gestuftes Patch zu ze
 - `bottoms`: Ein Float oder Array, optional, ein Array der Länge n mit der unteren Grenze der Balken. Wenn None, wird Null verwendet.
 - `orientation`: Ein String, optional, die Ausrichtung des Histogramms. 'v' (Standard) hat die Balken in die positive y-Richtung zunehmend.
 
+Bei `bottoms=None` setzt `filled_hist` die Unterkante auf null. Der Test `bottoms is None` funktioniert auch dann eindeutig, wenn du stattdessen ein NumPy-Array übergibst.
+
 ```python
 def filled_hist(ax, edges, values, bottoms=None, orientation='v', **kwargs):
     """

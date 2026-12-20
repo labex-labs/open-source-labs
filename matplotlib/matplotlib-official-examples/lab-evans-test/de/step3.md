@@ -1,6 +1,8 @@
-# Erstellen einer Konverterklasse
+# Erstellen Sie eine Konverterklasse
 
 In diesem Schritt werden wir eine Konverterklasse - `FooConverter` - erstellen. Diese Klasse wird drei statische Methoden definieren - `axisinfo`, `convert` und `default_units`.
+
+Die Bedingung `unit == 1.0 or unit == 2.0` prüft die beiden Einheiten einzeln. Trifft einer der Vergleiche zu, gibt `axisinfo` ein `AxisInfo`-Objekt zurück.
 
 ```python
 class FooConverter(units.ConversionInterface):

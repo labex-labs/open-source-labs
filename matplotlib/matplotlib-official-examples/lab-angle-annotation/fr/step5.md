@@ -1,4 +1,6 @@
-# Montrez différentes positions de texte et unités de taille
+# Présenter différentes positions de texte et unités de taille
+
+Sur le premier graphique, comparez les valeurs de `textposition`. La valeur `"inside"` place le texte à l’intérieur de l’arc, `"outside"` à l’extérieur et `"edge"` sur l’arc. Le second graphique illustre les unités de taille.
 
 ```python
 fig, (ax1, ax2) = plt.subplots(nrows=2, sharex=True)

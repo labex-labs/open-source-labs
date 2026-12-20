@@ -2,6 +2,8 @@
 
 Dans cette étape, nous allons créer une classe de convertisseur - `FooConverter`. Cette classe définira trois méthodes statiques - `axisinfo`, `convert` et `default_units`.
 
+L’expression `unit == 1.0 or unit == 2.0` compare `unit` à chacune des deux valeurs. Si l’une des comparaisons est vraie, `axisinfo` renvoie un objet `AxisInfo`.
+
 ```python
 class FooConverter(units.ConversionInterface):
     @staticmethod

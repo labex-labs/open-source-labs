@@ -2,6 +2,8 @@
 
 Dans cette étape, nous allons créer la figure complète avec le logo de Matplotlib.
 
+Avec `with_text=True`, la figure est cinq fois plus large que haute. Sans texte, `figsize` définit une figure carrée.
+
 ```python
 def make_logo(height_px, lw_bars, lw_grid, lw_border, rgrid, with_text=False):
     """
