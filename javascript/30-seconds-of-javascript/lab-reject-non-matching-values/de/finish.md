@@ -1,3 +1,3 @@
 # Zusammenfassung
 
-Herzlichen Glückwunsch! Sie haben das Lab "Abweisen von nicht übereinstimmenden Werten" abgeschlossen. Sie können in LabEx weitere Labs absolvieren, um Ihre Fähigkeiten zu verbessern.
+Mit `filter()` und einem negierten Prädikat haben Sie passende Elemente ausgeschlossen, ohne das ursprüngliche Array zu verändern.

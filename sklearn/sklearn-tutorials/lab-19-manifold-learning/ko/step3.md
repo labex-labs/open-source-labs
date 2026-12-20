@@ -1,4 +1,4 @@
-# t-distributed Stochastic Neighbor Embedding (t-SNE)
+# t-SNE를 이용한 차원 축소
 
 t-SNE 는 데이터 포인트의 친화도를 확률로 변환하는 인기 있는 다양체 학습 방법입니다. 특히 고차원 데이터를 시각화하는 데 효과적입니다.
 

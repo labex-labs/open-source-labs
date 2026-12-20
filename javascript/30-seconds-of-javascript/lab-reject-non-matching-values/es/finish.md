@@ -1,3 +1,3 @@
 # Resumen
 
-¡Felicitaciones! Has completado el laboratorio de Rechazar valores que no coinciden. Puedes practicar más laboratorios en LabEx para mejorar tus habilidades.
+Has usado `filter()` con un predicado negado para excluir los elementos que cumplen la condición sin modificar el array original.

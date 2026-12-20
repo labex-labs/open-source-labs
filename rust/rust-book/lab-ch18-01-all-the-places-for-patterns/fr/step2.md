@@ -1,4 +1,4 @@
-# match Arms
+# Branches d’une expression match
 
 Comme discuté au chapitre 6, nous utilisons des motifs dans les bras des expressions `match`. Formellement, les expressions `match` sont définies par le mot-clé `match`, une valeur à comparer, et un ou plusieurs bras de correspondance qui consistent en un motif et une expression à exécuter si la valeur correspond au motif de ce bras, comme ceci :
 

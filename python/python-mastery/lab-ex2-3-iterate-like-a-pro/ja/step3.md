@@ -88,6 +88,11 @@ for n in squares(nums):
 
 では、大規模なデータセットを扱う際に、ジェネレータ式がどのようにメモリを節約できるかを見てみましょう。非常に大きい CTA バスデータファイルを使用します。
 
+```bash
+cd /home/labex/project
+unzip ctabus.csv.zip && rm ctabus.csv.zip
+```
+
 まず、メモリを大量に消費するアプローチを試してみましょう。
 
 ```python

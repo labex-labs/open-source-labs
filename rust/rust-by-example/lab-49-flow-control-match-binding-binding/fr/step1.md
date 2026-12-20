@@ -1,4 +1,4 @@
-# Binding
+# Liaison de valeurs
 
 Accéder indirectement à une variable rend impossible de créer des branches et d'utiliser cette variable sans la relier. `match` fournit le sigle `@` pour lier des valeurs à des noms :
 

@@ -1,4 +1,4 @@
-# Javascript-Funktion zum Ent-Kapitalisieren eines Strings
+# Den ersten Buchstaben einer Zeichenkette kleinschreiben
 
 Um den ersten Buchstaben eines Strings in Kleinbuchstaben zu verwandeln, verwenden Sie die folgende JavaScript-Funktion:
 

@@ -1,4 +1,4 @@
-# JavaScript-Funktion, um die Anzahl der vergangenen Tage zu berechnen
+# Datum vor n Tagen berechnen
 
 Hier ist eine JavaScript-Funktion, die das Datum von `n` Tagen zurück von heute berechnet und es als Zeichenfolge im Format `yyyy-mm-dd` zurückgibt:
 

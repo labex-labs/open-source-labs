@@ -1,4 +1,4 @@
-# Slicing Strings
+# Découpage de chaînes de caractères
 
 Indexer une chaîne de caractères est souvent une mauvaise idée car il n'est pas clair quel devrait être le type de retour de l'opération d'indexation de chaîne : une valeur d'octet, un caractère, une grappe de caractères ou une tranche de chaîne. Si vous avez vraiment besoin d'utiliser des indices pour créer des tranches de chaîne, donc, Rust vous demande d'être plus précis.
 

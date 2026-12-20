@@ -1,4 +1,4 @@
-# PLSCanonical
+# PLSCanonical을 이용한 정준 분석
 
 #### PLSCanonical 모델 적합
 

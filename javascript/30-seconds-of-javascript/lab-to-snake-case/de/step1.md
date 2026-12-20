@@ -1,4 +1,4 @@
-# Funktion zum Konvertieren eines Strings in snake case
+# Zeichenketten in snake_case umwandeln
 
 Um einen String in snake case umzuwandeln, verwenden Sie die folgende Funktion:
 

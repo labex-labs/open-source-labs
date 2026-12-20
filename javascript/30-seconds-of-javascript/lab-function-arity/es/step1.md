@@ -1,4 +1,4 @@
-# Cómo crear una función con un número específico de argumentos
+# Limitar el número de argumentos de una función
 
 Para crear una función que acepte un número específico de argumentos y ignore cualquier argumento adicional, siga estos pasos:
 

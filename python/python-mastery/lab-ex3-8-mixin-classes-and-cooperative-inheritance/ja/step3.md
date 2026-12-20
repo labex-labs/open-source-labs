@@ -1,4 +1,4 @@
-# Mixin のためのユーザーフレンドリーな API の作成 (Creating a User-Friendly API for Mixins)
+# ミックスイン用の使いやすい API の作成
 
 Mixin は強力ですが、多重継承 (multiple inheritance) を直接使用すると複雑に感じられることがあります。このステップでは、この複雑さを隠し、ユーザーにとってより簡単な API を提供するために、`create_formatter()` 関数を改善します。
 

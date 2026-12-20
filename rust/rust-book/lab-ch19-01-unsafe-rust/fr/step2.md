@@ -1,4 +1,4 @@
-# Unsafe Superpowers
+# Opérations permises par unsafe
 
 Pour passer au Rust non sécurisé, utilisez le mot clé `unsafe` puis commencez un nouveau bloc qui contient le code non sécurisé. Vous pouvez effectuer cinq actions en Rust non sécurisé que vous ne pouvez pas en Rust sécurisé, que nous appelons _super-pouvoirs non sécurisés_. Ces super-pouvoirs incluent la capacité de :
 

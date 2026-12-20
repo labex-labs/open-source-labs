@@ -1,4 +1,4 @@
-# Processing a Guess
+# Traitement d’une tentative
 
 La première partie du programme du jeu de devinette demandera l'entrée de l'utilisateur, traitera cette entrée et vérifiera que l'entrée est dans la forme attendue. Pour commencer, nous allons permettre au joueur d'entrer une proposition. Entrez le code de la Liste 2-1 dans `src/main.rs`.
 

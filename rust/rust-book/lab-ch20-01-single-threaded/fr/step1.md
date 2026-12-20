@@ -1,4 +1,4 @@
-# Building a Single-Threaded Web Server
+# Création d'un serveur web mono-fil
 
 Nous allons commencer par faire fonctionner un serveur web mono-fil. Avant de commencer, jetons un coup d'œil rapide sur les protocoles impliqués dans la construction de serveurs web. Les détails de ces protocoles sont en dehors du champ d'étude de ce livre, mais une vue d'ensemble rapide vous donnera les informations dont vous avez besoin.
 

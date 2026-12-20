@@ -1,4 +1,4 @@
-# Locally Linear Embedding (LLE)
+# 국소 선형 임베딩(LLE)
 
 Locally Linear Embedding (LLE) 는 또 다른 다양체 학습 알고리즘입니다. 데이터의 국소 이웃 내 거리를 보존하는 저차원 투영을 찾습니다.
 

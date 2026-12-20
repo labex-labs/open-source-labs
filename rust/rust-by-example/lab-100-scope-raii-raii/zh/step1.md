@@ -7,42 +7,42 @@ Rust 中的变量不仅仅是在栈中保存数据：它们还“拥有”资源
 ```rust
 // raii.rs
 fn create_box() {
-    // 在堆上分配一个整数
+    // Allocate an integer on the heap
     let _box1 = Box::new(3i32);
 
-    // `_box1` 在此处被销毁，内存被释放
+    // `_box1` is destroyed here, and memory gets freed
 }
 
 fn main() {
-    // 在堆上分配一个整数
+    // Allocate an integer on the heap
     let _box2 = Box::new(5i32);
 
-    // 一个嵌套作用域：
+    // A nested scope:
     {
-        // 在堆上分配一个整数
+        // Allocate an integer on the heap
         let _box3 = Box::new(4i32);
 
-        // `_box3` 在此处被销毁，内存被释放
+        // `_box3` is destroyed here, and memory gets freed
     }
 
-    // 只是为了好玩创建很多盒子
-    // 无需手动释放内存！
+    // Creating lots of boxes just for fun
+    // There's no need to manually free memory!
     for _ in 0u32..1_000 {
         create_box();
     }
 
-    // `_box2` 在此处被销毁，内存被释放
+    // `_box2` is destroyed here, and memory gets freed
 }
 ```
 
 当然，我们可以使用 `valgrind` 来再次检查内存错误：
 
 ```shell
-$ rustc raii.rs && valgrind./raii
+$ rustc raii.rs && valgrind ./raii
 ==26873== Memcheck, a memory error detector
 ==26873== Copyright (C) 2002-2013, and GNU GPL'd, by Julian Seward et al.
 ==26873== Using Valgrind-3.9.0 and LibVEX; rerun with -h for copyright info
-==26873== Command:./raii
+==26873== Command: ./raii
 ==26873==
 ==26873==
 ==26873== HEAP SUMMARY:
@@ -68,12 +68,12 @@ struct ToDrop;
 
 impl Drop for ToDrop {
     fn drop(&mut self) {
-        println!("ToDrop 正在被销毁");
+        println!("ToDrop is being dropped");
     }
 }
 
 fn main() {
     let x = ToDrop;
-    println!("创建了一个 ToDrop！");
+    println!("Made a ToDrop!");
 }
 ```

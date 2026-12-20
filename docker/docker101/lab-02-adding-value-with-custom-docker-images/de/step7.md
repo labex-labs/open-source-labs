@@ -1,32 +1,26 @@
-# Clean up
+# Schritt 7: Bereinigen
 
-Das Abschluss dieses Labs führt zu einer Reihe von laufenden Containern auf Ihrem Host. Lassen Sie uns diese aufräumen.
-
-Führen Sie `docker container stop [container id]` für jeden laufenden Container aus
-
-Zunächst erhalten Sie eine Liste der laufenden Container mit `docker container ls`.
+Listen Sie die laufenden Container auf und ermitteln Sie die in dieser Übung gestarteten Container.
 
 ```bash
 $ docker container ls
 ```
 
-Führen Sie dann den Befehl für jeden Container in der Liste aus.
+Ersetzen Sie `<container_id>` jeweils durch die ID eines Übungscontainers, um ihn zu stoppen.
 
 ```bash
 $ docker container stop <container_id>
 ```
 
-Entfernen Sie die gestoppten Container
-
-`docker system prune` ist ein wirklich praktischer Befehl, um Ihr System aufzuräumen. Er wird alle gestoppten Container, nicht genutzte Volumes und Netze sowie hängende Bilder entfernen.
+Lesen Sie vor dem Bestätigen die Warnung. Standardmäßig entfernt `docker system prune` auf dem gesamten Host gestoppte Container, ungenutzte Netzwerke, verwaiste Images und ungenutzten Build-Cache. Volumes bleiben erhalten. Bestätigen Sie nur in der temporären Übungsumgebung.
 
 ```bash
 $ docker system prune
 WARNING! This will remove:
 - all stopped containers
-- all volumes not used by at least one container
 - all networks not used by at least one container
 - all dangling images
+- all build cache
 Are you sure you want to continue? [y/N] y
 Deleted Containers:
 0b2ba61df37fb4038d9ae5d145740c63c2c211ae2729fc27dc01b82b5aaafa26

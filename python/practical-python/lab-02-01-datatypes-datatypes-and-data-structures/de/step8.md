@@ -1,4 +1,4 @@
-# Dictionaries
+# Wörterbücher
 
 Ein Dictionary ist eine Zuordnung von Schlüsseln zu Werten. Manchmal wird es auch als Hashtabelle oder assoziatives Array bezeichnet. Die Schlüssel dienen als Indizes zum Zugriff auf die Werte.
 

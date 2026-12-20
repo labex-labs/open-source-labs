@@ -1,18 +1,14 @@
-# How to Start Practicing Coding in Terminal/SSH
+# Split Into Lines
 
-To start practicing coding in Terminal/SSH, simply type `node`.
+Open Terminal/SSH and enter `node`. Use `String.prototype.split()` to turn a multiline string into an array of lines.
 
-# Splitting a Multiline String into an Array of Lines
-
-To split a multiline string into an array of lines:
-
-- Use `String.prototype.split()` and a regular expression to match line breaks and create an array.
-- The regular expression `/\r?\n/` matches both `\r` and `\n` line breaks.
-- This will return an array of lines.
+The expression `/\r?\n/` matches LF or CRLF, but not a lone CR.
 
 ```js
 const splitLines = (str) => str.split(/\r?\n/);
 ```
+
+A final line break leaves an empty string at the end of the array.
 
 ```js
 splitLines("This\nis a\nmultiline\nstring.\n");

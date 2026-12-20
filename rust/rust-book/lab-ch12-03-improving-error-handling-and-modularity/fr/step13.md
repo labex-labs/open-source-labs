@@ -1,4 +1,4 @@
-# Splitting Code into a Library Crate
+# Séparer le code dans un crate de bibliothèque
 
 Notre projet `minigrep` va bien pour l'instant! Maintenant, nous allons diviser le fichier `src/main.rs` et déplacer du code dans le fichier `src/lib.rs`. Ainsi, nous pourrons tester le code et avoir un fichier `src/main.rs` avec moins de responsabilités.
 

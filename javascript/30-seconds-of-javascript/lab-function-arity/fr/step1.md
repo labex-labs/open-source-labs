@@ -1,4 +1,4 @@
-# Comment créer une fonction avec un nombre spécifique d'arguments
+# Limiter le nombre d’arguments d’une fonction
 
 Pour créer une fonction qui accepte un nombre spécifique d'arguments et ignore tout argument supplémentaire, suivez ces étapes :
 

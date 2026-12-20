@@ -1,3 +1,3 @@
 # Summary
 
-Congratulations! You have completed the Reject Non-Matching Values lab. You can practice more labs in LabEx to improve your skills.
+You used `filter()` with a negated predicate to exclude matching elements without changing the original array.

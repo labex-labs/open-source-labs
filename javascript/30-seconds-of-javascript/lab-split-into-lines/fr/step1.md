@@ -1,18 +1,14 @@
-# Comment commencer à pratiquer la programmation dans le Terminal/SSH
+# Diviser en lignes
 
-Pour commencer à pratiquer la programmation dans le Terminal/SSH, il suffit de taper `node`.
+Ouvrez le terminal ou une session SSH et saisissez `node`. Utilisez `String.prototype.split()` pour découper une chaîne multiligne en un tableau de lignes.
 
-# Diviser une chaîne de caractères multiligne en un tableau de lignes
-
-Pour diviser une chaîne de caractères multiligne en un tableau de lignes :
-
-- Utilisez `String.prototype.split()` et une expression régulière pour correspondre aux sauts de ligne et créer un tableau.
-- L'expression régulière `/\r?\n/` correspond à tous les sauts de ligne `\r` et `\n`.
-- Cela renverra un tableau de lignes.
+L’expression `/\r?\n/` reconnaît LF ou CRLF, mais pas un CR isolé.
 
 ```js
 const splitLines = (str) => str.split(/\r?\n/);
 ```
+
+Un saut de ligne final laisse une chaîne vide à la fin du tableau.
 
 ```js
 splitLines("This\nis a\nmultiline\nstring.\n");

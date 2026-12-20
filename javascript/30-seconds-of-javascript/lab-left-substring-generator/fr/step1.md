@@ -1,4 +1,4 @@
-# Code Practice: Left Substring Generator
+# Générer les préfixes d’une chaîne
 
 Pour générer toutes les sous-chaînes gauches d'une chaîne de caractères donnée, utilisez la fonction `leftSubstrGenerator` fournie ci-dessous.
 

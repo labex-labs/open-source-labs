@@ -1,4 +1,4 @@
-# Email Link
+# Enlace de correo electrónico
 
 > `index.html` y `script.js` ya se han proporcionado en la máquina virtual (VM). En general, solo necesitas agregar código a `script.js` y `style.css`.
 

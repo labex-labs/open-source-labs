@@ -1,4 +1,4 @@
-# Wie man im JavaScript das Datum des Jahres mithilfe des Date-Objekts erhält
+# Tag des Jahres ermitteln
 
 Um das Datum des Jahres (Zahl zwischen 1 und 366) aus einem `Date`-Objekt im JavaScript zu erhalten, folgen Sie diesen Schritten:
 

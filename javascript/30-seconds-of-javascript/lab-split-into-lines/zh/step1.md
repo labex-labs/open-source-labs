@@ -1,18 +1,14 @@
-# 如何在终端/SSH 中开始练习编码
+# 拆分为行
 
-要在终端/SSH 中开始练习编码，只需输入 `node`。
+打开终端或 SSH，输入 `node`。使用 `String.prototype.split()` 将多行字符串拆分为按行排列的数组。
 
-# 将多行字符串拆分为行数组
-
-要将多行字符串拆分为行数组：
-
-- 使用 `String.prototype.split()` 和正则表达式来匹配换行符并创建一个数组。
-- 正则表达式 `/\r?\n/` 匹配 `\r` 和 `\n` 两种换行符。
-- 这将返回一个行数组。
+正则表达式 `/\r?\n/` 匹配 LF 或 CRLF，不匹配单独的 CR。
 
 ```js
 const splitLines = (str) => str.split(/\r?\n/);
 ```
+
+如果字符串以换行符结尾，数组的最后一个元素就是空字符串。
 
 ```js
 splitLines("This\nis a\nmultiline\nstring.\n");

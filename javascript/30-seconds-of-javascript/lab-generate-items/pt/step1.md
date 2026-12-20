@@ -1,4 +1,4 @@
-# Prática de Código
+# Gerar Itens
 
 Para começar a praticar a codificação, abra o Terminal/SSH e digite `node`. Em seguida, você pode usar a função `generateItems` para gerar um array com um número específico de itens.
 

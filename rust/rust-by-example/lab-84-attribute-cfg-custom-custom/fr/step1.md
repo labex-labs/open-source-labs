@@ -1,4 +1,4 @@
-# Custom
+# Condition personnalisée
 
 Certaines conditions telles que `target_os` sont implicitement fournies par `rustc`, mais les conditions personnalisées doivent être passées à `rustc` à l'aide du drapeau `--cfg`.
 

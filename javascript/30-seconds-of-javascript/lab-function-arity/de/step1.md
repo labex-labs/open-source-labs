@@ -1,4 +1,4 @@
-# Wie man eine Funktion mit einer bestimmten Anzahl von Argumenten erstellt
+# Anzahl der übergebenen Argumente begrenzen
 
 Um eine Funktion zu erstellen, die eine bestimmte Anzahl von Argumenten akzeptiert und alle weiteren Argumente ignoriert, folgen Sie diesen Schritten:
 

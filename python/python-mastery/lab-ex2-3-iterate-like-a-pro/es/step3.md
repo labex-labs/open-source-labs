@@ -88,6 +88,11 @@ Cuando se ejecuta este código, se verá la siguiente salida:
 
 Ahora, veamos cómo las expresiones generadoras pueden ahorrar memoria cuando se trabaja con grandes conjuntos de datos. Utilizaremos el archivo de datos de autobuses CTA, que es bastante grande.
 
+```bash
+cd /home/labex/project
+unzip ctabus.csv.zip && rm ctabus.csv.zip
+```
+
 Primero, probemos un enfoque que consume mucha memoria:
 
 ```python

@@ -88,6 +88,11 @@ for n in squares(nums):
 
 现在，让我们看看在处理大型数据集时，生成器表达式如何节省内存。我们将使用 CTA 公交数据文件，它相当大。
 
+```bash
+cd /home/labex/project
+unzip ctabus.csv.zip && rm ctabus.csv.zip
+```
+
 首先，让我们尝试一种内存密集型的方法：
 
 ```python

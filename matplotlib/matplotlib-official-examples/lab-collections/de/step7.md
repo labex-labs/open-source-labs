@@ -1,20 +1,20 @@
-# Erstellen aufeinanderfolgender Datenverschiebungen
+# Folgeweise Datumsoffsets erstellen
 
 ```python
-# Simulieren einer Reihe von Ozeanstromprofilen, die sukzessive
-# um 0,1 m/s versetzt werden, sodass sie das bilden, was man manchmal
-# als "Wasserfall"-Diagramm oder "Stagger"-Diagramm bezeichnet.
+# Simulate a series of ocean current profiles, successively
+# offset by 0.1 m/s so that they form what is sometimes called
+# a "waterfall" plot or a "stagger" plot.
 
 nverts = 60
 ncurves = 20
-offs = (0,1, 0,0)
+offs = (0.1, 0.0)
 
 yy = np.linspace(0, 2*np.pi, nverts)
 ym = np.max(yy)
-xx = (0,2 + (ym - yy) / ym) ** 2 * np.cos(yy - 0,4) * 0,5
+xx = (0.2 + (ym - yy) / ym) ** 2 * np.cos(yy - 0.4) * 0.5
 segs = []
 for i in range(ncurves):
-    xxx = xx + 0,02*rs.randn(nverts)
+    xxx = xx + 0.02*rs.randn(nverts)
     curve = np.column_stack([xxx, yy * 100])
     segs.append(curve)
 

@@ -1,4 +1,4 @@
-# Thinking in Terms of Lifetimes
+# Denken in Lebenszeiten
 
 Die Art, in der Sie Lebenszeitparameter angeben müssen, hängt davon ab, was Ihre Funktion macht. Beispielsweise würden wir keine Lebenszeit für den Parameter `y` angeben müssen, wenn wir die Implementierung der `longest`-Funktion ändern würden, um immer den ersten Parameter statt den längsten String-Slice zurückzugeben. Der folgende Code wird kompilieren:
 

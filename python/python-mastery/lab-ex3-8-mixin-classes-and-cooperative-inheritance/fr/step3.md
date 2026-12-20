@@ -167,6 +167,12 @@ print_table(portfolio, ['name', 'shares', 'price'], formatter)
 print("------------------------------------------------------------------")
 ```
 
+Exécutez le script :
+
+```bash
+python3 step3_test3.py
+```
+
 Cela devrait afficher un tableau avec à la fois des colonnes formatées et des en-têtes en majuscules :
 
 ```

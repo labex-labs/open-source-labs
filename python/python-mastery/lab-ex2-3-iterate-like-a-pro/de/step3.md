@@ -88,6 +88,11 @@ Wenn Sie diesen Code ausführen, sehen Sie die folgende Ausgabe:
 
 Jetzt schauen wir uns an, wie Generatorausdrücke den Speicherverbrauch sparen können, wenn Sie mit großen Datensätzen arbeiten. Wir verwenden die CTA-Busdatendatei, die recht groß ist.
 
+```bash
+cd /home/labex/project
+unzip ctabus.csv.zip && rm ctabus.csv.zip
+```
+
 Zunächst versuchen wir einen speicherintensiven Ansatz:
 
 ```python

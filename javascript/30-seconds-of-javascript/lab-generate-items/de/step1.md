@@ -1,4 +1,4 @@
-# Code Übung
+# Elemente generieren
 
 Um zu beginnen, mit der Programmierung zu üben, öffnen Sie das Terminal/SSH und geben Sie `node` ein. Anschließend können Sie die Funktion `generateItems` verwenden, um ein Array mit einer bestimmten Anzahl von Elementen zu generieren.
 

@@ -1,4 +1,4 @@
-# Digitize Number
+# Convertir un nombre en liste de chiffres
 
 Écrivez une fonction `digitize(n)` qui prend un entier non négatif `n` en entrée et renvoie une liste de ses chiffres. La fonction devrait accomplir cela en effectuant les étapes suivantes :
 

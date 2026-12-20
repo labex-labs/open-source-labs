@@ -1,4 +1,4 @@
-# Custom Norm
+# Normalização personalizada
 
 Criaremos um exemplo com uma normalização personalizada. Este exemplo usa o exemplo anterior e normaliza os dados negativos de forma diferente dos dados positivos.
 

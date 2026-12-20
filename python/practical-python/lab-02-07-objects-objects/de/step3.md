@@ -1,6 +1,6 @@
-# Wertumsetzung
+# Werte neu zuweisen
 
-Das Umsetzen eines Werts **überschreibt niemals** den von dem vorherigen Wert verwendeten Arbeitsspeicher.
+Die erneute Zuweisung eines Werts **überschreibt niemals** den von dem vorherigen Wert verwendeten Arbeitsspeicher.
 
 ```python
 a = [1,2,3]

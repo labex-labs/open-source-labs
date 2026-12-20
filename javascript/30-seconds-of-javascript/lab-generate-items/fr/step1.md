@@ -1,4 +1,4 @@
-# Code Practice
+# Générer des éléments
 
 Pour commencer à pratiquer la programmation, ouvrez le Terminal/SSH et tapez `node`. Ensuite, vous pouvez utiliser la fonction `generateItems` pour générer un tableau avec un nombre spécifique d'éléments.
 

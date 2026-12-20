@@ -1,4 +1,4 @@
-# Longest Item
+# Élément le plus long
 
 Écrivez une fonction `longest_item(*args)` qui prend un nombre quelconque d'objets itérables ou d'objets possédant une propriété `length` et renvoie le plus long d'entre eux. La fonction doit :
 

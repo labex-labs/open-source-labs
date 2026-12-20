@@ -1,27 +1,17 @@
-# Instrucciones para calcular el punto medio entre dos pares de puntos (x,y):
+# Punto Medio
 
-Para calcular el punto medio entre dos pares de puntos (x,y), siga estos pasos:
+Abre la terminal o SSH y escribe `node` para probar los ejemplos.
 
-1. Desestructura el array para obtener `x1`, `y1`, `x2` e `y2`.
-2. Calcula el punto medio para cada dimensión dividiendo la suma de los dos extremos por `2`.
-
-A continuación, se muestra un fragmento de código de ejemplo que implementa la función de cálculo del punto medio:
+Desestructura los dos pares de coordenadas en `x1`, `y1`, `x2` e `y2`. Para hallar el punto medio, calcula por separado la media de las dos coordenadas x y la de las dos coordenadas y.
 
 ```js
 const midpoint = ([x1, y1], [x2, y2]) => [(x1 + x2) / 2, (y1 + y2) / 2];
 ```
 
-Puedes llamar a la función `midpoint` con los siguientes parámetros para obtener las coordenadas del punto medio:
+Pasa cada punto como un array. Cada llamada devuelve un nuevo par de coordenadas con el punto medio.
 
 ```js
 midpoint([2, 2], [4, 4]); // [3, 3]
 midpoint([4, 4], [6, 6]); // [5, 5]
 midpoint([1, 3], [2, 4]); // [1.5, 3.5]
 ```
-
-# Primeros pasos en la codificación:
-
-Para comenzar a practicar la codificación, siga estos pasos:
-
-1. Abre la Terminal/SSH.
-2. Escribe `node` para iniciar el entorno de Node.js.

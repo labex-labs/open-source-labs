@@ -1,4 +1,4 @@
-# `dead_code`
+# O atributo dead_code
 
 O compilador fornece um _aviso_ `dead_code` que emitirá um alerta sobre funções não utilizadas. Um _atributo_ pode ser usado para desabilitar esse aviso.
 

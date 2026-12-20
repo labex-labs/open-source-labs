@@ -1,4 +1,4 @@
-# String-Immutabilität
+# Unveränderlichkeit von Zeichenketten
 
 Strings sind "immutable" oder schreibgeschützt. Einmal erstellt, kann der Wert nicht geändert werden.
 

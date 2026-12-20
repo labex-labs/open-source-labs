@@ -1,4 +1,4 @@
-# Display
+# Ausgabe mit Display
 
 `fmt::Debug` sieht kaum kompakt und sauber aus, daher ist es oft vorteilhaft, das Ausgabeverhalten anzupassen. Dies wird durch die manuelle Implementierung von `fmt::Display` erreicht, das das `{}`-Ausgabemarkierungszeichen verwendet. Die Implementierung sieht so aus:
 

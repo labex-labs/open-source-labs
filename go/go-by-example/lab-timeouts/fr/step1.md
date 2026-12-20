@@ -1,4 +1,4 @@
-# Timeouts
+# Délais d'attente
 
 Lorsque les programmes se connectent à des ressources externes ou ont besoin de limiter le temps d'exécution, les délais d'attente sont importants. Dans ce laboratoire, nous allons implémenter des délais d'attente en Go à l'aide de canaux et de `select`.
 

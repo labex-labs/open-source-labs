@@ -9,19 +9,19 @@ Une expression génératrice est similaire à une compréhension de liste, mais 
 Regardons un exemple simple pour voir comment cela fonctionne :
 
 ```python
-# Démarrez une nouvelle session Python si nécessaire
+# Start a new Python session if needed
 # python3
 
-# Compréhension de liste (crée une liste en mémoire)
+# List comprehension (creates a list in memory)
 nums = [1, 2, 3, 4, 5]
 squares_list = [x*x for x in nums]
 print(squares_list)
 
-# Expression génératrice (crée un objet générateur)
+# Generator expression (creates a generator object)
 squares_gen = (x*x for x in nums)
-print(squares_gen)  # Cela n'affiche pas les valeurs, seulement l'objet générateur
+print(squares_gen)  # This doesn't print the values, just the generator object
 
-# Itérez à travers le générateur pour obtenir les valeurs
+# Iterate through the generator to get values
 for n in squares_gen:
     print(n)
 ```
@@ -41,18 +41,18 @@ Lorsque vous exécutez ce code, vous verrez la sortie suivante :
 Une chose importante à noter sur les générateurs est qu'ils ne peuvent être itérés qu'une seule fois. Une fois que vous avez parcouru toutes les valeurs d'un générateur, il est épuisé et vous ne pouvez plus obtenir les valeurs.
 
 ```python
-# Essayez d'itérer à nouveau sur le même générateur
+# Try to iterate again over the same generator
 for n in squares_gen:
-    print(n)  # Rien ne sera affiché, car le générateur est déjà épuisé
+    print(n)  # Nothing will be printed, as the generator is already exhausted
 ```
 
 Vous pouvez également obtenir manuellement les valeurs d'un générateur une par une en utilisant la fonction `next()`.
 
 ```python
-# Créez un nouveau générateur
+# Create a fresh generator
 squares_gen = (x*x for x in nums)
 
-# Obtenez les valeurs une par une
+# Get values one by one
 print(next(squares_gen))  # 1
 print(next(squares_gen))  # 4
 print(next(squares_gen))  # 9
@@ -69,7 +69,7 @@ def squares(nums):
     for x in nums:
         yield x*x
 
-# Utilisez la fonction génératrice
+# Use the generator function
 for n in squares(nums):
     print(n)
 ```
@@ -88,6 +88,11 @@ Lorsque vous exécutez ce code, vous verrez la sortie suivante :
 
 Maintenant, voyons comment les expressions génératrices peuvent économiser de la mémoire lorsqu'elles sont utilisées avec de grands ensembles de données. Nous allons utiliser le fichier de données des bus CTA, qui est assez volumineux.
 
+```bash
+cd /home/labex/project
+unzip ctabus.csv.zip && rm ctabus.csv.zip
+```
+
 Tout d'abord, essayons une approche gourmande en mémoire :
 
 ```python
@@ -100,10 +105,10 @@ rt22 = [row for row in rows if row['route'] == '22']
 max_row = max(rt22, key=lambda row: int(row['rides']))
 print(max_row)
 
-# Vérifiez l'utilisation de mémoire
+# Check memory usage
 current, peak = tracemalloc.get_traced_memory()
-print(f"Utilisation mémoire actuelle : {current / 1024 / 1024:.2f} MB")
-print(f"Utilisation mémoire maximale : {peak / 1024 / 1024:.2f} MB")
+print(f"Current memory usage: {current / 1024 / 1024:.2f} MB")
+print(f"Peak memory usage: {peak / 1024 / 1024:.2f} MB")
 ```
 
 Maintenant, quittez Python et redémarrez - le pour comparer avec une approche basée sur les générateurs :
@@ -121,16 +126,16 @@ f = open('ctabus.csv')
 f_csv = csv.reader(f)
 headers = next(f_csv)
 
-# Utilisez des expressions génératrices pour toutes les opérations
+# Use generator expressions for all operations
 rows = (dict(zip(headers, row)) for row in f_csv)
 rt22 = (row for row in rows if row['route'] == '22')
 max_row = max(rt22, key=lambda row: int(row['rides']))
 print(max_row)
 
-# Vérifiez l'utilisation de mémoire
+# Check memory usage
 current, peak = tracemalloc.get_traced_memory()
-print(f"Utilisation mémoire actuelle : {current / 1024 / 1024:.2f} MB")
-print(f"Utilisation mémoire maximale : {peak / 1024 / 1024:.2f} MB")
+print(f"Current memory usage: {current / 1024 / 1024:.2f} MB")
+print(f"Peak memory usage: {peak / 1024 / 1024:.2f} MB")
 ```
 
 Vous devriez remarquer une différence significative dans l'utilisation de mémoire entre ces deux approches. L'approche basée sur les générateurs traite les données de manière incrémentielle sans charger tout en mémoire d'un coup, ce qui est beaucoup plus efficace en termes de mémoire.
@@ -145,35 +150,35 @@ Regardons quelques exemples :
 from readport import read_portfolio
 portfolio = read_portfolio('portfolio.csv')
 
-# Calculez la valeur totale du portefeuille
+# Calculate the total value of the portfolio
 total_value = sum(s['shares']*s['price'] for s in portfolio)
-print(f"Valeur totale du portefeuille : {total_value}")
+print(f"Total portfolio value: {total_value}")
 
-# Trouvez le nombre minimum d'actions dans n'importe quelle holding
+# Find the minimum number of shares in any holding
 min_shares = min(s['shares'] for s in portfolio)
-print(f"Nombre minimum d'actions dans n'importe quelle holding : {min_shares}")
+print(f"Minimum shares in any holding: {min_shares}")
 
-# Vérifiez si une action est IBM
+# Check if any stock is IBM
 has_ibm = any(s['name'] == 'IBM' for s in portfolio)
-print(f"Le portefeuille contient IBM : {has_ibm}")
+print(f"Portfolio contains IBM: {has_ibm}")
 
-# Vérifiez si toutes les actions sont IBM
+# Check if all stocks are IBM
 all_ibm = all(s['name'] == 'IBM' for s in portfolio)
-print(f"Toutes les actions sont IBM : {all_ibm}")
+print(f"All stocks are IBM: {all_ibm}")
 
-# Comptez le nombre d'actions IBM
+# Count IBM shares
 ibm_shares = sum(s['shares'] for s in portfolio if s['name'] == 'IBM')
-print(f"Nombre total d'actions IBM : {ibm_shares}")
+print(f"Total IBM shares: {ibm_shares}")
 ```
 
 Les expressions génératrices sont également utiles pour les opérations sur les chaînes de caractères. Voici comment joindre les valeurs d'un tuple :
 
 ```python
 s = ('GOOG', 100, 490.10)
-# Cela échouerait : ','.join(s)
-# Utilisez une expression génératrice pour convertir tous les éléments en chaînes de caractères
+# This would fail: ','.join(s)
+# Use a generator expression to convert all items to strings
 joined = ','.join(str(x) for x in s)
-print(joined)  # Sortie : 'GOOG,100,490.1'
+print(joined)  # Output: 'GOOG,100,490.1'
 ```
 
 L'avantage clé de l'utilisation d'expressions génératrices dans ces exemples est qu'aucune liste intermédiaire n'est créée, ce qui entraîne un code plus efficace en termes de mémoire.

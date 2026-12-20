@@ -1,4 +1,4 @@
-# What Is a String?
+# Qu'est-ce qu'une chaîne de caractères?
 
 Nous allons d'abord définir ce que nous entendons par le terme _string_. Rust n'a qu'un seul type de chaîne de caractères dans le langage de base, qui est la tranche de chaîne `str` qui est généralement vue sous sa forme empruntée `&str`. Au chapitre 4, nous avons parlé des _tranches de chaîne de caractères_, qui sont des références à des données de chaîne de caractères encodées en UTF-8 stockées ailleurs. Les littéraux de chaîne de caractères, par exemple, sont stockés dans le binaire du programme et sont donc des tranches de chaîne de caractères.
 

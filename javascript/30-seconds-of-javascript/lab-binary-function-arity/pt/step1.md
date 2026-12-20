@@ -1,4 +1,4 @@
-# Função que aceita até dois argumentos
+# Limitar uma função a dois argumentos
 
 Para começar a codificar, abra o Terminal/SSH e digite `node`.
 

@@ -1,18 +1,14 @@
-# Como Começar a Praticar a Codificação no Terminal/SSH
+# Dividir em Linhas
 
-Para começar a praticar a codificação no Terminal/SSH, simplesmente digite `node`.
+Abra o terminal ou uma sessão SSH e digite `node`. Use `String.prototype.split()` para dividir uma string de várias linhas em um array de linhas.
 
-# Dividindo uma String de Múltiplas Linhas em um Array de Linhas
-
-Para dividir uma string de múltiplas linhas em um array de linhas:
-
-- Use `String.prototype.split()` e uma expressão regular para corresponder a quebras de linha e criar um array.
-- A expressão regular `/\r?\n/` corresponde tanto a quebras de linha `\r` quanto `\n`.
-- Isso retornará um array de linhas.
+A expressão `/\r?\n/` reconhece LF e CRLF, mas não um CR isolado.
 
 ```js
 const splitLines = (str) => str.split(/\r?\n/);
 ```
+
+Uma quebra de linha no fim do texto deixa uma string vazia no final do array.
 
 ```js
 splitLines("This\nis a\nmultiline\nstring.\n");

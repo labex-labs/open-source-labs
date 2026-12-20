@@ -1,4 +1,4 @@
-# Wie man in JavaScript überprüft, ob ein Wert null oder undefined ist
+# Auf null oder undefined prüfen
 
 Um zu bestimmen, ob ein Wert in JavaScript `null` oder `undefined` ist, kann man den strikten Gleichheitsoperator (`===`) verwenden. Hier ist ein Beispielcodeausschnitt, der überprüft, ob der angegebene Wert `null` oder `undefined` ist:
 

@@ -1,4 +1,4 @@
-# Channel Buffering
+# Mise en mémoire tampon des canaux
 
 Par défaut, les canaux en Golang sont non tamponnés, ce qui signifie qu'ils n'acceptent des envois (`chan <-`) que s'il existe une réception correspondante (`<- chan`) prête à recevoir la valeur envoyée. Cependant, les canaux tamponnés acceptent un nombre limité de valeurs sans récepteur correspondant pour ces valeurs. Dans ce laboratoire, vous êtes requis de créer un canal tamponné et d'envoyer des valeurs dans le canal sans réception concurrente correspondante.
 

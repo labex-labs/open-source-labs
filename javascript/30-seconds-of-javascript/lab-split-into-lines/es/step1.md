@@ -1,18 +1,14 @@
-# Cómo comenzar a practicar la programación en Terminal/SSH
+# Dividir en Líneas
 
-Para comenzar a practicar la programación en Terminal/SSH, simplemente escribe `node`.
+Abre la terminal o SSH y escribe `node`. Usa `String.prototype.split()` para dividir una cadena multilínea en un array de líneas.
 
-# Dividir una cadena de texto de varias líneas en una matriz de líneas
-
-Para dividir una cadena de texto de varias líneas en una matriz de líneas:
-
-- Utiliza `String.prototype.split()` y una expresión regular para coincidir con los saltos de línea y crear una matriz.
-- La expresión regular `/\r?\n/` coincide con los saltos de línea `\r` y `\n`.
-- Esto devolverá una matriz de líneas.
+La expresión `/\r?\n/` reconoce LF y CRLF, pero no un CR aislado.
 
 ```js
 const splitLines = (str) => str.split(/\r?\n/);
 ```
+
+Un salto de línea final deja una cadena vacía al final del array.
 
 ```js
 splitLines("This\nis a\nmultiline\nstring.\n");

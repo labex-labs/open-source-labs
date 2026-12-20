@@ -1,4 +1,4 @@
-# Dictionaries, Revisited
+# Wörterbücher, erneut betrachtet
 
 Denken Sie daran, dass ein Wörterbuch eine Sammlung von benanntenen Werten ist.
 

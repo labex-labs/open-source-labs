@@ -1,35 +1,29 @@
-# Limpia
+# Paso 7: Limpiar
 
-Completar este laboratorio genera una serie de contenedores en ejecución en tu host. Limpiemos estos.
-
-Ejecuta `docker container stop [id_del_contenedor]` para cada contenedor que esté en ejecución
-
-Primero, obtén una lista de los contenedores en ejecución usando `docker container ls`.
+Enumera los contenedores en ejecución e identifica los que iniciaste en el laboratorio.
 
 ```bash
 $ docker container ls
 ```
 
-Luego, ejecuta el comando para cada contenedor de la lista.
+Sustituye `<container_id>` por el ID de cada contenedor del laboratorio para detenerlo.
 
 ```bash
-$ docker container stop <id_del_contenedor>
+$ docker container stop <container_id>
 ```
 
-Elimina los contenedores detenidos
-
-`docker system prune` es un comando muy útil para limpiar tu sistema. Eliminará cualquier contenedor detenido, volúmenes y redes no utilizados, y imágenes sueltas.
+Lee la advertencia antes de confirmar. De forma predeterminada, `docker system prune` elimina en todo el host los contenedores detenidos, las redes sin usar, las imágenes colgantes y la caché de compilación sin usar. Conserva los volúmenes. Confirma solo en el entorno desechable del laboratorio.
 
 ```bash
 $ docker system prune
-ADVERTENCIA! Esto eliminará:
-- todos los contenedores detenidos
-- todos los volúmenes no utilizados por al menos un contenedor
-- todas las redes no utilizadas por al menos un contenedor
-- todas las imágenes sueltas
-¿Estás seguro de que quieres continuar? [y/N] y
-Contenedores eliminados:
+WARNING! This will remove:
+- all stopped containers
+- all networks not used by at least one container
+- all dangling images
+- all build cache
+Are you sure you want to continue? [y/N] y
+Deleted Containers:
 0b2ba61df37fb4038d9ae5d145740c63c2c211ae2729fc27dc01b82b5aaafa26
 
-Espacio recuperado en total: 300.3kB
+Total reclaimed space: 300.3kB
 ```

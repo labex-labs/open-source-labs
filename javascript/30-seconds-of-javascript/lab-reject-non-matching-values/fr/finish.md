@@ -1,3 +1,3 @@
-# Sommaire
+# Résumé
 
-Félicitations ! Vous avez terminé le laboratoire Reject Non-Matching Values. Vous pouvez pratiquer d'autres laboratoires sur LabEx pour améliorer vos compétences.
+Vous avez utilisé `filter()` et la négation d’un prédicat pour exclure les éléments qui vérifient la condition sans modifier le tableau d’origine.

@@ -1,18 +1,14 @@
-# Wie man im Terminal/SSH mit Programmieren beginnt
+# In Zeilen aufteilen
 
-Um im Terminal/SSH mit Programmieren zu beginnen, tippe einfach `node`.
+Öffnen Sie das Terminal oder eine SSH-Sitzung und geben Sie `node` ein. Zerlegen Sie eine mehrzeilige Zeichenkette mit `String.prototype.split()` in ein Array von Zeilen.
 
-# Ein mehrzeiliges String in ein Array von Zeilen aufteilen
-
-Um einen mehrzeiligen String in ein Array von Zeilen aufzuteilen:
-
-- Verwende `String.prototype.split()` und eine reguläre Ausdrucksmuster, um Zeilenumbrüche zu finden und ein Array zu erstellen.
-- Das reguläre Ausdrucksmuster `/\r?\n/` findet sowohl `\r` als auch `\n` Zeilenumbrüche.
-- Dies wird ein Array von Zeilen zurückgeben.
+Der Ausdruck `/\r?\n/` erkennt LF und CRLF, aber kein einzelnes CR.
 
 ```js
 const splitLines = (str) => str.split(/\r?\n/);
 ```
+
+Ein abschließender Zeilenumbruch erzeugt am Ende des Arrays eine leere Zeichenkette.
 
 ```js
 splitLines("This\nis a\nmultiline\nstring.\n");

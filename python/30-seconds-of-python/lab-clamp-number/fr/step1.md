@@ -1,4 +1,4 @@
-# Clamp Number
+# Défi sur la limitation d’un nombre à un intervalle
 
 Écrivez une fonction `clamp_number(num, a, b)` qui prend trois paramètres :
 

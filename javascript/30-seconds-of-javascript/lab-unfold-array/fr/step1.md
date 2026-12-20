@@ -1,4 +1,4 @@
-# Unfold Array
+# Déplier un tableau
 
 Pour créer un tableau à l'aide d'une fonction itératrice et d'une valeur initiale, suivez ces étapes :
 

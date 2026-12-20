@@ -1,4 +1,4 @@
-# Finding Arrays of Consecutive Elements
+# Trouver des suites d’éléments consécutifs
 
 Pour trouver les tableaux d'éléments consécutifs, suivez ces étapes :
 
