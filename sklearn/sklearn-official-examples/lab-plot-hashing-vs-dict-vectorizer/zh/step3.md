@@ -1,4 +1,4 @@
-# DictVectorizer
+# 使用 DictVectorizer 对字典进行向量化
 
 我们将对 `DictVectorizer` 进行基准测试，它是一种接收字典作为输入的方法。
 

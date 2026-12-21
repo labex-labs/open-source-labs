@@ -1,4 +1,4 @@
-# Lifetime Elision
+# Auslassen von Lebenszeitannotationen
 
 Sie haben gelernt, dass jede Referenz eine Lebenszeit hat und dass Sie Lebenszeitparameter für Funktionen oder Structs angeben müssen, die Referenzen verwenden. Allerdings hatten wir in Listing 4-9 eine Funktion, die erneut in Listing 10-25 gezeigt wird, die ohne Lebenszeitannotationen kompilierte.
 

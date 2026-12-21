@@ -1,4 +1,4 @@
-# loop
+# Boucles avec loop
 
 Rust fournit un mot clé `loop` pour indiquer une boucle infinie.
 

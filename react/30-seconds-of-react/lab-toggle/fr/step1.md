@@ -1,4 +1,4 @@
-# Toggle
+# Bouton à bascule
 
 > `index.html` et `script.js` ont déjà été fournis dans la machine virtuelle. En général, vous n'avez qu'à ajouter du code à `script.js` et `style.css`.
 

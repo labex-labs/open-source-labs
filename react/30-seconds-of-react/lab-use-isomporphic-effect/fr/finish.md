@@ -1,3 +1,3 @@
 # Résumé
 
-Félicitations! Vous avez terminé le laboratoire sur le hook React useIsomporphicEffect. Vous pouvez pratiquer d'autres laboratoires dans LabEx pour améliorer vos compétences.
+Félicitations! Vous avez terminé le laboratoire sur le hook React useIsomorphicEffect. Vous pouvez pratiquer d'autres laboratoires dans LabEx pour améliorer vos compétences.

@@ -1,4 +1,4 @@
-# Indexing into Strings
+# Indexation des chaînes de caractères
 
 Dans de nombreux autres langages de programmation, accéder à des caractères individuels dans une chaîne de caractères en les référencant par indice est une opération valide et courante. Cependant, si vous essayez d'accéder à des parties d'une `String` en utilisant la syntaxe d'indexation en Rust, vous obtiendrez une erreur. Considérez le code invalide de la Liste 8-19.
 

@@ -1,4 +1,4 @@
-# Panic
+# Gestion des erreurs avec panic
 
 Le laboratoire vous demande d'utiliser la fonction `panic` pour échouer rapidement en cas d'erreurs qui ne devraient pas se produire pendant le fonctionnement normal ou que vous n'êtes pas préparé à gérer de manière gracieuse.
 

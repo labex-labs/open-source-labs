@@ -1,4 +1,4 @@
-# Problem: Main Scripts
+# Problème des scripts principaux
 
 Exécuter un sous-module de package en tant que script principal ne fonctionne pas.
 

@@ -1,4 +1,4 @@
-# Aliasing
+# Alias de types
 
 L'instruction `type` peut être utilisée pour donner un nouveau nom à un type existant. Les types doivent avoir des noms au format `UpperCamelCase`, sinon le compilateur générera un avertissement. L'exception à cette règle sont les types primitifs : `usize`, `f32`, etc.
 

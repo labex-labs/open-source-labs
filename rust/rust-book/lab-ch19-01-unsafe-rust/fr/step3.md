@@ -1,4 +1,4 @@
-# Dereferencing a Raw Pointer
+# Déréférencement d'un pointeur brut
 
 Dans "Dangling References", nous avons mentionné que le compilateur assure que les références sont toujours valides. Le Rust non sécurisé a deux nouveaux types appelés _pointeurs bruts_ qui sont similaires aux références. Comme pour les références, les pointeurs bruts peuvent être immuables ou mutables et sont écrits respectivement `*const T` et `*mut T`. L'astérisque n'est pas l'opérateur de déréférencement ; il fait partie du nom du type. Dans le contexte des pointeurs bruts, _immuable_ signifie que le pointeur ne peut pas être directement assigné après avoir été déréférencé.
 

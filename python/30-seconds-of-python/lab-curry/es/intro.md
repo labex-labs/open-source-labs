@@ -1,3 +1,3 @@
 # Introducción
 
-En la programación funcional, la currying es una técnica que consiste en transformar una función que toma múltiples argumentos en una secuencia de funciones que cada una toma un solo argumento. En Python, podemos usar la función `functools.partial()` para implementar la currying.
+La aplicación parcial fija algunos argumentos de una función para que puedas pasar el resto más tarde. La currificación transforma una función de varios argumentos en una serie de funciones de un solo argumento. En este ejercicio, la función llamada curry utiliza la aplicación parcial.

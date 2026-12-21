@@ -1,4 +1,4 @@
-# Combine Dictionary Values
+# Combiner les valeurs de dictionnaires
 
 Écrivez une fonction `combine_values(*dicts)` qui prend deux ou plusieurs dictionnaires en arguments et renvoie un nouveau dictionnaire qui combine les valeurs des dictionnaires d'entrée. La fonction doit effectuer les étapes suivantes :
 

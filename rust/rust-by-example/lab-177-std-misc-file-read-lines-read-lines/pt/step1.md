@@ -1,4 +1,4 @@
-# `read_lines`
+# Leitura de linhas com `read_lines`
 
 ## Uma abordagem ingênua
 

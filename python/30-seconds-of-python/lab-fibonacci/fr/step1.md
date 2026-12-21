@@ -1,4 +1,4 @@
-# Fibonacci
+# Suite de Fibonacci
 
 Écrivez une fonction appelée `fibonacci(n)` qui prend un entier `n` comme paramètre et renvoie une liste contenant la suite de Fibonacci jusqu'au n-ième terme.
 

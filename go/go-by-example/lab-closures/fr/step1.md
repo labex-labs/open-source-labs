@@ -1,4 +1,4 @@
-# Closures
+# Fermetures en Go
 
 Vous devez créer une fonction qui renvoie une autre fonction. La fonction renvoyée devrait incrémenter d'une unité une variable à chaque fois qu'elle est appelée. La variable devrait être unique pour chaque fonction renvoyée.
 

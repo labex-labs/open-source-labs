@@ -1,3 +1,3 @@
 # Zusammenfassung
 
-Herzlichen Glückwunsch! Sie haben das Lab "Value Is Promise-Like" abgeschlossen. Sie können in LabEx weitere Labs absolvieren, um Ihre Fähigkeiten zu verbessern.
+Sie haben mit `isPromiseLike` geprüft, ob die Eigenschaft `then` eines Werts aufrufbar ist. Auf LabEx finden Sie weitere JavaScript-Übungen.

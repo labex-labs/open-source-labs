@@ -1,4 +1,4 @@
-# DictVectorizer
+# DictVectorizer 성능 측정
 
 `DictVectorizer`를 평가합니다. 이 메서드는 입력으로 사전을 받습니다.
 

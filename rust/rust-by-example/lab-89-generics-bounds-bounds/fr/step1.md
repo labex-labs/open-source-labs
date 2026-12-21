@@ -1,4 +1,4 @@
-# Bounds
+# Contraintes de traits sur les types génériques
 
 Lorsqu'on travaille avec des génériques, les paramètres de type doivent souvent utiliser des traits comme _bornes_ pour stipuler quelle fonctionnalité un type implémente. Par exemple, l'exemple suivant utilise le trait `Display` pour imprimer et donc il nécessite que `T` soit limité par `Display` ; c'est-à-dire que `T` _doit_ implémenter `Display`.
 

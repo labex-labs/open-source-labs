@@ -1,4 +1,4 @@
-# Import Matplotlib
+# Importer Matplotlib
 
 Pour utiliser Matplotlib, nous devons l'importer d'abord.
 

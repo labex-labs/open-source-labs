@@ -1,8 +1,6 @@
-# Spread List
+# Flatten a List by One Level
 
-Write a function called `spread(arg)` that takes a list as an argument and returns a new list that contains all the elements of the original list, flattened. If an element of the original list is a list itself, its elements should be added to the new list individually. The function should not modify the original list.
-
-To implement the function, you should loop over the elements of the original list and use the spread operator to add the elements to the new list. If an element is a list, you should use the `extend()` method to add its elements to the new list. If an element is not a list, you should use the `append()` method to add it to the new list.
+Write `spread(arg)` to return a new list without changing the original. Iterate over `arg`. For a list, use `extend()` to add its elements individually. For any other value, use `append()` to add it as a single item.
 
 ```python
 def spread(arg):

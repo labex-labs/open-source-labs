@@ -1,4 +1,4 @@
-# Chaining Asynchronous Functions
+# Chaîner des fonctions asynchrones
 
 Pour chaîner des fonctions asynchrones, ouvrez le Terminal/SSH et tapez `node`. Ensuite, parcourez un tableau de fonctions contenant des événements asynchrones et appelez la fonction `next` lorsque chaque événement asynchrone est terminé.
 

@@ -1,4 +1,4 @@
-# Range Generator
+# Générateur de plages de valeurs
 
 Pour générer une plage de valeurs en utilisant un pas donné, utilisez la fonction `rangeGenerator` suivante. Ouvrez le Terminal/SSH et tapez `node` pour commencer à coder.
 

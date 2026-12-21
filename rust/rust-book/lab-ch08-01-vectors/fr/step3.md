@@ -1,4 +1,4 @@
-# Updating a Vector
+# Mise à jour d'un vecteur
 
 Pour créer un vecteur puis y ajouter des éléments, nous pouvons utiliser la méthode `push`, comme montré dans la Liste 8-3.
 

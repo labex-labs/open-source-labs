@@ -1,4 +1,4 @@
-# PLSRegression
+# PLSRegression 모델 학습
 
 #### PLSRegression 모델 적합
 

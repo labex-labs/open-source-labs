@@ -1,4 +1,4 @@
-# Pluralize String
+# Mettre une chaîne de caractères au pluriel
 
 Pour pluraliser un mot en fonction d'un nombre donné, utilisez la fonction `pluralize`. Commencez par ouvrir le Terminal/SSH et tapez `node`. Cette fonction peut renvoyer soit la forme singulière soit la forme plurielle du mot, selon le nombre d'entrée. Vous pouvez également fournir un dictionnaire optionnel pour utiliser des formes plurelles personnalisées.
 

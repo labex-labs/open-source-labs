@@ -1,4 +1,4 @@
-# Zoom
+# Agrandir une zone du graphique
 
 Dans cette étape, nous allons agrandir le graphique. Nous utiliserons la fonction `ginput` pour sélectionner deux coins de la zone de zoom et la fonction `waitforbuttonpress` pour terminer le zoom.
 

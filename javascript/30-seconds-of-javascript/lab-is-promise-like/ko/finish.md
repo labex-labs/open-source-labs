@@ -1,3 +1,3 @@
 # 요약
 
-축하합니다! Value Is Promise-Like 랩을 완료했습니다. LabEx 에서 더 많은 랩을 연습하여 실력을 향상시킬 수 있습니다.
+`isPromiseLike`를 사용해 값의 `then` 속성이 함수인지 확인했습니다. LabEx에서 다른 JavaScript 실습도 진행해 보세요.

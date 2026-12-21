@@ -1,3 +1,3 @@
 # 简介
 
-“waitgroups”实验旨在帮助你理解如何使用等待组来等待多个 goroutine 完成。
+学习如何使用 `sync.WaitGroup`，让主函数等到所有 goroutine 完成后再返回。

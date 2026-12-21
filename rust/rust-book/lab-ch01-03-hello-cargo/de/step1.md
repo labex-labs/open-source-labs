@@ -1,4 +1,4 @@
-# Hello, Cargo
+# Hallo, Cargo
 
 Cargo ist das Build-System und Paketmanager von Rust. Die meisten Rust-Entwickler verwenden dieses Tool, um ihre Rust-Projekte zu verwalten, da Cargo für Sie viele Aufgaben erledigt, wie das Erstellen Ihres Codes, das Herunterladen der Bibliotheken, auf die Ihr Code zugreift, und das Erstellen dieser Bibliotheken. (Wir nennen die Bibliotheken, die Ihr Code benötigt, _Abhängigkeiten_.)
 

@@ -1,4 +1,4 @@
-# Inference
+# Inférence de types
 
 Le moteur d'inférence de type est assez intelligent. Il fait plus que regarder le type de l'expression de valeur lors d'une initialisation. Il regarde également comment la variable est utilisée ensuite pour inférer son type. Voici un exemple avancé d'inférence de type :
 

@@ -1,4 +1,4 @@
-# Clamp Number
+# Limitar un número a un intervalo
 
 Escribe una función `clamp_number(num, a, b)` que tome tres parámetros:
 

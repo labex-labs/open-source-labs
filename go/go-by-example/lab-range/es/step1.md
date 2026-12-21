@@ -1,4 +1,4 @@
-# Range
+# Iteración con range
 
 El problema que se debe resolver en este laboratorio es demostrar cómo utilizar `range` con slices, arrays, maps y strings.
 

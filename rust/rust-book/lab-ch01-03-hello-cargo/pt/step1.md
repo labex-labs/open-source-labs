@@ -1,4 +1,4 @@
-# Hello, Cargo
+# Olá, Cargo
 
 Cargo é o sistema de construção e gerenciador de pacotes do Rust. A maioria dos Rustaceans usa esta ferramenta para gerenciar seus projetos Rust porque o Cargo lida com muitas tarefas para você, como construir seu código, baixar as bibliotecas das quais seu código depende e construir essas bibliotecas. (Chamamos as bibliotecas que seu código precisa de _dependências_.)
 

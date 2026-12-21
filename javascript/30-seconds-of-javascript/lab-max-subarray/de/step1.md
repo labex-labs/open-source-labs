@@ -1,4 +1,4 @@
-# Maximum Subarray Algorithm
+# Teilarray mit maximaler Summe finden
 
 Um das Programmieren zu üben, öffnen Sie das Terminal/SSH und geben Sie `node` ein. Dieser Algorithmus findet ein zusammenhängendes Teilarray mit der größten Summe innerhalb eines Arrays von Zahlen. Um diesen Algorithmus zu implementieren, folgen Sie diesen Schritten:
 

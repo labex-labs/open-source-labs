@@ -1,4 +1,4 @@
-# Unwind Object Function
+# Décomposer un objet selon les éléments d’un tableau
 
 Pour dérouler (unwind) un objet en fonction de sa propriété de type tableau, utilisez la fonction `unwind`.
 

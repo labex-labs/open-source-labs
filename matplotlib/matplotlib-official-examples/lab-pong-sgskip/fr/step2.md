@@ -1,4 +1,4 @@
-# Import Libraries
+# Importer les bibliothèques
 
 La première chose que nous devons faire est d'importer les bibliothèques nécessaires. Nous allons utiliser `time`, `numpy` et `matplotlib`.
 

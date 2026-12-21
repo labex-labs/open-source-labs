@@ -1,4 +1,4 @@
-# React useIsomporphicEffect 훅
+# React useIsomorphicEffect 훅
 
 > `index.html` 및 `script.js`는 이미 VM 에 제공되었습니다. 일반적으로 `script.js` 및 `style.css`에만 코드를 추가하면 됩니다.
 

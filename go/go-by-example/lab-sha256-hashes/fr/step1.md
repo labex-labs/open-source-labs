@@ -1,4 +1,4 @@
-# SHA256 Hashes
+# Calcul d’empreintes SHA-256
 
 Étant donné une chaîne de caractères, calculez son hachage SHA256.
 

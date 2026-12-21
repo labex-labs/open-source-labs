@@ -1,4 +1,4 @@
-# Import Matplotlib
+# Importer Matplotlib
 
 Avant de pouvoir commencer à annoter des graphiques avec Matplotlib, nous devons tout d'abord importer la bibliothèque. Dans cette étape, nous allons importer Matplotlib et créer un graphique simple pour l'annotation.
 

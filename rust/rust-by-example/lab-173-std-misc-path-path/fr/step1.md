@@ -1,4 +1,4 @@
-# Path
+# Chemins de fichiers avec Path
 
 La structure `Path` représente les chemins de fichiers dans le système de fichiers sous-jacent. Il existe deux variantes de `Path` : `posix::Path` pour les systèmes UNIX et `windows::Path` pour Windows. Le préambule exporte la variante `Path` appropriée spécifique à la plateforme.
 

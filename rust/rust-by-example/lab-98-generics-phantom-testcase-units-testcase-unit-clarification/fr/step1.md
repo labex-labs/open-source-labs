@@ -1,4 +1,4 @@
-# Testcase: unit clarification
+# Exemple de vérification des unités avec des types fantômes
 
 Une méthode utile de conversions d'unités peut être examinée en implémentant `Add` avec un paramètre de type fantôme. Le trait `Add` est examiné ci-dessous :
 

@@ -1,4 +1,4 @@
-# Training Embedding Transformer
+# Training des Embedding-Transformers
 
 Der `RandomTreesEmbedding` ist eine unüberwachte Methode und muss nicht separat trainiert werden.
 

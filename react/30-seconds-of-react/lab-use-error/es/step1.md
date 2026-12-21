@@ -1,4 +1,4 @@
-# React useError Hook
+# Hook useError de React
 
 > `index.html` y `script.js` ya se han proporcionado en la máquina virtual. En general, solo necesitas agregar código a `script.js` y `style.css`.
 

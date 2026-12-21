@@ -1,4 +1,4 @@
-# pointers/ref
+# Desestruturação de referências e uso de ref
 
 Para ponteiros, é necessária uma distinção entre desestruturação e dereferenciação, pois são conceitos diferentes utilizados de forma distinta em relação a linguagens como C/C++.
 

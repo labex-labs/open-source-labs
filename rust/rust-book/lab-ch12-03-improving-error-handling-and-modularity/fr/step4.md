@@ -1,4 +1,4 @@
-# Grouping Configuration Values
+# Regrouper les valeurs de configuration
 
 Nous pouvons prendre une autre petite étape pour améliorer encore la fonction `parse_config`. En ce moment, nous renvoyons un tuple, mais ensuite, nous le brisons immédiatement à nouveau en parties individuelles. Ceci est un signe que peut-être nous n'avons pas encore la bonne abstraction.
 

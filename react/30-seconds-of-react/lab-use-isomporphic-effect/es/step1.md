@@ -1,4 +1,4 @@
-# React useIsomporphicEffect Hook
+# Hook useIsomorphicEffect de React
 
 > `index.html` y `script.js` ya se han proporcionado en la máquina virtual. En general, solo es necesario agregar código a `script.js` y `style.css`.
 

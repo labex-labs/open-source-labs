@@ -1,3 +1,3 @@
 # Introduction
 
-In functional programming, currying is a technique of transforming a function that takes multiple arguments into a sequence of functions that each take a single argument. In Python, we can use the `functools.partial()` function to implement currying.
+Partial application fixes some arguments of a function so you can supply the rest later. Currying instead turns a function of several arguments into a sequence of single-argument functions. The helper named curry in this exercise uses partial application.

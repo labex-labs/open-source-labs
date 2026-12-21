@@ -1,4 +1,4 @@
-# JavaScript 中的 Promise
+# 判断一个值是否类似 Promise
 
 要检查一个对象是否类似于 Promise，可以使用 `isPromiseLike` 函数。该函数会检查对象是否不为 null，是否是对象类型或函数类型，并且是否具有一个也是函数的 `.then` 属性。
 

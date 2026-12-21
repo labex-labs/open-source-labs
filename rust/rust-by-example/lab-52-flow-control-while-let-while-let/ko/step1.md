@@ -1,4 +1,4 @@
-# while let
+# while let 구문
 
 `if let`과 유사하게 `while let`은 번거로운 `match` 문열을 더 쉽게 처리할 수 있도록 합니다. 다음은 `i`를 증가시키는 예시입니다.
 

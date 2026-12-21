@@ -1,4 +1,4 @@
-# Pad Number
+# Compléter un nombre avec des zéros à gauche
 
 Écrivez une fonction `pad_number(n, l)` qui prend un nombre `n` et une longueur `l` et renvoie une chaîne de caractères représentant le nombre paddingué. La fonction devrait remplir le nombre de zéros initiaux pour le rendre de longueur `l` chiffres. Si le nombre est déjà de longueur `l` chiffres, la fonction devrait renvoyer le nombre sous forme de chaîne de caractères.
 

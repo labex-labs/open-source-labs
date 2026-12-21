@@ -1,4 +1,4 @@
-# Compact List
+# Supprimer les valeurs fausses d’une liste
 
 Écrivez une fonction `compact(lst)` qui prend une liste en argument et renvoie une nouvelle liste avec toutes les valeurs fausses supprimées. Les valeurs fausses incluent `False`, `None`, `0` et `""`.
 

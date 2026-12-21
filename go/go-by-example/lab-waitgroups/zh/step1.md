@@ -1,4 +1,4 @@
-# waitgroups
+# 使用 sync.WaitGroup 等待多个 goroutine 完成
 
 本实验要解决的问题是启动几个 goroutine，并为每个 goroutine 增加 WaitGroup 计数器。然后，我们需要等待所有启动的 goroutine 完成。
 

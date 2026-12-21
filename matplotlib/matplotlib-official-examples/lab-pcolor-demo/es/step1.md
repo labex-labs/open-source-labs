@@ -1,4 +1,4 @@
-# Simple Pcolor Demo
+# Ejemplo sencillo con pcolor
 
 El primer paso es crear una demostración simple de Pcolor. Esto te mostrará cómo crear un gráfico básico de Pcolor.
 

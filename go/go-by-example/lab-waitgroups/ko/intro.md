@@ -1,3 +1,3 @@
 # 소개
 
-`waitgroups` 랩은 여러 고루틴 (goroutine) 이 완료될 때까지 기다리는 데에 wait group 을 사용하는 방법을 이해하도록 돕기 위해 설계되었습니다.
+`sync.WaitGroup`을 사용해 여러 고루틴이 끝날 때까지 main 함수가 기다리도록 합니다.

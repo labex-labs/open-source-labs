@@ -1,4 +1,4 @@
-# loop
+# Endlosschleifen mit loop
 
 Rust bietet das Schlüsselwort `loop` an, um eine Endlosschleife anzuzeigen.
 

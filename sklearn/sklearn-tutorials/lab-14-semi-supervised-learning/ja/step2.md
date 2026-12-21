@@ -1,4 +1,4 @@
-# Self Training
+# 自己学習（Self-training）
 
 #### Self Training アルゴリズムの概要
 

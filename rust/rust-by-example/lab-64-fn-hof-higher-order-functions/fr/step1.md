@@ -1,6 +1,6 @@
-# Higher Order Functions
+# Fonctions d’ordre supérieur
 
-Rust fournit des fonctions de premier ordre (HOF). Ce sont des fonctions qui prennent une ou plusieurs fonctions et/ou produisent une fonction plus utile. Les HOF et les itérateurs paresseux donnent à Rust son goût fonctionnel.
+Les fonctions d’ordre supérieur (HOF) prennent une ou plusieurs fonctions en argument ou renvoient une fonction. Associées aux itérateurs paresseux, elles permettent d’adopter un style fonctionnel en Rust.
 
 ```rust
 fn is_odd(n: u32) -> bool {

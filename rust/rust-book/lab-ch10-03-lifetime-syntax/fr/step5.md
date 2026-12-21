@@ -1,4 +1,4 @@
-# Lifetime Annotation Syntax
+# Syntaxe des annotations de durée de vie
 
 Les annotations de durée de vie ne changent pas la durée de vie de l'une quelconque des références. Au contraire, elles décrivent les relations entre les durées de vie de plusieurs références les unes par rapport aux autres sans affecter les durées de vie. Tout comme les fonctions peuvent accepter n'importe quel type lorsque la signature spécifie un paramètre de type générique, les fonctions peuvent accepter des références avec n'importe quelle durée de vie en spécifiant un paramètre de durée de vie générique.
 

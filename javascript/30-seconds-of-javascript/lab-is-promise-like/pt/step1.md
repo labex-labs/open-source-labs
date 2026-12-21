@@ -1,4 +1,4 @@
-# JavaScript Promises
+# Verificar se um valor se comporta como uma Promise
 
 Para verificar se um objeto é semelhante a uma Promise, use a função `isPromiseLike`. Esta função verifica se o objeto não é nulo, tem um tipo de objeto ou função, e possui uma propriedade `.then` que também é uma função.
 

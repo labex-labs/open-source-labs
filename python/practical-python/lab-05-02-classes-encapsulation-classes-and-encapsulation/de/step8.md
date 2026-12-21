@@ -1,4 +1,4 @@
-# Uniform access
+# Einheitlicher Zugriff auf Attribute
 
 Das letzte Beispiel zeigt, wie man eine einheitlichere Schnittstelle für ein Objekt erstellt. Wenn man das nicht tut, kann das Verwenden eines Objekts verwirrend sein:
 

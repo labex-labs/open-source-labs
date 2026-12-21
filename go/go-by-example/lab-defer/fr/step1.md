@@ -1,4 +1,4 @@
-# Defer
+# Exécution différée avec defer
 
 Dans ce laboratoire, vous devez utiliser `defer` pour créer un fichier, y écrire et le fermer une fois que vous avez fini.
 

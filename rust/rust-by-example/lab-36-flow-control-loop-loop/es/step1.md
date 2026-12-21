@@ -1,4 +1,4 @@
-# loop
+# Bucles con loop
 
 Rust proporciona la palabra clave `loop` para indicar un bucle infinito.
 

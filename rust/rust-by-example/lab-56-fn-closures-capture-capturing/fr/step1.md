@@ -1,4 +1,4 @@
-# Capturing
+# Capture de variables par les fermetures
 
 Les closures sont intrinsèquement flexibles et feront ce que la fonctionnalité nécessite pour que la closure fonctionne sans annotation. Cela permet à la capture d'adapter flexiblement au cas d'utilisation, empruntant parfois et parfois enlevant la propriété. Les closures peuvent capturer des variables :
 

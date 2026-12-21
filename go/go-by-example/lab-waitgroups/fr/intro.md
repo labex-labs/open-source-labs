@@ -1,3 +1,3 @@
 # Introduction
 
-Le laboratoire `waitgroups` est conçu pour vous aider à comprendre comment utiliser un groupe d'attente pour attendre que plusieurs goroutines se terminent.
+Utilisez `sync.WaitGroup` pour attendre la fin de plusieurs goroutines avant de quitter la fonction principale.

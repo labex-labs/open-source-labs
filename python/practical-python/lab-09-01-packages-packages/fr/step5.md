@@ -1,4 +1,4 @@
-# Problem: Imports
+# Problème lié aux importations
 
 Les importations entre fichiers dans le même package _doivent désormais inclure le nom du package dans l'import_. Rappelez-vous la structure.
 

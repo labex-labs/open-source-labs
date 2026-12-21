@@ -1,4 +1,4 @@
-# Plotting
+# Darstellung der Komponenten
 
 In diesem Schritt plotten wir die 100 Komponenten, die von der RBM extrahiert wurden. Wir verwenden das Modul `matplotlib.pyplot`, um die Bilder zu plotten.
 

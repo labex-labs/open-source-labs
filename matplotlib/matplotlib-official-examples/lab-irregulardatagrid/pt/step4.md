@@ -1,4 +1,4 @@
-# Tricontour
+# Curvas de nível com tricontour
 
 Plotamos os mesmos dados usando um gráfico tricontour, fornecendo diretamente as coordenadas desordenadas e irregularmente espaçadas para `axes.Axes.tricontour`.
 

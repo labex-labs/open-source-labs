@@ -1,4 +1,4 @@
-# `read_lines`
+# `read_lines` 함수로 파일을 한 줄씩 읽기
 
 ## 단순한 방법
 

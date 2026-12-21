@@ -1,4 +1,4 @@
-# Email Link
+# Link de e-mail
 
 > `index.html` e `script.js` já foram fornecidos na VM. Em geral, você só precisa adicionar código a `script.js` e `style.css`.
 

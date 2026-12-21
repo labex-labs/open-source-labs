@@ -1,4 +1,4 @@
-# enums
+# Desestruturação de enumerações
 
 Um `enum` é desestruturado de forma semelhante:
 

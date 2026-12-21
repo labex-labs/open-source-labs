@@ -1,4 +1,4 @@
-# Text Templates
+# Textvorlagen
 
 In diesem Lab müssen Sie die Verwendung des Pakets `text/template` demonstrieren, um dynamischen Inhalt zu generieren.
 

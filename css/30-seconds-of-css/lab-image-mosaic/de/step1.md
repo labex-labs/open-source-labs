@@ -1,4 +1,4 @@
-# Responsive Image Mosaic
+# Responsives Bildmosaik
 
 `index.html` und `style.css` wurden bereits in der VM bereitgestellt.
 

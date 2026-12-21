@@ -1,4 +1,4 @@
-# Evaluation
+# Auswertung
 
 Wir werden die Klassifizierer mit mehreren Klassifikationsmetriken evaluieren: brier_score_loss, log_loss, Genauigkeit, Vollständigkeit, F1-Score und ROC AUC.
 

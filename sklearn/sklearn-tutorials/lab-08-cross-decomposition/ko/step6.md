@@ -1,4 +1,4 @@
-# PLSSVD
+# PLSSVD 모델 학습
 
 #### PLSSVD 모델 적합
 

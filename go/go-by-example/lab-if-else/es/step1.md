@@ -1,4 +1,4 @@
-# if-else
+# Condiciones con if y else
 
 Se te pide que completes la función `checkNumber` que toma un entero como entrada y devuelve una cadena. Si el número es par, devuelve "even" (par), de lo contrario devuelve "odd" (impar).
 

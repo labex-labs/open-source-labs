@@ -1,4 +1,4 @@
-# pointers/ref
+# Desestructuración de referencias y uso de ref
 
 Para los punteros, es necesario distinguir entre la desestructuración y la desreferenciación, ya que son conceptos diferentes que se usan de manera distinta a los lenguajes como C/C++.
 

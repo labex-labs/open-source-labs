@@ -1,4 +1,4 @@
-# Slices
+# Slices in Go
 
 Das Problem, das in diesem Labor gelöst werden soll, ist es, Slice in Go zu erstellen und zu manipulieren. Sie müssen einen leeren Slice mit nicht null Länge erstellen, Werte im Slice setzen und abrufen, die `len`-Funktion verwenden, um die Länge des Slices zu erhalten, die `append`-Funktion verwenden, um neue Werte zum Slice hinzuzufügen, die `copy`-Funktion verwenden, um einen Slice zu kopieren, und den Slice-Operator verwenden, um einen Schnitt der Elemente aus einem bestehenden Slice zu erhalten.
 

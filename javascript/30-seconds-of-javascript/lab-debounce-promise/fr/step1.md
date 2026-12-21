@@ -1,4 +1,4 @@
-# Debounce Promise
+# Différer l’exécution d’une fonction qui renvoie une promesse
 
 Pour créer une fonction anti-basculement qui renvoie une promesse, en différant l'appel de la fonction fournie jusqu'à ce qu'au moins `ms` millisecondes se soient écoulées depuis la dernière fois qu'elle a été appelée, utilisez les étapes suivantes :
 

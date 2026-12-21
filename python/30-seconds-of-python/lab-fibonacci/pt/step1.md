@@ -1,4 +1,4 @@
-# Fibonacci
+# Sequência de Fibonacci
 
 Escreva uma função chamada `fibonacci(n)` que recebe um inteiro `n` como parâmetro e retorna uma lista contendo a sequência de Fibonacci até o n-ésimo termo.
 

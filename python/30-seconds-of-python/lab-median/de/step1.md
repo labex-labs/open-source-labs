@@ -1,4 +1,4 @@
-# Median
+# Median einer Liste berechnen
 
 Schreiben Sie eine Python-Funktion namens `find_median`, die eine Liste von Zahlen als Argument nimmt und den Median der Liste zurückgibt. Ihre Funktion sollte die folgenden Schritte ausführen:
 

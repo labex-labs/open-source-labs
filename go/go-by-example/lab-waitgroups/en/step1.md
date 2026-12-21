@@ -1,4 +1,4 @@
-# waitgroups
+# Waiting for Goroutines with sync.WaitGroup
 
 The problem to be solved in this lab is to launch several goroutines and increment the WaitGroup counter for each. Then, we need to wait for all the goroutines launched to finish.
 

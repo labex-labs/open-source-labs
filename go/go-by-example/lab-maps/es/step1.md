@@ -1,4 +1,4 @@
-# Maps
+# Mapas en Go
 
 En esta práctica, tendrás que crear un mapa que almacene el número de veces que cada palabra aparece en una cadena dada. Tendrás que dividir la cadena en palabras y luego iterar sobre cada palabra, agregándola al mapa si no existe o incrementando su contador si ya existe.
 

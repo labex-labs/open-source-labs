@@ -1,4 +1,4 @@
-# Two problems
+# Deux problèmes
 
 Il y a deux principaux problèmes avec cette approche.
 

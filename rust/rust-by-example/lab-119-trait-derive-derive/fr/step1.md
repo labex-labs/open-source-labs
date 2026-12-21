@@ -1,4 +1,4 @@
-# Derive
+# Dérivation automatique de traits avec derive
 
 Le compilateur est capable de fournir des implémentations de base pour certains traits via l'attribut `#[derive]`. Ces traits peuvent toujours être implémentés manuellement si un comportement plus complexe est requis.
 

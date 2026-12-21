@@ -1,4 +1,4 @@
-# Training Ensemble Methods
+# Training von Ensemble-Methoden
 
 Für jede der Ensemble-Methoden werden wir 10 Schätzer und eine maximale Tiefe von 3 Ebenen verwenden.
 

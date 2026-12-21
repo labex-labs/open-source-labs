@@ -3,12 +3,12 @@
   "id": "13611",
   "alias": "curry-function-13611",
   "type": "lab",
-  "title": "Currying in Python Using functools.partial",
-  "description": "In this lab, you will learn about currying, a functional programming technique for transforming a function that takes multiple arguments into a sequence of functions that each take a single argument, and how to implement it using the `functools.partial()` function in Python.",
+  "title": "Partial Application with functools.partial",
+  "description": "Partial application fixes some arguments of a function so you can supply the rest later. Currying instead turns a function of several arguments into a sequence of single-argument functions. The helper named curry in this exercise uses partial application.",
   "meta": {
-    "title": "Functional Programming | Currying in Python | Lab",
-    "description": "Learn how to implement currying in Python using the functools.partial() function. Discover the benefits of this functional programming technique.",
-    "keywords": "functional programming, currying, python, functools.partial, programming tutorial"
+    "title": "Partial Application with functools.partial | Python",
+    "description": "Use functools.partial to fix positional arguments in Python. See how partial application differs from currying.",
+    "keywords": "Python, partial application, functools.partial, positional arguments, currying"
   },
   "difficulty": "Beginner",
   "time": 15,
@@ -18,7 +18,7 @@
   "details": {
     "steps": [
       {
-        "title": "Curry Function",
+        "title": "Partial Application with functools.partial",
         "text": "en/step1.md",
         "verify": [
           {
@@ -73,17 +73,17 @@
   "i18n": [
     {
       "lang": "zh",
-      "title": "使用 functools.partial 在 Python 中进行柯里化",
-      "description": "在本实验中，你将了解柯里化，这是一种函数式编程技术，用于将接受多个参数的函数转换为一系列每个只接受一个参数的函数，以及如何使用 Python 中的 `functools.partial()` 函数来实现它。",
+      "title": "使用 functools.partial 实现偏应用",
+      "description": "偏应用会预先固定函数的部分参数，其余参数在稍后调用时传入。柯里化则会把多参数函数转换为一系列单参数函数。本练习中的函数虽然名为 curry，实际采用的是偏应用。",
       "meta": {
-        "title": "函数式编程 | Python 中的柯里化 | 实验",
-        "description": "学习如何使用 functools.partial() 函数在 Python 中实现柯里化。探索这种函数式编程技术的好处。",
-        "keywords": "函数式编程，柯里化，Python, functools.partial, 编程教程"
+        "title": "使用 functools.partial 实现偏应用 | Python",
+        "description": "使用 Python 的 functools.partial 预先绑定位置参数，了解偏应用与柯里化的区别。",
+        "keywords": "Python, 偏应用, functools.partial, 位置参数, 柯里化"
       },
       "details": {
         "steps": [
           {
-            "title": "柯里化函数",
+            "title": "使用 functools.partial 实现偏应用",
             "text": "zh/step1.md",
             "verify": [
               {
@@ -108,17 +108,17 @@
     },
     {
       "lang": "es",
-      "title": "Currying en Python con functools.partial",
-      "description": "En este laboratorio, aprenderá sobre la currying, una técnica de programación funcional para transformar una función que toma múltiples argumentos en una secuencia de funciones que cada una toma un solo argumento, y cómo implementarla utilizando la función `functools.partial()` en Python.",
+      "title": "Aplicación parcial con functools.partial",
+      "description": "La aplicación parcial fija algunos argumentos de una función para que puedas pasar el resto más tarde. La currificación transforma una función de varios argumentos en una serie de funciones de un solo argumento. En este ejercicio, la función llamada curry utiliza la aplicación parcial.",
       "meta": {
-        "title": "Programación Funcional | Currying en Python | Laboratorio",
-        "description": "Aprenda cómo implementar la currying en Python utilizando la función functools.partial(). Descubra los beneficios de esta técnica de programación funcional.",
-        "keywords": "programación funcional, currying, python, functools.partial, tutorial de programación"
+        "title": "Aplicación parcial con functools.partial | Python",
+        "description": "Aprende a fijar argumentos con functools.partial en Python y a distinguir la aplicación parcial de la currificación.",
+        "keywords": "Python, aplicación parcial, functools.partial, argumentos posicionales, currificación"
       },
       "details": {
         "steps": [
           {
-            "title": "Función Curry",
+            "title": "Aplicación parcial con functools.partial",
             "text": "es/step1.md",
             "verify": [
               {
@@ -143,17 +143,17 @@
     },
     {
       "lang": "fr",
-      "title": "Le curry en Python à l'aide de functools.partial",
-      "description": "Dans ce laboratoire, vous allez découvrir le curry, une technique de programmation fonctionnelle consistant à transformer une fonction prenant plusieurs arguments en une séquence de fonctions prenant chacun un seul argument, et apprendrez également à l'implémenter à l'aide de la fonction `functools.partial()` en Python.",
+      "title": "Application partielle avec functools.partial",
+      "description": "L’application partielle fixe certains arguments d’une fonction pour que vous puissiez fournir les autres plus tard. La curryfication transforme une fonction à plusieurs arguments en une suite de fonctions à un seul argument. Dans cet exercice, la fonction nommée curry réalise une application partielle.",
       "meta": {
-        "title": "Programmation fonctionnelle | Le curry en Python | Laboratoire",
-        "description": "Découvrez comment implémenter le curry en Python à l'aide de la fonction functools.partial(). Découvrez les avantages de cette technique de programmation fonctionnelle.",
-        "keywords": "programmation fonctionnelle, curry, python, functools.partial, tutoriel de programmation"
+        "title": "Application partielle avec functools.partial | Python",
+        "description": "Fixez des arguments avec functools.partial en Python et découvrez la différence entre application partielle et curryfication.",
+        "keywords": "Python, application partielle, functools.partial, arguments positionnels, curryfication"
       },
       "details": {
         "steps": [
           {
-            "title": "Fonction curry",
+            "title": "Application partielle avec functools.partial",
             "text": "fr/step1.md",
             "verify": [
               {
@@ -178,17 +178,17 @@
     },
     {
       "lang": "de",
-      "title": "Currying in Python mit functools.partial",
-      "description": "In diesem Lab werden Sie über Currying lernen, eine Technik der funktionalen Programmierung, um eine Funktion, die mehrere Argumente annimmt, in eine Sequenz von Funktionen umzuwandeln, von denen jede nur ein einzelnes Argument annimmt, und wie Sie es mit der `functools.partial()`-Funktion in Python implementieren.",
+      "title": "Partielle Anwendung mit functools.partial",
+      "description": "Bei der partiellen Anwendung legen Sie einige Argumente einer Funktion vorab fest und übergeben die übrigen später. Beim Currying wird eine Funktion mit mehreren Argumenten in eine Folge von Funktionen mit jeweils einem Argument umgewandelt. Die Funktion namens curry in dieser Übung nutzt die partielle Anwendung.",
       "meta": {
-        "title": "Funktionale Programmierung | Currying in Python | Lab",
-        "description": "Lernen Sie, wie Sie Currying in Python mit der functools.partial()-Funktion implementieren. Entdecken Sie die Vorteile dieser Technik der funktionalen Programmierung.",
-        "keywords": "funktionale Programmierung, Currying, Python, functools.partial, Programmier-Tutorial"
+        "title": "Partielle Anwendung mit functools.partial | Python",
+        "description": "Binden Sie Argumente mit functools.partial in Python und lernen Sie den Unterschied zwischen partieller Anwendung und Currying kennen.",
+        "keywords": "Python, partielle Anwendung, functools.partial, Positionsargumente, Currying"
       },
       "details": {
         "steps": [
           {
-            "title": "Curry-Funktion",
+            "title": "Partielle Anwendung mit functools.partial",
             "text": "de/step1.md",
             "verify": [
               {
@@ -213,17 +213,17 @@
     },
     {
       "lang": "ja",
-      "title": "Python における functools.partial を用いたカリング",
-      "description": "この実験では、複数の引数を取る関数をそれぞれが 1 つの引数を取る関数のシーケンスに変換する関数型プログラミング技術であるカリングについて学び、Python において `functools.partial()` 関数を使ってそれを実装する方法について学びます。",
+      "title": "functools.partial による部分適用",
+      "description": "部分適用では、関数の引数の一部を先に固定し、残りを後から渡します。カリー化は、複数の引数を取る関数を、引数を 1 つずつ取る関数の連なりに変換する操作です。この演習では、curry という名前の関数で部分適用を行います。",
       "meta": {
-        "title": "関数型プログラミング | Python におけるカリング | 実験",
-        "description": "Python において functools.partial() 関数を使ってカリングを実装する方法を学びましょう。この関数型プログラミング技術の利点を発見しましょう。",
-        "keywords": "関数型プログラミング，カリング，Python, functools.partial, プログラミングチュートリアル"
+        "title": "functools.partial による部分適用 | Python",
+        "description": "Python の functools.partial で引数を固定し、部分適用とカリー化の違いを学びます。",
+        "keywords": "Python, 部分適用, functools.partial, 位置引数, カリー化"
       },
       "details": {
         "steps": [
           {
-            "title": "カリング関数",
+            "title": "functools.partial による部分適用",
             "text": "ja/step1.md",
             "verify": [
               {
@@ -248,17 +248,17 @@
     },
     {
       "lang": "ru",
-      "title": "Каррирование в Python с использованием functools.partial",
-      "description": "В этом практическом занятии вы узнаете о каррировании - функциональном программировании, которое позволяет преобразовать функцию, которая принимает несколько аргументов, в последовательность функций, каждая из которых принимает только один аргумент, и о том, как реализовать его с использованием функции `functools.partial()` в Python.",
+      "title": "Частичное применение с помощью functools.partial",
+      "description": "При частичном применении часть аргументов функции фиксируют заранее, а остальные передают позже. Каррирование преобразует функцию нескольких аргументов в цепочку функций с одним аргументом. В этом упражнении функция с именем curry выполняет частичное применение.",
       "meta": {
-        "title": "Функциональное программирование | Каррирование в Python | Практическое занятие",
-        "description": "Изучите, как реализовать каррирование в Python с использованием функции functools.partial(). Откройте для себя преимущества этого функционального подхода программирования.",
-        "keywords": "функциональное программирование, каррирование, python, functools.partial, учебник по программированию"
+        "title": "Частичное применение с помощью functools.partial | Python",
+        "description": "Научитесь фиксировать аргументы с помощью functools.partial в Python и отличать частичное применение от каррирования.",
+        "keywords": "Python, частичное применение, functools.partial, позиционные аргументы, каррирование"
       },
       "details": {
         "steps": [
           {
-            "title": "Каррированная функция",
+            "title": "Частичное применение с помощью functools.partial",
             "text": "ru/step1.md",
             "verify": [
               {
@@ -283,17 +283,17 @@
     },
     {
       "lang": "ko",
-      "title": "Python 에서 functools.partial 을 사용한 커링 (Currying)",
-      "description": "이 랩에서는 여러 인수를 받는 함수를 각각 단일 인수를 받는 일련의 함수로 변환하는 함수형 프로그래밍 기법인 커링에 대해 배우고, Python 에서 `functools.partial()` 함수를 사용하여 이를 구현하는 방법을 배웁니다.",
+      "title": "functools.partial을 사용한 부분 적용",
+      "description": "부분 적용은 함수의 인수 일부를 미리 고정하고 나머지를 나중에 전달하는 방법입니다. 커링은 여러 인수를 받는 함수를 인수를 하나씩 받는 함수들의 연쇄로 변환합니다. 이 실습에서 curry라는 함수는 부분 적용을 수행합니다.",
       "meta": {
-        "title": "함수형 프로그래밍 | Python 커링 | Lab",
-        "description": "functools.partial() 함수를 사용하여 Python 에서 커링을 구현하는 방법을 알아보세요. 이 함수형 프로그래밍 기법의 장점을 발견하세요.",
-        "keywords": "함수형 프로그래밍, 커링, 파이썬, functools.partial, 프로그래밍 튜토리얼, Python 커링, Python 함수형 프로그래밍"
+        "title": "functools.partial을 사용한 부분 적용 | Python",
+        "description": "Python의 functools.partial로 인수를 고정하고 부분 적용과 커링의 차이를 알아봅니다.",
+        "keywords": "Python, 부분 적용, functools.partial, 위치 인수, 커링"
       },
       "details": {
         "steps": [
           {
-            "title": "커리 함수 (Curry Function)",
+            "title": "functools.partial을 사용한 부분 적용",
             "text": "ko/step1.md",
             "verify": [
               {
@@ -318,17 +318,17 @@
     },
     {
       "lang": "pt",
-      "title": "Currying em Python Usando functools.partial",
-      "description": "Neste laboratório, você aprenderá sobre currying, uma técnica de programação funcional para transformar uma função que recebe múltiplos argumentos em uma sequência de funções que recebem cada uma um único argumento, e como implementá-la usando a função `functools.partial()` em Python.",
+      "title": "Aplicação parcial com functools.partial",
+      "description": "A aplicação parcial fixa alguns argumentos de uma função para que você possa fornecer os demais depois. A técnica de currying transforma uma função de vários argumentos em uma sequência de funções de um único argumento. Neste exercício, a função chamada curry usa aplicação parcial.",
       "meta": {
-        "title": "Programação Funcional | Currying em Python | Lab",
-        "description": "Aprenda como implementar currying em Python usando a função functools.partial(). Descubra os benefícios desta técnica de programação funcional.",
-        "keywords": "programação funcional, currying, python, functools.partial, tutorial de programação, currificação em python"
+        "title": "Aplicação parcial com functools.partial | Python",
+        "description": "Aprenda a fixar argumentos com functools.partial em Python e entenda a diferença entre aplicação parcial e currying.",
+        "keywords": "Python, aplicação parcial, functools.partial, argumentos posicionais, currying"
       },
       "details": {
         "steps": [
           {
-            "title": "Função Curry",
+            "title": "Aplicação parcial com functools.partial",
             "text": "pt/step1.md",
             "verify": [
               {

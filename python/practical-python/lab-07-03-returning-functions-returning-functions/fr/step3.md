@@ -1,4 +1,4 @@
-# Closures
+# Fermetures en Python
 
 Lorsqu'une fonction interne est renvoyée en tant que résultat, cette fonction interne est connue sous le nom de _closure_.
 

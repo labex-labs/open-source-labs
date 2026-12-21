@@ -1,3 +1,3 @@
 # Summary
 
-Congratulations! You have completed the Value Is Promise-Like lab. You can practice more labs in LabEx to improve your skills.
+You used `isPromiseLike` to check whether a value has a callable `then` property. You can practice more JavaScript exercises on LabEx.

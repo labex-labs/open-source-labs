@@ -1,4 +1,4 @@
-# Shared-State Concurrency
+# Programmation concurrente avec état partagé
 
 La communication par message est un bon moyen de gérer la concurrence, mais ce n'est pas le seul. Une autre méthode consisterait à ce que plusieurs threads accèdent aux mêmes données partagées. Considérez encore cette partie de l'affiche de la documentation du langage Go : "Ne communiquez pas en partageant la mémoire."
 

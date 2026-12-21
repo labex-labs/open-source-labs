@@ -1,4 +1,4 @@
-# React хук useIsomporphicEffect
+# Хук useIsomorphicEffect в React
 
 > В ВМ уже предоставлены `index.html` и `script.js`. В общем, вам нужно только добавить код в `script.js` и `style.css`.
 

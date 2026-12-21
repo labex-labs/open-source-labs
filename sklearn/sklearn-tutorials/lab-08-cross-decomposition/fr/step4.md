@@ -1,4 +1,4 @@
-# PLSCanonical
+# Ajustement du modèle PLSCanonical
 
 #### Ajustez le modèle PLSCanonical
 

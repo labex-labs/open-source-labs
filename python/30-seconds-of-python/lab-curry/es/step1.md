@@ -1,6 +1,6 @@
-# Función Curry
+# Aplicación parcial con functools.partial
 
-Escribe una función `curry(fn, *args)` que realice la currying de una función dada `fn`. La función debe devolver una nueva función que se comporte como `fn` con los argumentos dados, `args`, aplicados parcialmente.
+Implementa `curry(fn, *args)` con `functools.partial()`. Devuelve un objeto invocable que pase a `fn` primero los argumentos posicionales guardados y después los que reciba en cada llamada.
 
 ```python
 from functools import partial

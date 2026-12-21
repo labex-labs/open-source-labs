@@ -1,4 +1,4 @@
-# Standardization
+# Standardisation des données
 
 La standardisation est une étape de prétraitement courante pour de nombreux algorithmes de machine learning. Elle transforme les caractéristiques pour qu'elles aient une moyenne nulle et une variance unitaire. Nous pouvons utiliser le `StandardScaler` de scikit-learn pour effectuer la standardisation.
 

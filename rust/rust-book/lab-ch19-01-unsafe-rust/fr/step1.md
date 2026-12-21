@@ -1,4 +1,4 @@
-# Unsafe Rust
+# Le mode unsafe de Rust
 
 Tout le code que nous avons discuté jusqu'à présent a bénéficié des garanties de sécurité mémoire de Rust imposées à la compilation. Cependant, Rust a un second langage caché en son sein qui ne impose pas ces garanties de sécurité mémoire : il s'agit du _Rust non sécurisé_ et fonctionne comme le Rust classique, mais nous donne des super-pouvoirs supplémentaires.
 

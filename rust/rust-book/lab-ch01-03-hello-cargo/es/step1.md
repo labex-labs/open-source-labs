@@ -1,4 +1,4 @@
-# Hello, Cargo
+# Hola, Cargo
 
 Cargo es el sistema de compilación y administrador de paquetes de Rust. La mayoría de los rustianos utilizan esta herramienta para administrar sus proyectos de Rust porque Cargo se encarga de muchas tareas para ti, como compilar tu código, descargar las bibliotecas en las que tu código depende y compilar esas bibliotecas. (Llamamos _dependencias_ a las bibliotecas que necesita tu código.)
 

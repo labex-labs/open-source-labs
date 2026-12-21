@@ -1,4 +1,4 @@
-# Shadowing
+# Verdecken von Variablen (Shadowing)
 
 Wie Sie im Tippspiel-Tutorial im zweiten Kapitel gesehen haben, können Sie eine neue Variable mit dem gleichen Namen wie eine vorherige Variable deklarieren. Rust-Entwickler sagen, dass die erste Variable von der zweiten _verdeckt_ wird, was bedeutet, dass die zweite Variable das ist, was der Compiler sieht, wenn Sie den Variablennamen verwenden. In der Tat überdeckt die zweite Variable die erste, indem sie alle Verwendung des Variablennamens auf sich zieht, bis entweder sie selbst verdeckt wird oder der Gültigkeitsbereich endet. Wir können eine Variable verbergen, indem wir denselben Variablennamen verwenden und die Verwendung des `let`-Schlüsselworts wiederholen, wie folgt:
 

@@ -1,4 +1,4 @@
-# Transform Centering
+# Centrage par transformation
 
 `index.html` et `style.css` ont déjà été fournis dans la machine virtuelle.
 

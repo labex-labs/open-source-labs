@@ -1,6 +1,6 @@
-# Curry-Funktion
+# Partielle Anwendung mit functools.partial
 
-Schreiben Sie eine Funktion `curry(fn, *args)`, die eine gegebene Funktion `fn` curriert. Die Funktion sollte eine neue Funktion zurückgeben, die sich wie `fn` mit den angegebenen Argumenten `args` verhält, wobei die Argumente teilweise angewendet sind.
+Implementieren Sie `curry(fn, *args)` mit `functools.partial()`. Geben Sie ein aufrufbares Objekt zurück, das zuerst die gespeicherten Positionsargumente und dann die beim Aufruf übergebenen Argumente an `fn` weiterreicht.
 
 ```python
 from functools import partial

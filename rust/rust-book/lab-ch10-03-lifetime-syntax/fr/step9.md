@@ -1,4 +1,4 @@
-# Lifetime Elision
+# Élision des annotations de durée de vie
 
 Vous avez appris que chaque référence a une durée de vie et que vous devez spécifier des paramètres de durée de vie pour les fonctions ou les structs qui utilisent des références. Cependant, nous avons eu une fonction dans la Liste 4-9, montrée à nouveau dans la Liste 10-25, qui a compilé sans annotations de durée de vie.
 

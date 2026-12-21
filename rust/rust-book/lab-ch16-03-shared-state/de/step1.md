@@ -1,4 +1,4 @@
-# Shared-State Concurrency
+# Nebenläufigkeit mit gemeinsamem Zustand
 
 Message passing ist ein guter Weg, um Concurrency zu handhaben, aber es ist nicht der einzige Weg. Ein anderer Ansatz wäre, dass mehrere Threads auf die gleiche geteilte Daten zugreifen. Betrachten Sie erneut diesen Teil des Slogans aus der Go-Sprachen-Dokumentation: "Kommunizieren Sie nicht, indem Sie Speicher teilen."
 

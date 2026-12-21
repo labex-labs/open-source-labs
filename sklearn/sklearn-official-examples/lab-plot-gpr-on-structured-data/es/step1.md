@@ -1,4 +1,4 @@
-# Define SequenceKernel
+# Definir SequenceKernel
 
 Definimos una clase `SequenceKernel` que hereda de las clases `Kernel` y `GenericKernelMixin` de scikit-learn. Este kernel define una medida de similitud entre secuencias de longitud variable. Lo hace utilizando la R-convolución, que implica integrar un kernel binario por letra sobre todos los pares de letras entre un par de cadenas. Luego podemos utilizar este kernel para realizar tareas de regresión y clasificación en secuencias.
 

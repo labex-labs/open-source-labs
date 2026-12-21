@@ -1,6 +1,6 @@
-# 柯里化函数
+# 使用 functools.partial 实现偏应用
 
-编写一个函数 `curry(fn, *args)`，它对给定的函数 `fn` 进行柯里化。该函数应返回一个新函数，其行为类似于已部分应用了给定参数 `args` 的 `fn`。
+请用 `functools.partial()` 实现 `curry(fn, *args)`，返回一个可调用对象。调用它时，先把预先保存的位置参数传给 `fn`，再传入本次调用提供的参数。
 
 ```python
 from functools import partial

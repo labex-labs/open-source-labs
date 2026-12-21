@@ -1,4 +1,4 @@
-# Group Array Elements
+# Regrouper les éléments d'un tableau
 
 Pour regrouper les éléments de tableaux en fonction de leur position dans les tableaux originaux, utilisez la fonction `zip` ci-dessous.
 

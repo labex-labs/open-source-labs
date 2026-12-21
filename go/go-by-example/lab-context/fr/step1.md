@@ -1,4 +1,4 @@
-# Context
+# Gestion du contexte en Go
 
 La fonction `hello` simule un certain travail effectué par le serveur en attendant quelques secondes avant d'envoyer une réponse au client. Pendant le travail, surveillez le canal `Done()` du contexte pour un signal indiquant que nous devrions annuler le travail et retourner le plus rapidement possible.
 

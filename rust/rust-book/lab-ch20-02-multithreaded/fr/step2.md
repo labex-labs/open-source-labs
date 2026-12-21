@@ -1,4 +1,4 @@
-# Simulating a Slow Request
+# Simuler une requête lente
 
 Nous allons examiner comment une requête à traitement lent peut affecter les autres requêtes envoyées à notre implémentation de serveur actuelle. Le Listing 20-10 implémente la gestion d'une requête à _/sleep_ avec une réponse simulée lente qui forcera le serveur à dormir pendant cinq secondes avant de répondre.
 

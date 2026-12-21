@@ -1,4 +1,4 @@
-# Time
+# Gestion du temps en Go
 
 Le code ci-dessous contient des exemples de manipulation du temps et de la durée en Go. Cependant, certaines parties du code sont manquantes. Votre tâche est de compléter le code pour qu'il fonctionne comme prévu.
 

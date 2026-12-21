@@ -1,4 +1,4 @@
-# Problem: Main Scripts
+# Probleme beim Aufruf von Modulen als Hauptskript
 
 Das Ausführen eines Paket-Untermoduls als Hauptskript bricht.
 

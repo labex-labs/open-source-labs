@@ -1,4 +1,4 @@
-# Static
+# La durée de vie 'static
 
 Rust a quelques noms de durée de vie réservés. L'un d'entre eux est `'static`. Vous pouvez le rencontrer dans deux situations :
 

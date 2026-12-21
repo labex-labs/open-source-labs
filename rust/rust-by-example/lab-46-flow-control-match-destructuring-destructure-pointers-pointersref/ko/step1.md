@@ -1,4 +1,4 @@
-# pointers/ref
+# 참조 구조 분해와 ref 키워드
 
 포인터의 경우, 구조 분해 (destructuring) 와 참조 해제 (dereferencing) 는 C/C++ 와는 다른 개념으로 다르게 사용되므로 구분해야 합니다.
 

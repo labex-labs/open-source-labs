@@ -1,4 +1,4 @@
-# pointers/ref
+# Déstructuration des références et mot-clé ref
 
 Pour les pointeurs, il est important de distinguer la déstructuration et la déréférencement car ce sont des concepts différents qui sont utilisés différemment des langages tels que C/C++.
 

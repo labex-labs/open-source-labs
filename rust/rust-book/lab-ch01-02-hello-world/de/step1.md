@@ -1,4 +1,4 @@
-# Hello, World
+# Hallo, Welt
 
 Jetzt, nachdem du Rust installiert hast, ist es an der Zeit, dein erstes Rust-Programm zu schreiben. Es ist traditionell, wenn man eine neue Sprache lernt, ein kleines Programm zu schreiben, das den Text `Hello, world!` auf dem Bildschirm ausgibt, also werden wir das hier auch tun!
 

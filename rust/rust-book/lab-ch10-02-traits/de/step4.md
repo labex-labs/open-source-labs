@@ -1,4 +1,4 @@
-# Default Implementations
+# Standardimplementierungen
 
 Manchmal ist es nützlich, standardmäßiges Verhalten für einige oder alle Methoden eines Traits zu haben, anstatt für jede Methode auf jedem Typ Implementierungen erforderlich zu machen. Dann, wenn wir das Trait auf einem bestimmten Typ implementieren, können wir das standardmäßige Verhalten jeder Methode beibehalten oder überschreiben.
 

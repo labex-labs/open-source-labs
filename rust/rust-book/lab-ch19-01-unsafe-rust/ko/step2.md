@@ -1,4 +1,4 @@
-# Unsafe Superpowers
+# unsafe 블록에서 허용되는 작업
 
 Unsafe Rust 로 전환하려면 `unsafe` 키워드를 사용한 다음 unsafe 코드를 포함하는 새 블록을 시작합니다. 안전한 Rust 에서는 할 수 없는 다섯 가지 작업을 unsafe Rust 에서 수행할 수 있으며, 이를 *unsafe superpowers*라고 부릅니다. 이러한 superpowers 에는 다음 기능이 포함됩니다.
 

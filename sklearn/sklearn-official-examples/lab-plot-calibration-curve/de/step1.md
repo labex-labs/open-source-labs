@@ -1,4 +1,4 @@
-# Dataset
+# Datensatz
 
 Wir werden einen synthetischen binären Klassifizierungsdatensatz mit 100.000 Proben und 20 Merkmalen verwenden. Von den 20 Merkmalen sind nur 2 informativ, 10 sind redundant (zufällige Kombinationen der informativen Merkmale) und die verbleibenden 8 sind nicht informativ (zufällige Zahlen). Von den 100.000 Proben werden 1.000 zur Modellanpassung verwendet und der Rest zur Testung.
 

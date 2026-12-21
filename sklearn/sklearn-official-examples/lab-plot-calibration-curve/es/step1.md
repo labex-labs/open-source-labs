@@ -1,4 +1,4 @@
-# Dataset
+# Conjunto de datos
 
 Usaremos un conjunto de datos de clasificación binaria sintético con 100.000 muestras y 20 características. De las 20 características, solo 2 son informativas, 10 son redundantes (combinaciones aleatorias de las características informativas) y las 8 restantes son no informativas (números aleatorios). De las 100.000 muestras, 1.000 se usarán para ajustar el modelo y el resto para la prueba.
 

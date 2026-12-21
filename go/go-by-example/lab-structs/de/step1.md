@@ -1,4 +1,4 @@
-# Structs
+# Strukturen in Go
 
 In diesem Labor müssen Sie die Funktion `newPerson` vervollständigen, die eine neue Person-Struktur mit dem angegebenen Namen konstruiert. Der `person`-Strukturtyp hat die Felder `name` und `age`.
 

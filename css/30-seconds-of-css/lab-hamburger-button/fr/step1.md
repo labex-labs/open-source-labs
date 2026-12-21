@@ -1,4 +1,4 @@
-# Hamburger Button
+# Bouton de menu hamburger
 
 `index.html` et `style.css` ont déjà été fournis dans la machine virtuelle.
 

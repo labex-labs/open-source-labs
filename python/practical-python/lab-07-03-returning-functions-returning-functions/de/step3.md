@@ -1,4 +1,4 @@
-# Closures
+# Closures in Python
 
 Wenn eine innere Funktion als Ergebnis zurückgegeben wird, ist diese innere Funktion als _Closure_ bekannt.
 

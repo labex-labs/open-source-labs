@@ -1,4 +1,4 @@
-# waitgroups
+# Mit sync.WaitGroup auf Goroutinen warten
 
 Das Problem, das in diesem Labor gelöst werden soll, besteht darin, mehrere Goroutinen zu starten und für jede die Wartegruppen-Zähler zu erhöhen. Anschließend müssen wir auf das Abschluss aller gestarteten Goroutinen warten.
 

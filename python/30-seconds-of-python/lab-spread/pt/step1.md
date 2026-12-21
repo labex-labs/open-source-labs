@@ -1,8 +1,6 @@
-# Spread List (Lista Spread)
+# Achatar uma lista em apenas um nível
 
-Escreva uma função chamada `spread(arg)` que recebe uma lista como argumento e retorna uma nova lista que contém todos os elementos da lista original, achatados (flattened). Se um elemento da lista original for uma lista em si, seus elementos devem ser adicionados à nova lista individualmente. A função não deve modificar a lista original.
-
-Para implementar a função, você deve iterar sobre os elementos da lista original e usar o operador spread para adicionar os elementos à nova lista. Se um elemento for uma lista, você deve usar o método `extend()` para adicionar seus elementos à nova lista. Se um elemento não for uma lista, você deve usar o método `append()` para adicioná-lo à nova lista.
+Escreva `spread(arg)` para retornar uma nova lista sem alterar a original. Percorra `arg`. Para cada lista, use `extend()` para adicionar seus elementos individualmente. Para os demais valores, use `append()` para adicionar cada valor como um único elemento.
 
 ```python
 def spread(arg):

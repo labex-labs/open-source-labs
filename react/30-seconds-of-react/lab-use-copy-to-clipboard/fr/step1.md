@@ -1,4 +1,4 @@
-# React useCopyToClipboard Hook
+# Hook useCopyToClipboard de React
 
 > `index.html` et `script.js` ont déjà été fournis dans la machine virtuelle. En général, vous n'avez qu'à ajouter du code dans `script.js` et `style.css`.
 

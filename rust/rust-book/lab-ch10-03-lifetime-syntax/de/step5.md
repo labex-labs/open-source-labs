@@ -1,4 +1,4 @@
-# Lifetime Annotation Syntax
+# Syntax für Lebenszeitannotationen
 
 Lebenszeitannotationen ändern nicht, wie lange die einzelnen Referenzen existieren. Stattdessen beschreiben sie die Beziehungen zwischen den Lebenszeiten mehrerer Referenzen zueinander, ohne die Lebenszeiten zu beeinflussen. Genauso wie Funktionen beliebige Typen akzeptieren können, wenn die Signatur einen generischen Typparameter angibt, können Funktionen auch Referenzen mit jeder Lebenszeit akzeptieren, indem sie einen generischen Lebenszeitparameter angeben.
 

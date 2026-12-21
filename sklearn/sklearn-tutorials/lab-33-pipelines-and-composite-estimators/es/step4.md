@@ -1,4 +1,4 @@
-# TransformedTargetRegressor
+# Transformación de la variable objetivo con TransformedTargetRegressor
 
 La clase `TransformedTargetRegressor` se utiliza para transformar la variable objetivo en un problema de regresión antes de ajustar un modelo de regresión. Esto es útil cuando desea aplicar una transformación a la variable objetivo, como tomar el logaritmo. Las predicciones se mapean de vuelta al espacio original a través de una transformación inversa. Aquí hay un ejemplo de uso de `TransformedTargetRegressor` con un modelo de regresión lineal y un transformador cuantil:
 

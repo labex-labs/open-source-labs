@@ -1,3 +1,3 @@
 # Introdução
 
-Na programação funcional, a currificação (currying) é uma técnica de transformar uma função que recebe múltiplos argumentos em uma sequência de funções que recebem cada uma um único argumento. Em Python, podemos usar a função `functools.partial()` para implementar a currificação.
+A aplicação parcial fixa alguns argumentos de uma função para que você possa fornecer os demais depois. A técnica de currying transforma uma função de vários argumentos em uma sequência de funções de um único argumento. Neste exercício, a função chamada curry usa aplicação parcial.

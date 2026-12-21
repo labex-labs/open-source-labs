@@ -1,4 +1,4 @@
-# Grid Search
+# Rastersuche
 
 Wir werden eine Grid-Suche über die Hyperparameter der Pipeline mit `GridSearchCV` durchführen.
 

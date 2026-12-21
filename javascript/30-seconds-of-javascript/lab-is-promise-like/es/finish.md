@@ -1,3 +1,3 @@
 # Resumen
 
-¡Felicidades! Has completado el laboratorio Value Is Promise-Like. Puedes practicar más laboratorios en LabEx para mejorar tus habilidades.
+Has usado `isPromiseLike` para comprobar si la propiedad `then` de un valor es una función. Puedes seguir practicando JavaScript en LabEx.

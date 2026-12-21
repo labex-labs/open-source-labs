@@ -1,4 +1,4 @@
-# Lasso
+# Regressão Lasso
 
 Nesta etapa, demonstraremos como utilizar o modelo de regressão Lasso para estimar os coeficientes esparsos do conjunto de dados. Usaremos um valor fixo do parâmetro de regularização `alpha`. Na prática, o parâmetro ótimo `alpha` deve ser selecionado passando uma estratégia de validação cruzada `TimeSeriesSplit` para um `LassoCV`. Para manter o exemplo simples e rápido de executar, definimos diretamente o valor ótimo para alpha aqui.
 

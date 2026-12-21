@@ -1,4 +1,4 @@
-# Fibonacci
+# Sucesión de Fibonacci
 
 Escribe una función llamada `fibonacci(n)` que tome un entero `n` como parámetro y devuelva una lista que contenga la secuencia de Fibonacci hasta el término n.
 

@@ -1,4 +1,4 @@
-# Worker Pools
+# Groupe de goroutines de travail
 
 Implémentez un pool de travailleurs qui reçoit des travaux sur le canal `jobs` et envoie les résultats correspondants sur le canal `results`. Le pool de travailleurs devrait avoir plusieurs instances concurrentes, et chaque travailleur devrait dormir une seconde par travail pour simuler une tâche coûteuse.
 

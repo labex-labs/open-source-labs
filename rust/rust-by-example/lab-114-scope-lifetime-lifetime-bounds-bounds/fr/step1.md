@@ -1,4 +1,4 @@
-# Bounds
+# Contraintes sur les durées de vie
 
 tout comme les types génériques peuvent être bornés, les durées de vie (elles-mêmes génériques) utilisent également des bornes. Le caractère `:` a une signification légèrement différente ici, mais `+` est le même. Notez comment la lecture suivante se présente :
 

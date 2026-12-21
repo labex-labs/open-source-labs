@@ -1,4 +1,4 @@
-# Types of Numbers
+# Types de nombres
 
 Python a 4 types de nombres :
 

@@ -1,4 +1,4 @@
-# Enums
+# Énumérations
 
 Le mot clé `enum` permet de créer un type qui peut être l'un de plusieurs variants différents. Tout variant valide en tant que `struct` est également valide dans un `enum`.
 

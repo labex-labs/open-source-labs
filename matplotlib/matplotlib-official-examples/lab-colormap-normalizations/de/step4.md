@@ -1,4 +1,4 @@
-# Custom Norm
+# Benutzerdefinierte Normalisierung
 
 Wir werden ein Beispiel mit einer benutzerdefinierten Normalisierung erstellen. Dieses Beispiel verwendet das vorherige Beispiel und normalisiert die negativen Daten unterschiedlich von den positiven.
 

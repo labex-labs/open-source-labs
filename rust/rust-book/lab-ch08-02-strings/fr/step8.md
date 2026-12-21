@@ -1,4 +1,4 @@
-# Internal Representation
+# Représentation interne
 
 Une `String` est un wrapper sur un `Vec<u8>`. Regardons quelques-unes de nos chaînes d'exemples correctement encodées en UTF-8 de la Liste 8-14. Tout d'abord, celle-ci :
 

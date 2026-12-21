@@ -1,4 +1,4 @@
-# HashSet
+# Conjuntos com HashSet
 
 Considere um `HashSet` como um `HashMap` onde nos importamos apenas com as chaves (um `HashSet<T>` é, na realidade, apenas um invólucro em torno de `HashMap<T, ()>`).
 

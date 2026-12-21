@@ -1,4 +1,4 @@
-# Valeur semblable à une promesse
+# Vérifier si une valeur se comporte comme une promesse
 
 Pour vérifier si un objet est similaire à une Promesse, utilisez la fonction `isPromiseLike`. Cette fonction vérifie si l'objet n'est pas nul, a un type d'objet ou de fonction et a une propriété `.then` qui est également une fonction.
 

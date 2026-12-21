@@ -1,4 +1,4 @@
-# Evaluating Models
+# Bewertung von Modellen
 
 Wir können schließlich die verschiedenen ROC-Kurven für alle Modelle anzeigen.
 

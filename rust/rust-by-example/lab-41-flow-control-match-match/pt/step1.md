@@ -1,4 +1,4 @@
-# match
+# Correspondência de padrões com match
 
 O Rust fornece correspondência de padrões através da palavra-chave `match`, que pode ser usada como um `switch` em C. O primeiro ramo correspondente é avaliado e todos os valores possíveis devem ser cobertos.
 

@@ -1,4 +1,4 @@
-# Fibonacci
+# Fibonacci-Folge berechnen
 
 Schreiben Sie eine Funktion namens `fibonacci(n)`, die eine ganze Zahl `n` als Parameter nimmt und eine Liste zurückgibt, die die Fibonacci-Folge bis zum n-ten Glied enthält.
 

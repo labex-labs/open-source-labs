@@ -1,4 +1,4 @@
-# waitgroups
+# Aguardar o término das goroutines com sync.WaitGroup
 
 O problema a ser resolvido neste laboratório é lançar várias goroutines e incrementar o contador do WaitGroup para cada uma. Em seguida, precisamos aguardar a conclusão de todas as goroutines lançadas.
 

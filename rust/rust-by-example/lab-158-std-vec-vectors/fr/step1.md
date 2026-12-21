@@ -1,4 +1,4 @@
-# Vectors
+# Vecteurs
 
 Les vecteurs sont des tableaux redimensionnables. Comme les slices, leur taille n'est pas connue à la compilation, mais ils peuvent croître ou rétrécir à tout moment. Un vecteur est représenté par 3 paramètres :
 

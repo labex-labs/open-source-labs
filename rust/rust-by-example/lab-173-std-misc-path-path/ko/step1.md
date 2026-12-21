@@ -1,4 +1,4 @@
-# Path
+# Path를 사용한 파일 경로 처리
 
 `Path` 구조체는 기본 파일 시스템에서 파일 경로를 나타냅니다. `Path`에는 UNIX 계열 시스템용 `posix::Path`와 Windows 용 `windows::Path` 두 가지 종류가 있습니다. 프리루드 (prelude) 는 적절한 플랫폼별 `Path` 변형을 내보냅니다.
 

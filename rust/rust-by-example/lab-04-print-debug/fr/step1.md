@@ -1,4 +1,4 @@
-# Debug
+# Le trait Debug
 
 Tous les types qui souhaitent utiliser les `traits` de formatage `std::fmt` nécessitent une implémentation pour être imprimables. Les implémentations automatiques ne sont fournies que pour les types tels que ceux de la bibliothèque `std`. Tous les autres doivent être implémentés manuellement d'une manière ou d'une autre.
 

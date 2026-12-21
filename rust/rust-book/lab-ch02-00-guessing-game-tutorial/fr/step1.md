@@ -1,4 +1,4 @@
-# Programming a Guessing Game
+# Programmer un jeu de devinettes
 
 Plongeons ensemble dans Rust grâce à un projet pratique! Ce chapitre vous présente quelques concepts courants de Rust en vous montrant comment les utiliser dans un programme réel. Vous allez découvrir `let`, `match`, les méthodes, les fonctions associées, les boîtes externes et bien plus encore! Dans les chapitres suivants, nous explorerons ces idées en détail. Dans ce chapitre, vous allez simplement pratiquer les bases.
 

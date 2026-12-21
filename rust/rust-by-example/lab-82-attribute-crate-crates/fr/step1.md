@@ -1,4 +1,4 @@
-# Crates
+# Attributs des crates Rust
 
 L'attribut `crate_type` peut être utilisé pour indiquer au compilateur si un crate est un binaire ou une bibliothèque (et même quel type de bibliothèque), et l'attribut `crate_name` peut être utilisé pour définir le nom du crate.
 

@@ -1,4 +1,4 @@
-# Propagating Errors
+# Propagation des erreurs
 
 Lorsque l'implémentation d'une fonction appelle une opération qui peut échouer, au lieu de gérer l'erreur dans la fonction elle-même, vous pouvez renvoyer l'erreur au code appelant afin qu'il puisse décider de ce qu'il faut faire. Cela s'appelle _propager_ l'erreur et donne plus de contrôle au code appelant, où il peut y avoir plus d'informations ou de logique qui dictent la manière dont l'erreur devrait être gérée que ce que vous avez disponible dans le contexte de votre code.
 

@@ -1,4 +1,4 @@
-# Doc Strings
+# Dokumentationsstrings in Python
 
 Es ist eine gute Praxis, Dokumentation in Form eines Doc-Strings beizubehalten. Doc-Strings sind Strings, die direkt nach dem Funktionsnamen geschrieben werden. Sie werden von `help()`, IDEs und anderen Tools verwendet.
 

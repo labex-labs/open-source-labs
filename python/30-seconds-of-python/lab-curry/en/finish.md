@@ -1,3 +1,3 @@
 # Summary
 
-In this challenge, you learned how to implement a curry function using `functools.partial()` in Python. The curry function allows you to partially apply arguments to a function and return a new function that takes the remaining arguments.
+You used `functools.partial()` to bind arguments without calling the original function. In the example, `add10` saves `10` and takes the second argument when called.

@@ -1,4 +1,4 @@
-# PLSCanonical
+# PLSCanonical モデルの学習
 
 #### PLSCanonical モデルをフィットさせる
 

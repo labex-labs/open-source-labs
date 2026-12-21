@@ -1,4 +1,4 @@
-# Ordinary Least Squares
+# Methode der kleinsten Quadrate
 
 > Wenn Sie keine Vorkenntnisse in Machine Learning haben, starten Sie sich mit [Supervised Learning: Regression](https://labex.io/de/courses/supervised-learning-regression) ein.
 

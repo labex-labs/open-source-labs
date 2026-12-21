@@ -1,4 +1,4 @@
-# structs
+# Desestruturação de estruturas
 
 Analogamente, uma `struct` pode ser desestruturada como mostrado:
 

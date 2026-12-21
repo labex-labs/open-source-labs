@@ -1,4 +1,4 @@
-# Receiving User Input
+# Lire la saisie de l’utilisateur
 
 Rappelez-vous que nous avons inclus la fonctionnalité d'entrée/sortie de la bibliothèque standard avec `use std::io;` à la première ligne du programme. Maintenant, nous allons appeler la fonction `stdin` du module `io`, qui nous permettra de gérer l'entrée de l'utilisateur :
 

@@ -1,4 +1,4 @@
-# Defining a Trait
+# Ein Trait definieren
 
 Ein Typverhalten besteht aus den Methoden, die wir auf diesem Typ aufrufen können. Verschiedene Typen teilen das gleiche Verhalten, wenn wir auf allen diesen Typen die gleichen Methoden aufrufen können. Trait-Definitionen sind eine Möglichkeit, Methodensignaturen zusammenzufassen, um eine Menge an Verhaltensweisen zu definieren, die erforderlich sind, um einen bestimmten Zweck zu erreichen.
 

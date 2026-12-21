@@ -1,4 +1,4 @@
-# Pad String
+# Compléter une chaîne des deux côtés
 
 Écrivez une fonction `pad(s: str, length: int, char: str = ' ') -> str` qui ajoute des caractères spécifiés des deux côtés d'une chaîne, si elle est plus courte que la longueur spécifiée. La fonction doit prendre trois paramètres :
 

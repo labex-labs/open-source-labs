@@ -1,4 +1,4 @@
-# Tabs
+# Pestañas
 
 > `index.html` y `script.js` ya se han proporcionado en la VM. En general, solo es necesario agregar código a `script.js` y `style.css`.
 

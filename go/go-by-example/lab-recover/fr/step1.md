@@ -1,4 +1,4 @@
-# Recover
+# Intercepter une panique avec recover
 
 La fonction `mayPanic` dans le code fourni provoquera un `panic` lorsqu'elle sera appelée. Votre tâche consiste à modifier la fonction `main` pour récupérer du `panic` et afficher le message d'erreur.
 

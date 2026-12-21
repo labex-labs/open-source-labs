@@ -1,4 +1,4 @@
-# Log-Marginal-Likelihood
+# Logarithmus der marginalen Likelihood
 
 In diesem Schritt werden wir die Log-Marginal-Likelihood (LML) des GaussianProcessRegressor für verschiedene Hyperparameter untersuchen, um einen Eindruck von den lokalen Minima zu erhalten.
 

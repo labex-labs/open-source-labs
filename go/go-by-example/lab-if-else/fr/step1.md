@@ -1,4 +1,4 @@
-# if-else
+# Conditions avec if et else
 
 Vous êtes requis de compléter la fonction `checkNumber` qui prend un entier en entrée et renvoie une chaîne de caractères. Si le nombre est pair, renvoyez "pair", sinon renvoyez "impair".
 

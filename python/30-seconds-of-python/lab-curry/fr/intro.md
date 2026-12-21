@@ -1,3 +1,3 @@
 # Introduction
 
-En programmation fonctionnelle, le curry est une technique consistant à transformer une fonction prenant plusieurs arguments en une séquence de fonctions prenant chacun un seul argument. En Python, on peut utiliser la fonction `functools.partial()` pour implémenter le curry.
+L’application partielle fixe certains arguments d’une fonction pour que vous puissiez fournir les autres plus tard. La curryfication transforme une fonction à plusieurs arguments en une suite de fonctions à un seul argument. Dans cet exercice, la fonction nommée curry réalise une application partielle.

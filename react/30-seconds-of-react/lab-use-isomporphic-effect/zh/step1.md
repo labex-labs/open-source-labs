@@ -1,4 +1,4 @@
-# React useIsomporphicEffect 钩子
+# React useIsomorphicEffect 钩子
 
 > 虚拟机中已经提供了 `index.html` 和 `script.js`。一般来说，你只需要在 `script.js` 和 `style.css` 中添加代码。
 

@@ -1,3 +1,3 @@
 # Einführung
 
-In der funktionalen Programmierung ist die Curryung eine Technik, um eine Funktion, die mehrere Argumente annimmt, in eine Sequenz von Funktionen umzuwandeln, von denen jede nur ein einzelnes Argument annimmt. In Python können wir die `functools.partial()`-Funktion verwenden, um die Curryung zu implementieren.
+Bei der partiellen Anwendung legen Sie einige Argumente einer Funktion vorab fest und übergeben die übrigen später. Beim Currying wird eine Funktion mit mehreren Argumenten in eine Folge von Funktionen mit jeweils einem Argument umgewandelt. Die Funktion namens curry in dieser Übung nutzt die partielle Anwendung.

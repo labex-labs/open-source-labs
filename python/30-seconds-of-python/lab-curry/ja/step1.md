@@ -1,6 +1,6 @@
-# カリング関数
+# functools.partial による部分適用
 
-与えられた関数`fn`をカリングする関数`curry(fn, *args)`を書きます。この関数は、与えられた引数`args`が部分的に適用された状態で`fn`と同じように振る舞う新しい関数を返す必要があります。
+`functools.partial()` を使って `curry(fn, *args)` を実装してください。呼び出すと、保存した位置引数に続けて呼び出し時の引数を `fn` に渡す、呼び出し可能なオブジェクトを返します。
 
 ```python
 from functools import partial
