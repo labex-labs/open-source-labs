@@ -1,4 +1,4 @@
-# Strings Are Not So Simple
+# Les chaînes de caractères ne sont pas si simples
 
 Pour résumer, les chaînes de caractères sont complexes. Différentes langues de programmation font des choix différents quant à la manière de présenter cette complexité au programmeur. Rust a choisi de faire du bon traitement des données `String` le comportement par défaut pour tous les programmes Rust, ce qui signifie que les programmeurs doivent réfléchir davantage au traitement des données UTF-8 dès le départ. Ce compromis expose davantage la complexité des chaînes de caractères que ne le fait apparaître d'autres langues de programmation, mais cela vous empêche d'avoir à gérer des erreurs liées à des caractères non ASCII plus tard dans votre cycle de développement.
 

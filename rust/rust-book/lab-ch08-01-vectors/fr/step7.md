@@ -1,4 +1,4 @@
-# Dropping a Vector Drops Its Elements
+# La destruction d’un vecteur entraîne celle de ses éléments
 
 Comme tout autre `struct`, un vecteur est libéré lorsqu'il sort de portée, comme indiqué dans la Liste 8-10.
 

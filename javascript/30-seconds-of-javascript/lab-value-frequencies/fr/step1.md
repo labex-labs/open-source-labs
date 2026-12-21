@@ -1,4 +1,4 @@
-# Instructions for Counting Value Frequencies
+# Compter les occurrences de chaque valeur
 
 Pour compter la fréquence des valeurs dans un tableau, suivez ces étapes :
 

@@ -1,4 +1,4 @@
-# Visualize Sequence Similarity Matrix
+# Visualizar la matriz de similitud de secuencias
 
 Podemos utilizar nuestro `SequenceKernel` para calcular la matriz de similitud entre secuencias. Representaremos esta matriz utilizando una mapa de colores, donde los colores más brillantes indican una mayor similitud.
 

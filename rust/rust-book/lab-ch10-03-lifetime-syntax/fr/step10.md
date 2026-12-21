@@ -1,4 +1,4 @@
-# Lifetime Annotations in Method Definitions
+# Annotations de durée de vie dans les définitions de méthodes
 
 Lorsque nous implémentons des méthodes sur un struct avec des durées de vie, nous utilisons la même syntaxe que celle des paramètres de type générique montrée dans la Liste 10-11. Où nous déclarons et utilisons les paramètres de durée de vie dépend de leur relation avec les champs du struct ou les paramètres et valeurs de retour de la méthode.
 

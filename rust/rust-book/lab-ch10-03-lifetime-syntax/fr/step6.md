@@ -1,4 +1,4 @@
-# Lifetime Annotations in Function Signatures
+# Annotations de durée de vie dans les signatures de fonctions
 
 Pour utiliser des annotations de durée de vie dans les signatures de fonctions, nous devons déclarer les paramètres de _durée de vie_ génériques entre crochets angulaires, entre le nom de la fonction et la liste de paramètres, tout comme nous l'avons fait avec les paramètres de _type_ génériques.
 

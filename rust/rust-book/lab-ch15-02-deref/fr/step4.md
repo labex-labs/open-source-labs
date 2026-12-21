@@ -1,4 +1,4 @@
-# Defining Our Own Smart Pointer
+# Définir notre propre pointeur intelligent
 
 Construisons un pointeur intelligent similaire au type `Box<T>` fourni par la bibliothèque standard pour découvrir comment les pointeurs intelligents se comportent différemment des références par défaut. Ensuite, nous examinerons comment ajouter la capacité d'utiliser l'opérateur de déréférence.
 

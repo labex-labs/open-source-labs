@@ -1,4 +1,4 @@
-# One-vs-Rest Multiclass ROC
+# Multiklassen-ROC mit One-vs-Rest
 
 Die One-vs-the-Rest (OvR)-Strategie für Multiklassifizierung besteht darin, für jede der `n_classes` eine ROC-Kurve zu berechnen. In jedem Schritt wird eine gegebene Klasse als positive Klasse betrachtet und die verbleibenden Klassen als negative Klasse im Aggregat. In diesem Schritt zeigen wir, wie man die ROC-Kurve mit der OvR-Multiklassstrategie berechnet.
 

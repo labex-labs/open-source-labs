@@ -1,4 +1,4 @@
-# Explanation of Juxtapose Functions
+# Fonctions juxtaposées
 
 Pour utiliser la fonction `juxt`, ouvrez d'abord le Terminal/SSH et tapez `node` pour commencer à pratiquer le codage. La fonction `juxt` prend plusieurs fonctions en arguments et renvoie une fonction qui est la juxtaposition de ces fonctions.
 

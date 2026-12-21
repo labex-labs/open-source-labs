@@ -1,4 +1,4 @@
-# One-vs-One Multiclass ROC
+# Multiklassen-ROC mit One-vs-One
 
 Die One-vs-One (OvO)-Strategie für Multiklassifizierung besteht darin, für jede Klassen-Paarung einen Klassifizierer zu trainieren. Da es `n_classes` \* (`n_classes` - 1) / 2 Klassifizierer zu trainieren erfordert, ist diese Methode aufgrund ihrer O(`n_classes` ^2)-Komplexität normalerweise langsamer als One-vs-Rest. In diesem Schritt zeigen wir, wie man die ROC-Kurve mit der OvO-Multiklassstrategie berechnet.
 

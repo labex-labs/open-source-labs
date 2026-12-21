@@ -1,4 +1,4 @@
-# Configure Git User Information
+# Configurer les informations utilisateur de Git
 
 Vous venez de commencer à travailler sur un nouveau projet et vous voulez configurer vos informations d'utilisateur pour Git. Vous voulez vous assurer que votre nom et votre adresse e-mail sont associés à toutes les modifications que vous apportez au référentiel.
 

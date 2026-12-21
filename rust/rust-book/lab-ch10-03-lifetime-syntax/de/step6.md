@@ -1,4 +1,4 @@
-# Lifetime Annotations in Function Signatures
+# Lebenszeit-Annotationen in Funktionssignaturen
 
 Um Lebenszeitannotationen in Funktionssignaturen zu verwenden, müssen wir die generischen _Lebenszeit_-Parameter innerhalb von spitzen Klammern zwischen der Funktionsnamen und der Parameterliste deklarieren, genauso wie wir es mit generischen _Typ_-Parametern getan haben.
 

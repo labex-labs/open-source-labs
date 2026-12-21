@@ -1,4 +1,4 @@
-# Methods That Produce Other Iterators
+# Méthodes qui produisent d'autres itérateurs
 
 Les _adapters d'itérateur_ sont des méthodes définies sur le trait `Iterator` qui ne consomment pas l'itérateur. Au lieu de cela, elles produisent différents itérateurs en modifiant un aspect de l'itérateur original.
 

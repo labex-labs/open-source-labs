@@ -1,4 +1,4 @@
-# Reading Elements of Vectors
+# Lecture des éléments d’un vecteur
 
 Il existe deux manières de référencer une valeur stockée dans un vecteur : via l'indexation ou en utilisant la méthode `get`. Dans les exemples suivants, nous avons annoté les types des valeurs qui sont renvoyées par ces fonctions pour plus de clarté.
 

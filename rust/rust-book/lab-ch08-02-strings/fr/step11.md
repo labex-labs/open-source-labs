@@ -1,4 +1,4 @@
-# Methods for Iterating Over Strings
+# Méthodes pour itérer sur les chaînes de caractères
 
 La meilleure façon de travailler sur des parties de chaînes de caractères est d'être explicite sur le fait que vous voulez des caractères ou des octets. Pour les valeurs scalaires Unicode individuelles, utilisez la méthode `chars`. Appeler `chars` sur "Зд" sépare et renvoie deux valeurs de type `char`, et vous pouvez itérer sur le résultat pour accéder à chaque élément :
 

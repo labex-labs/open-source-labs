@@ -1,4 +1,4 @@
-# Instructions for Picking Object Keys
+# Extraire des clés d'objet
 
 Pour extraire des paires clé-valeur spécifiques d'un objet, utilisez la fonction `pick(obj, arr)`.
 

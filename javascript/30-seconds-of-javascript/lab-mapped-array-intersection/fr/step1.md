@@ -1,4 +1,4 @@
-# Instructions for Finding Mapped Array Intersection
+# Intersection de deux tableaux après transformation
 
 Pour trouver les éléments communs entre deux tableaux après avoir appliqué une fonction à chaque élément des deux tableaux, suivez ces étapes :
 

@@ -1,4 +1,4 @@
-# Separation of Concerns for Binary Projects
+# Séparation des préoccupations pour les projets binaires
 
 Le problème organisationnel consistant à attribuer la responsabilité de plusieurs tâches à la fonction `main` est courant dans de nombreux projets binaires. En conséquence, la communauté Rust a élaboré des directives pour diviser les préoccupations distinctes d'un programme binaire lorsque `main` commence à devenir volumineux. Ce processus comporte les étapes suivantes :
 

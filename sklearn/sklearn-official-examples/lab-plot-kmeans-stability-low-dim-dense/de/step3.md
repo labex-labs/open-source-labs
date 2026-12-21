@@ -1,4 +1,4 @@
-# Quantitative Evaluation of Initialization Methods
+# Quantitative Auswertung von Initialisierungsmethoden
 
 Wir werden die Fähigkeit von K-Means-Initialisierungstrategien zur Herstellung einer robusten Konvergenz des Algorithmus evaluieren. Wir werden die relative Standardabweichung der Trägheit der Clustering berechnen, die die Summe der quadrierten Abstände zum nächsten Clusterzentrum ist. Das erste Diagramm zeigt die beste erreichte Trägheit für jede Kombination des Modells (`KMeans` oder `MiniBatchKMeans`) und der Init-Methode (`init="random"` oder `init="k-means++"`) für zunehmende Werte des `n_init`-Parameters, der die Anzahl der Initialisierungen steuert.
 

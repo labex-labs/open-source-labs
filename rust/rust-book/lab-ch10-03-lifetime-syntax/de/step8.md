@@ -1,4 +1,4 @@
-# Lifetime Annotations in Struct Definitions
+# Lebenszeit-Annotationen in Strukturdefinitionen
 
 Bisher haben alle von uns definierten Structs nur eigene Typen gespeichert. Wir können Structs definieren, um Referenzen zu speichern, aber in diesem Fall müssten wir eine Lebenszeitannotation für jede Referenz in der Struct-Definition hinzufügen. Listing 10-24 hat einen Struct namens `ImportantExcerpt`, der einen String-Slice speichert.
 

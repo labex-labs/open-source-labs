@@ -1,4 +1,4 @@
-# Returning Types That Implement Traits
+# Rückgabe von Typen, die Traits implementieren
 
 Wir können auch die `impl Trait`-Syntax an der Rückgabetstelle verwenden, um einen Wert eines Typs zurückzugeben, der ein Trait implementiert, wie hier gezeigt:
 

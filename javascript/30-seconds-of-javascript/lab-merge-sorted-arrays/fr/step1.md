@@ -1,4 +1,4 @@
-# Instructions for Merging Sorted Arrays in JavaScript
+# Fusionner des tableaux triés en JavaScript
 
 Pour fusionner deux tableaux triés en JavaScript, suivez ces étapes :
 

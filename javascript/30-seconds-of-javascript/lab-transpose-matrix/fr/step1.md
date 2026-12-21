@@ -1,4 +1,4 @@
-# Transpose a Matrix in JavaScript
+# Transposer une matrice en JavaScript
 
 Pour transposer un tableau bidimensionnel en JavaScript, suivez ces étapes :
 

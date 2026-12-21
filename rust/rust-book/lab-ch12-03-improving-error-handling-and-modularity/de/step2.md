@@ -1,4 +1,4 @@
-# Separation of Concerns for Binary Projects
+# Trennung der Verantwortlichkeiten in Rust-Programmen
 
 Das organisatorische Problem, die Verantwortung für mehrere Aufgaben der `main`-Funktion zuzuweisen, ist vielen binären Projekten gemeinsam. Aus diesem Grund hat die Rust-Community Leitlinien entwickelt, um die verschiedenen Aspekte eines binären Programms zu trennen, wenn `main` zu groß wird. Dieser Prozess hat die folgenden Schritte:
 

@@ -1,4 +1,4 @@
-# Code Practice: Iterating N Times
+# Exercice de programmation : répéter une opération N fois
 
 Pour pratiquer la programmation, ouvrez le Terminal/SSH et tapez `node`. Une fois que vous avez fait cela, utilisez la fonction suivante pour itérer sur une fonction de rappel `n` fois :
 

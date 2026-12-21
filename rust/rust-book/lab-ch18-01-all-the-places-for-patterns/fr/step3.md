@@ -1,4 +1,4 @@
-# Conditional if let Expressions
+# Expressions conditionnelles if let
 
 Au chapitre 6, nous avons discuté de la manière d'utiliser les expressions `if let` principalement comme un moyen plus court d'écrire l'équivalent d'un `match` qui ne correspond qu'à un seul cas. Facultativement, `if let` peut avoir un `else` correspondant contenant le code à exécuter si le motif dans `if let` ne correspond pas.
 

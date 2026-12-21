@@ -1,5 +1,5 @@
 # Introduction
 
-Bienvenue dans **Reference Cycles Can Leak Memory**. Ce laboratoire est une partie du [Rust Book](https://doc.rust-lang.org/book/). Vous pouvez pratiquer vos compétences Rust dans LabEx.
+Bienvenue dans le laboratoire **Les cycles de références peuvent provoquer des fuites de mémoire**. Ce laboratoire s’appuie sur le [Rust Book](https://doc.rust-lang.org/book/) et vous permet de pratiquer Rust sur LabEx.
 
-Dans ce laboratoire, nous explorons comment les garanties de sécurité mémoire de Rust rendent difficile mais pas impossible de créer accidentellement des fuites mémoire, en particulier lorsqu'on utilise `Rc<T>` et `RefCell<T>` qui peuvent entraîner des cycles de référence empêchant les valeurs d'être supprimées et donc fuitant la mémoire.
+Rust réduit le risque de fuites de mémoire sans les exclure. Dans ce laboratoire, vous découvrirez comment des cycles de références créés avec `Rc<T>` et `RefCell<T>` peuvent empêcher la libération des valeurs.

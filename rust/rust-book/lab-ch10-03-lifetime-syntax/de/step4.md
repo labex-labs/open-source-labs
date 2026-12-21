@@ -1,4 +1,4 @@
-# Generic Lifetimes in Functions
+# Generische Lebenszeiten in Funktionen
 
 Wir werden eine Funktion schreiben, die die längere von zwei String-Slices zurückgibt. Diese Funktion wird zwei String-Slices entgegennehmen und einen einzelnen String-Slice zurückgeben. Nachdem wir die `longest`-Funktion implementiert haben, sollte der Code in Listing 10-19 `The longest string is abcd` ausgeben.
 

@@ -1,4 +1,4 @@
-# Thinking in Terms of Lifetimes
+# Raisonner en termes de durées de vie
 
 La manière dont vous devez spécifier les paramètres de durée de vie dépend de ce que votre fonction fait. Par exemple, si nous changeons l'implémentation de la fonction `longest` pour toujours renvoyer le premier paramètre plutôt que la plus longue slice de chaîne de caractères, nous n'aurons pas besoin de spécifier une durée de vie pour le paramètre `y`. Le code suivant compilera :
 

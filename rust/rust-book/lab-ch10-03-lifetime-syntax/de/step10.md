@@ -1,4 +1,4 @@
-# Lifetime Annotations in Method Definitions
+# Lebenszeit-Annotationen in Methodendefinitionen
 
 Wenn wir Methoden für einen Struct mit Lebenszeiten implementieren, verwenden wir die gleiche Syntax wie für generische Typparameter, wie in Listing 10-11 gezeigt. Wo wir die Lebenszeitparameter deklarieren und verwenden, hängt davon ab, ob sie mit den Struct-Feldern oder den Methodenparametern und Rückgabewerten zusammenhängen.
 

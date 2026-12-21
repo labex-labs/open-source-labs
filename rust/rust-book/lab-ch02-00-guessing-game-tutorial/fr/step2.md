@@ -1,4 +1,4 @@
-# Setting Up a New Project
+# Création d'un nouveau projet
 
 Pour créer un nouveau projet, accédez au répertoire `project` que vous avez créé au chapitre 1 et créez un nouveau projet avec Cargo, comme ceci :
 

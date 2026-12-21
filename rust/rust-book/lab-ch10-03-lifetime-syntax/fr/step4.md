@@ -1,4 +1,4 @@
-# Generic Lifetimes in Functions
+# Durées de vie génériques dans les fonctions
 
 Nous allons écrire une fonction qui renvoie la plus longue des deux slices de chaîne de caractères. Cette fonction prendra deux slices de chaîne de caractères et renverra une seule slice de chaîne de caractères. Après avoir implémenté la fonction `longest`, le code de la Liste 10-19 devrait afficher `The longest string is abcd`.
 

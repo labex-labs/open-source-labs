@@ -1,4 +1,4 @@
-# Image Rotate on Hover
+# Rotation d'image au survol
 
 `index.html` et `style.css` ont déjà été fournis dans la machine virtuelle.
 

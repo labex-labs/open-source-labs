@@ -1,4 +1,4 @@
-# Lifetime Annotations in Struct Definitions
+# Annotations de durée de vie dans les définitions de structures
 
 Jusqu'à présent, les structs que nous avons définis contiennent tous des types propriétaires. Nous pouvons définir des structs pour contenir des références, mais dans ce cas, nous devons ajouter une annotation de durée de vie à chaque référence dans la définition du struct. La Liste 10-24 présente un struct nommé `ImportantExcerpt` qui contient une slice de chaîne de caractères.
 

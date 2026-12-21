@@ -1,4 +1,4 @@
-# Spawning a Thread for Each Request
+# Lancer un thread pour chaque requête
 
 Tout d'abord, explorons à quoi pourrait ressembler notre code s'il créait un nouveau thread pour chaque connexion. Comme mentionné précédemment, ce n'est pas notre plan final en raison des problèmes liés à la génération potentiellement illimitée de threads, mais c'est un point de départ pour obtenir tout d'abord un serveur multithreadé fonctionnel. Ensuite, nous ajouterons le thread pool en tant qu'amélioration, et il sera plus facile de comparer les deux solutions.
 

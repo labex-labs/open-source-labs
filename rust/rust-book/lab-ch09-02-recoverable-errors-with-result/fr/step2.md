@@ -1,4 +1,4 @@
-# Matching on Different Errors
+# Distinguer les erreurs par filtrage de motifs
 
 Le code de la liste 9-4 provoquera une panique (`panic!`) peu importe pourquoi `File::open` a échoué. Cependant, nous souhaitons prendre des actions différentes pour différentes raisons d'échec. Si `File::open` a échoué parce que le fichier n'existe pas, nous voulons créer le fichier et renvoyer le pointeur vers le nouveau fichier. Si `File::open` a échoué pour toute autre raison - par exemple, parce que nous n'avons pas les autorisations pour ouvrir le fichier - nous souhaitons que le code provoque toujours une panique (`panic!`) de la même manière qu'il l'a fait dans la liste 9-4. Pour cela, nous ajoutons une expression `match` interne, comme montré dans la liste 9-5.
 

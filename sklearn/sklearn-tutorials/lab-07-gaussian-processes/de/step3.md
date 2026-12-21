@@ -1,4 +1,4 @@
-# Gaussian Process Classification (GPC)
+# Klassifikation mit Gauß-Prozessen (GPC)
 
 Die GaussianProcessClassifier-Klasse implementiert die GPC für die probabilistische Klassifizierung. Sie legt einen GP-Prior auf eine latente Funktion fest, die dann durch eine Link-Funktion abgesquasht wird, um die Klassenwahrscheinlichkeiten zu erhalten. Die GPC unterstützt die Mehrklassen-Klassifizierung, indem sie entweder eine One-versus-rest- oder eine One-versus-one-Basierte-Trainings- und Vorhersage durchführt.
 
